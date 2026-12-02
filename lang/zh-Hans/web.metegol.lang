@@ -1,5 +1,20 @@
 # Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
 # Spanish keys and printf/escape tokens are preserved.
+lisa	纯色
+rayas	条纹
+bastones	宽条纹
+franja	横带
+banda	斜带
+mitades	对半拼色
+cuadros	格纹
+vivos	饰边
+aros	环形条纹
+Camiseta	球衣
+Diseño	图案
+Mangas	衣袖
+Cuello	衣领
+Pantalón	短裤
+Medias	球袜
 Metegol	桌上足球
 Cargando…	正在加载…
 Guardar	保存

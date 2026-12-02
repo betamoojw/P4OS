@@ -1426,6 +1426,46 @@ proyecto).
   0.34.1, que no es la publicada en `v0.33.0`, y se dejó como estaba. La
   Tienda los ofrece como actualización con el catálogo de la próxima.
 
+- **Para la 0.35.0 (2026-11-27), los packs nuevos:** `cielo_p4.pak`,
+  `vision_p4.pak`, `vision_coco_p4.pak`, `vision_manos_p4.pak`, y
+  `juguete.pak` y `linea.pak` con 112 apps, subidos a `v0.34.2` (la última
+  publicada; las copias de antes de los dos de íconos, que nadie nombraba,
+  reemplazadas) y comparados por SHA-256 con los de la Mac; anotados con
+  `gen_store.py packs --tag v0.34.2` y en `CARRIED_PACKS` los cuatro
+  nuevos. **Otra vez quiso mover `c6.bin`** (a la imagen que el CI
+  recompiló en la 0.34.2): se dejó en `v0.33.0`. Los de Cielo y Visión
+  son los mismos bytes que corre la placa del usuario.
+
+- **La 0.35.0 salió el 2026-11-27** (tag `v0.35.0` en `aea80651`): ocho
+  apps nuevas (Grabador, Visión, Malla, Mensajes, Correo, Cielo, Marcador,
+  Botonera), el bot de Telegram, el celular como joystick, la Biblioteca
+  de apps y los widgets del bloqueo. El CI de `main` había quedado rojo
+  por la ficha de Video (1265 caracteres en castellano, 1200 como mucho):
+  arreglado antes del tag. Borrador con 124 archivos; los 194 paquetes y
+  packs del catálogo en su release con su tamaño y su SHA-256, y las 306
+  capturas, sin un error; las dos imágenes dicen `v0.35.0`; notas en
+  `docs/internal/RELEASE-0.35.0.md`. Publicada, `releases/latest` sirve
+  su catálogo (85 apps, 8 en "Nuevas").
+
+- **La 0.35.1 salió el 2026-11-27** (tag `v0.35.1` en `5c679576`), un
+  arreglo: las capturas de la página de una app dejaban tomados los dos
+  lugares de descarga y todo lo que se bajaba después fallaba con "-2"
+  (`tests/store_fw_host` tiene el caso). Sin packs nuevos; los 194 archivos
+  del catálogo y las 306 capturas, sin un error
+  (`docs/internal/RELEASE-0.35.1.md`).
+- **La 0.36.0 salió el 2026-11-28** (tag `v0.36.0` en `25a5c31a`), con
+  Parejas, Lumbre, Billar y Corsario, la accesibilidad y Home Assistant
+  por MQTT. Los packs nuevos (`lumbre_p4.pak` y los dos de íconos con 116
+  apps) fueron a `v0.35.1`; `c6.bin` quedó en `v0.33.0`. Las 519
+  referencias del catálogo, sin un error
+  (`docs/internal/RELEASE-0.36.0.md`).
+- **La 0.37.0 salió el 2026-12-01** (tag `v0.37.0` en `3324d8df`), con
+  Golfito, Puentes, Ruedas, Cauce y Gecko, el modo reposo, las
+  notificaciones propias de las apps y el sonido de los juegos por el
+  sistema. Los packs nuevos (`gecko_p4.pak` y los dos de íconos con 121
+  apps) fueron a `v0.36.0`; `c6.bin` quedó en `v0.33.0`. Las 545
+  referencias del catálogo, sin un error (`docs/internal/RELEASE-0.37.0.md`).
+
 ## Preguntas abiertas
 
 1. **El nombre.** "Tienda" se entiende, pero no se vende nada. Alternativas:

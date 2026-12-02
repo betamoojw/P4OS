@@ -8,6 +8,8 @@ Red	網路
 Terminal	終端
 Programador	燒錄工具
 Banco	測試台
+Bot de Telegram	Telegram 機器人
+Mando	移動
 Zigbee	Zigbee
 Macro pad	宏鍵盤
 Expansión	擴充
@@ -422,12 +424,99 @@ Suscripción (separá con comas)	訂閱 (以逗號分開)
 Reconectando…	重新連線...
 Reconectar	再連線
 Encendido	已啟用
+Su CPU, temperatura, memoria, Wi-Fi, tarjeta y firmware, y un botón para reiniciarla.	檢視 CPU、溫度、記憶體、Wi-Fi、記憶卡和韌體資訊，也可在這裡重啟裝置。
+La placa en Home Assistant	將開發板接入 Home Assistant
 Publicar	釋出
 Tópico	主題
 Retener	保持
 QoS 1 espera la confirmación del broker. Un mensaje vacío y retenido borra el retenido del tópico.	QoS 1 會等待訊息代理確認。傳送空的保留訊息可清除該主題已保留的訊息。
 Tópicos	主題
 Vaciar la tabla	清理桌子
+Falta el token	尚未設定令牌
+En línea	線上
+Telegram no reconoce el token	Telegram 無法識別此令牌
+Con problemas	遇到問題
+/estado: cómo está la placa	/status：檢視開發板狀態
+/captura: la pantalla	/screenshot：獲取螢幕截圖
+/zigbee, /prender, /apagar	/zigbee、/on、/off
+/ir: los códigos IR de Zigbee	/ir：檢視 Zigbee 紅外碼
+/aviso: un aviso en la pantalla	/notice：在螢幕上顯示通知
+/reglas: verlas y pausarlas	/rules：檢視或暫停規則
+Las apps pueden mandar mensajes	允許應用傳送訊息
+Cambia un dispositivo Zigbee	Zigbee 裝置狀態變化
+Es una hora	到達指定時間
+Arranca la placa	開發板啟動
+Llega un aviso	收到通知
+Prendido o apagado	開關狀態
+Abierta, movimiento, agua (alarma)	開門、移動或水浸報警
+Presencia	有人
+Temperatura (°C)	溫度（°C）
+Humedad (%)	溼度（%）
+Batería (%)	電量（%）
+Nivel (%)	級別（%）
+Un evento: un botón, un control	按鍵或遙控器事件
+cuando cambia	發生變化時
+cuando pasa de…	高於閾值時…
+cuando baja de…	低於閾值時…
+cuando llega a…	達到指定值時…
+Mandar un mensaje	傳送訊息
+Mandar una captura	傳送截圖
+Prender un dispositivo	開啟裝置
+Apagar un dispositivo	關閉裝置
+Cambiar un dispositivo	切換裝置開關
+Mandar un código IR	傳送紅外碼
+do	週日
+lu	週一
+ma	週二
+mi	週三
+ju	週四
+vi	週五
+sá	週六
+30 segundos	30 秒
+1 minuto	一分鐘
+5 minutos	五分鐘
+15 minutos	15 分鐘
+1 hora	1 小時
+Nueva regla	新建規則
+La regla	規則設定
+Cuando	觸發條件
+Dispositivo	裝置
+No hay dispositivos Zigbee: se suman en la app Zigbee.	暫無 Zigbee 裝置，請先在 Zigbee 應用中新增。
+Qué mira	監測專案
+cuando pasa a…	變為指定狀態時…
+sí (prendido, abierta, hay alguien)	是（已開啟、已開啟或有人）
+no	沒有
+De qué app (vacío: todas)	來源應用（留空表示全部）
+Hacer	執行操作
+No hay dispositivos que se prendan y apaguen.	沒有可開關的裝置。
+Todas	全部
+No hay códigos IR guardados (app Zigbee, emisor IR).	尚未儲存紅外碼，可在 Zigbee 應用的“紅外發射器”中學習。
+Con este texto	訊息文字
+El mensaje (vacío: el de siempre)	訊息內容（留空使用預設訊息）
+{dispositivo} {valor} {hora} {placa} {app} {titulo} {texto}	{device} {value} {time} {board} {app} {title} {text}
+Como mucho, una vez cada	最短觸發間隔
+%s pedidos recibidos · %s mensajes mandados	已收到 %s 個請求 · 已傳送 %s 條訊息
+Token (guardado; pegá otro para cambiarlo)	令牌（已儲存；貼上新令牌即可更換）
+Token (lo da @BotFather con /newbot)	令牌（向 @BotFather 傳送 /newbot 獲取）
+Guardar el token	儲存令牌
+Borrar el token	刪除令牌
+Chats vinculados	已關聯的聊天
+Olvidar	解除關聯
+Nadie todavía. Sólo los chats vinculados pueden hablar con la placa.	尚未關聯聊天。只有已關聯的聊天才能與開發板通訊。
+Mandale al bot: /vincular %s (vale %s min más)	向機器人傳送 /link %s（剩餘有效期 %s 分鐘）
+Vincular un chat	關聯聊天
+Comandos	命令
+Reglas	一般棋子可向後吃子
+Una regla manda un mensaje o una captura, prende o apaga algo, cuando pasa algo: una puerta que se abre, una hora, un aviso que llega.	門開啟、到達指定時間或收到通知時，規則可以傳送訊息或截圖，也可以開啟或關閉裝置。
+Todavía nada.	暫無記錄。
+La placa contesta en un chat de Telegram y avisa lo que pasa: su estado, una captura, los dispositivos Zigbee, los códigos IR. Sólo le hablan los chats vinculados con el código que muestra.	可以在 Telegram 聊天中查詢開發板狀態、檢視螢幕截圖、Zigbee 裝置及紅外碼，也可以接收事件通知。只有使用板上配對碼關聯的聊天才能與開發板通訊。
+Lo último	最新的
+Start	開始
+Celular	手機
+Jugador %s	玩家 %s
+Ya hay cuatro mandos en la placa	開發板已連線四個手柄
+Sin conexión: reintentando…	連線已斷開，正在重試…
+El celular es un mando más para los juegos de la placa.	可將手機當作手柄，玩開發板上的遊戲。
 se renueva en %s	%s 後重置
 Sesión iniciada	簽署
 La sesión venció	會議結束
@@ -736,7 +825,6 @@ Equipos	裝置
 esta placa	這個板
 sí	是的
 sólo ARP	只有ARP
-no	沒有
 «Sólo ARP» es un equipo que no contestó el ping ni ningún puerto, pero sí quién tiene esa dirección: existe igual, con el firewall puesto (celulares, Windows). Una MAC aleatoria es la dirección privada de un teléfono: no tiene fabricante y puede cambiar. Los puertos web abren el equipo en otra pestaña.	“ ARP ” 是一個既不回答 ping 也不回答任何埠的裝置, 但卻回答誰有這個地址: 防火牆( 手機、 Windows) 後面是相同的。 隨機 MAC 是手機的私人地址: 它沒有製造器, 也可以更改。 網路埠在另一個標籤中開啟了裝置 。
 Para ver el fabricante de todas las MAC, poné la lista de la IEEE (oui.txt) en /redes de la tarjeta.	要檢視每個MAC的製造商,請輸入IEEE列表 (oui.txt) 在儲存卡中 /redes.
 De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s.	在不重疊的頻道 (1, 6 和 11 中,鄰居使用最少的是 %s.
@@ -795,6 +883,7 @@ Abrir	開啟
 En curso: %s %s (%s)	正在執行：%s %s（%s）
 Lo último: %s	上次：%s
 Cancelado.	已取消。
+usuario/repositorio	使用者名稱/倉庫名
 Fuente agregada	新增的軟體來源
 Fuente	軟體來源
 apps: %s	應用：%s
@@ -990,6 +1079,16 @@ Reportar ahora	立即上報
 ¿Seguro? Tocá otra vez	確定嗎？再次點按確認
 Salir de la red	離開網路
 Lo que pidió el coordinador	協調器的請求
+Apagado.	已關閉。
+Falta el servidor MQTT: cargalo y prendelo en la página MQTT.	尚未配置 MQTT 伺服器。請到 MQTT 頁面完成設定並啟用。
+Conectando con el servidor MQTT...	正在連線 MQTT 伺服器…
+Esperando que la red Zigbee esté armada.	正在等待 Zigbee 網路啟動。
+Publicando %s equipos (%s entidades). Comandos de Home Assistant: %s.	正在釋出 %s 臺裝置（%s 個實體）。已收到 %s 條 Home Assistant 指令。
+Publica los equipos de esta red en el servidor MQTT de casa, y Home Assistant los suma solo (como con Zigbee2MQTT): sus sensores, y sus salidas para manejarlas desde allá. El servidor, su usuario y su contraseña se cargan en la página MQTT.	將此網路的裝置釋出到家中的 MQTT 伺服器後，Home Assistant 會自動發現這些裝置，與 Zigbee2MQTT 的方式相同。你可以在 Home Assistant 中檢視感測器讀數、控制裝置輸出。請在 MQTT 頁面設定伺服器、使用者名稱和密碼。
+Home Assistant por MQTT	透過 MQTT 接入 Home Assistant
+Publicar los equipos	釋出裝置
+Tema base	基礎主題
+Descubrimiento	自動發現
 Canal %s	頻道 %s
 emulando un equipo en otra red, canal %s	正在另一個網路中模擬裝置，頻道 %s
 emulando un equipo: buscando una red	正在模擬裝置：正在查詢網路

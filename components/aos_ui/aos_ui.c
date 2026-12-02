@@ -33,13 +33,17 @@
  * left running: BACKGROUND, aos_ui_set_busy(), header pins claimed while it
  * was in front (aos_io_held_for_app), the worker going, the speaker or the
  * microphone open, a recording going. Then, by the "bg_mode" preference (Settings,
- * Developer): AUTO (the default) closes it if it holds 1 MB or more and is
- * not busy; CLOSE closes it unless it is busy; KEEP keeps it, as before.
+ * Developer): AUTO (the default) closes a card app unless it is busy, and
+ * one of the firmware's if it holds 1 MB or more and is not busy (since
+ * 2026-11-29: a card app kept for nothing only fragments the PSRAM, and an
+ * app with something to do in the background sets BACKGROUND while it has
+ * it); CLOSE closes any unless it is busy; KEEP keeps it, as before.
  * In AUTO and CLOSE, below 8 MB of free PSRAM the hidden apps that are not
  * busy are closed too, the least recently used first. Nothing in the apps
  * changes: a game holds megabytes and nothing else, and goes; the PWM app
  * holds its pins and stays; RF stays while it plays.
  */
+#include "aos_a11y.h"
 #include "aos_ui.h"
 #include "aos_eth.h"
 #include "aos_internal.h"
@@ -387,6 +391,7 @@ static void relayout_all(void)
     lv_obj_set_pos(s_indicator, (s_geo.w - lv_obj_get_width(s_indicator)) / 2, s_geo.h - s_geo.bottom_h / 2 - 3);
     if (s_cur) refit_app(s_cur);
     aos_lock_layout();
+    aos_standby_layout();
     aos_pair_ui_layout();
     aos_sshkey_ui_layout();
     aos_backup_ui_layout();
@@ -458,6 +463,12 @@ static void home_hide_done(lv_anim_t *a)
  * LVGL render it into a full-screen layer on every frame. */
 static void curtain_run(uint32_t color, bool opening)
 {
+    /* reduce motion: the app is just there */
+    if (aos_a11y_reduce_motion()) {
+        lv_obj_add_flag(s_curtain, LV_OBJ_FLAG_HIDDEN);
+        if (opening) home_hide_done(NULL);
+        return;
+    }
     lv_obj_set_style_bg_color(s_curtain, lv_color_hex(color), 0);
     lv_obj_set_style_opa(s_curtain, LV_OPA_COVER, 0);
     lv_obj_remove_flag(s_curtain, LV_OBJ_FLAG_HIDDEN);
@@ -519,6 +530,10 @@ static uint32_t psram_free_kb(void)
     aos_hal_heap_info(NULL, &p);
     return p / 1024;
 }
+
+static bool (*s_is_card_app)(const char *id);
+
+void aos_ui_set_card_app_fn(bool (*fn)(const char *id)) { s_is_card_app = fn; }
 
 int aos_ui_bg_mode(void)
 {
@@ -584,7 +599,14 @@ static bool keep_on_leaving(aos_app_t *app)
     const char *why = busy_why(app, true);
     s_left_busy[s] = why;
     int mode = aos_ui_bg_mode();
-    bool keep = mode == AOS_UI_BG_KEEP || why || (mode == AOS_UI_BG_AUTO && s_held_kb[s] < BG_CLOSE_KB);
+    /* AUTO keeps a small one of the firmware's (Ajustes, Archivos: built
+     * again in a moment, but keeping them keeps where you were), never a
+     * card app with nothing to do: its code and its heap are pieces of
+     * PSRAM, and every one kept for nothing fragments it for the next
+     * (2026-11-29). An app with something to do says so: BACKGROUND while
+     * it has it, aos_ui_set_busy(), pins, audio. */
+    bool small = s_held_kb[s] < BG_CLOSE_KB && !(s_is_card_app && s_is_card_app(app->desc.id));
+    bool keep = mode == AOS_UI_BG_KEEP || why || (mode == AOS_UI_BG_AUTO && small);
     aos_hal_log("ui", "%s %s on leaving: it holds %u KB of PSRAM%s%s", keep ? "keeping" : "closing", app->desc.id,
                 (unsigned)s_held_kb[s], why ? ", running: " : "", why ? why : "");
     return keep;
@@ -1593,6 +1615,7 @@ void aos_ui_restyle(void)
     aos_statusbar_layout();
     aos_panels_layout();
     aos_lock_layout();
+    aos_standby_layout();
 }
 
 static void requests_tick(void)
@@ -1645,7 +1668,9 @@ void aos_ui_tick(void)
     /* the screen's auto-off; an app in front with KEEP_AWAKE holds it on
      * for as long as it is in front (the flag used to count only when the
      * app opened) */
-    aos_hal_screen_idle_tick(s_cur && s_cur->running && (s_cur->desc.flags & AOS_APP_FLAG_KEEP_AWAKE));
+    bool awake = s_cur && s_cur->running && (s_cur->desc.flags & AOS_APP_FLAG_KEEP_AWAKE);
+    aos_standby_tick(awake);        /* standby, instead of the screen going off */
+    aos_hal_screen_idle_tick(awake);
     if (n % 5 == 0) {
         aos_statusbar_tick();
         aos_home_tick();
@@ -1805,6 +1830,25 @@ static void ui_button_cb(aos_button_t button, aos_button_action_t action)
     }
 }
 
+/* A screenshot from the floating button's menu (aos_a11y.c): on a thread
+ * of its own, a moment later, with the menu gone, as the BOOT button's */
+static void shot_later(void *arg)
+{
+    (void)arg;
+    aos_hal_sleep_ms(400);
+    char path[60], msg[90];
+    if (aos_hal_display_save(path, sizeof path)) {
+        aos_ui_sound(AOS_SND_SHOT);
+        snprintf(msg, sizeof msg, "%s %s", _("Captura guardada en"), path);
+    } else snprintf(msg, sizeof msg, "%s", _("No se pudo guardar la captura (¿hay tarjeta?)"));
+    aos_ui_request_toast(msg);
+}
+
+void aos_ui_screenshot_later(void)
+{
+    aos_hal_thread_start("shot", shot_later, NULL, 4096, 3);
+}
+
 /* Ethernet stops while an app has its SPI port and comes back by itself (aos_eth.h): the screen
  * says both, so that a bench tool opening the port is never a network that went away unexplained.
  * It runs in the thread that opened or closed the port, which may or may not be LVGL's. */
@@ -1878,6 +1922,7 @@ void aos_ui_init(void)
     aos_panels_create(lv_layer_top());
     aos_banner_create(lv_layer_sys());
     aos_lock_init();                /* over the panels; locked at boot when it is on */
+    aos_a11y_start();               /* the floating button, over everything */
     aos_dev_init();                 /* Settings, Developer: touches, fps, the log's level */
 
     for (lv_indev_t *in = lv_indev_get_next(NULL); in; in = lv_indev_get_next(in)) {

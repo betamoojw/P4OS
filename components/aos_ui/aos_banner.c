@@ -11,6 +11,7 @@
  * over the lock screen too, with the phone's Answer and Reject, and rings
  * until the phone withdraws it (answered, rejected, or given up).
  */
+#include "aos_a11y.h"
 #include "aos_internal.h"
 #include "aos_text_safe.h"
 #include "aos_lock.h"
@@ -47,10 +48,13 @@ static void banner_hide(void)
 
 static void banner_timeout(lv_timer_t *t) { s_banner_timer = NULL; banner_hide(); }
 
+static uint32_t s_banner_uid;
+
 static void banner_event(lv_event_t *e)
 {
     lv_event_code_t c = lv_event_get_code(e);
-    if (c == LV_EVENT_CLICKED) { banner_hide(); aos_panel_open(AOS_PANEL_NOTIF); }
+    /* an app's own opens the app on what it says; the rest, the centre */
+    if (c == LV_EVENT_CLICKED) { banner_hide(); if (!aos_ui_notif_open(s_banner_uid)) aos_panel_open(AOS_PANEL_NOTIF); }
     else if (c == LV_EVENT_GESTURE && lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_TOP) banner_hide();
 }
 
@@ -61,6 +65,7 @@ static void banner_show(const aos_notif_t *n)
     if (s_banner_timer) { lv_timer_delete(s_banner_timer); s_banner_timer = NULL; }
 
     s_banner = lv_obj_create(s_layer);
+    s_banner_uid = n->uid;
     lv_obj_remove_style_all(s_banner);
     lv_obj_set_width(s_banner, LV_MIN(g->w - 32, 700));
     lv_obj_set_height(s_banner, LV_SIZE_CONTENT);
@@ -101,7 +106,7 @@ static void banner_show(const aos_notif_t *n)
     lv_anim_set_var(&a, s_banner);
     lv_anim_set_exec_cb(&a, y_cb);
     lv_anim_set_values(&a, -h - 20, g->bar_h + 6);
-    lv_anim_set_duration(&a, 260);
+    lv_anim_set_duration(&a, aos_a11y_ms(260));
     lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
     lv_anim_start(&a);
     s_banner_timer = lv_timer_create(banner_timeout, 4000, NULL);
@@ -267,6 +272,7 @@ void aos_banner_tick(void)
          * none with its text when the content is to stay hidden */
         if (!aos_lock_is_locked()) banner_show(&n);
         if (n.sound) aos_ui_sound(AOS_SND_NOTIF);
+        aos_a11y_alert();           /* flash alerts (Settings, Accessibility) */
     }
 }
 

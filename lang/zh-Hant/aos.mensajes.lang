@@ -1,0 +1,157 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Ya está en la tarjeta: %s	記憶卡上已有此檔案：%s
+Bajando a la tarjeta…	正在下載到記憶卡…
+Nota de voz	語音訊息
+Audio	音訊檔案
+Archivo	檔案
+Video	影片片段
+en la tarjeta	在卡上
+Bajando la nota de voz…	正在下載語音訊息…
+No se pudo reproducir la nota de voz	語音訊息播放失敗
+Reenviado de %s	轉發自 %s
+editado	已編輯
+Copiado	已複製
+Mensaje	訊息
+Responder	回覆
+Reenviar	轉發
+Copiar	複製
+Editar	編輯
+Borrar para todos	為所有人刪除
+Borrar	刪除
+Editando el mensaje	正在編輯訊息
+Respondiendo a %s: %s	回覆 %s：%s
+Mandar una foto	傳送照片
+No hay fotos JPEG en %s. Copialas ahí desde el portal (Archivos) o la computadora.	%s 中沒有 JPEG 照片。請使用管理網頁的“檔案”頁面或電腦將照片複製到該資料夾。
+Elegí un chat de la lista	從列表中選擇聊天
+Mensajes guardados	收藏夾
+Sólo los administradores escriben en este canal	僅管理員可在此頻道發帖
+Sticker	貼紙
+Vos	你
+Buscando…	正在搜尋…
+No se encontró nada	未找到內容
+Chats y contactos	聊天和聯絡人
+Mensajes	訊息
+Cargando los chats…	正在載入聊天…
+Ningún chat se llama así	沒有找到這個名稱的聊天
+Todavía no hay chats	暫無聊天
+Actualizando…	正在更新…
+Conectando de forma segura…	正在建立安全連線…
+Esperando la red…	正在等待網路連線…
+Chats	聊天
+Buscar	搜尋
+Se vació la caché	快取已清空
+¿Cerrar la sesión?	要退出登入嗎？
+La placa se desconecta de tu cuenta. Para volver hay que entrar de nuevo con el código.	開發板將斷開與此賬戶的連線。再次登入時需要輸入驗證碼。
+Cerrar la sesión	退出登入
+Ajustes	設定
+Cuenta	賬戶
+Teléfono	電話
+Usuario	使用者名稱
+Avisos de mensajes nuevos	新訊息通知
+Arrancar con la placa	隨開發板啟動
+%u archivos, %s	%u 個檔案，共 %s
+Caché de fotos	照片快取
+Vaciar la caché	清空快取
+%u KB (pico %u) y %u KB de fotos	%u KB（峰值 %u KB），另有 %u KB 照片
+Memoria	記憶體
+de prueba, DC %d	測試伺服器，資料中心 %d
+Telegram, DC %d	Telegram，資料中心 %d
+Servidor	伺服器
+Un cliente no oficial para Telegram, escrito para esta placa.	為此開發板編寫的非官方 Telegram 客戶端。
+Reenviar a…	轉發至…
+Ese número no es válido: va con el código de país.	手機號碼無效，請加上國家或地區程式碼。
+El api_id o el api_hash no son válidos.	api_id 或 api_hash 無效。
+El código no es el correcto.	驗證碼不正確。
+El código venció: pedí otro.	驗證碼已過期，請獲取新的驗證碼。
+Falta el código.	請輸入驗證碼。
+La contraseña no es la correcta.	密碼不正確。
+Telegram bloqueó ese número.	Telegram 已封禁此號碼。
+Demasiados intentos: esperá un rato y probá de nuevo.	嘗試次數過多，請稍後再試。
+Telegram pide configurar un correo desde la app oficial antes de entrar acá.	Telegram 要求先在官方應用中設定電子郵箱，才能在此登入。
+La contraseña usa un método que la placa no conoce.	開發板不支援此賬戶使用的密碼驗證方式。
+Telegram no contestó. ¿Hay red?	Telegram 未響應，請檢查網路連線。
+El api_id es un número y el api_hash tiene 32 letras y números (0-9, a-f).	api_id 為數字；api_hash 由 32 個十六進位制字元（0–9、a–f）組成。
+Hablando con Telegram…	正在連線 Telegram…
+Mensajes para Telegram	Telegram 訊息
+Para entrar con tu cuenta, la placa necesita un api_id y un api_hash tuyos. Se sacan gratis en my.telegram.org, en «API development tools». También se cargan desde la página Mensajes del portal.	要登入 Telegram 賬戶，開發板需要你自己的 api_id 和 api_hash。可在 my.telegram.org 的“API development tools”中免費獲取，也可以在管理網頁的“訊息”頁面輸入。
+api_id	應用程式 ID（api_id）
+api_hash	應用程式雜湊值（api_hash）
+Guardar	儲存
+Tu número	手機號碼
+Con el código de país: +54 9 11 y el resto, por ejemplo. Te va a llegar un código.	請輸入國家或地區程式碼和完整號碼，例如 +44 7 開頭的英國號碼。隨後你將收到驗證碼。
+Seguir	下一關
+Cambiar el api_id	更改 api_id
+El código	驗證碼
+Telegram te lo mandó a la app, en tu otro dispositivo.	Telegram 已將驗證碼傳送到你在其他裝置上登入的應用中。
+Te llega por SMS.	驗證碼將透過簡訊傳送。
+Te lo dicen en una llamada.	驗證碼將透過電話告知。
+Te llega a tu correo.	驗證碼將傳送到你的電子郵箱。
+Telegram te mandó un código.	Telegram 已向你傳送驗證碼。
+Entrar	登入
+Otro número	使用其他號碼
+Contraseña en dos pasos	兩步驗證密碼
+Tu cuenta tiene una contraseña además del código. Pista: %s	輸入驗證碼後還需提供賬戶密碼。提示：%s
+Tu cuenta tiene una contraseña además del código.	輸入驗證碼後還需提供賬戶密碼。
+Contraseña	密碼
+Ese número no tiene cuenta	該號碼尚未註冊賬戶
+Creala desde la app oficial de Telegram y volvé: la placa entra a cuentas que ya existen.	請先在 Telegram 官方應用中註冊，然後返回這裡登入。開發板僅支援登入已有賬戶。
+ayer	昨天
+dom	太陽
+lun	星期一
+mar	星期四
+mié	結婚
+jue	Thu
+vie	星期五
+sáb	衛星
+enero	1月
+febrero	2月
+marzo	3月
+abril	4月
+mayo	5月
+junio	6月
+julio	7月
+agosto	8月
+septiembre	9月
+octubre	10月
+noviembre	11月
+diciembre	12月
+Hoy	今天
+Ayer	昨天
+%d de %s	%d %s
+escribiendo…	正在輸入…
+%s está escribiendo…	%s 正在輸入…
+tus mensajes guardados	你的收藏夾
+bot	機器人
+en línea	線上
+visto: %s	上次線上：%s
+visto hace un rato	最近線上
+canal	頻道
+grupo	群組
+Foto	照片
+Videomensaje	影片訊息
+Ubicación	位置
+Encuesta	投票
+Un adjunto que la placa no muestra	開發板無法顯示此附件
+%s creó el grupo «%s»	%s 建立了群組“%s”
+%s cambió el nombre a «%s»	%s 將群名稱改為“%s”
+%s cambió la foto del grupo	%s 更換了群頭像
+%s sumó a %s	%s 新增了 %s
+%s salió del grupo	%s 離開了群組
+%s se sumó con un enlace	%s 透過連結加入了群組
+%s fijó un mensaje	%s 置頂了一條訊息
+Llamada	通話
+Un aviso del grupo	群通知
+No se pudo mandar el mensaje	傳送訊息失敗
+No se pudo editar	編輯失敗
+No se pudo borrar	無法刪除
+Reenviado	已轉發
+No se pudo reenviar	轉發失敗
+Guardado en la tarjeta: %s	已儲存到記憶卡：%s
+No se pudo bajar el archivo	檔案下載失敗
+No se pudo mandar la foto	照片傳送失敗
+La foto pasa de 10 MB	照片超過 10 MB
+Telegram pide esperar un poco	Telegram 要求稍後再試
+La sesión se cerró	會話已結束
+No se pudo reaccionar	傳送表情回應失敗
+Se guardaron el api_id y el api_hash	api_id 和 api_hash 已儲存

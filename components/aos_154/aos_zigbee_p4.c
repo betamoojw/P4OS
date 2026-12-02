@@ -25,11 +25,16 @@
 #include "esp_timer.h"
 #include "esp_zigbee.h"
 #include "ezbee/zha.h"
+#include "ezbee/nwk.h"
 #include "esp_radio_spinel.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lwip/sockets.h"
 #include "esp_vfs_eventfd.h"
+#include "aos_notif_internal.h"
+#include "aos_i18n.h"
+#include <errno.h>
+#include <time.h>
 #include <fcntl.h>
 
 #define TAG      "zigbee"
@@ -42,6 +47,21 @@ static bool s_emu;                      /* started as a router emulating a devic
 extern volatile bool g_aos_zb_emu_nvs;  /* aos_zigbee_nvs.c */
 static uint8_t s_channel;
 static uint32_t s_to_c6, s_from_c6;
+/* the link's losses, which the stack never sees as such: a spinel answer
+ * lost on the way is, two seconds later, "the RCP failed" and a reset of the
+ * C6's radio (OpenThread's RCP restoration), and a reset whose answer is
+ * lost stops everything (radio_gone). Counted, and said in the log. */
+static uint32_t s_late_in, s_lost_in, s_late_out, s_lost_out;
+static uint32_t s_lost_said_ms;
+
+static void say_lost(const char *way)
+{
+    uint32_t now = (uint32_t)aos_hal_uptime_ms();
+    if (s_lost_said_ms && now - s_lost_said_ms < 5000) return;
+    s_lost_said_ms = now ? now : 1;
+    aos_hal_log(TAG, "spinel %s lost on the way (in %lu late %lu lost, out %lu late %lu lost)", way,
+                (unsigned long)s_late_in, (unsigned long)s_lost_in, (unsigned long)s_late_out, (unsigned long)s_lost_out);
+}
 
 static int udp_bound(uint16_t port, uint16_t peer)
 {
@@ -65,7 +85,20 @@ static void from_c6(const uint8_t *d, size_t n)
          * esp_radio_spinel_uart_interface.cpp), and of a longer datagram the
          * rest is lost. A long frame came in broken ("dropping radio frame:
          * Parse", on the board, 2026-11-24: an Aqara sensor's Basic answer) */
-        for (size_t at = 0; at < n; at += 64) send(s_c6_fd, d + at, n - at > 64 ? 64 : n - at, MSG_DONTWAIT);
+        /* Through lwIP's loopback, whose queues the Wi-Fi shares: full, a
+         * datagram used to be dropped here, and with it the middle of a
+         * spinel frame (an RCP's answer the stack then waited for in vain).
+         * Now it waits for room, up to half a second a piece. */
+        for (size_t at = 0; at < n; at += 64) {
+            size_t k = n - at > 64 ? 64 : n - at;
+            bool late = false, sent = false;
+            for (int t = 0; t < 250 && !sent; t++) {
+                sent = send(s_c6_fd, d + at, k, MSG_DONTWAIT) == (ssize_t)k;
+                if (!sent) { late = true; aos_hal_sleep_ms(2); }
+            }
+            if (late) s_late_in++;
+            if (!sent) { s_lost_in++; say_lost("from the C6"); }
+        }
         s_from_c6 += n;
         aos_zb_tail_add(&g_zb_tail_from, d, n);
     }
@@ -79,7 +112,16 @@ static void bridge(void *arg)
     for (;;) {
         int n = recv(s_c6_fd, buf, sizeof buf, 0);
         if (n <= 0) { aos_hal_sleep_ms(10); continue; }
-        if (aos_154_spinel_send(buf, (size_t)n)) s_to_c6 += (uint32_t)n;
+        /* the link to the C6 refuses while its queue is full: wait for room
+         * (a dropped frame is a request the RCP never answers) */
+        bool sent = false, late = false;
+        for (int t = 0; t < 100 && !sent; t++) {
+            sent = aos_154_spinel_send(buf, (size_t)n);
+            if (!sent) { late = true; aos_hal_sleep_ms(5); }
+        }
+        if (late) s_late_out++;
+        if (sent) s_to_c6 += (uint32_t)n;
+        else { s_lost_out++; say_lost("to the C6"); }
         aos_zb_tail_add(&g_zb_tail_to, buf, (size_t)n);
     }
 }
@@ -128,6 +170,42 @@ void aos_zigbee_emu_endpoints(ezb_af_device_desc_t dev);
 void aos_zigbee_emu_handlers(void);
 bool aos_zigbee_emu_signal(const ezb_app_signal_t *sig);
 
+/* The network's outgoing frame counter. Every frame the board sends
+ * carries it, and a device drops a frame whose counter is not above the
+ * last it took from the board (a replay, as far as it can tell). The
+ * stack keeps it in its NVS, but after a few restarts in a row the board
+ * came back below it: the two-relay module took nothing from the board for
+ * seven minutes ("not delivered (167)" on every command, on the board,
+ * 2026-11-28, after a morning of updates) while the board heard it fine.
+ * So it is also kept here, in the preferences, every 1024 frames, and on
+ * the way back to the network it starts 16384 above the last kept. */
+#define FC_STEP   1024u
+#define FC_MARGIN 16384u
+static uint32_t s_fc_kept;
+static const char *fc_key(void) { return s_emu ? "zbe_fc" : "zb_fc"; }
+
+static void fc_keep(void *ctx)
+{
+    (void)ctx;
+    uint32_t now = ezb_nwk_get_frame_counter();
+    if (now >= s_fc_kept + FC_STEP || now < s_fc_kept) {
+        s_fc_kept = now;
+        aos_hal_pref_set_i32(fc_key(), (int32_t)now);
+    }
+}
+
+static void fc_restore(void)
+{
+    int32_t kept = 0;
+    uint32_t now = ezb_nwk_get_frame_counter(), want = now;
+    if (aos_hal_pref_get_i32(fc_key(), &kept) && (uint32_t)kept + FC_MARGIN > now) want = (uint32_t)kept + FC_MARGIN;
+    if (want != now) ezb_nwk_set_frame_counter(want);
+    aos_hal_log(TAG, "frame counter: the stack's %lu, kept %lu, from %lu on", (unsigned long)now, (unsigned long)(uint32_t)kept,
+                (unsigned long)want);
+    s_fc_kept = want;
+    aos_hal_pref_set_i32(fc_key(), (int32_t)want);
+}
+
 static bool on_signal(const ezb_app_signal_t *sig)
 {
     if (s_emu) {
@@ -153,6 +231,7 @@ static bool on_signal(const ezb_app_signal_t *sig)
         if (p && p->status == 0) {
             s_state = AOS_ZB_FORMED;
             aos_hal_log(TAG, "back on its network, channel %u", s_channel);
+            fc_restore();
             aos_zigbee_devices_network_up();
             return true;
         }
@@ -163,7 +242,10 @@ static bool on_signal(const ezb_app_signal_t *sig)
         return true;
     case EZB_BDB_SIGNAL_FORMATION:
         s_state = (p && p->status == 0) ? AOS_ZB_FORMED : AOS_ZB_FAILED;
-        if (s_state == AOS_ZB_FORMED) aos_zigbee_devices_network_up();
+        if (s_state == AOS_ZB_FORMED) {
+            fc_restore();
+            aos_zigbee_devices_network_up();
+        }
         aos_hal_log(TAG, s_state == AOS_ZB_FORMED ? "the network is formed, on channel %u" : "the formation failed (channel %u)",
                     s_channel);
         return true;
@@ -202,12 +284,57 @@ static void probe_timer(void *arg)
 {
     (void)arg;
     static int n;
+    static uint32_t said;
+    uint32_t sum = s_late_in + s_lost_in + s_late_out + s_lost_out;
+    if (sum != said) {
+        said = sum;
+        aos_hal_log(TAG, "spinel link: in %lu late %lu lost, out %lu late %lu lost", (unsigned long)s_late_in,
+                    (unsigned long)s_lost_in, (unsigned long)s_late_out, (unsigned long)s_lost_out);
+    }
     if (++n <= 20 && esp_zigbee_task_queue_post(probe, NULL) != ESP_OK) aos_hal_log(TAG, "probe: the queue did not take it");
+    /* every 30 s, the frame counter kept (on the stack's task: its API) */
+    if (n % 10 == 0 && (s_state == AOS_ZB_FORMED)) esp_zigbee_task_queue_post(fc_keep, NULL);
 }
+
+/* The C6's radio that does not come back from the stack's reset (or speaks
+ * a spinel the stack does not take). OpenThread calls this and then dies
+ * (spinel_driver.cpp, ResetCoprocessor: DieNow), and without a callback
+ * esp_radio_spinel asserts first: either way the whole board restarted, and
+ * on the first boot of an update that is the trial failing, so the update
+ * was undone. It happened on the board after the OTA to 0.35.1, 2026-11-28
+ * ("assert failed: radio_spinel_coprocessor_reset_failure_callback"); the
+ * same firmware started Zigbee on the next boots. So this never returns: the
+ * stack's task stays here, Zigbee says it could not start, and the board
+ * goes on without it until the next restart, which tries again. */
+static volatile bool s_radio_dead;
+
+static void radio_gone(const char *why)
+{
+    s_radio_dead = true;
+    s_state = AOS_ZB_FAILED;
+    aos_hal_log(TAG, "%s: Zigbee is off until the board restarts (spinel in %lu late %lu lost, out %lu late %lu lost; "
+                "%lu bytes to the C6, %lu from it)", why, (unsigned long)s_late_in, (unsigned long)s_lost_in,
+                (unsigned long)s_late_out, (unsigned long)s_lost_out, (unsigned long)s_to_c6, (unsigned long)s_from_c6);
+    /* not quietly: the person sees it, and the log says why */
+    aos_notif_t n = { 0 };
+    n.uid = 0x2B000001u;
+    n.category = AOS_NOTIF_OTHER;
+    snprintf(n.app, sizeof n.app, "Zigbee");
+    snprintf(n.title, sizeof n.title, "%s", _("Zigbee se detuvo"));
+    snprintf(n.message, sizeof n.message, "%s", _("La radio del C6 no respondió. Reiniciá la placa para que vuelva; el registro dice por qué."));
+    n.when = time(NULL);
+    n.important = true;
+    aos_notif_push(&n);
+    for (;;) vTaskDelay(portMAX_DELAY);
+}
+static void rcp_reset_failed(void) { radio_gone("the C6's radio did not come back from its reset"); }
+static void rcp_incompatible(void) { radio_gone("the C6's radio firmware does not match the stack"); }
 
 static void stack_task(void *arg)
 {
     (void)arg;
+    esp_radio_spinel_set_coprocessor_reset_failure_callback(rcp_reset_failed);
+    esp_radio_spinel_set_compatibility_error_callback(rcp_incompatible);
     /* the stack keeps its network in NVS: not in the table's "nvs", which
      * the apps' keys fill (aos_hal_p4.c, "Where they live"), and with no
      * room there the formation waited forever with no word (on the board,
@@ -307,6 +434,7 @@ bool aos_zigbee_start(int channel)
 bool aos_zigbee_p4_start(int channel, bool emu)
 {
     if (s_state == AOS_ZB_STARTING || s_state == AOS_ZB_FORMED) return emu == s_emu;
+    if (s_radio_dead) return false;     /* its task is parked in radio_gone(): a restart */
     if (channel < 11 || channel > 26) return false;
     s_channel = (uint8_t)channel;
     s_emu = emu;

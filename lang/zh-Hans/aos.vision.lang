@@ -1,0 +1,125 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+persona	人
+bicicleta	自行车
+auto	汽车
+moto	摩托车
+avión	飞机
+colectivo	公交车
+tren	火车
+camión	卡车
+barco	船
+semáforo	交通信号灯
+hidrante	消防栓
+cartel de pare	停车标志
+parquímetro	停车计时器
+banco	长椅
+pájaro	鸟
+gato	猫
+perro	狗
+caballo	马
+oveja	绵羊
+vaca	牛
+elefante	大象
+oso	熊
+cebra	斑马
+jirafa	长颈鹿
+mochila	背包
+paraguas	雨伞
+cartera	手提包
+corbata	领带
+valija	行李箱
+frisbee	飞盘
+esquís	双板滑雪板
+tabla de snow	单板滑雪板
+pelota	球
+barrilete	风筝
+bate	棒球棒
+guante de béisbol	棒球手套
+patineta	滑板
+tabla de surf	冲浪板
+raqueta	网球拍
+botella	瓶子
+copa de vino	高脚酒杯
+taza	杯子
+tenedor	餐叉
+cuchillo	餐刀
+cuchara	勺子
+bol	碗
+banana	香蕉
+manzana	苹果
+sándwich	三明治
+naranja	橙色
+brócoli	西兰花
+zanahoria	胡萝卜
+pancho	热狗
+pizza	披萨
+dona	甜甜圈
+torta	蛋糕
+silla	椅子
+sillón	沙发
+planta	盆栽
+cama	床
+mesa	餐桌
+inodoro	马桶
+televisor	电视
+notebook	笔记本电脑
+mouse	鼠标
+control remoto	遥控器
+teclado	键盘
+celular	手机
+microondas	微波炉
+horno	烤箱
+tostadora	烤面包机
+pileta de cocina	水槽
+heladera	冰箱
+libro	书
+reloj	时钟
+florero	花瓶
+tijera	剪刀
+osito de peluche	泰迪熊
+secador de pelo	吹风机
+cepillo de dientes	牙刷
+uno	一
+dos	二
+tres	三
+cuatro	四
+cinco	五
+pulgar arriba	竖起拇指
+ok	OK 手势
+mano	手掌
+llamame	打电话手势
+pulgar abajo	拇指朝下
+sin mano	未检测到手
+Caras	面孔
+Personas	人们
+Objetos	物体
+Manos	双手
+Códigos	条码
+cara	人脸
+caras	人脸
+personas	人员
+objeto	物体
+objetos	物体
+manos	手部
+código	条码
+códigos	条码
+Copiado	已复制
+Enchufá una cámara USB	请插入 USB 摄像头
+O poné fotos .jpg o un video .mjpeg en la carpeta vision de la tarjeta.	也可将 .jpg 照片或 .mjpeg 视频放入存储卡的 vision 目录。
+Esperando la imagen de la cámara	正在等待摄像头画面
+Cargando el modelo	正在加载模型
+Falta el paquete de este modo	缺少此模式的资源包
+Instalá la app de nuevo desde la Tienda.	请从商店重新安装此应用。
+Es un extra: bajalo desde la página de Visión en la Tienda.	此资源为可选下载项，可在商店的视觉识别应用页面获取。
+Falta el motor de visión	缺少视觉识别引擎
+El modelo no cargó	模型加载失败
+Fotos de prueba	测试照片
+Apareció	已出现
+Foto guardada en Fotos	已保存到照片
+No se pudo guardar la foto	无法保存照片
+Umbral	阈值
+Foto	照片
+Avisar	机灵
+Prueba	测试
+Sin memoria para la cámara	没有存储器.

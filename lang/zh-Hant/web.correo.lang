@@ -1,0 +1,56 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+ene	1月
+feb	2月
+mar	3月
+abr	4月
+may	5月
+jun	6月
+jul	7月
+ago	8月
+sep	9月
+oct	10月
+nov	11月
+dic	12月
+La placa no contestó	開發板未響應
+Correo	郵件
+Todas las entradas	所有收件箱
+Escribir	寫入
+Buscar	搜尋
+(sin asunto)	（無主題）
+No hay mensajes	沒有郵件
+Buzones	郵箱
+Abriendo...	開放...
+No se pudo abrir el mensaje	無法開啟郵件
+No se pudo	操作失敗
+Listo	完成
+Imagen	圖片
+Las imágenes de internet no se bajan.	不下載網際網路上的圖片。
+Lista	列表
+Responder	回覆
+A todos	回覆全部
+Reenviar	轉發
+Archivar	歸檔
+No leído	未讀
+Borrar	刪除
+Para:	收件人：
+Cc:	抄送：
+Mensaje reenviado	轉發郵件
+De	發件人
+Fecha	日期
+Asunto	主題
+escribió	寫道
+Falta a quién mandarlo	請填寫收件人
+Enviando...	正在傳送…
+No se pudo enviar	不能傳送
+Enviado	已傳送
+Cancelar	取消
+Enviar	傳送
+Para	收件人
+Cc	抄送
+Cco	密送
+Mensaje	訊息
+Adjuntos	附件
+No hay cuentas: agregalas en la placa, en Correo, Ajustes.	尚無賬戶。請在開發板的郵件應用中開啟設定並新增賬戶。
+Correo no está abierto en la placa.	開發板尚未開啟郵件應用。
+Abrir en la placa	在開發板上開啟

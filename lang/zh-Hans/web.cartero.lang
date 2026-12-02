@@ -29,6 +29,24 @@ La placa no contesta (%d)	开发板无响应（%d）
 Cartero no está abierta en la placa	开发板上未打开 Cartero
 La app Cartero se cerró en la placa	开发板上的 Cartero 应用已关闭
 La placa no contestó a tiempo	开发板响应超时
+no se encontró el servidor (DNS)	未找到服务器（DNS）
+no se pudo conectar	无法连接
+no se pudo enviar el pedido	无法发送请求
+la respuesta se cortó	响应不完整
+la respuesta no es HTTP	响应不是 HTTP 格式
+no hay memoria	内存不足
+la placa todavía no tiene hora (para verificar el certificado)	开发板尚未校时，无法验证证书
+el certificado del servidor no se pudo verificar	无法验证服务器证书
+no se pudo establecer la conexión segura (TLS)	无法建立安全连接（TLS）
+la dirección no es http:// ni https://	地址必须以 http:// 或 https:// 开头
+se acabó el tiempo de espera	请求超时
+cancelado	取消
+demasiadas redirecciones	重定向次数过多
+falló el pedido	请求失败
+la placa todavía está con el pedido anterior	开发板仍在处理上一个请求
+no se encontró /data/cartero/web/pedido.json	找不到 /data/cartero/web/pedido.json
+no se pudo empezar el pedido	无法发起请求
+salteado	跳过
 colección «%s»	集合“%s”
 carpeta «%s»	文件夹“%s”
 el pedido	该请求
@@ -278,7 +296,6 @@ Detener al primer fallo	在第一次失败时停止
 No hay colecciones para correr.	没有要运行的集合。
 Con el entorno %s, %s. Los cambios de variables de los scripts se guardan; los pedidos no van al historial.	具有环境%s、%s。保存脚本中的变量更改；这些请求不会进入历史记录。
 iteración %d	迭代 %d
-salteado	跳过
 guardada en %s	保存在 %s 中
 pedidos	要求
 pasaron	通过了

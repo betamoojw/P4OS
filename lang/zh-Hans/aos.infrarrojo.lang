@@ -122,18 +122,32 @@ Probar: apagar	试着:关掉
 Agregar a Controles	添加到远程
 Prender manda frío a 24 °C (o el primer modo que tenga). Si el aire contesta, es este modelo.	“开机”会发送 24 °C 制冷命令，或该型号支持的第一个模式。若空调响应，即可确认型号。
 Tocá un comando para probarlo antes de agregarlo.	在添加之前按一个命令来尝试.
+Ya hay una búsqueda en curso	现在正在进行搜索.
+Todos	全部
+Buscando con 1 botón. Con dos o tres botones del mismo control se distingue mejor el modelo.	当前使用一个按键匹配。采集同一遥控器的两三个按键更容易区分型号。
+Buscando con %d botones del mismo control.	正在根据同一遥控器的 %d 个按键搜索。
+Apuntá el control a la placa y apretá otro botón (no el mismo)…	将遥控器对准开发板，按下另一个不同的按键…
+Sumar otro botón	添加其他按键
+Cambiar el último botón	替换最后一个按键
 Buscando en la base…	在图书馆搜索...
 Listo.	完成了.
 Ningún control de la base manda algo parecido. Puede ser un modelo que SmartIR no tiene.	图书馆里没有遥控器能发送类似的东西.
-Mandan este mismo código:	它们发送了这个代码:
 Los más parecidos, de más a menos:	最接近的人,最好先:
+Tienen todos los botones leídos:	以下型号匹配所有已采集按键：
+Mandan este mismo código:	它们发送了这个代码:
+1 código parecido	1 个相似编码
+%d códigos parecidos	%d 个相似编码
+%d %% · %d de %d botones · %s · %s · %s	%d %% · %d/%d 个按键 · %s · %s · %s
+Probar	试着
+Ver y agregar	查看并添加
 Falta la base de códigos	代码库缺失了
 Es infrarrojo_p4.pak, en la carpeta apps de la tarjeta. Se arma con apps/infrarrojo/tools/pack_smartir.py a partir de SmartIR, y tools/install_apps.sh la sube.	这就是 infrarrojo_p4.pak, in the card's apps folder. apps/infrarrojo/tools/pack_smartir.py 通过SmartIR构建了它,/install_apps.sh 接下来,我们就把它上传了.
 Sin ella se aprenden y se mandan códigos igual.	没有它,代码都会被学习和发送.
 Marcas	品牌
 Resultados	结果
 ¿De qué control es?	这是哪个遥控器?
-Ya hay una búsqueda en curso	现在正在进行搜索.
+no se pudo abrir el receptor	无法打开接收器
+no se pudo abrir el LED	无法启动 LED
 Aprendido: %s	我学会了: %s
 Botón	按钮
 Aparato nuevo	新设备
@@ -183,8 +197,10 @@ Sale por %s	通过 %s 发送
 No encuentro ese aparato	没有找到的设备
 Protocolo desconocido	不知名协议
 Sin duraciones	没有持续时间
+Esas capturas ya no están	这些采集记录已不存在
 Pedido desconocido	不知名的请求
 Pedido ilegible	无法读取的请求
+Ningún control de la base manda algo parecido.	遥控器库中没有相似的红外编码。
 %d duraciones, %s ms	%d 持续时间 %s ms
 cabecera %s + %s ms, 	标题 %s + %s 主持人 
 %s%d bits por distancia de pulsos: %s	%s%d 按脉冲距离的比特: %s
@@ -228,7 +244,6 @@ crudo · %d duraciones · %u kHz	原材料 · %d 持续时间 %u kHz
 sin código todavía	目前没有代码
 Dirección (hexa)	地址 (六)
 Comando (hexa)	命令 (六)
-Probar	试着
 Código a mano	手动编码
 Sale por	发送方式
 La de Cableado	使用接线设置

@@ -1,0 +1,56 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+ene	1月
+feb	2月
+mar	3月
+abr	4月
+may	5月
+jun	6月
+jul	7月
+ago	8月
+sep	9月
+oct	10月
+nov	11月
+dic	12月
+La placa no contestó	开发板未响应
+Correo	邮件
+Todas las entradas	所有收件箱
+Escribir	写入
+Buscar	搜索
+(sin asunto)	（无主题）
+No hay mensajes	没有邮件
+Buzones	邮箱
+Abriendo...	开放...
+No se pudo abrir el mensaje	无法打开邮件
+No se pudo	操作失败
+Listo	完成
+Imagen	图片
+Las imágenes de internet no se bajan.	不下载互联网上的图片。
+Lista	列表
+Responder	回复
+A todos	回复全部
+Reenviar	转发
+Archivar	归档
+No leído	未读
+Borrar	删除
+Para:	收件人：
+Cc:	抄送：
+Mensaje reenviado	转发邮件
+De	发件人
+Fecha	日期
+Asunto	主题
+escribió	写道
+Falta a quién mandarlo	请填写收件人
+Enviando...	正在发送…
+No se pudo enviar	不能发送
+Enviado	已发送
+Cancelar	取消
+Enviar	发送
+Para	收件人
+Cc	抄送
+Cco	密送
+Mensaje	消息
+Adjuntos	附件
+No hay cuentas: agregalas en la placa, en Correo, Ajustes.	尚无账户。请在开发板的邮件应用中打开设置并添加账户。
+Correo no está abierto en la placa.	开发板尚未打开邮件应用。
+Abrir en la placa	在开发板上打开

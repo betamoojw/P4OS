@@ -1,0 +1,196 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Mensaje reenviado	转发邮件
+De	发件人
+Asunto	主题
+Fecha	日期
+El mensaje es muy grande: se bajó sólo el principio.	邮件过大，仅下载了开头部分。
+Gmail no deja entrar con tu contraseña de siempre: pide una contraseña de aplicación. Activá la verificación en dos pasos en tu cuenta de Google, buscá \"Contraseñas de aplicaciones\" en Seguridad, creá una para Correo y escribila acá (son 16 letras; los espacios no importan).	Gmail 需要应用专用密码。请在 Google 账户中启用两步验证，在“安全性”中找到“应用专用密码”，为邮件应用创建密码后在此输入（16 个字母，可忽略空格）。
+Outlook pide una contraseña de aplicación: con la verificación en dos pasos activada, creala en account.microsoft.com, en Seguridad. Microsoft está pasando sus cuentas a OAuth2, que Correo todavía no tiene: si la contraseña de aplicación no anda, la cuenta no se puede usar por ahora. Para mandar usa el puerto 587 con STARTTLS.	Outlook 需要应用密码。请启用双重验证，然后在 account.microsoft.com 的“安全性”中创建应用密码。微软正逐步改用 OAuth2，而邮件应用暂未支持。如果应用密码无效，此账户暂时无法使用。发件使用 587 端口和 STARTTLS。
+iCloud pide una contraseña de app: entrá a account.apple.com, Inicio de sesión y seguridad, Contraseñas de apps, y creá una para Correo. El usuario del correo entrante es lo que va antes de la @. Para mandar usa el puerto 587 con STARTTLS.	iCloud 需要应用专用密码。请在 account.apple.com 的“登录与安全”中打开“App 专用密码”，为邮件应用创建密码。收件用户名是邮箱地址中 @ 前的部分。发件使用 587 端口和 STARTTLS。
+Fastmail pide una contraseña de app: Configuración, Privacidad y seguridad, Contraseñas de apps; elegí acceso por IMAP y SMTP.	Fastmail 需要应用密码。请在“设置 → 隐私与安全 → 应用密码”中选择 IMAP 和 SMTP 访问权限。
+Yahoo pide una contraseña de aplicación: Información de la cuenta, Seguridad de la cuenta, Generar contraseña de aplicación.	Yahoo 需要应用密码。请在“账户信息 → 账户安全”中选择“生成应用密码”。
+Otro	其他
+Con un servidor propio o de tu proveedor, los datos te los da quien te da el correo. Correo prueba imap.<dominio> y smtp.<dominio> con SSL/TLS; si no son esos, cambialos abajo.	如果使用自建或服务商提供的邮件服务器，请向管理员查询连接信息。应用默认使用 SSL/TLS 连接 imap.<domain> 和 smtp.<domain>，如有不同，请在下方修改。
+Cancelar	取消
+La placa no abre enlaces: escanealo con el teléfono para abrirlo ahí.	请用手机扫描并打开链接。开发板本身无法打开网页链接。
+Cerrar	关闭
+No se pudo llegar al servidor	无法连接服务器
+La conexión segura falló (certificado o cifrado)	安全连接失败，请检查证书和加密设置
+La placa todavía no tiene hora: sin hora no se puede verificar el certificado	开发板尚未校时，无法验证证书
+El servidor no aceptó el usuario o la contraseña	服务器拒绝了用户名或密码
+El servidor contestó algo inesperado	服务器返回了意外响应
+Este firmware todavía no cifra con STARTTLS (puertos 143 y 587). Usá SSL/TLS (993 y 465) si el servidor lo tiene, o esperá la próxima versión.	此固件暂不支持 STARTTLS（端口 143 和 587）。如果服务器支持 SSL/TLS，请改用端口 993 和 465，或等待固件更新。
+Falta la contraseña	请输入密码
+Conectando...	连接...
+Al día	已是最新
+Al día, esperando correo	已同步，正在等待新邮件
+Sin conexión	未连接
+Sin red	网络未连接
+Entrada	收件箱
+Enviados	发送
+Borradores	草稿箱
+Archivo	归档
+Papelera	已删除邮件
+No deseado	垃圾邮件
+Todos los mensajes	所有邮件
+Destacados	已加星标
+La cuenta no tiene carpeta de archivo	此账户没有归档文件夹
+Archivado	已归档
+Borrado	已删除
+Movido	移动
+Mover a	移至
+Correo	邮件
+Tu correo en la placa: varias cuentas, la bandeja de todas juntas, conversaciones y avisos cuando llega algo. Funciona con Gmail, Outlook, iCloud, Fastmail o cualquier servidor IMAP y SMTP.	可在开发板上管理多个邮箱，通过统一收件箱查看邮件，按会话浏览并接收新邮件通知。支持 Gmail、Outlook、iCloud、Fastmail 及其他 IMAP 和 SMTP 邮箱。
+Agregar una cuenta	添加账户
+Probando de nuevo...	正在重试…
+Todas las entradas	所有收件箱
+Todavía sin carpetas: conectando...	暂无文件夹，正在连接…
+Para:	收件人：
+(sin asunto)	（无主题）
+Marcar como no leído	标为未读
+Marcar como leído	标记为已读
+Quitar la estrella	移除星标
+Destacar	添加星标
+Archivar	归档
+Mover a...	移至…
+Borrar	删除
+Trayendo...	正在获取…
+Nada que coincida	没有匹配的邮件
+No hay mensajes	没有邮件
+Traer más viejos	获取更早的邮件
+Actualizando...	正在更新…
+Para buscar en el servidor, abrí una carpeta de una cuenta	要在服务器上搜索，请先打开某个账户下的文件夹
+Buscando en el servidor...	正在服务器上搜索…
+Lista	列表
+Buzones	邮箱
+Buscar	搜索
+%d en el servidor	服务器上有 %d 封
+No se pudo buscar	搜索失败
+No se pudo	操作失败
+%d correos nuevos	%d 封新邮件
+Lo más que guarda en la tarjeta	存储卡缓存上限
+Caché vaciada	缓存已清空
+Se borran los mensajes guardados en la tarjeta (no los del servidor): se vuelven a bajar al abrirlos.	将删除存储卡中缓存的邮件。服务器上的邮件会保留，再次打开时会重新下载。
+Vaciar	没有任何东西
+Ajustes	设置
+Cuentas	账户
+Opciones	选项
+Agrupar por conversación	按会话分组
+Avisar del correo nuevo con la app en segundo plano	在后台接收新邮件通知
+Correo se queda conectado esperando (IDLE) y avisa apenas llega algo.	邮件应用会保持连接并等待新邮件（IDLE），收到后立即通知。
+Abrir Correo al prender la placa	开发板启动时打开邮件
+En la tarjeta	存储卡
+Mensajes guardados: %s de %s	已缓存邮件：%s，上限 %s
+Cambiar el tope	更改上限
+Los adjuntos que guardás van a la carpeta Correo de la tarjeta.	已保存的附件位于存储卡的 Correo 文件夹中。
+La dirección de correo no está bien escrita	邮箱地址格式不正确
+Faltan los servidores	请填写服务器地址
+Las dos conexiones andan: cuenta guardada	收发连接均正常，账户已保存
+Se borra la cuenta de la placa, con lo que guardó en la tarjeta. En el servidor no se toca nada.	将从开发板移除此账户并清除存储卡中的相关缓存。服务器上的邮件会保留。
+Borrar la cuenta	移除账户
+Servidor	服务器
+Puerto	端口
+Seguridad	安全
+Usuario	用户名
+Sin cifrar, la contraseña viaja a la vista: sólo para un servidor de tu red.	此连接未加密，密码将以明文传输。仅适用于本地网络的服务器。
+Cuenta nueva	新账户
+Proveedor	邮箱服务商
+Tu nombre (el que ven los demás)	发件人姓名（收件人可见）
+Dirección de correo	邮箱地址
+Contraseña de aplicación	应用专用密码
+Contraseña	密码
+(la que está guardada)	（已保存的密码）
+Probando la conexión...	正在测试连接…
+Guardar igual	仍然保存
+Probando...	正在测试…
+Probar y guardar	测试并保存
+Servidores	服务器
+Entrante (IMAP)	收件（IMAP）
+Saliente (SMTP)	发件（SMTP）
+En la placa	开发板上
+Nombre de la cuenta	账户名称
+Personal, Trabajo...	个人、工作…
+Color	颜色
+Firma	签名
+Se agrega al final de lo que escribís	自动附在邮件正文末尾
+Guardar lo enviado en la carpeta Enviados	将已发送的邮件保存在“已发送”文件夹
+Gmail lo guarda solo: con Gmail, apagado.	Gmail 会自动保存已发送的邮件，使用 Gmail 时请关闭此项。
+Primero agregá una cuenta	请先添加账户
+escribió	写道
+Hay una dirección que no está bien escrita	邮箱地址格式不正确
+Falta a quién mandarlo	请填写收件人
+Enviando...	正在发送…
+Borrador guardado	草稿已保存
+No se pudo guardar el borrador	草稿保存失败
+No se pudo enviar	不能发送
+Enviado	已发送
+Guardar como borrador	存为草稿
+Descartar	丢弃
+¿Qué hacemos con lo que escribiste?	如何处理已撰写的邮件？
+No entran más adjuntos	附件数量已达上限
+Es demasiado para un correo (20 MB en total)	邮件过大（总大小上限为 20 MB）
+Respuesta	回复
+Reenviar	转发
+Mensaje nuevo	新邮件
+Enviar	发送
+Para	收件人
+nombre o dirección	姓名或邮箱地址
+Cc	抄送
+Cco (no lo ven los demás)	密送（其他收件人不可见）
+Cc y Cco	抄送和密送
+Adjuntar	添加附件
+Escribí acá	写在这里.
+No hay tarjeta	未检测到存储卡
+La tarjeta	存储卡
+Subir	上一级
+La carpeta está vacía	此文件夹为空
+Enlace	链路
+No se pudo mostrar la imagen	无法显示图片
+Cargando la imagen...	正在加载图片…
+Ver el resto del mensaje	显示其余正文
+Guardado en	已保存至
+Oficina no está instalada	尚未安装办公应用
+Bajando el adjunto...	正在下载附件…
+No se pudo guardar en la tarjeta	无法保存到存储卡
+No se pudo bajar el adjunto	附件下载失败
+Ver	查看
+Abrir con Oficina	用办公应用打开
+Guardar en la tarjeta	保存到存储卡
+Adjuntos	附件
+ - se baja al guardarlo	 · 保存时下载
+Enlaces del mensaje	邮件中的链接
+El mensaje no tiene enlaces	这封邮件没有链接
+Ver los enlaces	显示链接
+Guardar el mensaje en la tarjeta	将邮件保存到存储卡
+No se pudo abrir el mensaje	无法打开邮件
+Probar de nuevo	再试一次
+Abriendo...	开放...
+Cc:	抄送：
+Seguir escribiendo	继续撰写
+Las imágenes de internet no se bajan: avisan a quien las manda que abriste el correo.	为避免向发件人透露邮件已被打开，应用不会下载网络图片。
+El mensaje pesa %s: se bajó el principio, y los adjuntos se bajan al guardarlos.	邮件大小为 %s。目前仅下载了开头部分，保存附件时将下载对应文件。
+El mensaje es muy largo: se muestra el principio.	邮件过长，仅显示开头部分。
+Responder	回复
+A todos	回复全部
+Más	更多
+ene	1月
+feb	2月
+mar	3月
+abr	4月
+may	5月
+jun	6月
+jul	7月
+ago	8月
+sep	9月
+oct	10月
+nov	11月
+dic	12月
+dom	太阳
+lun	星期一
+mar (día)	周二
+mié	结婚
+jue	Thu
+vie	星期五
+sáb	卫星
+ayer	昨天

@@ -1,0 +1,56 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+N	北
+NE	東北
+E	東
+SE	東南
+S	南
+SO	西南
+O	西
+NO	西北
+dom	太陽
+lun	星期一
+mar	星期四
+mié	結婚
+jue	Thu
+vie	星期五
+sáb	衛星
+el pack no es de esta versión	資源包的版本與應用不匹配
+Cielo	天空
+Cargando…	正在載入…
+Ciudad, pueblo o barrio	城市,城鎮或社群
+Latitud	緯度
+Longitud	經度
+La app todavía no escribió el cielo: abrila en la placa.	尚未生成星圖。請在開發板上開啟星空應用。
+El cielo a las %s	%s 的星空
+bajo el horizonte	位於地平線以下
+Sin el pack del cielo en la tarjeta, sólo los planetas.	記憶卡缺少星空資源包，僅顯示行星。
+Todavía no hay pasadas: la app las calcula al abrirse.	暫無過境預報。開啟應用後會計算衛星過境時間。
+Órbitas de hace %s h	軌道資料距今 %s 小時
+Sin órbitas todavía	暫無軌道資料
+Sólo las visibles	僅顯示可見過境
+Satélite	人造衛星
+Empieza	開始時間
+Máximo	仰角最高時
+Termina	結束時間
+Brillo	亮度
+no visible	不可見
+Ninguna pasada visible en los próximos días.	未來幾天沒有可見的衛星過境。
+Ninguna pasada en los próximos días.	未來幾天沒有衛星過境。
+Visible: el satélite está al sol y el cielo, oscuro. El brillo es una estimación: cuanto más bajo el número, más brilla.	衛星受到陽光照射且當地天色已暗時，可以看到衛星。亮度為估算星等，數值越小越亮。
+Sin lugar elegido	尚未選擇地點
+Buscar	搜尋
+Mi lugar	我的地點
+Usar estas coordenadas	使用此座標
+La latitud es negativa al sur del ecuador y la longitud, al oeste de Greenwich.	赤道以南的緯度為負值，格林尼治以西的經度為負值。
+Coordenadas fuera de rango	座標超出範圍
+%s: la placa lo toma en unos segundos	%s：開發板將在幾秒後應用此設定
+Buscando…	正在搜尋…
+Elegir	選擇
+No se encontró ningún lugar con ese nombre.	沒有找到那個名字的地方.
+No se pudo buscar: %s	搜尋失敗：%s
+Próximas pasadas	即將過境
+Lugar	觀測地點
+Abierta en la placa	在開發板上開啟
+Abrir Cielo en la placa	在開發板上開啟星空
+Estrellas: Yale Bright Star Catalogue (dominio público). Órbitas: CelesTrak. Búsqueda de lugares: Open-Meteo.	恆星資料來自耶魯亮星星表（公有領域），軌道資料來自 CelesTrak，地點搜尋由 Open-Meteo 提供。

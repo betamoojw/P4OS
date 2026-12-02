@@ -1,0 +1,37 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+La selva	叢林
+El templo	神廟
+El desierto	沙漠
+El glaciar	冰川
+¡NUEVO RÉCORD!	新紀錄！
+¡GIRÁ!	轉彎！
+Récord: %d m	紀錄：%d 米
+Monedas: %d	金幣：%d
+Salida: %s	起點：%s
+Piel: leopardo	皮膚：豹紋
+Piel: verde	皮膚：綠色
+Piel: naranja	皮膚：橙色
+Piel: azul	皮膚：藍色
+Sonido: sí	音效：開
+Sonido: no	音效：關
+Música: sí	音樂：開
+Música: no	音樂：關
+%d.  %d m  ·  %d monedas  ·  %s	%d.  %d 米 · %d 枚金幣 · %s
+Todavía no hay carreras.	暫無跑酷記錄。
+No hay memoria para el juego. Cerrá otras apps y abrilo de nuevo.	執行遊戲的記憶體不足，請關閉其他應用並重新開啟遊戲。
+Falta el paquete de arte %s en la carpeta apps de la tarjeta. Instalalo desde la Tienda.	記憶卡的 apps 目錄缺少美術資源包 %s，請從商店安裝。
+¡Te caíste!	你摔下去了！
+¡Chocaste!	撞上了！
+%d m\n%d monedas	%d 米\n%d 枚金幣
+¡Nuevo récord!	新紀錄！
+Correr	開始跑酷
+Récords	紀錄
+Ajustes	設定
+Volver	返回
+Pausa	已暫停
+Seguir	繼續對局
+Salir	放棄
+Otra vez	重試
+Menú	選單
+No hay memoria para el mundo. Cerrá otras apps y probá de nuevo.	載入場景的記憶體不足，請關閉其他應用後重試。

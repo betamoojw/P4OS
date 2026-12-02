@@ -12,12 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import gen_lang
 
-FORMAT = re.compile(r'%(?:\d+\$)?[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|ll|[hlzjtL])?[diuoxXfFeEgGaAcsp%](?=$|[^a-z]|x%)')
+FORMAT = re.compile(r'%(?:\d+\$)?[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|ll|[hlzjtL])?[diuoxXfFeEgGaAcsp%](?=$|[^a-z]|x%|[dhm](?:\s|\\n|$))')
 
 INTENTIONALLY_IDENTICAL = {
     'BPM', 'CUE', 'DJ', 'EMP', 'NAS', 'km/h', 'm',
     '808', 'CCL', 'FM', 'GET', 'MEP', 'MyMemory',
-    '%.1f %%/h', '%d/%dE', '%dC', '%dC x%d', '%s  %s +%d%%',
+    '%.1f %%/h', '%d/%dE', '%dC', '%dC x%d', '%s  %s +%d%%', '%s %%',
     '%s%d PCA9685', '%s, EN GPIO%d, BOOT GPIO%d', '%u h', '+%dC',
     '+10 s', '-10 s', '-12 h', '-24 h', '1 h', '12 V (30 mA)',
     '2 × %s', '2043', '24 h', '3V3 · p18', '5 h', '555', '6 h',
@@ -99,25 +99,23 @@ class Chinese(unittest.TestCase):
         source = (ROOT / 'components/aos_ui/aos_lang_embedded.c').read_text(encoding='utf-8')
         arrays = re.findall(r'unsigned char (\w+)\[\] = \{(.*?)\};', source, re.S)
         self.assertTrue(arrays)
-        for name, body in arrays:
-            packed = bytes(map(int, re.findall(r'\d+', body)))
-            raw = zlib.decompress(packed)
-            self.assertIn(b'\t', raw, name)
-            raw.decode('utf-8')
         blobs = {name: zlib.decompress(bytes(map(int, re.findall(r'\d+', body))))
                  for name, body in arrays}
+        keysets = dict(re.findall(r'aos_lang_column_t (\w+) = \{ (\w+),', source))
+        self.assertGreater(len(arrays) - len(keysets), len(keysets))
         for code in ('en', 'de', 'zh-Hans', 'zh-Hant'):
             ident = code.replace('-', '_')
             block = re.search(r'static const aos_lang_file_t files_' + ident + r'\[\] = \{(.*?)\n\};', source, re.S)
             self.assertIsNotNone(block, code)
-            files = dict(re.findall(r'\{ "([^"\n]+)", (\w+),', block[1]))
+            files = {name: (keys, vals) for name, keys, vals in re.findall(
+                r'\{ "([^"\n]+)", &(\w+), \{ (\w+),', block[1])}
             expected = {p.name for p in (ROOT / 'lang' / code).glob('*.lang')
                         if p.name != '_portal.lang' and not p.name.startswith('web.')}
             self.assertEqual(set(files), expected, code)
-            for name, symbol in files.items():
+            for name, (keys, values) in files.items():
                 entries = gen_lang.read_pack(str(ROOT / 'lang' / code / name))
-                raw = ''.join(k + '\t' + v + '\n' for k, v in entries.items()).encode('utf-8')
-                self.assertEqual(blobs[symbol], raw, (code, name))
+                self.assertEqual(blobs[keysets[keys]], ('\n'.join(entries) + '\n').encode(), (code, name))
+                self.assertEqual(blobs[values], ('\n'.join(entries.values()) + '\n').encode(), (code, name))
 
 if __name__ == '__main__':
     unittest.main()

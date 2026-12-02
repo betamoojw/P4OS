@@ -11,11 +11,11 @@ Pantalla	Display
 
 #: components\aos_portal\web\app.js:80
 #: components\aos_portal\web\app.js:270
-#: components\aos_portal\web\app.js:2843
+#: components\aos_portal\web\app.js:3104
 Inicio	Home
 
 #: components\aos_portal\web\app.js:80
-#: components\aos_portal\web\app.js:3478
+#: components\aos_portal\web\app.js:3739
 Tienda	Store
 
 #: components\aos_portal\web\app.js:80
@@ -25,7 +25,7 @@ Wi-Fi y Ethernet	Wi-Fi and Ethernet
 #: components\aos_portal\web\app.js:80
 #: components\aos_portal\web\app.js:285
 #: components\aos_portal\web\app.js:304
-#: components\aos_portal\web\app.js:1996
+#: components\aos_portal\web\app.js:2195
 Red	Network
 
 #: components\aos_portal\web\app.js:80
@@ -41,14 +41,22 @@ Programador	Flasher
 Banco	Bench
 
 #: components\aos_portal\web\app.js:80
+#: components\aos_portal\web\app.js:1508
+Bot de Telegram	Telegram bot
+
+#: components\aos_portal\web\app.js:80
+#: components\aos_portal\web\app.js:1593
+Mando	Pad
+
+#: components\aos_portal\web\app.js:80
 Zigbee	Zigbee
 
 #: components\aos_portal\web\app.js:81
-#: components\aos_portal\web\app.js:1657
+#: components\aos_portal\web\app.js:1856
 Macro pad	Macro pad
 
 #: components\aos_portal\web\app.js:81
-#: components\aos_portal\web\app.js:1952
+#: components\aos_portal\web\app.js:2151
 Expansión	Expansion
 
 #: components\aos_portal\web\app.js:81
@@ -61,7 +69,7 @@ Archivos	Files
 Ajustes	Settings
 
 #: components\aos_portal\web\app.js:81
-#: components\aos_portal\web\app.js:3623
+#: components\aos_portal\web\app.js:3884
 Respaldo	Backup
 
 #: components\aos_portal\web\app.js:81
@@ -79,7 +87,7 @@ El idioma de la placa cambió. Recargá la página después de guardar los cambi
 
 #: components\aos_portal\web\app.js:168
 #: components\aos_portal\web\app.js:285
-#: components\aos_portal\web\app.js:3137
+#: components\aos_portal\web\app.js:3398
 sin red	no network
 
 #: components\aos_portal\web\app.js:173
@@ -143,9 +151,9 @@ Portapapeles	Clipboard
 La placa	The board
 
 #: components\aos_portal\web\app.js:284
-#: components\aos_portal\web\app.js:1568
-#: components\aos_portal\web\app.js:1638
-#: components\aos_portal\web\app.js:2780
+#: components\aos_portal\web\app.js:1767
+#: components\aos_portal\web\app.js:1837
+#: components\aos_portal\web\app.js:3041
 Nombre	Name
 
 #: components\aos_portal\web\app.js:284
@@ -176,6 +184,7 @@ sin tarjeta	no card
 
 #: components\aos_portal\web\app.js:289
 #: components\aos_portal\web\app.js:552
+#: components\aos_portal\web\app.js:1453
 Hora	Time
 
 #: components\aos_portal\web\app.js:289
@@ -202,6 +211,7 @@ Sin conexión	No connection
 #: components\aos_portal\web\app.js:303
 #: components\aos_portal\web\app.js:339
 #: components\aos_portal\web\app.js:1302
+#: components\aos_portal\web\app.js:1413
 Apagado	Off
 
 #: components\aos_portal\web\app.js:304
@@ -211,7 +221,7 @@ Apagado	Off
 Estado	Status
 
 #: components\aos_portal\web\app.js:305
-#: components\aos_portal\web\app.js:3198
+#: components\aos_portal\web\app.js:3459
 Señal	Signal
 
 #: components\aos_portal\web\app.js:306
@@ -224,7 +234,7 @@ Red olvidada	Network forgotten
 Olvidar esta red	Forget this network
 
 #: components\aos_portal\web\app.js:310
-#: components\aos_portal\web\app.js:4166
+#: components\aos_portal\web\app.js:4467
 contraseña	password
 
 #: components\aos_portal\web\app.js:312
@@ -234,14 +244,14 @@ Conectando a %s…	Connecting to %s…
 Unirse a %s	Join %s
 
 #: components\aos_portal\web\app.js:316
-#: components\aos_portal\web\app.js:1386
+#: components\aos_portal\web\app.js:1389
 Contraseña	Password
 
 #: components\aos_portal\web\app.js:316
 Red abierta.	Open network.
 
 #: components\aos_portal\web\app.js:317
-#: components\aos_portal\web\app.js:3929
+#: components\aos_portal\web\app.js:4190
 Unirse	Join
 
 #: components\aos_portal\web\app.js:318
@@ -287,8 +297,8 @@ medio dúplex	half duplex
 Puerta de enlace	Gateway
 
 #: components\aos_portal\web\app.js:346
-#: components\aos_portal\web\app.js:1385
-#: components\aos_portal\web\app.js:1839
+#: components\aos_portal\web\app.js:1388
+#: components\aos_portal\web\app.js:2038
 Puerto	Port
 
 #: components\aos_portal\web\app.js:351
@@ -384,9 +394,9 @@ La estrella elige qué aparece en la página de favoritos y en el widget del ini
 Guardado %s	Saved %s
 
 #: components\aos_portal\web\app.js:442
-#: components\aos_portal\web\app.js:1389
-#: components\aos_portal\web\app.js:1490
-#: components\aos_portal\web\app.js:1507
+#: components\aos_portal\web\app.js:1392
+#: components\aos_portal\web\app.js:1470
+#: components\aos_portal\web\app.js:1689
 Guardar	Save
 
 #: components\aos_portal\web\app.js:473
@@ -408,10 +418,11 @@ Subidos %s archivos	Uploaded %s files
 Nuevo nombre	New name
 
 #: components\aos_portal\web\app.js:499
+#: components\aos_portal\web\app.js:1501
 Editar	Edit
 
 #: components\aos_portal\web\app.js:500
-#: components\aos_portal\web\app.js:3548
+#: components\aos_portal\web\app.js:3809
 Bajar	Download
 
 #: components\aos_portal\web\app.js:501
@@ -420,7 +431,7 @@ Renombrar	Rename
 #: components\aos_portal\web\app.js:501
 #: components\aos_portal\web\app.js:1117
 #: components\aos_portal\web\app.js:1180
-#: components\aos_portal\web\app.js:1637
+#: components\aos_portal\web\app.js:1472
 Borrar	Delete
 
 #: components\aos_portal\web\app.js:505
@@ -480,7 +491,7 @@ Seguir	Follow
 Filtrar…	Filter…
 
 #: components\aos_portal\web\app.js:555
-#: components\aos_portal\web\app.js:3119
+#: components\aos_portal\web\app.js:3380
 nada	none
 
 #: components\aos_portal\web\app.js:556
@@ -507,7 +518,7 @@ Detener	Stop
 %s líneas	%s lines
 
 #: components\aos_portal\web\app.js:596
-#: components\aos_portal\web\app.js:1372
+#: components\aos_portal\web\app.js:1374
 %s recibidos	%s received
 
 #: components\aos_portal\web\app.js:596
@@ -879,7 +890,7 @@ Volumen	Volume
 Fondo de pantalla	Wallpaper
 
 #: components\aos_portal\web\app.js:911
-#: components\aos_portal\web\app.js:3198
+#: components\aos_portal\web\app.js:3459
 Seguridad	Security
 
 #: components\aos_portal\web\app.js:912
@@ -895,12 +906,12 @@ Instalada una vez como confiable en la Mac (Acceso a Llaveros, "Confiar siempre"
 Sistema	System
 
 #: components\aos_portal\web\app.js:916
-#: components\aos_portal\web\app.js:3593
+#: components\aos_portal\web\app.js:3854
 ¿Reiniciar la placa?	Restart the board?
 
 #: components\aos_portal\web\app.js:916
 #: components\aos_portal\web\app.js:1047
-#: components\aos_portal\web\app.js:3593
+#: components\aos_portal\web\app.js:3854
 Reiniciando…	Restarting…
 
 #: components\aos_portal\web\app.js:916
@@ -927,7 +938,7 @@ Ver el arranque actual	Show this boot
 Ver el arranque anterior	Show the previous boot
 
 #: components\aos_portal\web\app.js:957
-#: components\aos_portal\web\app.js:3108
+#: components\aos_portal\web\app.js:3369
 Descargar	Download
 
 #: components\aos_portal\web\app.js:964
@@ -952,8 +963,8 @@ En vivo. El anillo guarda los últimos 256 KB.	Live. The ring keeps the last 256
 No hay registro del arranque anterior: la placa se desenchufó, o arrancó un firmware distinto (el anillo cambia de lugar con cada compilación).	No log from the previous boot: the board was unplugged, or a different firmware booted (the ring moves with every build).
 
 #: components\aos_portal\web\app.js:1022
-#: components\aos_portal\web\app.js:3479
-#: components\aos_portal\web\app.js:3624
+#: components\aos_portal\web\app.js:3740
+#: components\aos_portal\web\app.js:3885
 No se pudo leer: %s	Couldn't read: %s
 
 #: components\aos_portal\web\app.js:1027
@@ -988,34 +999,34 @@ Confirmado: %s es el firmware ahora.	Confirmed: %s is the firmware now.
 La placa no contestó en un minuto y medio: mirala.	The board hasn't answered for a minute and a half: take a look at it.
 
 #: components\aos_portal\web\app.js:1062
-#: components\aos_portal\web\app.js:3298
+#: components\aos_portal\web\app.js:3559
 No se pudo bajar: revisá la red.	The download failed: check the network.
 
 #: components\aos_portal\web\app.js:1062
-#: components\aos_portal\web\app.js:3298
+#: components\aos_portal\web\app.js:3559
 No está en el servidor.	It is not on the server.
 
 #: components\aos_portal\web\app.js:1062
-#: components\aos_portal\web\app.js:3298
+#: components\aos_portal\web\app.js:3559
 La placa todavía no tiene la hora de la red.	The board does not have the network time yet.
 
 #: components\aos_portal\web\app.js:1063
-#: components\aos_portal\web\app.js:3299
+#: components\aos_portal\web\app.js:3560
 No se pudo verificar el servidor.	The server could not be verified.
 
 #: components\aos_portal\web\app.js:1063
-#: components\aos_portal\web\app.js:3299
+#: components\aos_portal\web\app.js:3560
 No se pudo escribir en la tarjeta: ¿está llena?	Could not write to the card: is it full?
 
 #: components\aos_portal\web\app.js:1064
 La imagen no es la publicada: no se escribió nada.	The image is not the published one: nothing was written.
 
 #: components\aos_portal\web\app.js:1064
-#: components\aos_portal\web\app.js:3303
+#: components\aos_portal\web\app.js:3564
 No se pudo escribir la otra ranura.	The other slot could not be written.
 
 #: components\aos_portal\web\app.js:1065
-#: components\aos_portal\web\app.js:3304
+#: components\aos_portal\web\app.js:3565
 Ya es la versión que corre.	It is the version already running.
 
 #: components\aos_portal\web\app.js:1065
@@ -1031,8 +1042,8 @@ Bajando %s: %s de %s…	Downloading %s: %s of %s…
 %s está en la otra ranura. Arranca a prueba al reiniciar.	%s is in the other slot. It boots on trial after a restart.
 
 #: components\aos_portal\web\app.js:1076
-#: components\aos_portal\web\app.js:3304
-#: components\aos_portal\web\app.js:3494
+#: components\aos_portal\web\app.js:3565
+#: components\aos_portal\web\app.js:3755
 Algo salió mal.	Something went wrong.
 
 #: components\aos_portal\web\app.js:1079
@@ -1051,8 +1062,8 @@ el catálogo no ofrece firmware para esta placa (%s)	the catalogue offers no fir
 La placa lo baja de la última release publicada, lo verifica entero contra el tamaño y el SHA-256 del catálogo antes de escribir nada, y lo deja en la otra ranura. No se reinicia sola.	The board downloads it from the latest published release, checks it whole against the size and the SHA-256 of the catalogue before writing anything, and leaves it in the other slot. It does not restart by itself.
 
 #: components\aos_portal\web\app.js:1083
-#: components\aos_portal\web\app.js:1710
-#: components\aos_portal\web\app.js:3393
+#: components\aos_portal\web\app.js:1909
+#: components\aos_portal\web\app.js:3654
 Buscar de nuevo	Search again
 
 #: components\aos_portal\web\app.js:1084
@@ -1159,6 +1170,8 @@ Ver el registro	Show the log
 No hay: la placa no se colgó desde que se borró el último.	None: the board hasn't crashed since the last one was deleted.
 
 #: components\aos_portal\web\app.js:1151
+#: components\aos_portal\web\app.js:1444
+#: components\aos_portal\web\app.js:1462
 Salida	Output
 
 #: components\aos_portal\web\app.js:1167
@@ -1171,7 +1184,7 @@ Pidiendo la captura…	Requesting the screenshot…
 Captura del osciloscopio	Oscilloscope screenshot
 
 #: components\aos_portal\web\app.js:1223
-#: components\aos_portal\web\app.js:1997
+#: components\aos_portal\web\app.js:2196
 Tiempo	Time
 
 #: components\aos_portal\web\app.js:1227
@@ -1262,2007 +1275,2303 @@ Generador	Generator
 El UNI-T UTG932E habla USBTMC por USB y espera un hub USB con alimentación: el puerto OTG de la placa no da 5 V.	The UNI-T UTG932E speaks USBTMC over USB and needs a powered USB hub: the board's OTG port doesn't supply 5 V.
 
 #: components\aos_portal\web\app.js:1301
-#: components\aos_portal\web\app.js:3851
-#: components\aos_portal\web\app.js:3860
+#: components\aos_portal\web\app.js:4112
+#: components\aos_portal\web\app.js:4121
 recién	just now
 
 #: components\aos_portal\web\app.js:1301
-#: components\aos_portal\web\app.js:3677
+#: components\aos_portal\web\app.js:3938
 hace %s s	%s s ago
 
 #: components\aos_portal\web\app.js:1301
-#: components\aos_portal\web\app.js:3677
+#: components\aos_portal\web\app.js:3938
 hace %s min	%s min ago
 
 #: components\aos_portal\web\app.js:1301
 hace %s h	%s h ago
 
 #: components\aos_portal\web\app.js:1302
+#: components\aos_portal\web\app.js:1413
 Sin red	No network
 
 #: components\aos_portal\web\app.js:1303
 Rechazado	Refused
 
-#: components\aos_portal\web\app.js:1313
-#: components\aos_portal\web\app.js:1652
-#: components\aos_portal\web\app.js:3816
+#: components\aos_portal\web\app.js:1309
+#: components\aos_portal\web\app.js:1315
+#: components\aos_portal\web\app.js:1486
+#: components\aos_portal\web\app.js:1851
 Guardado	Saved
 
-#: components\aos_portal\web\app.js:1322
+#: components\aos_portal\web\app.js:1324
 En cola: sale cuando haya conexión	Queued: it goes out once connected
 
-#: components\aos_portal\web\app.js:1322
+#: components\aos_portal\web\app.js:1324
 Publicado en %s	Published to %s
 
-#: components\aos_portal\web\app.js:1324
+#: components\aos_portal\web\app.js:1326
 Filtrar tópicos	Filter topics
 
-#: components\aos_portal\web\app.js:1331
+#: components\aos_portal\web\app.js:1333
 %s de %s tópicos	%s of %s topics
 
-#: components\aos_portal\web\app.js:1333
+#: components\aos_portal\web\app.js:1335
 binario · %s bytes	binary · %s bytes
 
-#: components\aos_portal\web\app.js:1333
+#: components\aos_portal\web\app.js:1335
 (vacío)	(empty)
 
-#: components\aos_portal\web\app.js:1336
+#: components\aos_portal\web\app.js:1338
 Ningún tópico coincide.	No topic matches.
 
-#: components\aos_portal\web\app.js:1336
+#: components\aos_portal\web\app.js:1338
 Todavía no llegó nada.	Nothing has arrived yet.
 
-#: components\aos_portal\web\app.js:1349
+#: components\aos_portal\web\app.js:1351
 máx %s	max %s
 
-#: components\aos_portal\web\app.js:1349
+#: components\aos_portal\web\app.js:1351
 mín %s	min %s
 
-#: components\aos_portal\web\app.js:1355
+#: components\aos_portal\web\app.js:1357
 Elegí un tópico de la lista.	Pick a topic from the list.
 
-#: components\aos_portal\web\app.js:1360
-#: components\aos_portal\web\app.js:1623
+#: components\aos_portal\web\app.js:1362
+#: components\aos_portal\web\app.js:1822
 Retenido	Retained
 
-#: components\aos_portal\web\app.js:1361
+#: components\aos_portal\web\app.js:1363
 %s mensajes	%s messages
 
-#: components\aos_portal\web\app.js:1362
+#: components\aos_portal\web\app.js:1364
 valor	value
 
-#: components\aos_portal\web\app.js:1364
-#: components\aos_portal\web\app.js:1392
-#: components\aos_portal\web\app.js:1620
+#: components\aos_portal\web\app.js:1366
+#: components\aos_portal\web\app.js:1396
+#: components\aos_portal\web\app.js:1819
 Mensaje	Message
 
-#: components\aos_portal\web\app.js:1364
+#: components\aos_portal\web\app.js:1366
 (binario)	(binary)
 
-#: components\aos_portal\web\app.js:1364
+#: components\aos_portal\web\app.js:1366
 (recortado: %s en total)	(cut short: %s in all)
 
-#: components\aos_portal\web\app.js:1365
+#: components\aos_portal\web\app.js:1367
 Publicar en este tópico	Publish to this topic
 
-#: components\aos_portal\web\app.js:1372
+#: components\aos_portal\web\app.js:1374
 cliente %s	client %s
 
-#: components\aos_portal\web\app.js:1372
+#: components\aos_portal\web\app.js:1374
 %s enviados	%s sent
 
-#: components\aos_portal\web\app.js:1372
+#: components\aos_portal\web\app.js:1374
 %s conexiones	%s connections
 
-#: components\aos_portal\web\app.js:1374
+#: components\aos_portal\web\app.js:1376
 (guardada; escribí otra para cambiarla)	(saved; type another to change it)
 
-#: components\aos_portal\web\app.js:1374
+#: components\aos_portal\web\app.js:1376
 sin contraseña	no password
 
-#: components\aos_portal\web\app.js:1384
+#: components\aos_portal\web\app.js:1387
 Conexión	Connection
 
-#: components\aos_portal\web\app.js:1386
+#: components\aos_portal\web\app.js:1389
 Usuario	User
 
-#: components\aos_portal\web\app.js:1387
+#: components\aos_portal\web\app.js:1390
 ID de cliente (vacío: automático)	Client ID (empty: automatic)
 
-#: components\aos_portal\web\app.js:1388
+#: components\aos_portal\web\app.js:1391
 Suscripción (separá con comas)	Subscription (comma-separated)
 
-#: components\aos_portal\web\app.js:1390
+#: components\aos_portal\web\app.js:1393
 Reconectando…	Reconnecting…
 
-#: components\aos_portal\web\app.js:1390
+#: components\aos_portal\web\app.js:1393
 Reconectar	Reconnect
 
-#: components\aos_portal\web\app.js:1391
+#: components\aos_portal\web\app.js:1394
+#: components\aos_portal\web\app.js:1481
 Encendido	Enabled
 
-#: components\aos_portal\web\app.js:1392
-#: components\aos_portal\web\app.js:1393
-Publicar	Publish
-
-#: components\aos_portal\web\app.js:1392
-#: components\aos_portal\web\app.js:1620
-Tópico	Topic
-
-#: components\aos_portal\web\app.js:1393
-Retener	Retain
-
-#: components\aos_portal\web\app.js:1394
-QoS 1 espera la confirmación del broker. Un mensaje vacío y retenido borra el retenido del tópico.	QoS 1 waits for the broker's acknowledgement. An empty retained message clears the topic's retained one.
+#: components\aos_portal\web\app.js:1395
+Su CPU, temperatura, memoria, Wi-Fi, tarjeta y firmware, y un botón para reiniciarla.	Its CPU, temperature, memory, Wi-Fi, card and firmware, and a button to restart it.
 
 #: components\aos_portal\web\app.js:1395
-Tópicos	Topics
+La placa en Home Assistant	The board in Home Assistant
 
 #: components\aos_portal\web\app.js:1396
+#: components\aos_portal\web\app.js:1397
+Publicar	Publish
+
+#: components\aos_portal\web\app.js:1396
+#: components\aos_portal\web\app.js:1819
+Tópico	Topic
+
+#: components\aos_portal\web\app.js:1397
+Retener	Retain
+
+#: components\aos_portal\web\app.js:1398
+QoS 1 espera la confirmación del broker. Un mensaje vacío y retenido borra el retenido del tópico.	QoS 1 waits for the broker's acknowledgement. An empty retained message clears the topic's retained one.
+
+#: components\aos_portal\web\app.js:1399
+Tópicos	Topics
+
+#: components\aos_portal\web\app.js:1400
 Vaciar la tabla	Clear the table
 
+#: components\aos_portal\web\app.js:1413
+Falta el token	No token yet
+
 #: components\aos_portal\web\app.js:1414
-se renueva en %s	resets in %s
+En línea	Online
+
+#: components\aos_portal\web\app.js:1414
+Telegram no reconoce el token	Telegram doesn't recognise the token
+
+#: components\aos_portal\web\app.js:1414
+Con problemas	Having trouble
+
+#: components\aos_portal\web\app.js:1415
+/estado: cómo está la placa	/status: how the board is doing
+
+#: components\aos_portal\web\app.js:1415
+/captura: la pantalla	/screenshot: the screen
+
+#: components\aos_portal\web\app.js:1415
+/zigbee, /prender, /apagar	/zigbee, /on, /off
+
+#: components\aos_portal\web\app.js:1416
+/ir: los códigos IR de Zigbee	/ir: the Zigbee IR codes
+
+#: components\aos_portal\web\app.js:1416
+/aviso: un aviso en la pantalla	/notice: a notice on the screen
+
+#: components\aos_portal\web\app.js:1416
+/reglas: verlas y pausarlas	/rules: see and pause them
+
+#: components\aos_portal\web\app.js:1416
+Las apps pueden mandar mensajes	Apps may send messages
+
+#: components\aos_portal\web\app.js:1417
+Cambia un dispositivo Zigbee	A Zigbee device changes
+
+#: components\aos_portal\web\app.js:1417
+Es una hora	It is a certain time
+
+#: components\aos_portal\web\app.js:1417
+Arranca la placa	The board starts
+
+#: components\aos_portal\web\app.js:1417
+Llega un aviso	A notification arrives
+
+#: components\aos_portal\web\app.js:1418
+Prendido o apagado	On or off
+
+#: components\aos_portal\web\app.js:1418
+Abierta, movimiento, agua (alarma)	Open, motion, water (alarm)
+
+#: components\aos_portal\web\app.js:1418
+Presencia	Presence
+
+#: components\aos_portal\web\app.js:1418
+Temperatura (°C)	Temperature (°C)
+
+#: components\aos_portal\web\app.js:1418
+Humedad (%)	Humidity (%)
+
+#: components\aos_portal\web\app.js:1418
+Batería (%)	Battery (%)
+
+#: components\aos_portal\web\app.js:1418
+Nivel (%)	Level (%)
+
+#: components\aos_portal\web\app.js:1418
+Un evento: un botón, un control	An event: a button, a remote
+
+#: components\aos_portal\web\app.js:1419
+cuando cambia	when it changes
+
+#: components\aos_portal\web\app.js:1419
+cuando pasa de…	when it goes above…
+
+#: components\aos_portal\web\app.js:1419
+cuando baja de…	when it goes below…
+
+#: components\aos_portal\web\app.js:1419
+cuando llega a…	when it reaches…
+
+#: components\aos_portal\web\app.js:1420
+Mandar un mensaje	Send a message
+
+#: components\aos_portal\web\app.js:1420
+Mandar una captura	Send a screenshot
+
+#: components\aos_portal\web\app.js:1420
+Prender un dispositivo	Switch a device on
+
+#: components\aos_portal\web\app.js:1420
+Apagar un dispositivo	Switch a device off
+
+#: components\aos_portal\web\app.js:1420
+Cambiar un dispositivo	Toggle a device
+
+#: components\aos_portal\web\app.js:1420
+Mandar un código IR	Send an IR code
 
 #: components\aos_portal\web\app.js:1421
-Sesión iniciada	Signed in
+do	Su
 
 #: components\aos_portal\web\app.js:1421
-La sesión venció	The session expired
+lu	Mo
 
 #: components\aos_portal\web\app.js:1421
-Sin sesión	Not signed in
+ma	Tu
+
+#: components\aos_portal\web\app.js:1421
+mi	We
+
+#: components\aos_portal\web\app.js:1421
+ju	Th
+
+#: components\aos_portal\web\app.js:1421
+vi	Fr
+
+#: components\aos_portal\web\app.js:1421
+sá	Sa
 
 #: components\aos_portal\web\app.js:1422
-recién leído	read just now
+30 segundos	30 seconds
 
 #: components\aos_portal\web\app.js:1422
-leído hace %s	read %s ago
+1 minuto	1 minute
 
-#: components\aos_portal\web\app.js:1423
-¿Cerrar la sesión de Claude en la placa?	Sign out of Claude on the board?
+#: components\aos_portal\web\app.js:1422
+5 minutos	5 minutes
 
-#: components\aos_portal\web\app.js:1423
-#: components\aos_portal\web\app.js:4203
-Cerrar sesión	Sign out
+#: components\aos_portal\web\app.js:1422
+15 minutos	15 minutes
 
-#: components\aos_portal\web\app.js:1425
-5 horas	5 hours
+#: components\aos_portal\web\app.js:1422
+1 hora	1 hour
 
-#: components\aos_portal\web\app.js:1425
-Semana	Week
+#: components\aos_portal\web\app.js:1437
+#: components\aos_portal\web\app.js:1505
+Nueva regla	New rule
 
-#: components\aos_portal\web\app.js:1426
-Semana, Opus	Week, Opus
-
-#: components\aos_portal\web\app.js:1427
-Semana, Sonnet	Week, Sonnet
-
-#: components\aos_portal\web\app.js:1428
-Uso extra	Extra usage
-
-#: components\aos_portal\web\app.js:1432
-Pegá acá el código (código#estado)	Paste the code here (code#state)
-
-#: components\aos_portal\web\app.js:1435
-2. En la página de Claude iniciá sesión y autorizá. Te va a mostrar un código: copialo y pegalo acá.	2. On Claude's page, sign in and authorize. It will show you a code: copy it and paste it here.
+#: components\aos_portal\web\app.js:1437
+La regla	The rule
 
 #: components\aos_portal\web\app.js:1438
-Verificando…	Verifying…
+Cuando	When
 
 #: components\aos_portal\web\app.js:1440
-Confirmar	Confirm
+Dispositivo	Device
 
 #: components\aos_portal\web\app.js:1441
-Iniciar sesión	Sign in
+No hay dispositivos Zigbee: se suman en la app Zigbee.	No Zigbee devices: add them in the Zigbee app.
 
 #: components\aos_portal\web\app.js:1442
-La placa tiene su propio inicio de sesión con tu cuenta de Claude: no usa ni toca el de Claude Code en ninguna computadora, y los números son los de la cuenta. Los toma del mismo lugar que el /usage de Claude Code, que no es una API pública de Anthropic: puede cambiar sin aviso.	The board has its own sign-in with your Claude account: it neither uses nor touches Claude Code's on any computer, and the numbers are the account's. It takes them from the same place as Claude Code's /usage, which is not a public Anthropic API: it can change without notice.
+Qué mira	What it watches
 
-#: components\aos_portal\web\app.js:1443
-1. Abrí la página de inicio de sesión de Claude.	1. Open Claude's sign-in page.
-
-#: components\aos_portal\web\app.js:1447
-Si no se abrió una pestaña nueva:	If no new tab opened:
+#: components\aos_portal\web\app.js:1446
+cuando pasa a…	when it becomes…
 
 #: components\aos_portal\web\app.js:1447
-abrí la página de Claude acá	open Claude's page here
-
-#: components\aos_portal\web\app.js:1451
-Iniciar sesión con Claude	Sign in with Claude
-
-#: components\aos_portal\web\app.js:1464
-Atajo de teclado	Keyboard shortcut
-
-#: components\aos_portal\web\app.js:1464
-Escribir un texto	Type a text
-
-#: components\aos_portal\web\app.js:1464
-Secuencia	Sequence
-
-#: components\aos_portal\web\app.js:1464
-Publicar MQTT	Publish MQTT
-
-#: components\aos_portal\web\app.js:1464
-Abrir una app	Open an app
-
-#: components\aos_portal\web\app.js:1471
-%s pasos	%s steps
-
-#: components\aos_portal\web\app.js:1491
-#: components\aos_portal\web\app.js:1717
-#: components\aos_portal\web\app.js:2385
-Descartar cambios	Discard changes
-
-#: components\aos_portal\web\app.js:1492
-#: components\aos_portal\web\app.js:2803
-Guardar cambios	Save changes
-
-#: components\aos_portal\web\app.js:1511
-La computadora tiene el teclado y el mouse	The computer has the keyboard and mouse
-
-#: components\aos_portal\web\app.js:1511
-El USB se está preparando…	USB is getting ready…
-
-#: components\aos_portal\web\app.js:1512
-Esperando a la computadora: conectá el puerto OTG	Waiting for the computer: plug in the OTG port
-
-#: components\aos_portal\web\app.js:1512
-USB apagado: se prende al abrir el Macro pad o al tocar un atajo	USB off: it turns on when the Macro pad opens or a shortcut is tapped
-
-#: components\aos_portal\web\app.js:1514
-en la tarjeta: macropad.json	on the card: macropad.json
-
-#: components\aos_portal\web\app.js:1514
-sin tarjeta: sólo en memoria	no card: in memory only
-
-#: components\aos_portal\web\app.js:1515
-Último envío:	Last sent:
-
-#: components\aos_portal\web\app.js:1520
-#: components\aos_portal\web\app.js:2423
-Guardado: la placa ya lo muestra	Saved: the board shows it already
-
-#: components\aos_portal\web\app.js:1530
-#: components\aos_portal\web\app.js:1540
-(sin nombre)	(no name)
-
-#: components\aos_portal\web\app.js:1531
-#: components\aos_portal\web\app.js:2630
-#: components\aos_portal\web\app.js:2663
-#: components\aos_portal\web\app.js:2725
-Página %s	Page %s
-
-#: components\aos_portal\web\app.js:1531
-#: components\aos_portal\web\app.js:2846
-+ Página	+ Page
-
-#: components\aos_portal\web\app.js:1560
-Esta página se llena sola con las escenas y luces de Home Assistant la primera vez que la placa conecte con HA. Si agregás botones a mano, deja de hacerlo.	This page fills itself with Home Assistant's scenes and lights the first time the board connects to HA. If you add buttons by hand, it stops doing so.
-
-#: components\aos_portal\web\app.js:1567
-Página	Page
-
-#: components\aos_portal\web\app.js:1570
-← Mover	← Move
-
-#: components\aos_portal\web\app.js:1571
-Mover →	Move →
-
-#: components\aos_portal\web\app.js:1572
-¿Borrar la página «%s» con sus botones?	Delete the page “%s” with its buttons?
-
-#: components\aos_portal\web\app.js:1572
-Borrar página	Delete page
-
-#: components\aos_portal\web\app.js:1574
-Tocá un botón para editarlo, o un lugar vacío para crear uno. Arrastrá los botones para cambiarlos de lugar.	Click a button to edit it, or an empty spot to create one. Drag buttons to move them around.
-
-#: components\aos_portal\web\app.js:1578
-Buscar un ícono…	Search icons…
-
-#: components\aos_portal\web\app.js:1592
-Modificadores cmd, ctrl, alt, shift con + y una tecla. Medios: play, next, prev, mute, volup, voldown.	Modifiers cmd, ctrl, alt, shift with + and a key. Media: play, next, prev, mute, volup, voldown.
-
-#: components\aos_portal\web\app.js:1593
-La placa conoce esa tecla.	The board knows that key.
-
-#: components\aos_portal\web\app.js:1593
-La placa no conoce esa tecla.	The board doesn't know that key.
-
-#: components\aos_portal\web\app.js:1596
-Combinación	Combination
-
-#: components\aos_portal\web\app.js:1599
-#: components\aos_portal\web\app.js:2852
-Texto	Text
-
-#: components\aos_portal\web\app.js:1599
-Se escribe como un teclado de EE. UU.: los acentos y la ñ no llegan.	It is typed as on a US keyboard: accents and ñ don't come through.
-
-#: components\aos_portal\web\app.js:1601
-Pasos	Steps
-
-#: components\aos_portal\web\app.js:1602
-Una orden por línea:	One command per line:
-
-#: components\aos_portal\web\app.js:1602
-STRING texto	STRING text
-
-#: components\aos_portal\web\app.js:1603
-HA entidad	HA entity
-
-#: components\aos_portal\web\app.js:1603
-o	or
-
-#: components\aos_portal\web\app.js:1603
-HA dominio.servicio entidad {json}	HA domain.service entity {json}
-
-#: components\aos_portal\web\app.js:1604
-MQTT tópico mensaje	MQTT topic message
-
-#: components\aos_portal\web\app.js:1604
-Las líneas con # son comentarios.	Lines starting with # are comments.
-
-#: components\aos_portal\web\app.js:1608
-Entidad	Entity
-
-#: components\aos_portal\web\app.js:1614
-Home Assistant no está conectado: la lista de entidades aparece cuando la placa lo tenga.	Home Assistant isn't connected: the list of entities shows up once the board has it.
-
-#: components\aos_portal\web\app.js:1616
-Servicio	Service
-
-#: components\aos_portal\web\app.js:1616
-vacío: lo de siempre (prender/apagar, abrir, ejecutar)	empty: the usual (on/off, open, run)
-
-#: components\aos_portal\web\app.js:1617
-Datos del servicio (JSON, opcional)	Service data (JSON, optional)
-
-#: components\aos_portal\web\app.js:1618
-El botón muestra el estado de la entidad: una luz prendida se ve llena de color; un sensor, su valor.	The button shows the entity's state: a light that is on looks filled with color; a sensor shows its value.
-
-#: components\aos_portal\web\app.js:1621
-Tópico de estado (opcional)	State topic (optional)
-
-#: components\aos_portal\web\app.js:1621
-Si lo tiene, el botón se prende y apaga con lo que llegue ahí (ON/OFF, 1/0, {"state":"ON"}).	If set, the button turns on and off with whatever arrives there (ON/OFF, 1/0, {"state":"ON"}).
-
-#: components\aos_portal\web\app.js:1627
-Elegí una app…	Pick an app…
-
-#: components\aos_portal\web\app.js:1630
-Botón %s	Button %s
-
-#: components\aos_portal\web\app.js:1635
-Probar en la placa	Try it on the board
-
-#: components\aos_portal\web\app.js:1636
-La página está llena	The page is full
-
-#: components\aos_portal\web\app.js:1636
-Duplicar	Duplicate
-
-#: components\aos_portal\web\app.js:1638
-Copiar	Copy
-
-#: components\aos_portal\web\app.js:1639
-Acción	Action
-
-#: components\aos_portal\web\app.js:1640
-Color	Colour
-
-#: components\aos_portal\web\app.js:1641
-Ícono	Icon
-
-#: components\aos_portal\web\app.js:1661
-¿Volver a la botonera de fábrica? Se pierde la actual.	Go back to the factory layout? The current one is lost.
-
-#: components\aos_portal\web\app.js:1661
-De fábrica	Factory
-
-#: components\aos_portal\web\app.js:1662
-En la placa: 3×5 parada, 5×3 acostada, en este mismo orden. Arrastrá para mover; el cambio llega a la placa al guardar.	On the board: 3×5 upright, 5×3 on its side, in this same order. Drag to move; the change reaches the board on save.
-
-#: components\aos_portal\web\app.js:1665
-#: components\aos_portal\web\app.js:2859
-Hay cambios sin guardar	There are unsaved changes
-
-#: components\aos_portal\web\app.js:1679
-libre	free
-
-#: components\aos_portal\web\app.js:1680
-en un puerto	in a port
-
-#: components\aos_portal\web\app.js:1680
-tomado	taken
-
-#: components\aos_portal\web\app.js:1680
-de la placa	board
-
-#: components\aos_portal\web\app.js:1681
-con cuidado	with care
-
-#: components\aos_portal\web\app.js:1681
-reservado	reserved
-
-#: components\aos_portal\web\app.js:1710
-Buscando sensores…	Looking for sensors…
-
-#: components\aos_portal\web\app.js:1720
-Agregar al texto	Add to the text
-
-#: components\aos_portal\web\app.js:1738
-Se puede guardar, pero:	It can be saved, but:
-
-#: components\aos_portal\web\app.js:1739
-Bien: %s puertos y %s módulos	Fine: %s ports and %s modules
-
-#: components\aos_portal\web\app.js:1747
-No se guardó	Not saved
-
-#: components\aos_portal\web\app.js:1748
-Guardado: %s puertos, %s módulos	Saved: %s ports, %s modules
-
-#: components\aos_portal\web\app.js:1785
-GPIO%d (puerto nuevo)	GPIO%d (new port)
-
-#: components\aos_portal\web\app.js:1788
-segundo pin GPIO%d	second pin GPIO%d
-
-#: components\aos_portal\web\app.js:1790
-CS del puerto	The port's CS
-
-#: components\aos_portal\web\app.js:1802
-No hay puertos UART.	No UART ports.
-
-#: components\aos_portal\web\app.js:1802
-No hay puertos SPI.	There are no SPI ports.
-
-#: components\aos_portal\web\app.js:1802
-No queda ningún pin libre en el conector.	No free pin is left on the header.
-
-#: components\aos_portal\web\app.js:1802
-No hay puertos I2C.	No I2C ports.
-
-#: components\aos_portal\web\app.js:1806
-El segundo pin tiene que ser otro.	The second pin must be a different one.
-
-#: components\aos_portal\web\app.js:1836
-no es un GPIO	not a GPIO
-
-#: components\aos_portal\web\app.js:1837
-#: components\aos_portal\web\app.js:3172
-Qué es	What it is
-
-#: components\aos_portal\web\app.js:1838
-Lo tiene	Used by
-
-#: components\aos_portal\web\app.js:1838
-nadie, ahora	nobody, right now
-
-#: components\aos_portal\web\app.js:1839
-ninguno en modules.txt	none in modules.txt
-
-#: components\aos_portal\web\app.js:1840
-Módulos	Modules
-
-#: components\aos_portal\web\app.js:1840
-#: components\aos_portal\web\app.js:3178
-ninguno	none
-
-#: components\aos_portal\web\app.js:1869
-Ahora lo usa: %s	In use by: %s
-
-#: components\aos_portal\web\app.js:1872
-Sin módulos declarados en este puerto.	No modules declared on this port.
-
-#: components\aos_portal\web\app.js:1873
-Detectados ahora: %s	Detected now: %s
-
-#: components\aos_portal\web\app.js:1880
-Tocá un pin para ver qué es, quién lo tiene y a qué puerto pertenece.	Click a pin to see what it is, who has it and which port it belongs to.
-
-#: components\aos_portal\web\app.js:1883
-No hay tarjeta: no se puede guardar.	No card: it can't be saved.
-
-#: components\aos_portal\web\app.js:1883
-modules.txt, en la raíz de la tarjeta. Se aplica al guardar.	modules.txt, at the root of the card. It applies on save.
-
-#: components\aos_portal\web\app.js:1884
-No hay modules.txt en la tarjeta: esto es el perfil por defecto. Al guardar se crea el archivo.	There is no modules.txt on the card: this is the default profile. Saving creates the file.
-
-#: components\aos_portal\web\app.js:1907
-mín %s · máx %s · últimos %s	min %s · max %s · last %s
-
-#: components\aos_portal\web\app.js:1923
-los pines los tiene %s	the pins are in use by %s
-
-#: components\aos_portal\web\app.js:1923
-no se pudo abrir	couldn't be opened
-
-#: components\aos_portal\web\app.js:1924
-%s sensores	%s sensors
-
-#: components\aos_portal\web\app.js:1924
-buscó hace %s s	searched %s s ago
-
-#: components\aos_portal\web\app.js:1927
-detectado	detected
-
-#: components\aos_portal\web\app.js:1931
-%s lecturas · %s errores	%s readings · %s errors
-
-#: components\aos_portal\web\app.js:1931
-Esperando la primera lectura	Waiting for the first reading
-
-#: components\aos_portal\web\app.js:1932
-No hay sensores. Conectá uno a i2c.ext: SDA al GPIO21 (pin 15), SCL al GPIO22 (pin 17), 3V3 (pin 18) y GND (pin 19). Los BME280, SHT3x/4x, AHT20, INA219/226 y ADS1115 se reconocen solos.	No sensors. Connect one to i2c.ext: SDA to GPIO21 (pin 15), SCL to GPIO22 (pin 17), 3V3 (pin 18) and GND (pin 19). BME280, SHT3x/4x, AHT20, INA219/226 and ADS1115 are recognized on their own.
-
-#: components\aos_portal\web\app.js:1933
-Parece que hay	Looks like there is
-
-#: components\aos_portal\web\app.js:1934
-¿Es un %s?	Is it a %s?
-
-#: components\aos_portal\web\app.js:1934
-Puede ser: %s	It may be: %s
-
-#: components\aos_portal\web\app.js:1934
-no dice qué es	doesn't say what it is
-
-#: components\aos_portal\web\app.js:1937
-Agregar	Add
-
-#: components\aos_portal\web\app.js:1938
-Estos chips no tienen cómo decir qué son sin que alguien les escriba: agregalos a modules.txt si son lo que parecen.	These chips have no way to say what they are unless something writes to them: add them to modules.txt if they are what they look like.
-
-#: components\aos_portal\web\app.js:1942
-Sin lecturas todavía	No readings yet
-
-#: components\aos_portal\web\app.js:1956
-#: components\aos_portal\web\app.js:1991
-Sensores	Sensors
-
-#: components\aos_portal\web\app.js:1960
-Puertos y módulos	Ports and modules
-
-#: components\aos_portal\web\app.js:1963
-Agregar módulo	Add module
-
-#: components\aos_portal\web\app.js:1965
-Sintaxis: port <nombre> <pines> y module <nombre> <puerto> [addr= chip= shunt= gain= cs=]. Los sensores que se reconocen solos no hace falta declararlos; declarados, se leen aunque no se identifiquen (docs/MODULES.md).	Syntax: port <name> <pins> and module <name> <port> [addr= chip= shunt= gain= cs=]. Sensors that are recognized on their own need no declaring; declared ones are read even if they can't be identified (docs/MODULES.md).
-
-#: components\aos_portal\web\app.js:1991
-Reloj	Clock
-
-#: components\aos_portal\web\app.js:1991
-Monitor	Monitor
-
-#: components\aos_portal\web\app.js:1991
-Clima	Weather
-
-#: components\aos_portal\web\app.js:1995
-Degradé vertical	Vertical gradient
-
-#: components\aos_portal\web\app.js:1995
-Degradé diagonal	Diagonal gradient
-
-#: components\aos_portal\web\app.js:1995
-Radial	Radial
-
-#: components\aos_portal\web\app.js:1995
-Liso	Solid
-
-#: components\aos_portal\web\app.js:1996
-General	General
-
-#: components\aos_portal\web\app.js:1996
-Juegos	Games
-
-#: components\aos_portal\web\app.js:1996
-Multimedia	Media
-
-#: components\aos_portal\web\app.js:1996
-Herramientas	Tools
-
-#: components\aos_portal\web\app.js:1997
-Casa	Home
-
-#: components\aos_portal\web\app.js:1997
-Salud	Health
-
-#: components\aos_portal\web\app.js:1997
-Varios	Misc
-
-#: components\aos_portal\web\app.js:2005
-línea %s: %s	line %s: %s
-
-#: components\aos_portal\web\app.js:2006
-el archivo pasa de 24 KB	the file is over 24 KB
-
-#: components\aos_portal\web\app.js:2012
-línea demasiado larga	line too long
-
-#: components\aos_portal\web\app.js:2024
-%s sin id de app	%s without an app id
-
-#: components\aos_portal\web\app.js:2025
-id de app demasiado largo	app id too long
-
-#: components\aos_portal\web\app.js:2026
-#: components\aos_portal\web\app.js:2035
-#: components\aos_portal\web\app.js:2047
-demasiadas líneas	too many lines
-
-#: components\aos_portal\web\app.js:2030
-dock adentro de una carpeta o del dock	dock inside a folder or the dock
-
-#: components\aos_portal\web\app.js:2031
-dos secciones dock	two dock sections
-
-#: components\aos_portal\web\app.js:2034
-page o widget adentro de una carpeta o del dock	page or widget inside a folder or the dock
-
-#: components\aos_portal\web\app.js:2040
-el widget necesita un tipo y un tamaño como 2x2	a widget needs a type and a size such as 2x2
-
-#: components\aos_portal\web\app.js:2041
-tipo de widget demasiado largo	widget type too long
-
-#: components\aos_portal\web\app.js:2045
-una carpeta adentro de otra o del dock	a folder inside another one or the dock
-
-#: components\aos_portal\web\app.js:2046
-más de 32 carpetas	more than 32 folders
-
-#: components\aos_portal\web\app.js:2050
-la carpeta necesita id, dos colores, relleno, glifo, color del glifo y nombre	a folder needs an id, two colors, a fill, a glyph, a glyph color and a name
-
-#: components\aos_portal\web\app.js:2051
-id de carpeta demasiado largo	folder id too long
-
-#: components\aos_portal\web\app.js:2052
-los colores son seis dígitos hexadecimales	colors are six hex digits
-
-#: components\aos_portal\web\app.js:2053
-el relleno es s, v, d o r	the fill is s, v, d or r
-
-#: components\aos_portal\web\app.js:2054
-el color del glifo es w o b	the glyph color is w or b
-
-#: components\aos_portal\web\app.js:2055
-dos carpetas con el mismo id	two folders with the same id
-
-#: components\aos_portal\web\app.js:2060
-end sin carpeta ni dock	end without a folder or dock
-
-#: components\aos_portal\web\app.js:2062
-línea desconocida (app, folder, dock, page, widget, end, hide)	unknown line (app, folder, dock, page, widget, end, hide)
-
-#: components\aos_portal\web\app.js:2065
-la última carpeta o el dock no tiene end	the last folder or the dock has no end
-
-#: components\aos_portal\web\app.js:2204
-El dock tiene %s apps: la placa muestra 4 parada y 6 acostada.	The dock has %s apps: the board shows 4 upright and 6 on its side.
-
-#: components\aos_portal\web\app.js:2205
-El dock tiene %s apps: parada la placa muestra las 4 primeras.	The dock has %s apps: upright, the board shows the first 4.
-
-#: components\aos_portal\web\app.js:2207
-Hay %s carpetas: la placa lee 32 como mucho.	There are %s folders: the board reads 32 at most.
-
-#: components\aos_portal\web\app.js:2209
-La carpeta «%s»	The folder “%s”
-
-#: components\aos_portal\web\app.js:2210
-%s: el id va sin espacios y con hasta 15 caracteres.	%s: the id has no spaces and up to 15 characters.
-
-#: components\aos_portal\web\app.js:2211
-%s: hay dos carpetas con el id %s.	%s: there are two folders with the id %s.
-
-#: components\aos_portal\web\app.js:2213
-%s no tiene nombre.	%s has no name.
-
-#: components\aos_portal\web\app.js:2214
-%s: el nombre pasa de 39 bytes.	%s: the name is over 39 bytes.
-
-#: components\aos_portal\web\app.js:2215
-%s: los colores son seis dígitos hexadecimales.	%s: colors are six hex digits.
-
-#: components\aos_portal\web\app.js:2216
-%s: el glifo no es válido.	%s: the glyph is not valid.
-
-#: components\aos_portal\web\app.js:2218
-%s tiene ninguna app: al editar el inicio en la placa, desaparece.	%s has no apps: editing the home screen on the board makes it disappear.
-
-#: components\aos_portal\web\app.js:2218
-%s tiene una sola app: al editar el inicio en la placa, se deshace.	%s has a single app: editing the home screen on the board breaks it up.
-
-#: components\aos_portal\web\app.js:2221
-El widget «%s»: el tipo va sin espacios y con hasta 15 caracteres.	The widget “%s”: the type has no spaces and up to 15 characters.
-
-#: components\aos_portal\web\app.js:2222
-El widget «%s»: el tamaño va de 1x1 a 8x8.	The widget “%s”: the size goes from 1x1 to 8x8.
-
-#: components\aos_portal\web\app.js:2223
-El widget «%s»: el dato pasa de 255 bytes.	The widget “%s”: the data is over 255 bytes.
-
-#: components\aos_portal\web\app.js:2226
-Hay %s páginas: la placa muestra 16 como mucho.	There are %s pages: the board shows 16 at most.
-
-#: components\aos_portal\web\app.js:2227
-Las páginas vacías no se guardan.	Empty pages are not saved.
-
-#: components\aos_portal\web\app.js:2229
-El archivo no pasaría la lectura de la placa: %s.	The board couldn't read the file: %s.
-
-#: components\aos_portal\web\app.js:2397
-no se pudo leer menu.txt	couldn't read menu.txt
-
-#: components\aos_portal\web\app.js:2414
-menu.txt cambió en la placa desde que lo cargaste (¿lo editaste en la pantalla?). ¿Guardar igual y reemplazarlo?	menu.txt changed on the board since you loaded it (did you edit it on the screen?). Save anyway and replace it?
-
-#: components\aos_portal\web\app.js:2418
-la placa guardó otra cosa	the board saved something else
-
-#: components\aos_portal\web\app.js:2423
-Guardado, pero al releerlo no queda igual	Saved, but it doesn't come out the same when read back
-
-#: components\aos_portal\web\app.js:2428
-La tarjeta no tiene menu.txt todavía: la placa usa el orden de siempre	The card has no menu.txt yet: the board uses the usual order
-
-#: components\aos_portal\web\app.js:2439
-así se va a guardar	this is how it will be saved
-
-#: components\aos_portal\web\app.js:2445
-Aplicar	Apply
-
-#: components\aos_portal\web\app.js:2479
-Ahí sólo van apps	Only apps go there
-
-#: components\aos_portal\web\app.js:2480
-El dock admite 4 apps	The dock takes 4 apps
-
-#: components\aos_portal\web\app.js:2481
-#: components\aos_portal\web\app.js:2820
-La placa lee 32 carpetas como mucho	The board reads 32 folders at most
-
-#: components\aos_portal\web\app.js:2514
-#: components\aos_portal\web\app.js:2745
-#: components\aos_portal\web\app.js:2779
-Carpeta	Folder
-
-#: components\aos_portal\web\app.js:2585
-Carpeta %s · %s apps	Folder %s · %s apps
-
-#: components\aos_portal\web\app.js:2625
-Página vacía: arrastrá algo acá. Vacía no se guarda.	Empty page: drag something here. An empty page is not saved.
-
-#: components\aos_portal\web\app.js:2630
-apps nombradas en menu.txt que no están instaladas	apps named in menu.txt that are not installed
-
-#: components\aos_portal\web\app.js:2630
-+%s sin instalar	+%s not installed
-
-#: components\aos_portal\web\app.js:2631
-la placa no la muestra	the board doesn't show it
-
-#: components\aos_portal\web\app.js:2632
-Mover a la izquierda	Move left
-
-#: components\aos_portal\web\app.js:2633
-Mover a la derecha	Move right
-
-#: components\aos_portal\web\app.js:2634
-Quitar la página	Remove the page
-
-#: components\aos_portal\web\app.js:2635
-¿Quitar la página %s? Lo que tiene pasa a la página %s.	Remove page %s? What's on it moves to page %s.
-
-#: components\aos_portal\web\app.js:2647
-El dock está vacío: arrastrá apps acá (hasta 4).	The dock is empty: drag apps here (up to 4).
-
-#: components\aos_portal\web\app.js:2653
-#: components\aos_portal\web\app.js:2715
-Mostrar	Show
-
-#: components\aos_portal\web\app.js:2656
-Ninguna. Arrastrá una app acá para sacarla del inicio sin desinstalarla.	None. Drag an app here to take it off the home screen without uninstalling it.
-
-#: components\aos_portal\web\app.js:2657
-%s más ocultas que no están instaladas (se conservan).	%s more hidden ones that are not installed (kept).
-
-#: components\aos_portal\web\app.js:2664
-#: components\aos_portal\web\app.js:2725
-Página nueva	New page
-
-#: components\aos_portal\web\app.js:2665
-Carpeta %s	Folder %s
-
-#: components\aos_portal\web\app.js:2666
-#: components\aos_portal\web\app.js:2858
-Ocultas	Hidden
-
-#: components\aos_portal\web\app.js:2701
-Cómo se usa	How it works
-
-#: components\aos_portal\web\app.js:2702
-Arrastrá los íconos para cambiarlos de lugar, entre páginas y al dock. Soltá una app sobre otra para armar una carpeta, o en el centro de una carpeta para meterla. Tocá cualquier cosa para editarla. Nada llega a la placa hasta que tocás Guardar.	Drag the icons to move them around, between pages and to the dock. Drop an app on another to make a folder, or in the middle of a folder to put it in. Click anything to edit it. Nothing reaches the board until you click Save.
-
-#: components\aos_portal\web\app.js:2705
-◀ Antes	◀ Earlier
-
-#: components\aos_portal\web\app.js:2705
-Después ▶	Later ▶
-
-#: components\aos_portal\web\app.js:2709
-En el dock	In the dock
-
-#: components\aos_portal\web\app.js:2709
-Oculta	Hidden
-
-#: components\aos_portal\web\app.js:2709
-En la página %s	On page %s
-
-#: components\aos_portal\web\app.js:2709
-En la carpeta «%s», página %s	In the folder “%s”, page %s
-
-#: components\aos_portal\web\app.js:2711
-#: components\aos_portal\web\app.js:2724
-Mover a…	Move to…
-
-#: components\aos_portal\web\app.js:2716
-Ocultar	Hide
-
-#: components\aos_portal\web\app.js:2717
-Sacar de la carpeta	Take out of the folder
-
-#: components\aos_portal\web\app.js:2719
-Oculta sigue instalada: se abre desde el portal o desde otra app, y no aparece en el inicio.	A hidden app stays installed: it opens from the portal or from another app, and doesn't appear on the home screen.
-
-#: components\aos_portal\web\app.js:2730
-Tipo	Type
-
-#: components\aos_portal\web\app.js:2731
-Tamaño	Size
-
-#: components\aos_portal\web\app.js:2731
-%s celdas	%s cells
-
-#: components\aos_portal\web\app.js:2732
-Dato (opcional)	Data (optional)
-
-#: components\aos_portal\web\app.js:2732
-lo que el widget lea	whatever the widget reads
-
-#: components\aos_portal\web\app.js:2733
-Vacío: el widget elige solo (CO2, temperatura, humedad...). Si no, sensor:valor separados por comas, con el nombre del sensor como lo muestra Módulos. También se eligen en la placa: en el modo edición, tocá el widget.	Empty: the widget picks on its own (CO2, temperature, humidity...). Otherwise, sensor:value separated by commas, with the sensor's name as Modules shows it. They can also be chosen on the board: in edit mode, tap the widget.
-
-#: components\aos_portal\web\app.js:2734
-Vacío: los favoritos de la app (la estrella). Si no, las entidades de Home Assistant separadas por comas: controles que se tocan y sensores con su valor. 4 en un 4×2, 8 en un 4×4. También se eligen en la placa: en el modo edición, tocá el widget.	Empty: the app's favourites (the star). Otherwise, Home Assistant entities separated by commas: controls to tap and sensors with their value. 4 in a 4×2, 8 in a 4×4. They can also be chosen on the board: in edit mode, tap the widget.
-
-#: components\aos_portal\web\app.js:2735
-Hasta 255 bytes. La mayoría de los widgets no lo usan.	Up to 255 bytes. Most widgets don't use it.
-
-#: components\aos_portal\web\app.js:2737
-Quitar widget	Remove widget
-
-#: components\aos_portal\web\app.js:2754
-Buscar un glifo…	Search glyphs…
-
-#: components\aos_portal\web\app.js:2762
-Ninguno se llama así.	Nothing by that name.
-
-#: components\aos_portal\web\app.js:2762
-Cargando los glifos…	Loading the glyphs…
-
-#: components\aos_portal\web\app.js:2772
-pág. %s	p. %s
-
-#: components\aos_portal\web\app.js:2781
-%s sin instalar, se conservan	%s not installed, kept
-
-#: components\aos_portal\web\app.js:2782
-Arrastrá para ordenarlas o para sacarlas a una página, o marcá cuáles van:	Drag to reorder them or to move them out to a page, or tick the ones that go in:
-
-#: components\aos_portal\web\app.js:2783
-Color y glifo	Color and glyph
-
-#: components\aos_portal\web\app.js:2786
-Glifo blanco	White glyph
-
-#: components\aos_portal\web\app.js:2786
-Glifo negro	Black glyph
-
-#: components\aos_portal\web\app.js:2787
-En P4OS la carpeta se ve esmerilada, como en el iPhone, y el glifo aparece mientras está vacía. Los colores quedan guardados en menu.txt.	On P4OS a folder looks frosted, as on the iPhone, and the glyph shows while it is empty. The colors are kept in menu.txt.
-
-#: components\aos_portal\web\app.js:2791
-¿Borrar la carpeta «%s»? Sus apps vuelven a la página, donde estaba la carpeta.	Delete the folder “%s”? Its apps go back to the page, where the folder was.
-
-#: components\aos_portal\web\app.js:2795
-Borrar carpeta	Delete folder
-
-#: components\aos_portal\web\app.js:2806
-La tarjeta no tiene menu.txt: la placa muestra el orden de siempre.	The card has no menu.txt: the board shows the usual order.
-
-#: components\aos_portal\web\app.js:2806
-menu.txt en la tarjeta	menu.txt on the card
-
-#: components\aos_portal\web\app.js:2807
-%s apps instaladas · %s carpetas · %s páginas · %s ocultas · %s bytes	%s apps installed · %s folders · %s pages · %s hidden · %s bytes
-
-#: components\aos_portal\web\app.js:2808
-cambios sin guardar	unsaved changes
-
-#: components\aos_portal\web\app.js:2808
-igual que en la placa	same as on the board
-
-#: components\aos_portal\web\app.js:2809
-La placa ignora el menu.txt de la tarjeta (%s) y muestra el orden de siempre. Descargá el respaldo si lo querés; Guardar lo reemplaza.	The board ignores the card's menu.txt (%s) and shows the usual order. Download the backup if you want it; Save replaces it.
-
-#: components\aos_portal\web\app.js:2835
-Ya hay una página vacía al final	There is already an empty page at the end
-
-#: components\aos_portal\web\app.js:2847
-+ Carpeta	+ Folder
-
-#: components\aos_portal\web\app.js:2850
-Hay cambios sin guardar. ¿Recargar desde la placa y perderlos?	There are unsaved changes. Reload from the board and lose them?
-
-#: components\aos_portal\web\app.js:2850
-Recargar	Reload
-
-#: components\aos_portal\web\app.js:2851
-Descargar menu.txt	Download menu.txt
-
-#: components\aos_portal\web\app.js:2856
-Páginas	Pages
-
-#: components\aos_portal\web\app.js:2857
-Parada, la placa muestra 4 × 6 íconos por página en este orden; acostada reparte el mismo orden en 7 × 3. Lo que no entra en una página pasa a la siguiente.	Upright, the board shows 4 × 6 icons per page in this order; on its side it lays the same order out in 7 × 3. Whatever doesn't fit on a page moves to the next.
-
-#: components\aos_portal\web\app.js:2876
-se cortó la conexión con la placa	the connection to the board dropped
-
-#: components\aos_portal\web\app.js:2892
-#: components\aos_portal\web\app.js:2897
-no se pudo leer %s	couldn't read %s
-
-#: components\aos_portal\web\app.js:2897
-no existe %s	%s doesn't exist
-
-#: components\aos_portal\web\app.js:2923
-Impresora	Printer
-
-#: components\aos_portal\web\app.js:2925
-#: components\aos_portal\web\app.js:3172
-Puertos	Ports
-
-#: components\aos_portal\web\app.js:2925
-Nombres y redes Wi-Fi	Names and Wi-Fi networks
-
-#: components\aos_portal\web\app.js:2961
-MAC aleatoria	Random MAC
-
-#: components\aos_portal\web\app.js:3035
-Canales %s GHz	%s GHz channels
-
-#: components\aos_portal\web\app.js:3046
-oculta	hidden
-
-#: components\aos_portal\web\app.js:3046
-#: components\aos_portal\web\app.js:3155
-#: components\aos_portal\web\app.js:3156
-canal %s	channel %s
-
-#: components\aos_portal\web\app.js:3048
-#: components\aos_portal\web\app.js:3051
-#: components\aos_portal\web\app.js:3155
-#: components\aos_portal\web\app.js:3156
-(oculta)	(hidden)
-
-#: components\aos_portal\web\app.js:3081
-Barrer la red	Sweep the network
-
-#: components\aos_portal\web\app.js:3082
-#: components\aos_portal\web\app.js:3785
-#: components\aos_portal\web\app.js:4013
-Parar	Stop
-
-#: components\aos_portal\web\app.js:3086
-Completo: también los que no contestan el ping	Full: also those that don't answer ping
-
-#: components\aos_portal\web\app.js:3087
-Red abierta en la placa	Network open on the board
-
-#: components\aos_portal\web\app.js:3087
-Abrir Red en la placa	Open Network on the board
-
-#: components\aos_portal\web\app.js:3100
-Todavía no hay relevamientos guardados. Cada barrido de la red queda en la tarjeta: hacé uno con el botón de arriba o desde la pestaña Hosts de la app Red.	No saved surveys yet. Every network sweep is kept on the card: run one with the button above or from the Hosts tab of the Network app.
-
-#: components\aos_portal\web\app.js:3109
-CSV de equipos	Devices CSV
-
-#: components\aos_portal\web\app.js:3110
-CSV de redes	Networks CSV
-
-#: components\aos_portal\web\app.js:3112
-Comparar con	Compare with
-
-#: components\aos_portal\web\app.js:3134
-redes Wi-Fi	Wi-Fi networks
-
-#: components\aos_portal\web\app.js:3134
-equipos	devices
-
-#: components\aos_portal\web\app.js:3134
-puertos abiertos	open ports
-
-#: components\aos_portal\web\app.js:3134
-con nombre	named
-
-#: components\aos_portal\web\app.js:3137
-#: components\aos_portal\web\app.js:3495
-sin fecha	no date
-
-#: components\aos_portal\web\app.js:3137
-desde %s (%s)	from %s (%s)
-
-#: components\aos_portal\web\app.js:3138
-barrido completo	full sweep
-
-#: components\aos_portal\web\app.js:3140
-cortado a mitad	cut off halfway
-
-#: components\aos_portal\web\app.js:3141
-incompleto	incomplete
-
-#: components\aos_portal\web\app.js:3150
-equipo nuevo	new device
-
-#: components\aos_portal\web\app.js:3151
-ya no está	gone
-
-#: components\aos_portal\web\app.js:3152
-antes en %s	was at %s
-
-#: components\aos_portal\web\app.js:3154
-abrió %s	opened %s
-
-#: components\aos_portal\web\app.js:3154
-cerró %s	closed %s
-
-#: components\aos_portal\web\app.js:3155
-red nueva	new network
-
-#: components\aos_portal\web\app.js:3156
-red que no se ve	network no longer seen
-
-#: components\aos_portal\web\app.js:3158
-Cambios desde el %s	Changes since %s
-
-#: components\aos_portal\web\app.js:3159
-Nada cambió: los mismos equipos, puertos y redes.	Nothing changed: same devices, ports and networks.
-
-#: components\aos_portal\web\app.js:3171
-#: components\aos_portal\web\app.js:4026
-Equipos	Devices
-
-#: components\aos_portal\web\app.js:3174
-esta placa	this board
-
-#: components\aos_portal\web\app.js:3177
-#: components\aos_portal\web\app.js:3771
-sí	yes
-
-#: components\aos_portal\web\app.js:3177
-sólo ARP	ARP only
-
-#: components\aos_portal\web\app.js:3177
-#: components\aos_portal\web\app.js:3771
+sí (prendido, abierta, hay alguien)	yes (on, open, someone there)
+
+#: components\aos_portal\web\app.js:1447
+#: components\aos_portal\web\app.js:3438
+#: components\aos_portal\web\app.js:4032
 no	no
 
-#: components\aos_portal\web\app.js:3181
-«Sólo ARP» es un equipo que no contestó el ping ni ningún puerto, pero sí quién tiene esa dirección: existe igual, con el firewall puesto (celulares, Windows). Una MAC aleatoria es la dirección privada de un teléfono: no tiene fabricante y puede cambiar. Los puertos web abren el equipo en otra pestaña.	“ARP only” is a device that answered neither ping nor any port, but did answer who has that address: it is there all the same, behind a firewall (phones, Windows). A random MAC is a phone's private address: it has no maker and can change. Web ports open the device in another tab.
+#: components\aos_portal\web\app.js:1455
+De qué app (vacío: todas)	From which app (empty: all)
 
-#: components\aos_portal\web\app.js:3182
-Para ver el fabricante de todas las MAC, poné la lista de la IEEE (oui.txt) en /redes de la tarjeta.	To see the maker of every MAC, put the IEEE list (oui.txt) in the card's /redes.
+#: components\aos_portal\web\app.js:1457
+Hacer	Do
 
-#: components\aos_portal\web\app.js:3191
-De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s.
+#: components\aos_portal\web\app.js:1460
+No hay dispositivos que se prendan y apaguen.	No devices that switch on and off.
 
-#: components\aos_portal\web\app.js:3192
-De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s, y es el que usa %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s, and it is the one %s uses.
+#: components\aos_portal\web\app.js:1462
+Todas	All
 
-#: components\aos_portal\web\app.js:3193
-De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s; %s está en el %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s; %s is on %s.
+#: components\aos_portal\web\app.js:1465
+No hay códigos IR guardados (app Zigbee, emisor IR).	No IR codes kept (Zigbee app, IR blaster).
 
-#: components\aos_portal\web\app.js:3194
-Redes Wi-Fi	Wi-Fi networks
+#: components\aos_portal\web\app.js:1466
+Con este texto	With this text
 
-#: components\aos_portal\web\app.js:3198
-Canal	Channel
+#: components\aos_portal\web\app.js:1466
+El mensaje (vacío: el de siempre)	The message (empty: the usual one)
 
-#: components\aos_portal\web\app.js:3198
-Ancho	Width
+#: components\aos_portal\web\app.js:1467
+{dispositivo} {valor} {hora} {placa} {app} {titulo} {texto}	{device} {value} {time} {board} {app} {title} {text}
 
-#: components\aos_portal\web\app.js:3203
-abierta	open
+#: components\aos_portal\web\app.js:1468
+Como mucho, una vez cada	At most once every
 
-#: components\aos_portal\web\app.js:3208
-Este relevamiento no encontró nada.	This survey found nothing.
+#: components\aos_portal\web\app.js:1483
+%s pedidos recibidos · %s mensajes mandados	%s requests received · %s messages sent
 
-#: components\aos_portal\web\app.js:3221
-¿Borrar el relevamiento %s?	Delete the survey from %s?
+#: components\aos_portal\web\app.js:1484
+Token (guardado; pegá otro para cambiarlo)	Token (saved; paste another to change it)
+
+#: components\aos_portal\web\app.js:1484
+Token (lo da @BotFather con /newbot)	Token (@BotFather gives it with /newbot)
+
+#: components\aos_portal\web\app.js:1486
+Guardar el token	Save the token
+
+#: components\aos_portal\web\app.js:1487
+Borrar el token	Erase the token
+
+#: components\aos_portal\web\app.js:1488
+Chats vinculados	Linked chats
+
+#: components\aos_portal\web\app.js:1489
+Olvidar	Forget
+
+#: components\aos_portal\web\app.js:1490
+Nadie todavía. Sólo los chats vinculados pueden hablar con la placa.	Nobody yet. Only linked chats can talk to the board.
+
+#: components\aos_portal\web\app.js:1492
+Mandale al bot: /vincular %s (vale %s min más)	Send the bot: /link %s (valid %s more min)
+
+#: components\aos_portal\web\app.js:1494
+Vincular un chat	Link a chat
+
+#: components\aos_portal\web\app.js:1495
+Comandos	Commands
+
+#: components\aos_portal\web\app.js:1497
+Reglas	Rules
+
+#: components\aos_portal\web\app.js:1502
+Una regla manda un mensaje o una captura, prende o apaga algo, cuando pasa algo: una puerta que se abre, una hora, un aviso que llega.	A rule sends a message or a screenshot, or switches something on or off, when something happens: a door opens, an hour comes, a notification arrives.
+
+#: components\aos_portal\web\app.js:1506
+Todavía nada.	Nothing yet.
+
+#: components\aos_portal\web\app.js:1509
+La placa contesta en un chat de Telegram y avisa lo que pasa: su estado, una captura, los dispositivos Zigbee, los códigos IR. Sólo le hablan los chats vinculados con el código que muestra.	The board answers in a Telegram chat and tells what happens: its state, a screenshot, the Zigbee devices, the IR codes. Only the chats linked with the code it shows can talk to it.
+
+#: components\aos_portal\web\app.js:1510
+Lo último	Latest
+
+#: components\aos_portal\web\app.js:1531
+Start	Start
+
+#: components\aos_portal\web\app.js:1541
+Celular	Phone
+
+#: components\aos_portal\web\app.js:1548
+Jugador %s	Player %s
+
+#: components\aos_portal\web\app.js:1548
+Ya hay cuatro mandos en la placa	The board has four pads already
+
+#: components\aos_portal\web\app.js:1554
+Sin conexión: reintentando…	No connection: retrying…
+
+#: components\aos_portal\web\app.js:1593
+El celular es un mando más para los juegos de la placa.	The phone is one more pad for the board's games.
+
+#: components\aos_portal\web\app.js:1613
+se renueva en %s	resets in %s
+
+#: components\aos_portal\web\app.js:1620
+Sesión iniciada	Signed in
+
+#: components\aos_portal\web\app.js:1620
+La sesión venció	The session expired
+
+#: components\aos_portal\web\app.js:1620
+Sin sesión	Not signed in
+
+#: components\aos_portal\web\app.js:1621
+recién leído	read just now
+
+#: components\aos_portal\web\app.js:1621
+leído hace %s	read %s ago
+
+#: components\aos_portal\web\app.js:1622
+¿Cerrar la sesión de Claude en la placa?	Sign out of Claude on the board?
+
+#: components\aos_portal\web\app.js:1622
+#: components\aos_portal\web\app.js:4504
+Cerrar sesión	Sign out
+
+#: components\aos_portal\web\app.js:1624
+5 horas	5 hours
+
+#: components\aos_portal\web\app.js:1624
+Semana	Week
+
+#: components\aos_portal\web\app.js:1625
+Semana, Opus	Week, Opus
+
+#: components\aos_portal\web\app.js:1626
+Semana, Sonnet	Week, Sonnet
+
+#: components\aos_portal\web\app.js:1627
+Uso extra	Extra usage
+
+#: components\aos_portal\web\app.js:1631
+Pegá acá el código (código#estado)	Paste the code here (code#state)
+
+#: components\aos_portal\web\app.js:1634
+2. En la página de Claude iniciá sesión y autorizá. Te va a mostrar un código: copialo y pegalo acá.	2. On Claude's page, sign in and authorize. It will show you a code: copy it and paste it here.
+
+#: components\aos_portal\web\app.js:1637
+Verificando…	Verifying…
+
+#: components\aos_portal\web\app.js:1639
+Confirmar	Confirm
+
+#: components\aos_portal\web\app.js:1640
+Iniciar sesión	Sign in
+
+#: components\aos_portal\web\app.js:1641
+La placa tiene su propio inicio de sesión con tu cuenta de Claude: no usa ni toca el de Claude Code en ninguna computadora, y los números son los de la cuenta. Los toma del mismo lugar que el /usage de Claude Code, que no es una API pública de Anthropic: puede cambiar sin aviso.	The board has its own sign-in with your Claude account: it neither uses nor touches Claude Code's on any computer, and the numbers are the account's. It takes them from the same place as Claude Code's /usage, which is not a public Anthropic API: it can change without notice.
+
+#: components\aos_portal\web\app.js:1642
+1. Abrí la página de inicio de sesión de Claude.	1. Open Claude's sign-in page.
+
+#: components\aos_portal\web\app.js:1646
+Si no se abrió una pestaña nueva:	If no new tab opened:
+
+#: components\aos_portal\web\app.js:1646
+abrí la página de Claude acá	open Claude's page here
+
+#: components\aos_portal\web\app.js:1650
+Iniciar sesión con Claude	Sign in with Claude
+
+#: components\aos_portal\web\app.js:1663
+Atajo de teclado	Keyboard shortcut
+
+#: components\aos_portal\web\app.js:1663
+Escribir un texto	Type a text
+
+#: components\aos_portal\web\app.js:1663
+Secuencia	Sequence
+
+#: components\aos_portal\web\app.js:1663
+Publicar MQTT	Publish MQTT
+
+#: components\aos_portal\web\app.js:1663
+Abrir una app	Open an app
+
+#: components\aos_portal\web\app.js:1670
+%s pasos	%s steps
+
+#: components\aos_portal\web\app.js:1690
+#: components\aos_portal\web\app.js:1916
+#: components\aos_portal\web\app.js:2646
+Descartar cambios	Discard changes
+
+#: components\aos_portal\web\app.js:1691
+#: components\aos_portal\web\app.js:3064
+Guardar cambios	Save changes
+
+#: components\aos_portal\web\app.js:1710
+La computadora tiene el teclado y el mouse	The computer has the keyboard and mouse
+
+#: components\aos_portal\web\app.js:1710
+El USB se está preparando…	USB is getting ready…
+
+#: components\aos_portal\web\app.js:1711
+Esperando a la computadora: conectá el puerto OTG	Waiting for the computer: plug in the OTG port
+
+#: components\aos_portal\web\app.js:1711
+USB apagado: se prende al abrir el Macro pad o al tocar un atajo	USB off: it turns on when the Macro pad opens or a shortcut is tapped
+
+#: components\aos_portal\web\app.js:1713
+en la tarjeta: macropad.json	on the card: macropad.json
+
+#: components\aos_portal\web\app.js:1713
+sin tarjeta: sólo en memoria	no card: in memory only
+
+#: components\aos_portal\web\app.js:1714
+Último envío:	Last sent:
+
+#: components\aos_portal\web\app.js:1719
+#: components\aos_portal\web\app.js:2684
+Guardado: la placa ya lo muestra	Saved: the board shows it already
+
+#: components\aos_portal\web\app.js:1729
+#: components\aos_portal\web\app.js:1739
+(sin nombre)	(no name)
+
+#: components\aos_portal\web\app.js:1730
+#: components\aos_portal\web\app.js:2891
+#: components\aos_portal\web\app.js:2924
+#: components\aos_portal\web\app.js:2986
+Página %s	Page %s
+
+#: components\aos_portal\web\app.js:1730
+#: components\aos_portal\web\app.js:3107
++ Página	+ Page
+
+#: components\aos_portal\web\app.js:1759
+Esta página se llena sola con las escenas y luces de Home Assistant la primera vez que la placa conecte con HA. Si agregás botones a mano, deja de hacerlo.	This page fills itself with Home Assistant's scenes and lights the first time the board connects to HA. If you add buttons by hand, it stops doing so.
+
+#: components\aos_portal\web\app.js:1766
+Página	Page
+
+#: components\aos_portal\web\app.js:1769
+← Mover	← Move
+
+#: components\aos_portal\web\app.js:1770
+Mover →	Move →
+
+#: components\aos_portal\web\app.js:1771
+¿Borrar la página «%s» con sus botones?	Delete the page “%s” with its buttons?
+
+#: components\aos_portal\web\app.js:1771
+Borrar página	Delete page
+
+#: components\aos_portal\web\app.js:1773
+Tocá un botón para editarlo, o un lugar vacío para crear uno. Arrastrá los botones para cambiarlos de lugar.	Click a button to edit it, or an empty spot to create one. Drag buttons to move them around.
+
+#: components\aos_portal\web\app.js:1777
+Buscar un ícono…	Search icons…
+
+#: components\aos_portal\web\app.js:1791
+Modificadores cmd, ctrl, alt, shift con + y una tecla. Medios: play, next, prev, mute, volup, voldown.	Modifiers cmd, ctrl, alt, shift with + and a key. Media: play, next, prev, mute, volup, voldown.
+
+#: components\aos_portal\web\app.js:1792
+La placa conoce esa tecla.	The board knows that key.
+
+#: components\aos_portal\web\app.js:1792
+La placa no conoce esa tecla.	The board doesn't know that key.
+
+#: components\aos_portal\web\app.js:1795
+Combinación	Combination
+
+#: components\aos_portal\web\app.js:1798
+#: components\aos_portal\web\app.js:3113
+Texto	Text
+
+#: components\aos_portal\web\app.js:1798
+Se escribe como un teclado de EE. UU.: los acentos y la ñ no llegan.	It is typed as on a US keyboard: accents and ñ don't come through.
+
+#: components\aos_portal\web\app.js:1800
+Pasos	Steps
+
+#: components\aos_portal\web\app.js:1801
+Una orden por línea:	One command per line:
+
+#: components\aos_portal\web\app.js:1801
+STRING texto	STRING text
+
+#: components\aos_portal\web\app.js:1802
+HA entidad	HA entity
+
+#: components\aos_portal\web\app.js:1802
+o	or
+
+#: components\aos_portal\web\app.js:1802
+HA dominio.servicio entidad {json}	HA domain.service entity {json}
+
+#: components\aos_portal\web\app.js:1803
+MQTT tópico mensaje	MQTT topic message
+
+#: components\aos_portal\web\app.js:1803
+Las líneas con # son comentarios.	Lines starting with # are comments.
+
+#: components\aos_portal\web\app.js:1807
+Entidad	Entity
+
+#: components\aos_portal\web\app.js:1813
+Home Assistant no está conectado: la lista de entidades aparece cuando la placa lo tenga.	Home Assistant isn't connected: the list of entities shows up once the board has it.
+
+#: components\aos_portal\web\app.js:1815
+Servicio	Service
+
+#: components\aos_portal\web\app.js:1815
+vacío: lo de siempre (prender/apagar, abrir, ejecutar)	empty: the usual (on/off, open, run)
+
+#: components\aos_portal\web\app.js:1816
+Datos del servicio (JSON, opcional)	Service data (JSON, optional)
+
+#: components\aos_portal\web\app.js:1817
+El botón muestra el estado de la entidad: una luz prendida se ve llena de color; un sensor, su valor.	The button shows the entity's state: a light that is on looks filled with color; a sensor shows its value.
+
+#: components\aos_portal\web\app.js:1820
+Tópico de estado (opcional)	State topic (optional)
+
+#: components\aos_portal\web\app.js:1820
+Si lo tiene, el botón se prende y apaga con lo que llegue ahí (ON/OFF, 1/0, {"state":"ON"}).	If set, the button turns on and off with whatever arrives there (ON/OFF, 1/0, {"state":"ON"}).
+
+#: components\aos_portal\web\app.js:1826
+Elegí una app…	Pick an app…
+
+#: components\aos_portal\web\app.js:1829
+Botón %s	Button %s
+
+#: components\aos_portal\web\app.js:1834
+Probar en la placa	Try it on the board
+
+#: components\aos_portal\web\app.js:1835
+La página está llena	The page is full
+
+#: components\aos_portal\web\app.js:1835
+Duplicar	Duplicate
+
+#: components\aos_portal\web\app.js:1837
+Copiar	Copy
+
+#: components\aos_portal\web\app.js:1838
+Acción	Action
+
+#: components\aos_portal\web\app.js:1839
+Color	Colour
+
+#: components\aos_portal\web\app.js:1840
+Ícono	Icon
+
+#: components\aos_portal\web\app.js:1860
+¿Volver a la botonera de fábrica? Se pierde la actual.	Go back to the factory layout? The current one is lost.
+
+#: components\aos_portal\web\app.js:1860
+De fábrica	Factory
+
+#: components\aos_portal\web\app.js:1861
+En la placa: 3×5 parada, 5×3 acostada, en este mismo orden. Arrastrá para mover; el cambio llega a la placa al guardar.	On the board: 3×5 upright, 5×3 on its side, in this same order. Drag to move; the change reaches the board on save.
+
+#: components\aos_portal\web\app.js:1864
+#: components\aos_portal\web\app.js:3120
+Hay cambios sin guardar	There are unsaved changes
+
+#: components\aos_portal\web\app.js:1878
+libre	free
+
+#: components\aos_portal\web\app.js:1879
+en un puerto	in a port
+
+#: components\aos_portal\web\app.js:1879
+tomado	taken
+
+#: components\aos_portal\web\app.js:1879
+de la placa	board
+
+#: components\aos_portal\web\app.js:1880
+con cuidado	with care
+
+#: components\aos_portal\web\app.js:1880
+reservado	reserved
+
+#: components\aos_portal\web\app.js:1909
+Buscando sensores…	Looking for sensors…
+
+#: components\aos_portal\web\app.js:1919
+Agregar al texto	Add to the text
+
+#: components\aos_portal\web\app.js:1937
+Se puede guardar, pero:	It can be saved, but:
+
+#: components\aos_portal\web\app.js:1938
+Bien: %s puertos y %s módulos	Fine: %s ports and %s modules
+
+#: components\aos_portal\web\app.js:1946
+No se guardó	Not saved
+
+#: components\aos_portal\web\app.js:1947
+Guardado: %s puertos, %s módulos	Saved: %s ports, %s modules
+
+#: components\aos_portal\web\app.js:1984
+GPIO%d (puerto nuevo)	GPIO%d (new port)
+
+#: components\aos_portal\web\app.js:1987
+segundo pin GPIO%d	second pin GPIO%d
+
+#: components\aos_portal\web\app.js:1989
+CS del puerto	The port's CS
+
+#: components\aos_portal\web\app.js:2001
+No hay puertos UART.	No UART ports.
+
+#: components\aos_portal\web\app.js:2001
+No hay puertos SPI.	There are no SPI ports.
+
+#: components\aos_portal\web\app.js:2001
+No queda ningún pin libre en el conector.	No free pin is left on the header.
+
+#: components\aos_portal\web\app.js:2001
+No hay puertos I2C.	No I2C ports.
+
+#: components\aos_portal\web\app.js:2005
+El segundo pin tiene que ser otro.	The second pin must be a different one.
+
+#: components\aos_portal\web\app.js:2035
+no es un GPIO	not a GPIO
+
+#: components\aos_portal\web\app.js:2036
+#: components\aos_portal\web\app.js:3433
+Qué es	What it is
+
+#: components\aos_portal\web\app.js:2037
+Lo tiene	Used by
+
+#: components\aos_portal\web\app.js:2037
+nadie, ahora	nobody, right now
+
+#: components\aos_portal\web\app.js:2038
+ninguno en modules.txt	none in modules.txt
+
+#: components\aos_portal\web\app.js:2039
+Módulos	Modules
+
+#: components\aos_portal\web\app.js:2039
+#: components\aos_portal\web\app.js:3439
+ninguno	none
+
+#: components\aos_portal\web\app.js:2068
+Ahora lo usa: %s	In use by: %s
+
+#: components\aos_portal\web\app.js:2071
+Sin módulos declarados en este puerto.	No modules declared on this port.
+
+#: components\aos_portal\web\app.js:2072
+Detectados ahora: %s	Detected now: %s
+
+#: components\aos_portal\web\app.js:2079
+Tocá un pin para ver qué es, quién lo tiene y a qué puerto pertenece.	Click a pin to see what it is, who has it and which port it belongs to.
+
+#: components\aos_portal\web\app.js:2082
+No hay tarjeta: no se puede guardar.	No card: it can't be saved.
+
+#: components\aos_portal\web\app.js:2082
+modules.txt, en la raíz de la tarjeta. Se aplica al guardar.	modules.txt, at the root of the card. It applies on save.
+
+#: components\aos_portal\web\app.js:2083
+No hay modules.txt en la tarjeta: esto es el perfil por defecto. Al guardar se crea el archivo.	There is no modules.txt on the card: this is the default profile. Saving creates the file.
+
+#: components\aos_portal\web\app.js:2106
+mín %s · máx %s · últimos %s	min %s · max %s · last %s
+
+#: components\aos_portal\web\app.js:2122
+los pines los tiene %s	the pins are in use by %s
+
+#: components\aos_portal\web\app.js:2122
+no se pudo abrir	couldn't be opened
+
+#: components\aos_portal\web\app.js:2123
+%s sensores	%s sensors
+
+#: components\aos_portal\web\app.js:2123
+buscó hace %s s	searched %s s ago
+
+#: components\aos_portal\web\app.js:2126
+detectado	detected
+
+#: components\aos_portal\web\app.js:2130
+%s lecturas · %s errores	%s readings · %s errors
+
+#: components\aos_portal\web\app.js:2130
+Esperando la primera lectura	Waiting for the first reading
+
+#: components\aos_portal\web\app.js:2131
+No hay sensores. Conectá uno a i2c.ext: SDA al GPIO21 (pin 15), SCL al GPIO22 (pin 17), 3V3 (pin 18) y GND (pin 19). Los BME280, SHT3x/4x, AHT20, INA219/226 y ADS1115 se reconocen solos.	No sensors. Connect one to i2c.ext: SDA to GPIO21 (pin 15), SCL to GPIO22 (pin 17), 3V3 (pin 18) and GND (pin 19). BME280, SHT3x/4x, AHT20, INA219/226 and ADS1115 are recognized on their own.
+
+#: components\aos_portal\web\app.js:2132
+Parece que hay	Looks like there is
+
+#: components\aos_portal\web\app.js:2133
+¿Es un %s?	Is it a %s?
+
+#: components\aos_portal\web\app.js:2133
+Puede ser: %s	It may be: %s
+
+#: components\aos_portal\web\app.js:2133
+no dice qué es	doesn't say what it is
+
+#: components\aos_portal\web\app.js:2136
+Agregar	Add
+
+#: components\aos_portal\web\app.js:2137
+Estos chips no tienen cómo decir qué son sin que alguien les escriba: agregalos a modules.txt si son lo que parecen.	These chips have no way to say what they are unless something writes to them: add them to modules.txt if they are what they look like.
+
+#: components\aos_portal\web\app.js:2141
+Sin lecturas todavía	No readings yet
+
+#: components\aos_portal\web\app.js:2155
+#: components\aos_portal\web\app.js:2190
+Sensores	Sensors
+
+#: components\aos_portal\web\app.js:2159
+Puertos y módulos	Ports and modules
+
+#: components\aos_portal\web\app.js:2162
+Agregar módulo	Add module
+
+#: components\aos_portal\web\app.js:2164
+Sintaxis: port <nombre> <pines> y module <nombre> <puerto> [addr= chip= shunt= gain= cs=]. Los sensores que se reconocen solos no hace falta declararlos; declarados, se leen aunque no se identifiquen (docs/MODULES.md).	Syntax: port <name> <pins> and module <name> <port> [addr= chip= shunt= gain= cs=]. Sensors that are recognized on their own need no declaring; declared ones are read even if they can't be identified (docs/MODULES.md).
+
+#: components\aos_portal\web\app.js:2190
+Reloj	Clock
+
+#: components\aos_portal\web\app.js:2190
+Monitor	Monitor
+
+#: components\aos_portal\web\app.js:2190
+Clima	Weather
+
+#: components\aos_portal\web\app.js:2194
+Degradé vertical	Vertical gradient
+
+#: components\aos_portal\web\app.js:2194
+Degradé diagonal	Diagonal gradient
+
+#: components\aos_portal\web\app.js:2194
+Radial	Radial
+
+#: components\aos_portal\web\app.js:2194
+Liso	Solid
+
+#: components\aos_portal\web\app.js:2195
+General	General
+
+#: components\aos_portal\web\app.js:2195
+Juegos	Games
+
+#: components\aos_portal\web\app.js:2195
+Multimedia	Media
+
+#: components\aos_portal\web\app.js:2195
+Herramientas	Tools
+
+#: components\aos_portal\web\app.js:2196
+Casa	Home
+
+#: components\aos_portal\web\app.js:2196
+Salud	Health
+
+#: components\aos_portal\web\app.js:2196
+Varios	Misc
+
+#: components\aos_portal\web\app.js:2204
+línea %s: %s	line %s: %s
+
+#: components\aos_portal\web\app.js:2205
+el archivo pasa de 24 KB	the file is over 24 KB
+
+#: components\aos_portal\web\app.js:2211
+línea demasiado larga	line too long
+
+#: components\aos_portal\web\app.js:2223
+%s sin id de app	%s without an app id
+
+#: components\aos_portal\web\app.js:2224
+id de app demasiado largo	app id too long
+
+#: components\aos_portal\web\app.js:2225
+#: components\aos_portal\web\app.js:2234
+#: components\aos_portal\web\app.js:2246
+demasiadas líneas	too many lines
+
+#: components\aos_portal\web\app.js:2229
+dock adentro de una carpeta o del dock	dock inside a folder or the dock
+
+#: components\aos_portal\web\app.js:2230
+dos secciones dock	two dock sections
+
+#: components\aos_portal\web\app.js:2233
+page o widget adentro de una carpeta o del dock	page or widget inside a folder or the dock
+
+#: components\aos_portal\web\app.js:2239
+el widget necesita un tipo y un tamaño como 2x2	a widget needs a type and a size such as 2x2
+
+#: components\aos_portal\web\app.js:2240
+tipo de widget demasiado largo	widget type too long
+
+#: components\aos_portal\web\app.js:2244
+una carpeta adentro de otra o del dock	a folder inside another one or the dock
+
+#: components\aos_portal\web\app.js:2245
+más de 32 carpetas	more than 32 folders
+
+#: components\aos_portal\web\app.js:2249
+la carpeta necesita id, dos colores, relleno, glifo, color del glifo y nombre	a folder needs an id, two colors, a fill, a glyph, a glyph color and a name
+
+#: components\aos_portal\web\app.js:2250
+id de carpeta demasiado largo	folder id too long
+
+#: components\aos_portal\web\app.js:2251
+los colores son seis dígitos hexadecimales	colors are six hex digits
+
+#: components\aos_portal\web\app.js:2252
+el relleno es s, v, d o r	the fill is s, v, d or r
+
+#: components\aos_portal\web\app.js:2253
+el color del glifo es w o b	the glyph color is w or b
+
+#: components\aos_portal\web\app.js:2254
+dos carpetas con el mismo id	two folders with the same id
+
+#: components\aos_portal\web\app.js:2259
+end sin carpeta ni dock	end without a folder or dock
+
+#: components\aos_portal\web\app.js:2261
+línea desconocida (app, folder, dock, page, widget, end, hide)	unknown line (app, folder, dock, page, widget, end, hide)
+
+#: components\aos_portal\web\app.js:2264
+la última carpeta o el dock no tiene end	the last folder or the dock has no end
+
+#: components\aos_portal\web\app.js:2403
+El dock tiene %s apps: la placa muestra 4 parada y 6 acostada.	The dock has %s apps: the board shows 4 upright and 6 on its side.
+
+#: components\aos_portal\web\app.js:2404
+El dock tiene %s apps: parada la placa muestra las 4 primeras.	The dock has %s apps: upright, the board shows the first 4.
+
+#: components\aos_portal\web\app.js:2406
+Hay %s carpetas: la placa lee 32 como mucho.	There are %s folders: the board reads 32 at most.
+
+#: components\aos_portal\web\app.js:2408
+La carpeta «%s»	The folder “%s”
+
+#: components\aos_portal\web\app.js:2409
+%s: el id va sin espacios y con hasta 15 caracteres.	%s: the id has no spaces and up to 15 characters.
+
+#: components\aos_portal\web\app.js:2410
+%s: hay dos carpetas con el id %s.	%s: there are two folders with the id %s.
+
+#: components\aos_portal\web\app.js:2412
+%s no tiene nombre.	%s has no name.
+
+#: components\aos_portal\web\app.js:2413
+%s: el nombre pasa de 39 bytes.	%s: the name is over 39 bytes.
+
+#: components\aos_portal\web\app.js:2414
+%s: los colores son seis dígitos hexadecimales.	%s: colors are six hex digits.
+
+#: components\aos_portal\web\app.js:2415
+%s: el glifo no es válido.	%s: the glyph is not valid.
+
+#: components\aos_portal\web\app.js:2417
+%s tiene ninguna app: al editar el inicio en la placa, desaparece.	%s has no apps: editing the home screen on the board makes it disappear.
+
+#: components\aos_portal\web\app.js:2417
+%s tiene una sola app: al editar el inicio en la placa, se deshace.	%s has a single app: editing the home screen on the board breaks it up.
+
+#: components\aos_portal\web\app.js:2420
+El widget «%s»: el tipo va sin espacios y con hasta 15 caracteres.	The widget “%s”: the type has no spaces and up to 15 characters.
+
+#: components\aos_portal\web\app.js:2421
+El widget «%s»: el tamaño va de 1x1 a 8x8.	The widget “%s”: the size goes from 1x1 to 8x8.
+
+#: components\aos_portal\web\app.js:2422
+El widget «%s»: el dato pasa de 255 bytes.	The widget “%s”: the data is over 255 bytes.
+
+#: components\aos_portal\web\app.js:2425
+Hay %s páginas: la placa muestra 16 como mucho.	There are %s pages: the board shows 16 at most.
+
+#: components\aos_portal\web\app.js:2426
+Las páginas vacías no se guardan.	Empty pages are not saved.
+
+#: components\aos_portal\web\app.js:2428
+El archivo no pasaría la lectura de la placa: %s.	The board couldn't read the file: %s.
+
+#: components\aos_portal\web\app.js:2658
+no se pudo leer menu.txt	couldn't read menu.txt
+
+#: components\aos_portal\web\app.js:2675
+menu.txt cambió en la placa desde que lo cargaste (¿lo editaste en la pantalla?). ¿Guardar igual y reemplazarlo?	menu.txt changed on the board since you loaded it (did you edit it on the screen?). Save anyway and replace it?
+
+#: components\aos_portal\web\app.js:2679
+la placa guardó otra cosa	the board saved something else
+
+#: components\aos_portal\web\app.js:2684
+Guardado, pero al releerlo no queda igual	Saved, but it doesn't come out the same when read back
+
+#: components\aos_portal\web\app.js:2689
+La tarjeta no tiene menu.txt todavía: la placa usa el orden de siempre	The card has no menu.txt yet: the board uses the usual order
+
+#: components\aos_portal\web\app.js:2700
+así se va a guardar	this is how it will be saved
+
+#: components\aos_portal\web\app.js:2706
+Aplicar	Apply
+
+#: components\aos_portal\web\app.js:2740
+Ahí sólo van apps	Only apps go there
+
+#: components\aos_portal\web\app.js:2741
+El dock admite 4 apps	The dock takes 4 apps
+
+#: components\aos_portal\web\app.js:2742
+#: components\aos_portal\web\app.js:3081
+La placa lee 32 carpetas como mucho	The board reads 32 folders at most
+
+#: components\aos_portal\web\app.js:2775
+#: components\aos_portal\web\app.js:3006
+#: components\aos_portal\web\app.js:3040
+Carpeta	Folder
+
+#: components\aos_portal\web\app.js:2846
+Carpeta %s · %s apps	Folder %s · %s apps
+
+#: components\aos_portal\web\app.js:2886
+Página vacía: arrastrá algo acá. Vacía no se guarda.	Empty page: drag something here. An empty page is not saved.
+
+#: components\aos_portal\web\app.js:2891
+apps nombradas en menu.txt que no están instaladas	apps named in menu.txt that are not installed
+
+#: components\aos_portal\web\app.js:2891
++%s sin instalar	+%s not installed
+
+#: components\aos_portal\web\app.js:2892
+la placa no la muestra	the board doesn't show it
+
+#: components\aos_portal\web\app.js:2893
+Mover a la izquierda	Move left
+
+#: components\aos_portal\web\app.js:2894
+Mover a la derecha	Move right
+
+#: components\aos_portal\web\app.js:2895
+Quitar la página	Remove the page
+
+#: components\aos_portal\web\app.js:2896
+¿Quitar la página %s? Lo que tiene pasa a la página %s.	Remove page %s? What's on it moves to page %s.
+
+#: components\aos_portal\web\app.js:2908
+El dock está vacío: arrastrá apps acá (hasta 4).	The dock is empty: drag apps here (up to 4).
+
+#: components\aos_portal\web\app.js:2914
+#: components\aos_portal\web\app.js:2976
+Mostrar	Show
+
+#: components\aos_portal\web\app.js:2917
+Ninguna. Arrastrá una app acá para sacarla del inicio sin desinstalarla.	None. Drag an app here to take it off the home screen without uninstalling it.
+
+#: components\aos_portal\web\app.js:2918
+%s más ocultas que no están instaladas (se conservan).	%s more hidden ones that are not installed (kept).
+
+#: components\aos_portal\web\app.js:2925
+#: components\aos_portal\web\app.js:2986
+Página nueva	New page
+
+#: components\aos_portal\web\app.js:2926
+Carpeta %s	Folder %s
+
+#: components\aos_portal\web\app.js:2927
+#: components\aos_portal\web\app.js:3119
+Ocultas	Hidden
+
+#: components\aos_portal\web\app.js:2962
+Cómo se usa	How it works
+
+#: components\aos_portal\web\app.js:2963
+Arrastrá los íconos para cambiarlos de lugar, entre páginas y al dock. Soltá una app sobre otra para armar una carpeta, o en el centro de una carpeta para meterla. Tocá cualquier cosa para editarla. Nada llega a la placa hasta que tocás Guardar.	Drag the icons to move them around, between pages and to the dock. Drop an app on another to make a folder, or in the middle of a folder to put it in. Click anything to edit it. Nothing reaches the board until you click Save.
+
+#: components\aos_portal\web\app.js:2966
+◀ Antes	◀ Earlier
+
+#: components\aos_portal\web\app.js:2966
+Después ▶	Later ▶
+
+#: components\aos_portal\web\app.js:2970
+En el dock	In the dock
+
+#: components\aos_portal\web\app.js:2970
+Oculta	Hidden
+
+#: components\aos_portal\web\app.js:2970
+En la página %s	On page %s
+
+#: components\aos_portal\web\app.js:2970
+En la carpeta «%s», página %s	In the folder “%s”, page %s
+
+#: components\aos_portal\web\app.js:2972
+#: components\aos_portal\web\app.js:2985
+Mover a…	Move to…
+
+#: components\aos_portal\web\app.js:2977
+Ocultar	Hide
+
+#: components\aos_portal\web\app.js:2978
+Sacar de la carpeta	Take out of the folder
+
+#: components\aos_portal\web\app.js:2980
+Oculta sigue instalada: se abre desde el portal o desde otra app, y no aparece en el inicio.	A hidden app stays installed: it opens from the portal or from another app, and doesn't appear on the home screen.
+
+#: components\aos_portal\web\app.js:2991
+Tipo	Type
+
+#: components\aos_portal\web\app.js:2992
+Tamaño	Size
+
+#: components\aos_portal\web\app.js:2992
+%s celdas	%s cells
+
+#: components\aos_portal\web\app.js:2993
+Dato (opcional)	Data (optional)
+
+#: components\aos_portal\web\app.js:2993
+lo que el widget lea	whatever the widget reads
+
+#: components\aos_portal\web\app.js:2994
+Vacío: el widget elige solo (CO2, temperatura, humedad...). Si no, sensor:valor separados por comas, con el nombre del sensor como lo muestra Módulos. También se eligen en la placa: en el modo edición, tocá el widget.	Empty: the widget picks on its own (CO2, temperature, humidity...). Otherwise, sensor:value separated by commas, with the sensor's name as Modules shows it. They can also be chosen on the board: in edit mode, tap the widget.
+
+#: components\aos_portal\web\app.js:2995
+Vacío: los favoritos de la app (la estrella). Si no, las entidades de Home Assistant separadas por comas: controles que se tocan y sensores con su valor. 4 en un 4×2, 8 en un 4×4. También se eligen en la placa: en el modo edición, tocá el widget.	Empty: the app's favourites (the star). Otherwise, Home Assistant entities separated by commas: controls to tap and sensors with their value. 4 in a 4×2, 8 in a 4×4. They can also be chosen on the board: in edit mode, tap the widget.
+
+#: components\aos_portal\web\app.js:2996
+Hasta 255 bytes. La mayoría de los widgets no lo usan.	Up to 255 bytes. Most widgets don't use it.
+
+#: components\aos_portal\web\app.js:2998
+Quitar widget	Remove widget
+
+#: components\aos_portal\web\app.js:3015
+Buscar un glifo…	Search glyphs…
+
+#: components\aos_portal\web\app.js:3023
+Ninguno se llama así.	Nothing by that name.
+
+#: components\aos_portal\web\app.js:3023
+Cargando los glifos…	Loading the glyphs…
+
+#: components\aos_portal\web\app.js:3033
+pág. %s	p. %s
+
+#: components\aos_portal\web\app.js:3042
+%s sin instalar, se conservan	%s not installed, kept
+
+#: components\aos_portal\web\app.js:3043
+Arrastrá para ordenarlas o para sacarlas a una página, o marcá cuáles van:	Drag to reorder them or to move them out to a page, or tick the ones that go in:
+
+#: components\aos_portal\web\app.js:3044
+Color y glifo	Color and glyph
+
+#: components\aos_portal\web\app.js:3047
+Glifo blanco	White glyph
+
+#: components\aos_portal\web\app.js:3047
+Glifo negro	Black glyph
+
+#: components\aos_portal\web\app.js:3048
+En P4OS la carpeta se ve esmerilada, como en el iPhone, y el glifo aparece mientras está vacía. Los colores quedan guardados en menu.txt.	On P4OS a folder looks frosted, as on the iPhone, and the glyph shows while it is empty. The colors are kept in menu.txt.
+
+#: components\aos_portal\web\app.js:3052
+¿Borrar la carpeta «%s»? Sus apps vuelven a la página, donde estaba la carpeta.	Delete the folder “%s”? Its apps go back to the page, where the folder was.
+
+#: components\aos_portal\web\app.js:3056
+Borrar carpeta	Delete folder
+
+#: components\aos_portal\web\app.js:3067
+La tarjeta no tiene menu.txt: la placa muestra el orden de siempre.	The card has no menu.txt: the board shows the usual order.
+
+#: components\aos_portal\web\app.js:3067
+menu.txt en la tarjeta	menu.txt on the card
+
+#: components\aos_portal\web\app.js:3068
+%s apps instaladas · %s carpetas · %s páginas · %s ocultas · %s bytes	%s apps installed · %s folders · %s pages · %s hidden · %s bytes
+
+#: components\aos_portal\web\app.js:3069
+cambios sin guardar	unsaved changes
+
+#: components\aos_portal\web\app.js:3069
+igual que en la placa	same as on the board
+
+#: components\aos_portal\web\app.js:3070
+La placa ignora el menu.txt de la tarjeta (%s) y muestra el orden de siempre. Descargá el respaldo si lo querés; Guardar lo reemplaza.	The board ignores the card's menu.txt (%s) and shows the usual order. Download the backup if you want it; Save replaces it.
+
+#: components\aos_portal\web\app.js:3096
+Ya hay una página vacía al final	There is already an empty page at the end
+
+#: components\aos_portal\web\app.js:3108
++ Carpeta	+ Folder
+
+#: components\aos_portal\web\app.js:3111
+Hay cambios sin guardar. ¿Recargar desde la placa y perderlos?	There are unsaved changes. Reload from the board and lose them?
+
+#: components\aos_portal\web\app.js:3111
+Recargar	Reload
+
+#: components\aos_portal\web\app.js:3112
+Descargar menu.txt	Download menu.txt
+
+#: components\aos_portal\web\app.js:3117
+Páginas	Pages
+
+#: components\aos_portal\web\app.js:3118
+Parada, la placa muestra 4 × 6 íconos por página en este orden; acostada reparte el mismo orden en 7 × 3. Lo que no entra en una página pasa a la siguiente.	Upright, the board shows 4 × 6 icons per page in this order; on its side it lays the same order out in 7 × 3. Whatever doesn't fit on a page moves to the next.
+
+#: components\aos_portal\web\app.js:3137
+se cortó la conexión con la placa	the connection to the board dropped
+
+#: components\aos_portal\web\app.js:3153
+#: components\aos_portal\web\app.js:3158
+no se pudo leer %s	couldn't read %s
+
+#: components\aos_portal\web\app.js:3158
+no existe %s	%s doesn't exist
+
+#: components\aos_portal\web\app.js:3184
+Impresora	Printer
+
+#: components\aos_portal\web\app.js:3186
+#: components\aos_portal\web\app.js:3433
+Puertos	Ports
+
+#: components\aos_portal\web\app.js:3186
+Nombres y redes Wi-Fi	Names and Wi-Fi networks
 
 #: components\aos_portal\web\app.js:3222
-Borrado	Deleted
-
-#: components\aos_portal\web\app.js:3237
-El barrido falló	The sweep failed
-
-#: components\aos_portal\web\app.js:3238
-Último barrido: 1 equipo en %s s	Last sweep: 1 device in %s s
-
-#: components\aos_portal\web\app.js:3238
-Último barrido: %s equipos en %s s	Last sweep: %s devices in %s s
-
-#: components\aos_portal\web\app.js:3238
-Guardado.	Saved.
-
-#: components\aos_portal\web\app.js:3239
-Barre la red de la placa (su /24): quién contesta, qué puertos tiene abiertos y cómo se llama; al final mira las redes Wi-Fi de alrededor y lo guarda en la tarjeta.	Sweeps the board's network (its /24): who answers, which ports are open and what it's called; at the end it looks at the Wi-Fi networks around and saves it all to the card.
-
-#: components\aos_portal\web\app.js:3240
-%s encontrados: %s	%s found: %s
-
-#: components\aos_portal\web\app.js:3251
-Barrido guardado	Sweep saved
-
-#: components\aos_portal\web\app.js:3261
-Relevamientos guardados	Saved surveys
+MAC aleatoria	Random MAC
 
 #: components\aos_portal\web\app.js:3296
-Arte en packs	Art packs
+Canales %s GHz	%s GHz channels
 
-#: components\aos_portal\web\app.js:3296
-Acostada	Landscape
+#: components\aos_portal\web\app.js:3307
+oculta	hidden
 
-#: components\aos_portal\web\app.js:3296
-De pie	Portrait
+#: components\aos_portal\web\app.js:3307
+#: components\aos_portal\web\app.js:3416
+#: components\aos_portal\web\app.js:3417
+canal %s	channel %s
 
-#: components\aos_portal\web\app.js:3297
-Sonido	Sound
+#: components\aos_portal\web\app.js:3309
+#: components\aos_portal\web\app.js:3312
+#: components\aos_portal\web\app.js:3416
+#: components\aos_portal\web\app.js:3417
+(oculta)	(hidden)
 
-#: components\aos_portal\web\app.js:3297
-Usa la red	Uses the network
+#: components\aos_portal\web\app.js:3342
+Barrer la red	Sweep the network
 
-#: components\aos_portal\web\app.js:3297
-Página en el portal	Page in the portal
-
-#: components\aos_portal\web\app.js:3300
-El paquete no es el publicado, o está dañado.	The package is not the published one, or it is damaged.
-
-#: components\aos_portal\web\app.js:3300
-El paquete quiere escribir donde no le corresponde.	The package wants to write where it may not.
-
-#: components\aos_portal\web\app.js:3301
-Necesita un P4OS más nuevo.	It needs a newer P4OS.
-
-#: components\aos_portal\web\app.js:3301
-El catálogo no se puede leer.	The catalogue cannot be read.
-
-#: components\aos_portal\web\app.js:3301
-Esa fuente no se puede usar.	That source cannot be used.
-
-#: components\aos_portal\web\app.js:3302
-#: components\aos_portal\web\app.js:3490
-No alcanzó la memoria.	Not enough memory.
-
-#: components\aos_portal\web\app.js:3302
-No está en el catálogo.	It is not in the catalogue.
-
-#: components\aos_portal\web\app.js:3302
-Esa app es de la Tienda: se instala y se quita desde ahí.	That app is the Store's: install and remove it from there.
-
-#: components\aos_portal\web\app.js:3303
-No la instaló la Tienda.	The Store did not install it.
-
-#: components\aos_portal\web\app.js:3305
-Instalada	Installed
-
-#: components\aos_portal\web\app.js:3305
-Hay una versión nueva	There is a new version
-
-#: components\aos_portal\web\app.js:3305
-Copiada a mano	Copied by hand
-
-#: components\aos_portal\web\app.js:3306
-Apartada: hizo caer la placa al cargarse	Set aside: it made the board crash while loading
-
-#: components\aos_portal\web\app.js:3315
-Actualizar	Update
-
-#: components\aos_portal\web\app.js:3315
-Instalar	Install
-
-#: components\aos_portal\web\app.js:3315
-Reinstalar	Reinstall
-
-#: components\aos_portal\web\app.js:3318
-Copiada a mano a la tarjeta: la Tienda no la maneja.	Copied to the card by hand: the Store does not manage it.
-
-#: components\aos_portal\web\app.js:3319
-Instalada de %s, que ya no está entre las fuentes.	Installed from %s, which is no longer among the sources.
-
-#: components\aos_portal\web\app.js:3319
-Instalada desde un paquete (.p4app): no está en ningún catálogo.	Installed from a package (.p4app): it is in no catalogue.
-
-#: components\aos_portal\web\app.js:3325
-de terceros	third party
-
-#: components\aos_portal\web\app.js:3326
-Paquete suelto	Loose package
-
-#: components\aos_portal\web\app.js:3329
-Leer más	Read more
-
-#: components\aos_portal\web\app.js:3331
-de packs	of packs
-
-#: components\aos_portal\web\app.js:3332
-necesita P4OS %s	needs P4OS %s
-
-#: components\aos_portal\web\app.js:3341
-%s extras	%s extras
-
-#: components\aos_portal\web\app.js:3346
-¿Quitar %s de la placa? Lo que la app guardó queda en la tarjeta.	Remove %s from the board? What the app saved stays on the card.
-
-#: components\aos_portal\web\app.js:3346
-Quitar	Remove
+#: components\aos_portal\web\app.js:3343
+#: components\aos_portal\web\app.js:4046
+#: components\aos_portal\web\app.js:4313
+Parar	Stop
 
 #: components\aos_portal\web\app.js:3347
-#: components\aos_portal\web\app.js:3799
-Abrir	Open
+Completo: también los que no contestan el ping	Full: also those that don't answer ping
 
-#: components\aos_portal\web\app.js:3354
-%s actualizaciones en cola	%s updates queued
+#: components\aos_portal\web\app.js:3348
+Red abierta en la placa	Network open on the board
 
-#: components\aos_portal\web\app.js:3369
-#: components\aos_portal\web\app.js:3465
-En curso: %s %s (%s)	Running: %s %s (%s)
+#: components\aos_portal\web\app.js:3348
+Abrir Red en la placa	Open Network on the board
+
+#: components\aos_portal\web\app.js:3361
+Todavía no hay relevamientos guardados. Cada barrido de la red queda en la tarjeta: hacé uno con el botón de arriba o desde la pestaña Hosts de la app Red.	No saved surveys yet. Every network sweep is kept on the card: run one with the button above or from the Hosts tab of the Network app.
 
 #: components\aos_portal\web\app.js:3370
-Lo último: %s	Last: %s
+CSV de equipos	Devices CSV
 
 #: components\aos_portal\web\app.js:3371
-Cancelado.	Cancelled.
+CSV de redes	Networks CSV
 
-#: components\aos_portal\web\app.js:3386
-Fuente agregada	Added source
-
-#: components\aos_portal\web\app.js:3386
-#: components\aos_portal\web\app.js:3387
-Fuente	Source
-
-#: components\aos_portal\web\app.js:3386
-apps: %s	apps: %s
-
-#: components\aos_portal\web\app.js:3387
-todavía sin catálogo	no catalogue yet
-
-#: components\aos_portal\web\app.js:3389
-#: components\aos_portal\web\app.js:3419
-Actualizaciones	Updates
-
-#: components\aos_portal\web\app.js:3391
-Hasta %s: un pack que la tarjeta ya tiene no se baja de nuevo	Up to %s: a pack the card already has is not downloaded again
-
-#: components\aos_portal\web\app.js:3392
-Actualizar todas (%s)	Update all (%s)
-
-#: components\aos_portal\web\app.js:3394
-Un recibo para las que son las del catálogo: no cambia ninguna app	A receipt for the ones that are the catalogue's: it changes no app
+#: components\aos_portal\web\app.js:3373
+Comparar con	Compare with
 
 #: components\aos_portal\web\app.js:3395
-Que la Tienda maneje las %s copiadas a mano	Let the Store manage the %s copied by hand
+redes Wi-Fi	Wi-Fi networks
 
-#: components\aos_portal\web\app.js:3396
-Las que no son iguales a las del catálogo: baja la de la Tienda para cada una. Lo que guardaron y sus packs quedan.	The ones that are not the same as the catalogue's: it downloads the Store's for each one. What they saved and their packs stay.
+#: components\aos_portal\web\app.js:3395
+equipos	devices
 
-#: components\aos_portal\web\app.js:3397
-¿Reemplazar las %s apps copiadas a mano por las de la Tienda?	Replace the %s apps copied by hand with the Store's?
+#: components\aos_portal\web\app.js:3395
+puertos abiertos	open ports
 
-#: components\aos_portal\web\app.js:3397
-Reemplazarlas por las de la Tienda	Replace them with the Store's
-
-#: components\aos_portal\web\app.js:3398
-Un paquete que no está en ningún catálogo	A package that is in no catalogue
+#: components\aos_portal\web\app.js:3395
+con nombre	named
 
 #: components\aos_portal\web\app.js:3398
-Instalar un .p4app…	Install a .p4app…
+#: components\aos_portal\web\app.js:3756
+sin fecha	no date
+
+#: components\aos_portal\web\app.js:3398
+desde %s (%s)	from %s (%s)
+
+#: components\aos_portal\web\app.js:3399
+barrido completo	full sweep
 
 #: components\aos_portal\web\app.js:3401
-Las fuentes de apps se agregan sólo en la placa. Desde acá se puede proponer una, para aceptarla en su pantalla:	App sources are added on the board only. From here you can propose one, to accept it on its screen:
+cortado a mitad	cut off halfway
 
 #: components\aos_portal\web\app.js:3402
-Propuesta, esperando en la placa (Tienda, Fuentes): %s	Proposed, waiting at the board (Store, Sources): %s
+incompleto	incomplete
 
-#: components\aos_portal\web\app.js:3404
-Propuesta: ahora aceptala en la placa (Tienda, Fuentes)	Proposed: now accept it at the board (Store, Sources)
+#: components\aos_portal\web\app.js:3411
+equipo nuevo	new device
 
-#: components\aos_portal\web\app.js:3404
-Proponer	Propose
+#: components\aos_portal\web\app.js:3412
+ya no está	gone
 
 #: components\aos_portal\web\app.js:3413
-Cualquier origen	Any origin
+antes en %s	was at %s
 
 #: components\aos_portal\web\app.js:3415
-Paquetes sueltos	Loose packages
+abrió %s	opened %s
+
+#: components\aos_portal\web\app.js:3415
+cerró %s	closed %s
 
 #: components\aos_portal\web\app.js:3416
-Copiadas a mano	Copied by hand
+red nueva	new network
 
-#: components\aos_portal\web\app.js:3418
-Todo	Everything
+#: components\aos_portal\web\app.js:3417
+red que no se ve	network no longer seen
 
-#: components\aos_portal\web\app.js:3418
-Instaladas	Installed
+#: components\aos_portal\web\app.js:3419
+Cambios desde el %s	Changes since %s
 
 #: components\aos_portal\web\app.js:3420
-Nuevas	New
+Nada cambió: los mismos equipos, puertos y redes.	Nothing changed: same devices, ports and networks.
 
-#: components\aos_portal\web\app.js:3422
-Buscar	Search
+#: components\aos_portal\web\app.js:3432
+#: components\aos_portal\web\app.js:4326
+Equipos	Devices
 
-#: components\aos_portal\web\app.js:3440
-Nada por acá	Nothing here
+#: components\aos_portal\web\app.js:3435
+esta placa	this board
 
-#: components\aos_portal\web\app.js:3440
-Todavía no hay catálogo: "Buscar de nuevo" lo trae.	No catalogue yet: "Search again" fetches it.
+#: components\aos_portal\web\app.js:3438
+#: components\aos_portal\web\app.js:4032
+sí	yes
 
-#: components\aos_portal\web\app.js:3488
-No hay tarjeta, o no se pudo escribir en ella.	There is no card, or it could not be written.
+#: components\aos_portal\web\app.js:3438
+sólo ARP	ARP only
 
-#: components\aos_portal\web\app.js:3488
-Ese respaldo no está en la tarjeta.	That backup is not on the card.
+#: components\aos_portal\web\app.js:3442
+«Sólo ARP» es un equipo que no contestó el ping ni ningún puerto, pero sí quién tiene esa dirección: existe igual, con el firewall puesto (celulares, Windows). Una MAC aleatoria es la dirección privada de un teléfono: no tiene fabricante y puede cambiar. Los puertos web abren el equipo en otra pestaña.	“ARP only” is a device that answered neither ping nor any port, but did answer who has that address: it is there all the same, behind a firewall (phones, Windows). A random MAC is a phone's private address: it has no maker and can change. Web ports open the device in another tab.
 
-#: components\aos_portal\web\app.js:3489
-El archivo no es un respaldo, o está dañado.	The file is not a backup, or it is damaged.
+#: components\aos_portal\web\app.js:3443
+Para ver el fabricante de todas las MAC, poné la lista de la IEEE (oui.txt) en /redes de la tarjeta.	To see the maker of every MAC, put the IEEE list (oui.txt) in the card's /redes.
 
-#: components\aos_portal\web\app.js:3489
-Está cifrado, y esa no es su frase.	It is sealed, and that is not its passphrase.
+#: components\aos_portal\web\app.js:3452
+De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s.
 
-#: components\aos_portal\web\app.js:3490
-Lo hizo un P4OS más nuevo que este: actualizá primero.	A newer P4OS than this one made it: update first.
+#: components\aos_portal\web\app.js:3453
+De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s, y es el que usa %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s, and it is the one %s uses.
 
-#: components\aos_portal\web\app.js:3491
-Ya hay uno en curso.	One is already under way.
+#: components\aos_portal\web\app.js:3454
+De los canales que no se pisan (1, 6 y 11), el menos cargado por los vecinos es el %s; %s está en el %s.	Of the channels that don't overlap (1, 6 and 11), the one the neighbors use least is %s; %s is on %s.
 
-#: components\aos_portal\web\app.js:3491
-No hay pendrive, o no se pudo escribir en él.	There is no pendrive, or it could not be written.
+#: components\aos_portal\web\app.js:3455
+Redes Wi-Fi	Wi-Fi networks
 
-#: components\aos_portal\web\app.js:3492
-Falta elegir el servidor, aceptar su clave o la frase de las copias automáticas: en la placa, Ajustes, Respaldo.	The server, its key's acceptance or the automatic copies' passphrase is missing: at the board, Settings, Backup.
+#: components\aos_portal\web\app.js:3459
+Canal	Channel
 
-#: components\aos_portal\web\app.js:3493
-El servidor no contesta, o dijo que no.	The server does not answer, or said no.
+#: components\aos_portal\web\app.js:3459
+Ancho	Width
 
-#: components\aos_portal\web\app.js:3493
-El servidor muestra otra clave que la aceptada: no se mandó nada.	The server shows another key than the one accepted: nothing was sent.
+#: components\aos_portal\web\app.js:3464
+abierta	open
 
-#: components\aos_portal\web\app.js:3494
-El servidor no deja entrar la clave de la placa: ¿está en su authorized_keys?	The server does not let the board's key in: is it in its authorized_keys?
+#: components\aos_portal\web\app.js:3469
+Este relevamiento no encontró nada.	This survey found nothing.
+
+#: components\aos_portal\web\app.js:3482
+¿Borrar el relevamiento %s?	Delete the survey from %s?
+
+#: components\aos_portal\web\app.js:3483
+Borrado	Deleted
+
+#: components\aos_portal\web\app.js:3498
+El barrido falló	The sweep failed
+
+#: components\aos_portal\web\app.js:3499
+Último barrido: 1 equipo en %s s	Last sweep: 1 device in %s s
+
+#: components\aos_portal\web\app.js:3499
+Último barrido: %s equipos en %s s	Last sweep: %s devices in %s s
+
+#: components\aos_portal\web\app.js:3499
+Guardado.	Saved.
 
 #: components\aos_portal\web\app.js:3500
-sin elegir	not chosen
+Barre la red de la placa (su /24): quién contesta, qué puertos tiene abiertos y cómo se llama; al final mira las redes Wi-Fi de alrededor y lo guarda en la tarjeta.	Sweeps the board's network (its /24): who answers, which ports are open and what it's called; at the end it looks at the Wi-Fi networks around and saves it all to the card.
 
-#: components\aos_portal\web\app.js:3502
-Servidor propio (SFTP)	A server of your own (SFTP)
-
-#: components\aos_portal\web\app.js:3505
-clave aceptada	key accepted
-
-#: components\aos_portal\web\app.js:3505
-falta aceptar su clave en la placa	its key is yet to be accepted at the board
-
-#: components\aos_portal\web\app.js:3506
-una copia por semana	a copy a week
-
-#: components\aos_portal\web\app.js:3506
-sólo a mano	by hand only
-
-#: components\aos_portal\web\app.js:3509
-La última prueba vio %s	The last try saw %s
-
-#: components\aos_portal\web\app.js:3509
-y todavía no deja entrar a la placa	and it does not let the board in yet
-
-#: components\aos_portal\web\app.js:3510
-Última copia: %s	Last copy: %s
+#: components\aos_portal\web\app.js:3501
+%s encontrados: %s	%s found: %s
 
 #: components\aos_portal\web\app.js:3512
-Falta elegir una frase para las copias automáticas, en la placa (Ajustes, Respaldo, «Cifrarlas con una frase…»): hasta entonces no sube nada.	A passphrase for the automatic copies is yet to be chosen, at the board (Settings, Backup, “Seal them with a passphrase…”): until then nothing is sent.
+Barrido guardado	Sweep saved
 
-#: components\aos_portal\web\app.js:3513
-A un NAS o una computadora con SSH van los respaldos cifrados, y sólo esos. El servidor, aceptar su clave y la copia semanal se eligen en la placa: Ajustes, Respaldo. La placa entra con su clave, sin contraseña: esta línea va en el ~/.ssh/authorized_keys del usuario del servidor.	The sealed backups, and only those, go to a NAS or a computer with SSH. The server, its key's acceptance and the weekly copy are chosen at the board: Settings, Backup. The board logs in with its key, with no password: this line goes into the ~/.ssh/authorized_keys of the server's user.
+#: components\aos_portal\web\app.js:3522
+Relevamientos guardados	Saved surveys
 
-#: components\aos_portal\web\app.js:3516
-Copiada	Copied
+#: components\aos_portal\web\app.js:3557
+Arte en packs	Art packs
 
-#: components\aos_portal\web\app.js:3516
-No se pudo copiar: seleccioná la línea	It could not be copied: select the line
+#: components\aos_portal\web\app.js:3557
+Acostada	Landscape
 
-#: components\aos_portal\web\app.js:3516
-Copiar la clave de la placa	Copy the board's key
-
-#: components\aos_portal\web\app.js:3517
-Probar la conexión	Try the connection
-
-#: components\aos_portal\web\app.js:3518
-Subir ahora	Send now
-
-#: components\aos_portal\web\app.js:3527
-Este respaldo está cifrado. Su frase:	This backup is sealed. Its passphrase:
-
-#: components\aos_portal\web\app.js:3530
-¿Restaurar el respaldo del %s? Escribe sus %s ajustes sobre los de ahora; lo que hay se guarda antes en un respaldo propio.	Restore the backup of %s? It writes its %s settings over the ones there are; what there is goes first into a backup of its own.
-
-#: components\aos_portal\web\app.js:3539
-cifrado	sealed
-
-#: components\aos_portal\web\app.js:3539
-sin credenciales	no credentials
-
-#: components\aos_portal\web\app.js:3540
-de antes de restaurar	from before a restore
-
-#: components\aos_portal\web\app.js:3541
-del día	the day's
-
-#: components\aos_portal\web\app.js:3542
-de antes de actualizar	from before an update
-
-#: components\aos_portal\web\app.js:3544
-%s ajustes · %s apps en su lista · %s · P4OS %s	%s settings · %s apps in its list · %s · P4OS %s
-
-#: components\aos_portal\web\app.js:3545
-No lleva %s ajustes que parecen credenciales.	It leaves out %s settings that look like credentials.
-
-#: components\aos_portal\web\app.js:3549
-Restaurar	Restore
-
-#: components\aos_portal\web\app.js:3550
-¿Borrar este respaldo de la tarjeta?	Delete this backup from the card?
-
-#: components\aos_portal\web\app.js:3554
-Frase para cifrarlo (opcional)	A passphrase to seal it (optional)
+#: components\aos_portal\web\app.js:3557
+De pie	Portrait
 
 #: components\aos_portal\web\app.js:3558
-El archivo tiene que llamarse algo.p4bak, sin espacios	The file has to be named something.p4bak, with no spaces
+Sonido	Sound
+
+#: components\aos_portal\web\app.js:3558
+Usa la red	Uses the network
+
+#: components\aos_portal\web\app.js:3558
+Página en el portal	Page in the portal
+
+#: components\aos_portal\web\app.js:3561
+El paquete no es el publicado, o está dañado.	The package is not the published one, or it is damaged.
+
+#: components\aos_portal\web\app.js:3561
+El paquete quiere escribir donde no le corresponde.	The package wants to write where it may not.
 
 #: components\aos_portal\web\app.js:3562
-Subido: ahora se puede restaurar	Uploaded: it can be restored now
+Necesita un P4OS más nuevo.	It needs a newer P4OS.
 
-#: components\aos_portal\web\app.js:3569
-Conectando con el servidor…	Connecting to the server…
+#: components\aos_portal\web\app.js:3562
+El catálogo no se puede leer.	The catalogue cannot be read.
 
-#: components\aos_portal\web\app.js:3570
-Copiando: %s archivos, %s…	Copying: %s files, %s…
+#: components\aos_portal\web\app.js:3562
+Esa fuente no se puede usar.	That source cannot be used.
 
-#: components\aos_portal\web\app.js:3571
-Restaurando…	Restoring…
+#: components\aos_portal\web\app.js:3563
+#: components\aos_portal\web\app.js:3751
+No alcanzó la memoria.	Not enough memory.
 
-#: components\aos_portal\web\app.js:3571
-Respaldando…	Backing up…
+#: components\aos_portal\web\app.js:3563
+No está en el catálogo.	It is not in the catalogue.
 
-#: components\aos_portal\web\app.js:3574
-Restaurado: %s ajustes escritos. La mayoría vale recién después de reiniciar.	Restored: %s settings written. Most take effect only after a restart.
+#: components\aos_portal\web\app.js:3563
+Esa app es de la Tienda: se instala y se quita desde ahí.	That app is the Store's: install and remove it from there.
 
-#: components\aos_portal\web\app.js:3575
-Copiados: %s archivos, %s.	Copied: %s files, %s.
+#: components\aos_portal\web\app.js:3564
+No la instaló la Tienda.	The Store did not install it.
+
+#: components\aos_portal\web\app.js:3566
+Instalada	Installed
+
+#: components\aos_portal\web\app.js:3566
+Hay una versión nueva	There is a new version
+
+#: components\aos_portal\web\app.js:3566
+Copiada a mano	Copied by hand
+
+#: components\aos_portal\web\app.js:3567
+Apartada: hizo caer la placa al cargarse	Set aside: it made the board crash while loading
 
 #: components\aos_portal\web\app.js:3576
-El servidor: %s	The server: %s
+Actualizar	Update
 
-#: components\aos_portal\web\app.js:3577
-Hecho: %s	Done: %s
+#: components\aos_portal\web\app.js:3576
+Instalar	Install
+
+#: components\aos_portal\web\app.js:3576
+Reinstalar	Reinstall
+
+#: components\aos_portal\web\app.js:3579
+Copiada a mano a la tarjeta: la Tienda no la maneja.	Copied to the card by hand: the Store does not manage it.
 
 #: components\aos_portal\web\app.js:3580
-Un respaldo guarda en un archivo de la tarjeta los ajustes de la placa y de sus apps, la lista de apps que instaló la Tienda y el orden del inicio. Las apps no se copian: la Tienda las vuelve a bajar de esa lista.	A backup keeps in a file on the card the settings of the board and of its apps, the list of apps the Store installed and the order of the home screen. The apps are not copied: the Store downloads them again from that list.
+Instalada de %s, que ya no está entre las fuentes.	Installed from %s, which is no longer among the sources.
 
-#: components\aos_portal\web\app.js:3581
-Sin frase, el archivo se puede leer y no lleva lo que parece una credencial (contraseñas, tokens, claves). Con una frase lleva todo, cifrado: sin ella no hay forma de abrirlo.	Without a passphrase the file can be read and leaves out what looks like a credential (passwords, tokens, keys). With a passphrase it carries everything, sealed: without it there is no way to open it.
+#: components\aos_portal\web\app.js:3580
+Instalada desde un paquete (.p4app): no está en ningún catálogo.	Installed from a package (.p4app): it is in no catalogue.
 
-#: components\aos_portal\web\app.js:3582
-Las copias automáticas están apagadas (Ajustes, Respaldo, en la placa).	The automatic copies are off (Settings, Backup, at the board).
-
-#: components\aos_portal\web\app.js:3583
-La placa guarda sola una copia por día si algo cambió, y otra antes de instalar un firmware: cifradas con la frase que se eligió en la placa. Quedan las cinco últimas.	The board keeps a copy a day by itself when something changed, and another before a firmware is installed: sealed with the passphrase chosen at the board. The last five stay.
-
-#: components\aos_portal\web\app.js:3584
-La placa guarda sola una copia por día si algo cambió, y otra antes de instalar un firmware: sin credenciales, hasta que se les elija una frase en Ajustes, Respaldo. Quedan las cinco últimas.	The board keeps a copy a day by itself when something changed, and another before a firmware is installed: without credentials, until a passphrase is chosen for them in Settings, Backup. The last five stay.
-
-#: components\aos_portal\web\app.js:3585
-No hay tarjeta: no hay dónde guardarlo.	There is no card: nowhere to keep it.
+#: components\aos_portal\web\app.js:3586
+de terceros	third party
 
 #: components\aos_portal\web\app.js:3587
-Respaldar ahora	Back up now
-
-#: components\aos_portal\web\app.js:3588
-Traer un respaldo…	Bring a backup…
-
-#: components\aos_portal\web\app.js:3589
-Los respaldos y las carpetas elegidas en la placa, a p4os-backup en el pendrive.	The backups and the folders chosen at the board, to p4os-backup on the pendrive.
+Paquete suelto	Loose package
 
 #: components\aos_portal\web\app.js:3590
-Copiar al pendrive	Copy to the pendrive
+Leer más	Read more
+
+#: components\aos_portal\web\app.js:3592
+de packs	of packs
 
 #: components\aos_portal\web\app.js:3593
-Reiniciar la placa	Restart the board
+necesita P4OS %s	needs P4OS %s
 
-#: components\aos_portal\web\app.js:3595
-Ese respaldo lista %s apps que no están en la tarjeta: %s	That backup lists %s apps that are not on the card: %s
+#: components\aos_portal\web\app.js:3602
+%s extras	%s extras
 
-#: components\aos_portal\web\app.js:3598
-Pedidas a la Tienda: %s	Asked of the Store: %s
+#: components\aos_portal\web\app.js:3607
+¿Quitar %s de la placa? Lo que la app guardó queda en la tarjeta.	Remove %s from the board? What the app saved stays on the card.
 
-#: components\aos_portal\web\app.js:3599
-Pedirle a la Tienda que las instale	Ask the Store to install them
+#: components\aos_portal\web\app.js:3607
+Quitar	Remove
 
-#: components\aos_portal\web\app.js:3600
-En la tarjeta	On the card
+#: components\aos_portal\web\app.js:3608
+#: components\aos_portal\web\app.js:4060
+Abrir	Open
 
-#: components\aos_portal\web\app.js:3601
-Todavía no hay ninguno.	There is none yet.
+#: components\aos_portal\web\app.js:3615
+%s actualizaciones en cola	%s updates queued
 
-#: components\aos_portal\web\app.js:3637
-trama corta	short frame
+#: components\aos_portal\web\app.js:3630
+#: components\aos_portal\web\app.js:3726
+En curso: %s %s (%s)	Running: %s %s (%s)
 
-#: components\aos_portal\web\app.js:3644
-Acuse	Ack
+#: components\aos_portal\web\app.js:3631
+Lo último: %s	Last: %s
 
-#: components\aos_portal\web\app.js:3646
-Comando	Command
+#: components\aos_portal\web\app.js:3632
+Cancelado.	Cancelled.
+
+#: components\aos_portal\web\app.js:3634
+usuario/repositorio	user/repository
 
 #: components\aos_portal\web\app.js:3647
-trama de tipo %s	frame of type %s
+Fuente agregada	Added source
+
+#: components\aos_portal\web\app.js:3647
+#: components\aos_portal\web\app.js:3648
+Fuente	Source
+
+#: components\aos_portal\web\app.js:3647
+apps: %s	apps: %s
 
 #: components\aos_portal\web\app.js:3648
-Datos	Data
+todavía sin catálogo	no catalogue yet
 
-#: components\aos_portal\web\app.js:3649
-cifrada en la capa MAC	encrypted at the MAC layer
-
-#: components\aos_portal\web\app.js:3652
-comando de red	network command
+#: components\aos_portal\web\app.js:3650
+#: components\aos_portal\web\app.js:3680
+Actualizaciones	Updates
 
 #: components\aos_portal\web\app.js:3652
-datos	data
+Hasta %s: un pack que la tarjeta ya tiene no se baja de nuevo	Up to %s: a pack the card already has is not downloaded again
 
 #: components\aos_portal\web\app.js:3653
-cifrada	encrypted
+Actualizar todas (%s)	Update all (%s)
 
-#: components\aos_portal\web\app.js:3668
-contacto	contact
+#: components\aos_portal\web\app.js:3655
+Un recibo para las que son las del catálogo: no cambia ninguna app	A receipt for the ones that are the catalogue's: it changes no app
 
-#: components\aos_portal\web\app.js:3668
-abierto	open
+#: components\aos_portal\web\app.js:3656
+Que la Tienda maneje las %s copiadas a mano	Let the Store manage the %s copied by hand
 
-#: components\aos_portal\web\app.js:3668
-cerrado	closed
+#: components\aos_portal\web\app.js:3657
+Las que no son iguales a las del catálogo: baja la de la Tienda para cada una. Lo que guardaron y sus packs quedan.	The ones that are not the same as the catalogue's: it downloads the Store's for each one. What they saved and their packs stay.
 
-#: components\aos_portal\web\app.js:3668
-#: components\aos_portal\web\app.js:3668
-movimiento	motion
+#: components\aos_portal\web\app.js:3658
+¿Reemplazar las %s apps copiadas a mano por las de la Tienda?	Replace the %s apps copied by hand with the Store's?
 
-#: components\aos_portal\web\app.js:3668
-sin movimiento	no motion
+#: components\aos_portal\web\app.js:3658
+Reemplazarlas por las de la Tienda	Replace them with the Store's
 
-#: components\aos_portal\web\app.js:3669
-agua	water
+#: components\aos_portal\web\app.js:3659
+Un paquete que no está en ningún catálogo	A package that is in no catalogue
 
-#: components\aos_portal\web\app.js:3669
-¡agua!	water!
+#: components\aos_portal\web\app.js:3659
+Instalar un .p4app…	Install a .p4app…
 
-#: components\aos_portal\web\app.js:3669
-seco	dry
+#: components\aos_portal\web\app.js:3662
+Las fuentes de apps se agregan sólo en la placa. Desde acá se puede proponer una, para aceptarla en su pantalla:	App sources are added on the board only. From here you can propose one, to accept it on its screen:
 
-#: components\aos_portal\web\app.js:3669
-humo	smoke
+#: components\aos_portal\web\app.js:3663
+Propuesta, esperando en la placa (Tienda, Fuentes): %s	Proposed, waiting at the board (Store, Sources): %s
 
-#: components\aos_portal\web\app.js:3669
-#: components\aos_portal\web\app.js:3669
+#: components\aos_portal\web\app.js:3665
+Propuesta: ahora aceptala en la placa (Tienda, Fuentes)	Proposed: now accept it at the board (Store, Sources)
+
+#: components\aos_portal\web\app.js:3665
+Proponer	Propose
+
+#: components\aos_portal\web\app.js:3674
+Cualquier origen	Any origin
+
+#: components\aos_portal\web\app.js:3676
+Paquetes sueltos	Loose packages
+
+#: components\aos_portal\web\app.js:3677
+Copiadas a mano	Copied by hand
+
+#: components\aos_portal\web\app.js:3679
+Todo	Everything
+
+#: components\aos_portal\web\app.js:3679
+Instaladas	Installed
+
+#: components\aos_portal\web\app.js:3681
+Nuevas	New
+
+#: components\aos_portal\web\app.js:3683
+Buscar	Search
+
+#: components\aos_portal\web\app.js:3701
+Nada por acá	Nothing here
+
+#: components\aos_portal\web\app.js:3701
+Todavía no hay catálogo: "Buscar de nuevo" lo trae.	No catalogue yet: "Search again" fetches it.
+
 #: components\aos_portal\web\app.js:3749
+No hay tarjeta, o no se pudo escribir en ella.	There is no card, or it could not be written.
+
 #: components\aos_portal\web\app.js:3749
-alarma	alarm
+Ese respaldo no está en la tarjeta.	That backup is not on the card.
 
-#: components\aos_portal\web\app.js:3669
-#: components\aos_portal\web\app.js:3669
-#: components\aos_portal\web\app.js:3749
-normal	normal
+#: components\aos_portal\web\app.js:3750
+El archivo no es un respaldo, o está dañado.	The file is not a backup, or it is damaged.
 
-#: components\aos_portal\web\app.js:3669
-gas	gas
+#: components\aos_portal\web\app.js:3750
+Está cifrado, y esa no es su frase.	It is sealed, and that is not its passphrase.
 
-#: components\aos_portal\web\app.js:3670
+#: components\aos_portal\web\app.js:3751
+Lo hizo un P4OS más nuevo que este: actualizá primero.	A newer P4OS than this one made it: update first.
+
+#: components\aos_portal\web\app.js:3752
+Ya hay uno en curso.	One is already under way.
+
+#: components\aos_portal\web\app.js:3752
+No hay pendrive, o no se pudo escribir en él.	There is no pendrive, or it could not be written.
+
+#: components\aos_portal\web\app.js:3753
+Falta elegir el servidor, aceptar su clave o la frase de las copias automáticas: en la placa, Ajustes, Respaldo.	The server, its key's acceptance or the automatic copies' passphrase is missing: at the board, Settings, Backup.
+
+#: components\aos_portal\web\app.js:3754
+El servidor no contesta, o dijo que no.	The server does not answer, or said no.
+
+#: components\aos_portal\web\app.js:3754
+El servidor muestra otra clave que la aceptada: no se mandó nada.	The server shows another key than the one accepted: nothing was sent.
+
+#: components\aos_portal\web\app.js:3755
+El servidor no deja entrar la clave de la placa: ¿está en su authorized_keys?	The server does not let the board's key in: is it in its authorized_keys?
+
+#: components\aos_portal\web\app.js:3761
+sin elegir	not chosen
+
 #: components\aos_portal\web\app.js:3763
-#: components\aos_portal\web\app.js:3764
-#: components\aos_portal\web\app.js:3943
-batería	battery
+Servidor propio (SFTP)	A server of your own (SFTP)
 
-#: components\aos_portal\web\app.js:3670
-encendido	on/off
+#: components\aos_portal\web\app.js:3766
+clave aceptada	key accepted
 
-#: components\aos_portal\web\app.js:3670
-nivel	level
+#: components\aos_portal\web\app.js:3766
+falta aceptar su clave en la placa	its key is yet to be accepted at the board
 
-#: components\aos_portal\web\app.js:3670
-color	color
+#: components\aos_portal\web\app.js:3767
+una copia por semana	a copy a week
 
-#: components\aos_portal\web\app.js:3670
-#: components\aos_portal\web\app.js:3942
-temperatura	temperature
+#: components\aos_portal\web\app.js:3767
+sólo a mano	by hand only
 
-#: components\aos_portal\web\app.js:3671
-presión	pressure
+#: components\aos_portal\web\app.js:3770
+La última prueba vio %s	The last try saw %s
 
-#: components\aos_portal\web\app.js:3671
-#: components\aos_portal\web\app.js:3942
-humedad	humidity
+#: components\aos_portal\web\app.js:3770
+y todavía no deja entrar a la placa	and it does not let the board in yet
 
-#: components\aos_portal\web\app.js:3671
-presencia	occupancy
+#: components\aos_portal\web\app.js:3771
+Última copia: %s	Last copy: %s
 
-#: components\aos_portal\web\app.js:3671
-luz	light
+#: components\aos_portal\web\app.js:3773
+Falta elegir una frase para las copias automáticas, en la placa (Ajustes, Respaldo, «Cifrarlas con una frase…»): hasta entonces no sube nada.	A passphrase for the automatic copies is yet to be chosen, at the board (Settings, Backup, “Seal them with a passphrase…”): until then nothing is sent.
 
-#: components\aos_portal\web\app.js:3671
-medidor	meter
+#: components\aos_portal\web\app.js:3774
+A un NAS o una computadora con SSH van los respaldos cifrados, y sólo esos. El servidor, aceptar su clave y la copia semanal se eligen en la placa: Ajustes, Respaldo. La placa entra con su clave, sin contraseña: esta línea va en el ~/.ssh/authorized_keys del usuario del servidor.	The sealed backups, and only those, go to a NAS or a computer with SSH. The server, its key's acceptance and the weekly copy are chosen at the board: Settings, Backup. The board logs in with its key, with no password: this line goes into the ~/.ssh/authorized_keys of the server's user.
 
-#: components\aos_portal\web\app.js:3672
-eléctrico	electrical
+#: components\aos_portal\web\app.js:3777
+Copiada	Copied
 
-#: components\aos_portal\web\app.js:3714
-La red no tomó el pedido	The network did not take the request
+#: components\aos_portal\web\app.js:3777
+No se pudo copiar: seleccioná la línea	It could not be copied: select the line
 
-#: components\aos_portal\web\app.js:3723
-#: components\aos_portal\web\app.js:3884
-No se pudo armar la red: ¿el C6 tiene su firmware nuevo? Tienda, Sistema, Firmware de la radio (C6)	Could not start the network: does the C6 have its new firmware? Store, System, The radio's firmware (C6)
+#: components\aos_portal\web\app.js:3777
+Copiar la clave de la placa	Copy the board's key
 
-#: components\aos_portal\web\app.js:3734
-#: components\aos_portal\web\app.js:3855
-#: components\aos_portal\web\app.js:3856
-Nombre del equipo	Device name
+#: components\aos_portal\web\app.js:3778
+Probar la conexión	Try the connection
 
-#: components\aos_portal\web\app.js:3737
-¿Sacar %s de la red? Para volver a sumarlo hay que resetearlo.	Remove %s from the network? To add it again, it has to be reset.
+#: components\aos_portal\web\app.js:3779
+Subir ahora	Send now
 
-#: components\aos_portal\web\app.js:3739
-router	router
+#: components\aos_portal\web\app.js:3788
+Este respaldo está cifrado. Su frase:	This backup is sealed. Its passphrase:
 
-#: components\aos_portal\web\app.js:3739
-a red eléctrica	mains powered
+#: components\aos_portal\web\app.js:3791
+¿Restaurar el respaldo del %s? Escribe sus %s ajustes sobre los de ahora; lo que hay se guarda antes en un respaldo propio.	Restore the backup of %s? It writes its %s settings over the ones there are; what there is goes first into a backup of its own.
 
-#: components\aos_portal\web\app.js:3739
-a pila	on battery
+#: components\aos_portal\web\app.js:3800
+cifrado	sealed
 
-#: components\aos_portal\web\app.js:3740
-sin noticias desde que arrancó la placa	no news since the board started
+#: components\aos_portal\web\app.js:3800
+sin credenciales	no credentials
 
-#: components\aos_portal\web\app.js:3741
-se fue	left
+#: components\aos_portal\web\app.js:3801
+de antes de restaurar	from before a restore
 
-#: components\aos_portal\web\app.js:3741
-no contestó	did not answer
-
-#: components\aos_portal\web\app.js:3741
-configurándolo	setting it up
-
-#: components\aos_portal\web\app.js:3752
-hay alguien	someone there
-
-#: components\aos_portal\web\app.js:3752
-nadie	nobody
-
-#: components\aos_portal\web\app.js:3757
-salida %d: %s	output %d: %s
-
-#: components\aos_portal\web\app.js:3757
-prendida	on
-
-#: components\aos_portal\web\app.js:3757
-apagada	off
-
-#: components\aos_portal\web\app.js:3780
-enviando...	sending...
-
-#: components\aos_portal\web\app.js:3781
-no tomó el código	it did not take the code
-
-#: components\aos_portal\web\app.js:3785
-Arriba	Up
-
-#: components\aos_portal\web\app.js:3785
-Abajo	Down
-
-#: components\aos_portal\web\app.js:3798
-Cerrar con llave	Lock
+#: components\aos_portal\web\app.js:3802
+del día	the day's
 
 #: components\aos_portal\web\app.js:3803
-Ventilador: otro modo	Fan: next mode
+de antes de actualizar	from before an update
 
-#: components\aos_portal\web\app.js:3809
-Esperando el control remoto... (tocá para cancelar)	Waiting for the remote... (tap to cancel)
+#: components\aos_portal\web\app.js:3805
+%s ajustes · %s apps en su lista · %s · P4OS %s	%s settings · %s apps in its list · %s · P4OS %s
 
-#: components\aos_portal\web\app.js:3809
-Aprender un código	Learn a code
+#: components\aos_portal\web\app.js:3806
+No lleva %s ajustes que parecen credenciales.	It leaves out %s settings that look like credentials.
 
-#: components\aos_portal\web\app.js:3813
-Enviar el último aprendido	Send the last one learned
+#: components\aos_portal\web\app.js:3810
+Restaurar	Restore
 
-#: components\aos_portal\web\app.js:3814
-Guardarlo...	Save it...
+#: components\aos_portal\web\app.js:3811
+¿Borrar este respaldo de la tarjeta?	Delete this backup from the card?
 
 #: components\aos_portal\web\app.js:3815
-Nombre del código	Code name
+Frase para cifrarlo (opcional)	A passphrase to seal it (optional)
 
-#: components\aos_portal\web\app.js:3821
-Guardados: tocá uno para mandarlo.	Saved: tap one to send it.
+#: components\aos_portal\web\app.js:3819
+El archivo tiene que llamarse algo.p4bak, sin espacios	The file has to be named something.p4bak, with no spaces
 
-#: components\aos_portal\web\app.js:3824
-¿Borrar el código %s?	Delete the code %s?
+#: components\aos_portal\web\app.js:3823
+Subido: ahora se puede restaurar	Uploaded: it can be restored now
 
-#: components\aos_portal\web\app.js:3824
-Código borrado	Code deleted
+#: components\aos_portal\web\app.js:3830
+Conectando con el servidor…	Connecting to the server…
+
+#: components\aos_portal\web\app.js:3831
+Copiando: %s archivos, %s…	Copying: %s files, %s…
+
+#: components\aos_portal\web\app.js:3832
+Restaurando…	Restoring…
+
+#: components\aos_portal\web\app.js:3832
+Respaldando…	Backing up…
+
+#: components\aos_portal\web\app.js:3835
+Restaurado: %s ajustes escritos. La mayoría vale recién después de reiniciar.	Restored: %s settings written. Most take effect only after a restart.
+
+#: components\aos_portal\web\app.js:3836
+Copiados: %s archivos, %s.	Copied: %s files, %s.
+
+#: components\aos_portal\web\app.js:3837
+El servidor: %s	The server: %s
 
 #: components\aos_portal\web\app.js:3838
-brillo	brightness
+Hecho: %s	Done: %s
 
-#: components\aos_portal\web\app.js:3840
-posición	position
+#: components\aos_portal\web\app.js:3841
+Un respaldo guarda en un archivo de la tarjeta los ajustes de la placa y de sus apps, la lista de apps que instaló la Tienda y el orden del inicio. Las apps no se copian: la Tienda las vuelve a bajar de esa lista.	A backup keeps in a file on the card the settings of the board and of its apps, the list of apps the Store installed and the order of the home screen. The apps are not copied: the Store downloads them again from that list.
 
 #: components\aos_portal\web\app.js:3842
-tono	color temp
+Sin frase, el archivo se puede leer y no lleva lo que parece una credencial (contraseñas, tokens, claves). Con una frase lleva todo, cifrado: sin ella no hay forma de abrirlo.	Without a passphrase the file can be read and leaves out what looks like a credential (passwords, tokens, keys). With a passphrase it carries everything, sealed: without it there is no way to open it.
+
+#: components\aos_portal\web\app.js:3843
+Las copias automáticas están apagadas (Ajustes, Respaldo, en la placa).	The automatic copies are off (Settings, Backup, at the board).
+
+#: components\aos_portal\web\app.js:3844
+La placa guarda sola una copia por día si algo cambió, y otra antes de instalar un firmware: cifradas con la frase que se eligió en la placa. Quedan las cinco últimas.	The board keeps a copy a day by itself when something changed, and another before a firmware is installed: sealed with the passphrase chosen at the board. The last five stay.
+
+#: components\aos_portal\web\app.js:3845
+La placa guarda sola una copia por día si algo cambió, y otra antes de instalar un firmware: sin credenciales, hasta que se les elija una frase en Ajustes, Respaldo. Quedan las cinco últimas.	The board keeps a copy a day by itself when something changed, and another before a firmware is installed: without credentials, until a passphrase is chosen for them in Settings, Backup. The last five stay.
+
+#: components\aos_portal\web\app.js:3846
+No hay tarjeta: no hay dónde guardarlo.	There is no card: nowhere to keep it.
 
 #: components\aos_portal\web\app.js:3848
-Lo que mandó, crudo (%s)	What it sent, raw (%s)
+Respaldar ahora	Back up now
+
+#: components\aos_portal\web\app.js:3849
+Traer un respaldo…	Bring a backup…
 
 #: components\aos_portal\web\app.js:3850
-comando	command
+Los respaldos y las carpetas elegidas en la placa, a p4os-backup en el pendrive.	The backups and the folders chosen at the board, to p4os-backup on the pendrive.
 
 #: components\aos_portal\web\app.js:3851
+Copiar al pendrive	Copy to the pendrive
+
+#: components\aos_portal\web\app.js:3854
+Reiniciar la placa	Restart the board
+
+#: components\aos_portal\web\app.js:3856
+Ese respaldo lista %s apps que no están en la tarjeta: %s	That backup lists %s apps that are not on the card: %s
+
+#: components\aos_portal\web\app.js:3859
+Pedidas a la Tienda: %s	Asked of the Store: %s
+
 #: components\aos_portal\web\app.js:3860
-antes	earlier
+Pedirle a la Tienda que las instale	Ask the Store to install them
 
-#: components\aos_portal\web\app.js:3857
-Sacar	Remove
+#: components\aos_portal\web\app.js:3861
+En la tarjeta	On the card
 
-#: components\aos_portal\web\app.js:3877
-Mi red	My network
+#: components\aos_portal\web\app.js:3862
+Todavía no hay ninguno.	There is none yet.
 
-#: components\aos_portal\web\app.js:3879
-Armando la red...	Starting the network...
+#: components\aos_portal\web\app.js:3898
+trama corta	short frame
 
-#: components\aos_portal\web\app.js:3879
-Armar la red	Start the network
+#: components\aos_portal\web\app.js:3905
+Acuse	Ack
 
-#: components\aos_portal\web\app.js:3880
-Sumar equipos	Add devices
+#: components\aos_portal\web\app.js:3907
+Comando	Command
 
-#: components\aos_portal\web\app.js:3881
-Sumar Zigbee 3.0	Add Zigbee 3.0
+#: components\aos_portal\web\app.js:3908
+trama de tipo %s	frame of type %s
 
-#: components\aos_portal\web\app.js:3882
-Abierta: %d s	Open: %d s
+#: components\aos_portal\web\app.js:3909
+Datos	Data
 
-#: components\aos_portal\web\app.js:3883
-Cerrar	Close
+#: components\aos_portal\web\app.js:3910
+cifrada en la capa MAC	encrypted at the MAC layer
 
-#: components\aos_portal\web\app.js:3885
-La placa arma su propia red Zigbee, con el C6 de radio, y los equipos se suman a ella: así se prueba cualquiera. Un equipo está en una sola red: para sumarlo acá hay que resetearlo (en general, el botón apretado hasta que parpadea).	The board starts its own Zigbee network, with the C6 as its radio, and devices join it: that is how any of them can be tried. A device is on one network only: to add it here, reset it (usually, hold its button until it blinks).
+#: components\aos_portal\web\app.js:3913
+comando de red	network command
 
-#: components\aos_portal\web\app.js:3886
-Abierta para sumar: reseteá los equipos de a uno; cada uno aparece acá cuando entra. Si es a pila, tocale el botón cada tanto mientras se configura.	Open for adding: reset the devices one at a time; each one shows up here when it joins. If it runs on battery, press its button now and then while it is set up.
+#: components\aos_portal\web\app.js:3913
+datos	data
 
-#: components\aos_portal\web\app.js:3887
-Red en el canal %s, %s equipos. Los valores llegan cuando el equipo los manda: uno a pila puede tardar en dar noticias. Si un equipo sigue titilando y no termina de sumarse, probá con Sumar Zigbee 3.0.	Network on channel %s, %s devices. Values arrive when the device sends them: one on battery may take a while to give news. If a device keeps blinking and never finishes joining, try Add Zigbee 3.0.
+#: components\aos_portal\web\app.js:3914
+cifrada	encrypted
 
-#: components\aos_portal\web\app.js:3888
-Todavía no se sumó ningún equipo.	No device has joined yet.
+#: components\aos_portal\web\app.js:3929
+contacto	contact
 
-#: components\aos_portal\web\app.js:3906
-No se pudo	Could not
+#: components\aos_portal\web\app.js:3929
+abierto	open
 
-#: components\aos_portal\web\app.js:3922
-Emular un equipo	Emulate a device
+#: components\aos_portal\web\app.js:3929
+cerrado	closed
 
-#: components\aos_portal\web\app.js:3924
-La placa se suma a otra red Zigbee (la de Home Assistant) haciéndose pasar por un equipo: una luz en el endpoint 1 y un sensor de temperatura, humedad y batería en el 2 (fabricante P4OS, modelo P4OS-EMU-LT). Así se ve si el coordinador lo lee, lo maneja y qué le pide. Antes, en Home Assistant: Agregar dispositivo (ZHA) o Permitir unirse (Zigbee2MQTT).	The board joins another Zigbee network (Home Assistant's) posing as a device: a light on endpoint 1 and a temperature, humidity and battery sensor on 2 (manufacturer P4OS, model P4OS-EMU-LT). That shows whether the coordinator reads it, drives it and what it asks. First, in Home Assistant: Add device (ZHA) or Permit join (Zigbee2MQTT).
+#: components\aos_portal\web\app.js:3929
+#: components\aos_portal\web\app.js:3929
+movimiento	motion
 
-#: components\aos_portal\web\app.js:3925
-Hay una red guardada de la vez anterior: la placa vuelve a ella sin que la abran.	A network from last time is kept: the board goes back to it without it being opened.
+#: components\aos_portal\web\app.js:3929
+sin movimiento	no motion
 
-#: components\aos_portal\web\app.js:3928
-La placa se reinicia y arranca como equipo. Tus equipos quedan guardados y vuelven con Volver a Mi red. ¿Seguir?	The board restarts as a device. Your devices are kept and come back with Back to My network. Go on?
+#: components\aos_portal\web\app.js:3930
+agua	water
 
-#: components\aos_portal\web\app.js:3928
-Reiniciando para emular...	Restarting to emulate...
+#: components\aos_portal\web\app.js:3930
+¡agua!	water!
 
-#: components\aos_portal\web\app.js:3928
-Reiniciar y emular	Restart and emulate
+#: components\aos_portal\web\app.js:3930
+seco	dry
+
+#: components\aos_portal\web\app.js:3930
+humo	smoke
+
+#: components\aos_portal\web\app.js:3930
+#: components\aos_portal\web\app.js:3930
+#: components\aos_portal\web\app.js:4010
+#: components\aos_portal\web\app.js:4010
+alarma	alarm
+
+#: components\aos_portal\web\app.js:3930
+#: components\aos_portal\web\app.js:3930
+#: components\aos_portal\web\app.js:4010
+normal	normal
+
+#: components\aos_portal\web\app.js:3930
+gas	gas
 
 #: components\aos_portal\web\app.js:3931
-Buscando una red abierta... (intento %s de 36)	Looking for an open network... (try %s of 36)
+#: components\aos_portal\web\app.js:4024
+#: components\aos_portal\web\app.js:4025
+#: components\aos_portal\web\app.js:4204
+batería	battery
+
+#: components\aos_portal\web\app.js:3931
+encendido	on/off
+
+#: components\aos_portal\web\app.js:3931
+nivel	level
+
+#: components\aos_portal\web\app.js:3931
+color	color
+
+#: components\aos_portal\web\app.js:3931
+#: components\aos_portal\web\app.js:4203
+temperatura	temperature
 
 #: components\aos_portal\web\app.js:3932
-Fuera de la red	Out of the network
+presión	pressure
 
 #: components\aos_portal\web\app.js:3932
-No encontró una red abierta en 3 minutos	No open network found in 3 minutes
+#: components\aos_portal\web\app.js:4203
+humedad	humidity
 
-#: components\aos_portal\web\app.js:3934
-Buscar otra vez	Look again
+#: components\aos_portal\web\app.js:3932
+presencia	occupancy
 
-#: components\aos_portal\web\app.js:3935
-#: components\aos_portal\web\app.js:3947
-Volviendo a la red propia: la placa se reinicia	Back to its own network: the board restarts
+#: components\aos_portal\web\app.js:3932
+luz	light
 
-#: components\aos_portal\web\app.js:3935
-#: components\aos_portal\web\app.js:3947
-Volver a Mi red	Back to My network
+#: components\aos_portal\web\app.js:3932
+medidor	meter
 
-#: components\aos_portal\web\app.js:3937
-En la red 0x%s, canal %s, como 0x%s	In network 0x%s, channel %s, as 0x%s
+#: components\aos_portal\web\app.js:3933
+eléctrico	electrical
 
-#: components\aos_portal\web\app.js:3938
-con su propia clave de enlace	with its own link key
+#: components\aos_portal\web\app.js:3975
+La red no tomó el pedido	The network did not take the request
 
-#: components\aos_portal\web\app.js:3938
-sin clave propia todavía	no key of its own yet
+#: components\aos_portal\web\app.js:3984
+#: components\aos_portal\web\app.js:4145
+No se pudo armar la red: ¿el C6 tiene su firmware nuevo? Tienda, Sistema, Firmware de la radio (C6)	Could not start the network: does the C6 have its new firmware? Store, System, The radio's firmware (C6)
 
-#: components\aos_portal\web\app.js:3939
-Home Assistant pide que se identifique: %s s	Home Assistant asks it to identify itself: %s s
+#: components\aos_portal\web\app.js:3995
+#: components\aos_portal\web\app.js:4116
+#: components\aos_portal\web\app.js:4117
+Nombre del equipo	Device name
 
-#: components\aos_portal\web\app.js:3941
-Luz: prendida	Light: on
+#: components\aos_portal\web\app.js:3998
+¿Sacar %s de la red? Para volver a sumarlo hay que resetearlo.	Remove %s from the network? To add it again, it has to be reset.
 
-#: components\aos_portal\web\app.js:3941
-Luz: apagada	Light: off
+#: components\aos_portal\web\app.js:4000
+router	router
 
-#: components\aos_portal\web\app.js:3946
-Reportar ahora	Report now
+#: components\aos_portal\web\app.js:4000
+a red eléctrica	mains powered
 
-#: components\aos_portal\web\app.js:3949
-¿Seguro? Tocá otra vez	Sure? Tap again
-
-#: components\aos_portal\web\app.js:3949
-Salir de la red	Leave the network
-
-#: components\aos_portal\web\app.js:3953
-Lo que pidió el coordinador	What the coordinator asked
-
-#: components\aos_portal\web\app.js:3968
-Canal %s	Channel %s
+#: components\aos_portal\web\app.js:4000
+a pila	on battery
 
 #: components\aos_portal\web\app.js:4001
-emulando un equipo en otra red, canal %s	emulating a device on another network, channel %s
-
-#: components\aos_portal\web\app.js:4001
-emulando un equipo: buscando una red	emulating a device: looking for a network
+sin noticias desde que arrancó la placa	no news since the board started
 
 #: components\aos_portal\web\app.js:4002
-la red Zigbee de la placa, canal %s	the board's Zigbee network, channel %s
+se fue	left
 
-#: components\aos_portal\web\app.js:4003
-armando la red Zigbee	starting the Zigbee network
+#: components\aos_portal\web\app.js:4002
+no contestó	did not answer
 
-#: components\aos_portal\web\app.js:4004
-el C6 no contesta	the C6 does not answer
-
-#: components\aos_portal\web\app.js:4005
-escaneando, canal %s	scanning, channel %s
-
-#: components\aos_portal\web\app.js:4006
-escuchando el canal %s	listening on channel %s
-
-#: components\aos_portal\web\app.js:4006
-sin usar	idle
-
-#: components\aos_portal\web\app.js:4008
-Radio	Radio
-
-#: components\aos_portal\web\app.js:4009
-Firmware del C6	C6 firmware
-
-#: components\aos_portal\web\app.js:4010
-La radio no contesta: el C6 necesita su firmware nuevo (3.0.9-154.15). En la placa: 1) Tienda, Sistema, Firmware de la radio (C6): bajarlo. 2) Ajustes, Actualización, Instalar en el C6. Son unos 15 s sin Wi-Fi y la placa se reinicia sola.	The radio does not answer: the C6 needs its new firmware (3.0.9-154.15). On the board: 1) Store, System, The radio's firmware (C6): get it. 2) Settings, Update, Install on the C6. About 15 s without Wi-Fi, and the board restarts by itself.
-
-#: components\aos_portal\web\app.js:4011
-El C6 se cayó con la radio prendida y la dejó apagada; escanear o escuchar la vuelve a probar.	The C6 fell over with the radio on and kept it off; scanning or listening tries it again.
+#: components\aos_portal\web\app.js:4002
+configurándolo	setting it up
 
 #: components\aos_portal\web\app.js:4013
+hay alguien	someone there
+
+#: components\aos_portal\web\app.js:4013
+nadie	nobody
+
+#: components\aos_portal\web\app.js:4018
+salida %d: %s	output %d: %s
+
+#: components\aos_portal\web\app.js:4018
+prendida	on
+
+#: components\aos_portal\web\app.js:4018
+apagada	off
+
+#: components\aos_portal\web\app.js:4041
+enviando...	sending...
+
+#: components\aos_portal\web\app.js:4042
+no tomó el código	it did not take the code
+
+#: components\aos_portal\web\app.js:4046
+Arriba	Up
+
+#: components\aos_portal\web\app.js:4046
+Abajo	Down
+
 #: components\aos_portal\web\app.js:4059
-Escuchar	Listen
+Cerrar con llave	Lock
 
-#: components\aos_portal\web\app.js:4015
-%s paquetes	%s packets
+#: components\aos_portal\web\app.js:4064
+Ventilador: otro modo	Fan: next mode
 
-#: components\aos_portal\web\app.js:4015
-%s perdidos en el C6	%s lost in the C6
+#: components\aos_portal\web\app.js:4070
+Esperando el control remoto... (tocá para cancelar)	Waiting for the remote... (tap to cancel)
 
-#: components\aos_portal\web\app.js:4016
-guardando %s en %s	saving %s to %s
+#: components\aos_portal\web\app.js:4070
+Aprender un código	Learn a code
 
-#: components\aos_portal\web\app.js:4027
-coordinador	coordinator
+#: components\aos_portal\web\app.js:4074
+Enviar el último aprendido	Send the last one learned
 
-#: components\aos_portal\web\app.js:4029
-%s paquetes · %s dBm · hace %s s	%s packets · %s dBm · %s s ago
+#: components\aos_portal\web\app.js:4075
+Guardarlo...	Save it...
 
-#: components\aos_portal\web\app.js:4030
-Todavía nadie: escuchá un canal con tráfico.	Nobody yet: listen on a channel with traffic.
+#: components\aos_portal\web\app.js:4076
+Nombre del código	Code name
 
-#: components\aos_portal\web\app.js:4031
-Olvidarlos	Forget them
+#: components\aos_portal\web\app.js:4082
+Guardados: tocá uno para mandarlo.	Saved: tap one to send it.
 
-#: components\aos_portal\web\app.js:4036
-Capturas en la tarjeta	Captures on the card
+#: components\aos_portal\web\app.js:4085
+¿Borrar el código %s?	Delete the code %s?
 
-#: components\aos_portal\web\app.js:4038
-Ninguna todavía.	None yet.
+#: components\aos_portal\web\app.js:4085
+Código borrado	Code deleted
 
-#: components\aos_portal\web\app.js:4039
-Se abren con Wireshark: cada paquete trae su canal, RSSI y LQI.	They open in Wireshark: each packet brings its channel, RSSI and LQI.
+#: components\aos_portal\web\app.js:4099
+brillo	brightness
 
-#: components\aos_portal\web\app.js:4054
-Canales	Channels
+#: components\aos_portal\web\app.js:4101
+posición	position
 
-#: components\aos_portal\web\app.js:4056
-Escanear	Scan
+#: components\aos_portal\web\app.js:4103
+tono	color temp
 
-#: components\aos_portal\web\app.js:4057
-A fondo (2 s por canal)	Thorough (2 s per channel)
+#: components\aos_portal\web\app.js:4109
+Lo que mandó, crudo (%s)	What it sent, raw (%s)
 
-#: components\aos_portal\web\app.js:4058
-La barra es la energía del canal; el número, los paquetes oídos. Una red Zigbee o Thread se ve como un canal con paquetes.	The bar is the channel's energy; the number, the packets heard. A Zigbee or Thread network shows as a channel with packets.
+#: components\aos_portal\web\app.js:4111
+comando	command
 
-#: components\aos_portal\web\app.js:4060
-Guardar para Wireshark	Save for Wireshark
+#: components\aos_portal\web\app.js:4112
+#: components\aos_portal\web\app.js:4121
+antes	earlier
 
-#: components\aos_portal\web\app.js:4061
-Zigbee y Thread	Zigbee and Thread
+#: components\aos_portal\web\app.js:4118
+Sacar	Remove
 
-#: components\aos_portal\web\app.js:4113
-registerPage: id y render	registerPage: id and render
+#: components\aos_portal\web\app.js:4138
+Mi red	My network
 
-#: components\aos_portal\web\app.js:4114
-registerPage: "%s" es del portal	registerPage: "%s" belongs to the portal
+#: components\aos_portal\web\app.js:4140
+Armando la red...	Starting the network...
 
-#: components\aos_portal\web\app.js:4117
-La página falló: %s	The page failed: %s
+#: components\aos_portal\web\app.js:4140
+Armar la red	Start the network
 
-#: components\aos_portal\web\app.js:4137
-No cargó: %s	Didn't load: %s
+#: components\aos_portal\web\app.js:4141
+Sumar equipos	Add devices
 
-#: components\aos_portal\web\app.js:4139
-/web/%s no cargó: %s	/web/%s didn't load: %s
+#: components\aos_portal\web\app.js:4142
+Sumar Zigbee 3.0	Add Zigbee 3.0
 
-#: components\aos_portal\web\app.js:4182
-Esta red pide la contraseña del portal.	This network asks for the portal's password.
+#: components\aos_portal\web\app.js:4143
+Abierta: %d s	Open: %d s
+
+#: components\aos_portal\web\app.js:4144
+Cerrar	Close
+
+#: components\aos_portal\web\app.js:4146
+La placa arma su propia red Zigbee, con el C6 de radio, y los equipos se suman a ella: así se prueba cualquiera. Un equipo está en una sola red: para sumarlo acá hay que resetearlo (en general, el botón apretado hasta que parpadea).	The board starts its own Zigbee network, with the C6 as its radio, and devices join it: that is how any of them can be tried. A device is on one network only: to add it here, reset it (usually, hold its button until it blinks).
+
+#: components\aos_portal\web\app.js:4147
+Abierta para sumar: reseteá los equipos de a uno; cada uno aparece acá cuando entra. Si es a pila, tocale el botón cada tanto mientras se configura.	Open for adding: reset the devices one at a time; each one shows up here when it joins. If it runs on battery, press its button now and then while it is set up.
+
+#: components\aos_portal\web\app.js:4148
+Red en el canal %s, %s equipos. Los valores llegan cuando el equipo los manda: uno a pila puede tardar en dar noticias. Si un equipo sigue titilando y no termina de sumarse, probá con Sumar Zigbee 3.0.	Network on channel %s, %s devices. Values arrive when the device sends them: one on battery may take a while to give news. If a device keeps blinking and never finishes joining, try Add Zigbee 3.0.
+
+#: components\aos_portal\web\app.js:4149
+Todavía no se sumó ningún equipo.	No device has joined yet.
+
+#: components\aos_portal\web\app.js:4167
+No se pudo	Could not
+
+#: components\aos_portal\web\app.js:4183
+Emular un equipo	Emulate a device
+
+#: components\aos_portal\web\app.js:4185
+La placa se suma a otra red Zigbee (la de Home Assistant) haciéndose pasar por un equipo: una luz en el endpoint 1 y un sensor de temperatura, humedad y batería en el 2 (fabricante P4OS, modelo P4OS-EMU-LT). Así se ve si el coordinador lo lee, lo maneja y qué le pide. Antes, en Home Assistant: Agregar dispositivo (ZHA) o Permitir unirse (Zigbee2MQTT).	The board joins another Zigbee network (Home Assistant's) posing as a device: a light on endpoint 1 and a temperature, humidity and battery sensor on 2 (manufacturer P4OS, model P4OS-EMU-LT). That shows whether the coordinator reads it, drives it and what it asks. First, in Home Assistant: Add device (ZHA) or Permit join (Zigbee2MQTT).
 
 #: components\aos_portal\web\app.js:4186
+Hay una red guardada de la vez anterior: la placa vuelve a ella sin que la abran.	A network from last time is kept: the board goes back to it without it being opened.
+
+#: components\aos_portal\web\app.js:4189
+La placa se reinicia y arranca como equipo. Tus equipos quedan guardados y vuelven con Volver a Mi red. ¿Seguir?	The board restarts as a device. Your devices are kept and come back with Back to My network. Go on?
+
+#: components\aos_portal\web\app.js:4189
+Reiniciando para emular...	Restarting to emulate...
+
+#: components\aos_portal\web\app.js:4189
+Reiniciar y emular	Restart and emulate
+
+#: components\aos_portal\web\app.js:4192
+Buscando una red abierta... (intento %s de 36)	Looking for an open network... (try %s of 36)
+
+#: components\aos_portal\web\app.js:4193
+Fuera de la red	Out of the network
+
+#: components\aos_portal\web\app.js:4193
+No encontró una red abierta en 3 minutos	No open network found in 3 minutes
+
+#: components\aos_portal\web\app.js:4195
+Buscar otra vez	Look again
+
+#: components\aos_portal\web\app.js:4196
+#: components\aos_portal\web\app.js:4208
+Volviendo a la red propia: la placa se reinicia	Back to its own network: the board restarts
+
+#: components\aos_portal\web\app.js:4196
+#: components\aos_portal\web\app.js:4208
+Volver a Mi red	Back to My network
+
+#: components\aos_portal\web\app.js:4198
+En la red 0x%s, canal %s, como 0x%s	In network 0x%s, channel %s, as 0x%s
+
+#: components\aos_portal\web\app.js:4199
+con su propia clave de enlace	with its own link key
+
+#: components\aos_portal\web\app.js:4199
+sin clave propia todavía	no key of its own yet
+
+#: components\aos_portal\web\app.js:4200
+Home Assistant pide que se identifique: %s s	Home Assistant asks it to identify itself: %s s
+
+#: components\aos_portal\web\app.js:4202
+Luz: prendida	Light: on
+
+#: components\aos_portal\web\app.js:4202
+Luz: apagada	Light: off
+
+#: components\aos_portal\web\app.js:4207
+Reportar ahora	Report now
+
+#: components\aos_portal\web\app.js:4210
+¿Seguro? Tocá otra vez	Sure? Tap again
+
+#: components\aos_portal\web\app.js:4210
+Salir de la red	Leave the network
+
+#: components\aos_portal\web\app.js:4214
+Lo que pidió el coordinador	What the coordinator asked
+
+#: components\aos_portal\web\app.js:4241
+Apagado.	Off.
+
+#: components\aos_portal\web\app.js:4242
+Falta el servidor MQTT: cargalo y prendelo en la página MQTT.	No MQTT broker: set it up and switch it on on the MQTT page.
+
+#: components\aos_portal\web\app.js:4243
+Conectando con el servidor MQTT...	Connecting to the MQTT broker...
+
+#: components\aos_portal\web\app.js:4244
+Esperando que la red Zigbee esté armada.	Waiting for the Zigbee network to be up.
+
+#: components\aos_portal\web\app.js:4245
+Publicando %s equipos (%s entidades). Comandos de Home Assistant: %s.	Publishing %s devices (%s entities). Commands from Home Assistant: %s.
+
+#: components\aos_portal\web\app.js:4249
+Publica los equipos de esta red en el servidor MQTT de casa, y Home Assistant los suma solo (como con Zigbee2MQTT): sus sensores, y sus salidas para manejarlas desde allá. El servidor, su usuario y su contraseña se cargan en la página MQTT.	Publishes this network's devices on the MQTT broker at home, and Home Assistant adds them by itself (as with Zigbee2MQTT): their sensors, and their outputs to drive them from there. The broker, its user and its password are set on the MQTT page.
+
+#: components\aos_portal\web\app.js:4250
+Home Assistant por MQTT	Home Assistant over MQTT
+
+#: components\aos_portal\web\app.js:4251
+Publicar los equipos	Publish the devices
+
+#: components\aos_portal\web\app.js:4253
+Tema base	Base topic
+
+#: components\aos_portal\web\app.js:4253
+Descubrimiento	Discovery
+
+#: components\aos_portal\web\app.js:4268
+Canal %s	Channel %s
+
+#: components\aos_portal\web\app.js:4301
+emulando un equipo en otra red, canal %s	emulating a device on another network, channel %s
+
+#: components\aos_portal\web\app.js:4301
+emulando un equipo: buscando una red	emulating a device: looking for a network
+
+#: components\aos_portal\web\app.js:4302
+la red Zigbee de la placa, canal %s	the board's Zigbee network, channel %s
+
+#: components\aos_portal\web\app.js:4303
+armando la red Zigbee	starting the Zigbee network
+
+#: components\aos_portal\web\app.js:4304
+el C6 no contesta	the C6 does not answer
+
+#: components\aos_portal\web\app.js:4305
+escaneando, canal %s	scanning, channel %s
+
+#: components\aos_portal\web\app.js:4306
+escuchando el canal %s	listening on channel %s
+
+#: components\aos_portal\web\app.js:4306
+sin usar	idle
+
+#: components\aos_portal\web\app.js:4308
+Radio	Radio
+
+#: components\aos_portal\web\app.js:4309
+Firmware del C6	C6 firmware
+
+#: components\aos_portal\web\app.js:4310
+La radio no contesta: el C6 necesita su firmware nuevo (3.0.9-154.15). En la placa: 1) Tienda, Sistema, Firmware de la radio (C6): bajarlo. 2) Ajustes, Actualización, Instalar en el C6. Son unos 15 s sin Wi-Fi y la placa se reinicia sola.	The radio does not answer: the C6 needs its new firmware (3.0.9-154.15). On the board: 1) Store, System, The radio's firmware (C6): get it. 2) Settings, Update, Install on the C6. About 15 s without Wi-Fi, and the board restarts by itself.
+
+#: components\aos_portal\web\app.js:4311
+El C6 se cayó con la radio prendida y la dejó apagada; escanear o escuchar la vuelve a probar.	The C6 fell over with the radio on and kept it off; scanning or listening tries it again.
+
+#: components\aos_portal\web\app.js:4313
+#: components\aos_portal\web\app.js:4360
+Escuchar	Listen
+
+#: components\aos_portal\web\app.js:4315
+%s paquetes	%s packets
+
+#: components\aos_portal\web\app.js:4315
+%s perdidos en el C6	%s lost in the C6
+
+#: components\aos_portal\web\app.js:4316
+guardando %s en %s	saving %s to %s
+
+#: components\aos_portal\web\app.js:4327
+coordinador	coordinator
+
+#: components\aos_portal\web\app.js:4329
+%s paquetes · %s dBm · hace %s s	%s packets · %s dBm · %s s ago
+
+#: components\aos_portal\web\app.js:4330
+Todavía nadie: escuchá un canal con tráfico.	Nobody yet: listen on a channel with traffic.
+
+#: components\aos_portal\web\app.js:4331
+Olvidarlos	Forget them
+
+#: components\aos_portal\web\app.js:4336
+Capturas en la tarjeta	Captures on the card
+
+#: components\aos_portal\web\app.js:4338
+Ninguna todavía.	None yet.
+
+#: components\aos_portal\web\app.js:4339
+Se abren con Wireshark: cada paquete trae su canal, RSSI y LQI.	They open in Wireshark: each packet brings its channel, RSSI and LQI.
+
+#: components\aos_portal\web\app.js:4355
+Canales	Channels
+
+#: components\aos_portal\web\app.js:4357
+Escanear	Scan
+
+#: components\aos_portal\web\app.js:4358
+A fondo (2 s por canal)	Thorough (2 s per channel)
+
+#: components\aos_portal\web\app.js:4359
+La barra es la energía del canal; el número, los paquetes oídos. Una red Zigbee o Thread se ve como un canal con paquetes.	The bar is the channel's energy; the number, the packets heard. A Zigbee or Thread network shows as a channel with packets.
+
+#: components\aos_portal\web\app.js:4361
+Guardar para Wireshark	Save for Wireshark
+
+#: components\aos_portal\web\app.js:4362
+Zigbee y Thread	Zigbee and Thread
+
+#: components\aos_portal\web\app.js:4414
+registerPage: id y render	registerPage: id and render
+
+#: components\aos_portal\web\app.js:4415
+registerPage: "%s" es del portal	registerPage: "%s" belongs to the portal
+
+#: components\aos_portal\web\app.js:4418
+La página falló: %s	The page failed: %s
+
+#: components\aos_portal\web\app.js:4438
+No cargó: %s	Didn't load: %s
+
+#: components\aos_portal\web\app.js:4440
+/web/%s no cargó: %s	/web/%s didn't load: %s
+
+#: components\aos_portal\web\app.js:4483
+Esta red pide la contraseña del portal.	This network asks for the portal's password.
+
+#: components\aos_portal\web\app.js:4487
 Entrar	Sign in
 
-#: components\aos_portal\web\app.js:4187
+#: components\aos_portal\web\app.js:4488
 Se pone, se cambia o se quita en la placa: Ajustes, Portal web.	It is set, changed or removed on the board: Settings, Web portal.
 
-#: components\aos_portal\web\app.js:4188
+#: components\aos_portal\web\app.js:4489
 La autoridad HTTPS de la placa	The board's HTTPS authority
 
-#: components\aos_portal\web\app.js:4188
+#: components\aos_portal\web\app.js:4489
 , para que el navegador confíe en ella.	, so the browser trusts it.

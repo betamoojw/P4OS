@@ -1,0 +1,62 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Contra reloj	竞速
+Por intentos	最少尝试次数
+Dos jugadores	双人对战
+Contra la placa	人机对战
+Distraída	健忘
+Atenta	机灵
+Memoriosa	敏锐
+Infalible	过目不忘
+Turno del jugador %d	轮到玩家 %d
+La placa piensa…	电脑正在思考…
+Tu turno	轮到你了
+Encontrá los pares	找出配对卡牌
+¡Listo!	完成！
+¡Par! Seguís jugando	配对成功！再翻一次
+¡Par!	配对成功！
+Parejas	记忆配对
+Placa	开发板
+Vos	你
+Jugador %d	玩家 %d
+Tiempo	用时
+Intentos	尝试次数
+Pares	记忆配对
+Sonido: sí	音效：开
+Sonido: no	音效：关
+Pausa	暂停
+Seguir	继续对局
+Empezar de nuevo	重新开始
+Menú	菜单
+¡Empate!	平局！
+¡Ganó el jugador %d!	玩家 %d 获胜！
+¡Le ganaste a la placa!	你战胜了电脑！
+Ganó la placa	电脑获胜
+¡Completaste el tablero!	全部配对完成！
+%s · %d intentos	%s · 尝试 %d 次
+¡Nuevo récord!	新纪录！
+Récord: %s	纪录：%s
+Récord: %d intentos	纪录：尝试 %d 次
+Placa %s	牌阵：%s
+Otra vez	再来一局
+Encontrá todos los pares lo más rápido que puedas.	尽快找出所有配对卡牌。
+Sin apuro: cuenta cuántas veces das vuelta dos cartas.	不限时，记录你翻开两张牌的次数。
+Dos personas por turnos. Quien encuentra un par sigue jugando.	两人轮流翻牌，找到一对即可再次翻牌。
+Récord en %d×%d: %s	%d×%d 牌阵纪录：%s
+Récord en %d×%d: %d intentos	%d×%d 牌阵纪录：尝试 %d 次
+Gana quien junta más pares	找到更多配对卡牌的人获胜
+Se olvida de casi todo	几乎什么都记不住
+Se acuerda de bastante	能记住不少牌
+Casi no se olvida de nada	几乎不会忘记
+No se olvida de nada	过目不忘
+Sin récord todavía	暂无纪录
+Modo	模式
+Memoria de la placa	电脑的记忆力
+Tablero	牌阵大小
+Tema	主题
+Jugar	开始对局
+Animales	动物
+Banderas	旗帜
+Comidas	食物
+Caritas	面孔
+Formas	形状

@@ -1,0 +1,108 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Armando el mundo: %s	正在生成世界：%s
+Caribe	加勒比海
+Volcán	火山
+Niebla	迷霧
+Tormenta	風暴
+Hielos	冰海
+Mediodía, agua turquesa y un viento parejo.	正午時分，碧藍的海面上吹著平穩的風。
+Arrecifes al atardecer, a la sombra de un volcán.	暮色中，礁石藏在火山的陰影裡。
+Noche de luna y niebla espesa. Algo navega ahí.	月夜濃霧瀰漫。遠處似乎有船駛過。
+Lluvia, rayos y olas grandes. El viento sopla fuerte.	暴雨、閃電、巨浪，海上狂風大作。
+Una mañana fría entre témpanos y pinos con nieve.	寒冷的清晨，浮冰與積雪的松林相映。
+Boyas	繞標
+Contrabando	走私
+Regata	競速
+Ataque	起音
+Pasá por las boyas en orden, lo más rápido que puedas.	按順序繞過浮標，越快越好。
+Buscá la carga en la caleta y llevala al puerto antes de que se acabe el tiempo. Que no te vea la armada.	在小海灣裝貨，繞開海軍，在時間用完前將貨物送到港口。
+Una regata por las boyas contra otros barcos.	與其他船隻比賽，看誰先繞完浮標。
+Hundí el convoy. Su escolta no se va a quedar mirando.	擊沉船隊。小心護航艦還擊。
+Velas	船帆
+Casco	船體
+Cañones	槍支
+Recarga	裝填
+Más velocidad y mejor giro.	航速更快，轉彎半徑更小。
+Aguanta más cañonazos.	船體能承受更多炮擊。
+Un cañón más por banda.	左右舷各增加一門炮。
+Cada banda recarga más rápido.	兩舷火炮的裝填速度更快。
+Rápida	快速
+Normal	標準
+Fina	精細
+Navegá entre islas que el P4 dibuja en vivo	駕駛帆船，穿行於 P4 實時繪製的群島之間
+Misiones	任務
+Navegar libre	自由航行
+Astillero	造船廠
+Ajustes	設定
+Timón con el pulgar izquierdo; velas y cañones con el derecho.	左手拇指掌舵，右手拇指操帆、開炮。
+Se abre con %d estrellas (tenés %d).	需要 %d 顆星解鎖（您有 %d 顆）。
+Una regata a cañonazos: los rivales también tiran.	炮火中的競速，對手也會開炮。
+Récord: %s	紀錄：%s
+Sin récord	沒有記錄
+Sin reloj: andá a donde quieras. En los puertos se repara el barco y se compran mejoras.	自由探索，沒有時間限制。可以在港口修船、購買升級。
+Zarpar	揚帆起航
+Comprar · %d	購買 · %d
+Al máximo	已滿級
+El oro se gana con las misiones y hundiendo barcos.	完成任務或擊沉船隻即可獲得金幣。
+Puerto	埠
+Casco: %d %%	船體耐久：%d %%
+Reparar · %d	修理 · %d
+Casco sano	船體完好
+Apagado	關閉
+Prendido	開
+Detrás	後方視角
+Lejos	遠
+Cubierta	甲板
+Sonido	音效
+Calidad	畫質
+Cámara	攝影機
+Cuadros por segundo	每秒影格數
+La calidad fina dibuja más puntos y va más lenta. La cámara también se cambia navegando, con el botón de arriba a la derecha.	精細畫質會繪製更多細節，執行較慢。航行時可點右上角按鈕切換視角。
+Pausa	暫停
+Seguir	繼續
+Empezar de nuevo	重新開始
+Salir al menú	返回選單
+Se acabó el tiempo	時間到
+Te hundieron	你的船沉了
+¡Ganaste la regata!	你贏得了比賽！
+Llegaste, pero no primero	你抵達了終點，但沒拿到第一名
+¡Misión cumplida!	任務完成！
+¡Récord nuevo!	新紀錄！
+Ganá la regata para la segunda estrella.	贏得比賽即可獲得第二顆星。
+Próxima estrella: %s	下一顆星：%s
+Otra vez	重試
+Siguiente	下一關
+Menú	選單
+BOYAS	繞標
+CONTRABANDO	走私
+REGATA	競速
+ATAQUE	進攻
+NAVEGACIÓN LIBRE	自由航行
+¡ZARPAMOS!	揚帆起航！
+¡LLEGASTE!	到達終點！
+¡GANASTE!	你贏了！
+PERDISTE	你輸了
+¡CARGA A BORDO!	貨物已裝船！
+¡ENTREGADA!	貨物已送達！
+¡HUNDIDO!	敵船沉沒！
+¡TE HUNDIERON!	你的船沉了！
+¡ENCALLASTE!	擱淺了！
+PROA AL VIENTO	船首迎風
+¡IMPACTO!	命中！
+¡RÉCORD!	新紀錄！
+nudos	節
+m	m
+1.º	第1
+2.º	第2
+3.º	第 3 名
+4.º	第 4 名
+Buscá la carga	尋找貨物
+Llevala a destino	把貨物運到港口
+PUERTO	港口
+¡TE VIERON!	被發現了！
+SE ACABÓ EL TIEMPO	時間到
+ÚLTIMA BOYA	最後一個浮標
+¡REPARADO!	修好了！
+barcos	船隻
+¡SE PERDIÓ LA CARGA!	貨物丟失了！

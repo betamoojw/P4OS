@@ -12,6 +12,8 @@ Versión	版本
 El eco volvió igual.	回顯內容一致。
 El eco volvió distinto.	回顯內容不一致。
 El monitor escucha un bus RS485: por TCP no hay nada que escuchar.	監視器用於監聽 RS485 匯流排，TCP 模式無法監聽匯流排流量。
+no se pudo abrir %s	無法開啟 %s
+%d líneas sin entender	有 %d 行無法識別
 leer coils	讀取線圈
 leer entradas	讀取離散輸入
 leer holding	讀取保持暫存器

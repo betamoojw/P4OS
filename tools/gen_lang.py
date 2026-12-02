@@ -65,6 +65,9 @@ FIRMWARE_DIRS = ["components/aos_ui", "components/aos_apps", "components/aos_dyn
                  "components/aos_portal",
                  # the SSH shell's, which an ssh client shows as they come
                  "components/aos_ssh",
+                 # the header's drivers (Ethernet): they mark N_() and the
+                 # screens that show the reason translate it
+                 "components/aos_io",
                  # the Zigbee stack's notices on the screen
                  "components/aos_154"]
 
@@ -795,6 +798,16 @@ def compress_with_7zip(executable, raw):
     return packed
 
 
+def emit_column(out, name, rows, compressor):
+    raw = ('\n'.join(rows) + '\n').encode('utf-8')
+    data = compress_with_7zip(compressor, raw) if compressor else zlib.compress(raw, 9)
+    out.append("static const unsigned char %s[] = {" % name)
+    for offset in range(0, len(data), 24):
+        out.append('    ' + ','.join(str(b) for b in data[offset:offset + 24]) + ',')
+    out.append("};")
+    return '{ %s, sizeof(%s), %d }' % (name, name, len(raw)), len(data)
+
+
 def cmd_embed(args):
     """Generates aos_ui/aos_lang_embedded.c with the requested packs.
 
@@ -849,30 +862,31 @@ def cmd_embed(args):
     out.append(" * las apps tambien se incluyen comprimidos; la tarjeta puede sobreescribirlos.")
     out.append(" *")
     out.append(" * La tarjeta le GANA a esto (ver catalog_load en aos_i18n.c): asi se")
-    out.append(" * corrige una traduccion sin recompilar, y el tercer idioma entra por")
-    out.append(" * el mismo camino que el segundo.")
+    out.append(" * corrige una traduccion sin recompilar, y los demas idiomas entran")
+    out.append(" * por la Tienda. Va comprimido con zlib; aos_i18n.c lo descomprime.")
     out.append(" */")
     out.append('#include "aos_lang_embedded.h"')
     out.append("")
 
     compressed_bytes = 0
+    keysets = {}
     for code, name, strings, apps, files in packs:
         ident = re.sub(r'[^A-Za-z0-9]', '_', code)
+        entries = []
         for fn, pairs in files:
             sym = "blob_%s_%s" % (ident, re.sub(r"[^A-Za-z0-9]", "_", fn))
-            raw = ''.join(k + '\t' + v + '\n' for k, v in pairs).encode('utf-8')
-            compressed = compress_with_7zip(compressor, raw) if compressor else zlib.compress(raw, 9)
-            compressed_bytes += len(compressed)
-            out.append("static const unsigned char %s[] = {" % sym)
-            for offset in range(0, len(compressed), 24):
-                out.append('    ' + ','.join(str(b) for b in compressed[offset:offset + 24]) + ',')
-            out.append("};")
-            out.append("")
+            keys, values = zip(*pairs)
+            if keys not in keysets:
+                key_sym = "keys_%d" % len(keysets)
+                keysets[keys] = key_sym
+                column, size = emit_column(out, key_sym + "_data", keys, compressor)
+                compressed_bytes += size
+                out.append("static const aos_lang_column_t %s = %s;" % (key_sym, column))
+            column, size = emit_column(out, sym, values, compressor)
+            compressed_bytes += size
+            entries.append('    { "%s", &%s, %s },' % (fn, keysets[keys], column))
         out.append("static const aos_lang_file_t files_%s[] = {" % ident)
-        for fn, pairs in files:
-            sym = "blob_%s_%s" % (ident, re.sub(r"[^A-Za-z0-9]", "_", fn))
-            size = len(''.join(k + '\t' + v + '\n' for k, v in pairs).encode('utf-8'))
-            out.append('    { "%s", %s, sizeof(%s), %d },' % (fn, sym, sym, size))
+        out.extend(entries)
         out.append("};")
         out.append("")
 
@@ -887,13 +901,11 @@ def cmd_embed(args):
     with open(EMBED_OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(out))
 
-    total = os.path.getsize(EMBED_OUT)
     print("  %s" % os.path.relpath(EMBED_OUT, REPO))
     print("    %s: %d compressed bytes" % (args.compressor, compressed_bytes))
     for code, name, strings, apps, files in packs:
         print("    %-4s %-10s %3d strings, %2d app catalogues"
               % (code, name, strings, apps))
-    print("    C source: %.1f KB (the real flash figure is in the .map)" % (total / 1024))
     print("\n  Regenerate aos_symbols.c if the API changes, and rebuild.")
 
 

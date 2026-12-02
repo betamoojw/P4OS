@@ -1,6 +1,7 @@
 /* Noto Sans SC/TC (OFL): regional glyphs from the offline Flash resource. */
 #include "aos_cjk.h"
 #include "aos_cjk_resource.h"
+#include "lvgl.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

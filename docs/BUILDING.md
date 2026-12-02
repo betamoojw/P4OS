@@ -342,6 +342,10 @@ records the terms, tone and app names of those three languages.
 For each web catalogue, the firmware stores the Spanish keys once and a
 compressed list of corresponding translations per language. The browser
 combines the two and then applies the card's ordinary two-column catalogue.
+Native catalogues also share their compressed Spanish keys when the rows
+match. The device inflates the keys and the selected language's values on
+demand, restoring the original two-column text and row order. The same loader
+handles the simulator, and card updates still use ordinary `.lang` files.
 After editing an embedded native catalogue, regenerate the checked-in resource
 with `python3 tools/gen_lang.py embed --compressor 7zip en de zh-Hans zh-Hant`.
 7-Zip is needed only for this maintenance step. Both the firmware and the

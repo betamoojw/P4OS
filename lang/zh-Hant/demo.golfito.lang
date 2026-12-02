@@ -1,0 +1,117 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+¡Hoyo en uno!	一個洞!
+¡Albatros!	信天翁們!
+¡Águila!	鷹!
+¡Birdie!	鳥兒!
+Par	平均值
+Bogey	怪獸
+Doble bogey	雙倍重擊
+¡Increíble!	這令人難以置信!
+Hoyo terminado	本洞完成
+Hoyo %d · Par %d	第 %d 洞 · 標準桿 %d
+Turno de %s	輪到 %s
+Máximo de golpes	已達杆數上限
+%s: 1 golpe	%s：1 杆
+%s: %d golpes	%s：%d 杆
+1 golpe	1 杆
+%d golpes	%d 杆
+¡Al chocolate!	掉進巧克力河了！
+¡Al vacío!	掉進虛空了！
+¡A la fosa!	掉進海溝了！
+¡Al agua!	落水了！
+Un golpe más	罰一杆
+Vos	你
+Jugador %d	玩家 %d
+Preparando el hoyo...	正在佈置球洞…
+Arena tibia	暖沙
+La laguna	瀉湖
+Caracola	海螺
+Médano	沙丘
+Molino del muelle	碼頭風車
+Isla del tesoro	寶藏島
+Gomitas	軟糖
+Río de chocolate	巧克力河
+Bastón	柺杖糖
+Molinete de menta	薄荷轉門
+Tobogán	滑梯
+El castillo	城堡
+Escalinata	階梯
+Péndulos de piedra	石擺
+Río sagrado	聖河
+Laberinto	迷宮
+Túnel del ídolo	神像隧道
+El altar	祭壇
+Gravedad cero	零重力
+Portal	傳送門
+Imanes	磁鐵
+Esclusas	氣閘
+Aceleradores	加速器
+El anillo	圓環
+Patitos	小鴨
+La vuelta al mundo	摩天輪
+Flipper	彈珠檯
+Montaña rusa	過山車
+Calesita	旋轉木馬
+Gran final	盛大終場
+Corriente	洋流
+La fosa	海溝
+El ancla	船錨
+Remolino	漩渦
+Cueva de coral	珊瑚洞
+Tesoro hundido	海底寶藏
+Bahía Coco	椰子灣
+Playa tropical, palmeras y una laguna	熱帶海灘、棕櫚樹和瀉湖
+Reino Caramelo	糖果王國
+Un castillo de golosinas y un río de chocolate	糖果城堡與巧克力河
+Templo Jade	翡翠神廟
+Ruinas en la selva, antorchas y un río	叢林遺蹟、火把與河流
+Órbita Nueve	九號軌道
+Una estación en el espacio, portales e imanes	太空站、傳送門和磁鐵
+Feria de Medianoche	午夜遊樂場
+Un parque de diversiones de noche, con luces	燈火輝煌的夜間遊樂場
+Arrecife Hondo	深海礁群
+En el fondo del mar, entre corales y peces	在珊瑚與魚群間漫遊海底
+Minigolf en seis mundos	在六個世界暢玩迷你高爾夫
+Jugar	開始對局
+Jugadores	玩家
+Sonido: sí	音效：開
+Sonido: no	音效：關
+Guía: sí	瞄準線：開
+Guía: no	瞄準線：關
+Cómo se juega	玩法說明
+Hoyos en uno: %d	一桿進洞：%d 次
+%d hoyos · par %d	%d 洞 · 標準桿 %d
+Récord %d (par)	最佳 %d 杆（平標準桿）
+Récord %d (%+d)	最佳 %d 杆（%+d）
+Elegí un campo	選擇球場
+1 jugador	1 位玩家
+%d jugadores	%d 位玩家
+Apuntar	瞄準
+Apoyá el dedo en cualquier lugar y arrastralo hacia atrás, como una gomera: la flecha muestra hacia dónde va la pelota y con cuánta fuerza.	按住螢幕任意位置向後拖動，像拉彈弓一樣。箭頭表示出球方向和力度。
+Tirar	擊球
+Soltá para tirar. Cuanto más lejos arrastrás, más fuerte sale. Si te arrepentís, volvé el dedo cerca de donde empezaste y soltá.	鬆手擊球，拖得越遠力度越大。如要取消，拖回起點附近再鬆手。
+Ver el hoyo	檢視球洞
+El ojo de arriba a la derecha lleva la vista al hoyo y la vuelve a la pelota. La pausa, a la izquierda, tiene la tarjeta.	點按右上角的眼睛圖示可在球洞與球的位置間切換。點按左側暫停按鈕可檢視記分卡。
+Cuidado	障礙
+El agua, el chocolate, el vacío y la fosa suman un golpe y la pelota vuelve a donde estaba. La arena frena, el hielo resbala, las flechas empujan, los imanes tiran y los portales te llevan lejos.	球落入水中、巧克力河、虛空或海溝時，罰一杆並回到原位。沙地會減速，冰面很滑，箭頭推球，磁鐵吸球，傳送門能將球傳到遠處。
+Par y estrellas	標準桿與星級
+El par es lo que hace un buen jugador. Terminar un campo da una estrella, hacerlo en su par o menos dos, y tres golpes bajo par tres.	標準桿為熟練球手完成球場的參考杆數。完成球場得一星，不超過標準桿得兩星，低於標準桿至少三杆得三星。
+Con joystick	手柄
+La cruz o la palanca apuntan, arriba y abajo cambian la fuerza, L y R ajustan fino, A tira, B mira el hoyo y START pausa. El celular sirve de mando desde la página Mando del portal.	用方向鍵或搖桿瞄準，上下調整力度，L 和 R 微調，A 擊球，B 檢視球洞，START 暫停。也可在手機開啟管理網頁的手柄頁面操作。
+Hoyo	洞穴
+Tot	總計
+Pausa	已暫停
+%s · hoyo %d de %d	%s · 第 %d/%d 洞
+Seguir	繼續對局
+Tarjeta	記分卡
+Salir del campo	離開球場
+¡Campo terminado!	球場挑戰完成！
+Gana %s con %d golpes (par %d)	%s 以 %d 杆獲勝（標準桿 %d）
+%d golpes, par %d	%d 杆，標準桿 %d
+¡Nuevo récord!	新紀錄！
+Jugar otra vez	再來一局
+Otro campo	其他球場
+Hoyo %d de %d · Par %d	第 %d/%d 洞 · 標準桿 %d
+%s · golpes: %d	%s · 杆數：%d
+Arrastrá hacia atrás y soltá para tirar	向後拖動，鬆手擊球

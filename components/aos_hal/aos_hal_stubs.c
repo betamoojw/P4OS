@@ -435,16 +435,16 @@ __attribute__((weak)) bool aos_hal_spk_open(uint32_t sample_rate)
 __attribute__((weak)) int aos_hal_spk_write(const int16_t *pcm, int n)
 { int v; memset(&v, 0, sizeof v); return v; }
 
+__attribute__((weak)) int aos_hal_spk_queued(void)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
 __attribute__((weak)) bool aos_hal_spk_open_low(uint32_t sample_rate)
-{ return aos_hal_spk_open(sample_rate); }
+{ bool v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) int aos_hal_spk_latency_ms(void)
-{ return 0; }
+{ int v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) int aos_hal_spk_dry(void)
-{ return 0; }
-
-__attribute__((weak)) int aos_hal_spk_queued(void)
 { int v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) bool aos_hal_spk_is_open(void)
@@ -662,6 +662,18 @@ __attribute__((weak)) bool aos_hal_ble_gatt_subscribe(uint16_t value_handle, int
 
 __attribute__((weak)) int aos_hal_ble_gatt_events(aos_ble_gatt_ev_t *out, int max)
 { int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_ble_gatt_pair(void)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_ble_gatt_passkey(uint32_t passkey)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_ble_gatt_secure(void)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_ble_gatt_forget(const uint8_t addr[6], uint8_t addr_type)
+{ bool v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) void aos_hal_random(void *buf, size_t len)
 { }
@@ -1077,6 +1089,15 @@ __attribute__((weak)) bool aos_hal_hid_gamepad_get(int index, aos_gamepad_t *out
 __attribute__((weak)) uint8_t aos_hal_hid_gamepad_dpad(const aos_gamepad_t *pad)
 { uint8_t v; memset(&v, 0, sizeof v); return v; }
 
+__attribute__((weak)) int aos_hal_pad_virtual_open(const char *name)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_pad_virtual_set(int slot, uint32_t buttons, int8_t hat, int16_t x, int16_t y)
+{ }
+
+__attribute__((weak)) void aos_hal_pad_virtual_close(int slot)
+{ }
+
 __attribute__((weak)) bool aos_hal_midi_read(aos_midi_msg_t *m)
 { bool v; memset(&v, 0, sizeof v); return v; }
 
@@ -1420,6 +1441,15 @@ __attribute__((weak)) int aos_hal_h264_decode(aos_h264_t *dec, const uint8_t *na
 { int v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) void aos_hal_h264_close(aos_h264_t *dec)
+{ }
+
+__attribute__((weak)) aos_h264_enc_t * aos_hal_h264_enc_open(int w, int h, int fps, int bitrate, int gop)
+{ return NULL; }
+
+__attribute__((weak)) int aos_hal_h264_enc_frame(aos_h264_enc_t *e, const uint16_t *rgb565, int src_w, int src_h, int stride_px, bool key, const uint8_t **out, bool *is_key)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_h264_enc_close(aos_h264_enc_t *e)
 { }
 
 __attribute__((weak)) bool aos_hal_video_i420(const aos_h264_pic_t *pic, int sx, int sy, int sw, int sh, uint16_t *out, size_t out_bytes, int max_w, int max_h, int *out_w, int *out_h)

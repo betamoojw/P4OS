@@ -1,3 +1,4 @@
+#include "aos_bot.h"
 #include "aos_apps.h"
 #include "aos_ui.h"
 #include "aos_backup.h"
@@ -25,6 +26,7 @@ void aos_apps_register_builtin(void)
         aos_app_bench_get,
         aos_app_files_get,
         aos_app_mqtt_get,
+        aos_app_bot_get,
         aos_app_net_get,
         aos_app_sysmon_get,
         aos_app_claude_get,
@@ -40,8 +42,18 @@ void aos_apps_register_builtin(void)
         aos_ui_register_app(&app);
     }
     aos_app_soon_register();
+    void aos_app_library_register(void);
+    aos_app_library_register();         /* the App Library's categories */
+    aos_clock_lock_widget_register();   /* the next alarm, on the lock screen */
     aos_ha_widget_register();       /* "widget ha" on the home screen */
     aos_claude_widget_register();   /* "widget claude" */
+    aos_bot_boot();
+    void aos_sys_status_start(void);
+    void aos_zbm_boot(void);
+    aos_zbm_boot();                 /* the Zigbee devices on MQTT for Home Assistant, if left on */
+    void aos_mqtt_device_boot(void);
+    aos_mqtt_device_boot();         /* the board itself as a Home Assistant device, if left on */
+    aos_sys_status_start();         /* Zigbee's and the bot's glyphs in the status bar */                 /* the Telegram bot's service: waits for its switch, token and network */
 }
 
 /* The services of the built-in apps that must run with the app closed (the

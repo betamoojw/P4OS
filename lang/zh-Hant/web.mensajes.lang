@@ -1,0 +1,24 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Mensajes	訊息
+Buscando la app en la placa…	正在開發板上查詢應用…
+Escribí un mensaje	編寫訊息
+Enviar	傳送
+Las claves de la app	應用金鑰
+Para entrar con tu cuenta, Mensajes necesita un api_id y un api_hash tuyos. Se sacan gratis en my.telegram.org, en «API development tools». Se guardan en la placa, no en la tarjeta.	要登入 Telegram 賬戶，訊息應用需要你自己的 api_id 和 api_hash。可在 my.telegram.org 的“API development tools”中免費獲取。金鑰儲存在開發板的板載儲存中。
+El api_id es un número y el api_hash tiene 32 letras y números (0-9, a-f).	api_id 為數字；api_hash 由 32 個十六進位制字元（0–9、a–f）組成。
+Guardadas: seguí en la placa con tu número	已儲存。請在開發板上輸入手機號碼繼續。
+Guardar	儲存
+Todavía no hay chats	暫無聊天
+Elegí un chat	選擇聊天
+Cargando…	正在載入…
+Reenviado de %s	轉發自 %s
+editado	已編輯
+Mensajes no está abierta en la placa.	開發板尚未開啟訊息應用。
+Abierta en la placa	已在開發板上開啟
+Abrir Mensajes en la placa	在開發板上開啟訊息
+conectando…	正在連線…
+Conectada como %s	已登入為 %s
+%s sin leer	%s 條未讀
+Faltan las claves de la app.	尚未設定應用金鑰。
+No hay sesión: entrá desde la placa con tu número y el código.	尚未登入。請在開發板上輸入手機號碼和驗證碼登入。

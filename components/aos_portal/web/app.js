@@ -77,7 +77,7 @@ async function loadCatalog(file) {
   }
 }
 /* the menu that index.html brings, translated where it stands */
-const NAV_NAMES = [N_('Pantalla'), N_('Inicio'), N_('Tienda'), N_('Wi-Fi y Ethernet'), N_('Red'), N_('Terminal'), N_('Programador'), N_('Banco'), N_('Zigbee'),
+const NAV_NAMES = [N_('Pantalla'), N_('Inicio'), N_('Tienda'), N_('Wi-Fi y Ethernet'), N_('Red'), N_('Terminal'), N_('Programador'), N_('Banco'), N_('Bot de Telegram'), N_('Mando'), N_('Zigbee'),
   N_('Macro pad'), N_('Expansión'), N_('Archivos'), N_('Ajustes'), N_('Respaldo'), N_('Firmware'), N_('Registro')];
 async function setLang(code) {
   const version = ++languageVersion;
@@ -1305,6 +1305,8 @@ async function pageMqtt() {
   const f = {};
   for (const k of ['host', 'port', 'user', 'pass', 'client_id', 'sub', 'keepalive']) f[k] = h('input', { type: k === 'pass' ? 'password' : 'text' });
   const en = h('input', { type: 'checkbox' });
+  /* the board as a Home Assistant device (aos_mqtt_device.h) */
+  const had = h('input', { type: 'checkbox', onchange: () => post('mqtt/config', { ha_device: had.checked }).then(() => toast(tr('Guardado'))).catch(e => toast(e.message, true)) });
   const stLine = h('div', { class: 'mid' }), stNote = h('div', { class: 'note' });
   const save = () => {
     const b = { host: f.host.value.trim(), port: +f.port.value || 1883, user: f.user.value.trim(), client_id: f.client_id.value.trim(),
@@ -1373,6 +1375,7 @@ async function pageMqtt() {
     for (const k of ['host', 'port', 'user', 'client_id', 'sub', 'keepalive']) if (!f[k].matches(':focus') && document.activeElement !== f[k] && !f[k].dataset.touched) f[k].value = c[k];
     f.pass.placeholder = c.has_pass ? tr('(guardada; escribí otra para cambiarla)') : tr('sin contraseña');
     en.checked = c.enabled;
+    had.checked = !!c.ha_device;
     try { topics = (await api('mqtt/topics')).topics; } catch {}
     drawList();
     if (sel) loadTopic();
@@ -1388,7 +1391,8 @@ async function pageMqtt() {
         lab(tr('Suscripción (separá con comas)'), f.sub),
         h('div', { class: 'btns', style: 'margin-top:14px' }, h('button', { class: 'btn pri', onclick: () => { for (const k in f) delete f[k].dataset.touched; save(); } }, tr('Guardar')),
           h('button', { class: 'btn', onclick: () => post('mqtt/reconnect').then(() => toast(tr('Reconectando…'))) }, tr('Reconectar')),
-          h('label', { class: 'muted' }, en, ' ' + tr('Encendido')))),
+          h('label', { class: 'muted' }, en, ' ' + tr('Encendido')),
+          h('label', { class: 'muted', title: tr('Su CPU, temperatura, memoria, Wi-Fi, tarjeta y firmware, y un botón para reiniciarla.') }, had, ' ' + tr('La placa en Home Assistant')))),
       h('div', { class: 'card pad' }, h('h2', { style: 'margin-top:0' }, tr('Publicar')), lab(tr('Tópico'), pt), lab(tr('Mensaje'), pp),
         h('div', { class: 'btns', style: 'margin-top:14px' }, h('button', { class: 'btn pri', onclick: pub }, tr('Publicar')), pq, h('label', { class: 'muted' }, pr, ' ' + tr('Retener'))),
         h('p', { class: 'note' }, tr('QoS 1 espera la confirmación del broker. Un mensaje vacío y retenido borra el retenido del tópico.')))),
@@ -1400,6 +1404,201 @@ async function pageMqtt() {
   loadTopic();
   const tick = () => { if (location.hash !== '#mqtt') return; load(); mqttT = setTimeout(tick, 1500); };
   mqttT = setTimeout(tick, 1500);
+}
+
+/* ---- The Telegram bot ---- */
+let botT;
+async function pageBot() {
+  let st = null, editing = null;
+  const STATE = { off: [tr('Apagado'), ''], no_token: [tr('Falta el token'), 'warn'], waiting_net: [tr('Sin red'), 'warn'],
+    connecting: [tr('Conectando…'), 'warn'], online: [tr('En línea'), 'ok'], bad_token: [tr('Telegram no reconoce el token'), 'bad'], error: [tr('Con problemas'), 'bad'] };
+  const CMDS = [[1, tr('/estado: cómo está la placa')], [2, tr('/captura: la pantalla')], [4, tr('/zigbee, /prender, /apagar')],
+    [8, tr('/ir: los códigos IR de Zigbee')], [16, tr('/aviso: un aviso en la pantalla')], [32, tr('/reglas: verlas y pausarlas')], [64, tr('Las apps pueden mandar mensajes')]];
+  const TRIG = [tr('Cambia un dispositivo Zigbee'), tr('Es una hora'), tr('Arranca la placa'), tr('Llega un aviso')];
+  const VARS = [tr('Prendido o apagado'), tr('Abierta, movimiento, agua (alarma)'), tr('Presencia'), tr('Temperatura (°C)'), tr('Humedad (%)'), tr('Batería (%)'), tr('Nivel (%)'), tr('Un evento: un botón, un control')];
+  const OPS = [tr('cuando cambia'), tr('cuando pasa de…'), tr('cuando baja de…'), tr('cuando llega a…')];
+  const ACTS = [tr('Mandar un mensaje'), tr('Mandar una captura'), tr('Prender un dispositivo'), tr('Apagar un dispositivo'), tr('Cambiar un dispositivo'), tr('Mandar un código IR')];
+  const DAYS = [tr('do'), tr('lu'), tr('ma'), tr('mi'), tr('ju'), tr('vi'), tr('sá')];
+  const GAPS = [[30, tr('30 segundos')], [60, tr('1 minuto')], [300, tr('5 minutos')], [900, tr('15 minutos')], [3600, tr('1 hora')]];
+  const head = h('div', { class: 'card pad' }), chats = h('div', { class: 'card pad' }), cmds = h('div', { class: 'card pad' });
+  const rules = h('div', { class: 'card pad' }), log = h('pre', { class: 'log', style: 'height:auto;max-height:360px' });
+  const tok = h('input', { type: 'password', placeholder: '123456789:AA…', autocomplete: 'off' });
+  const sel = (opts, v, on) => { const s = h('select', {}, opts.map((o, i) => h('option', { value: Array.isArray(o) ? o[0] : i }, Array.isArray(o) ? o[1] : o))); s.value = v; s.onchange = on; return s; };
+  const lab = (t, el) => [h('label', { class: 'f' }, t), el];
+  const send = b => post('bot', b).then(load).catch(e => toast(e.message, true));
+
+  function editor() {
+    const r = editing, z = st.zigbee, outs = z.filter(d => d.out);
+    if (r.trig === 0 && !r.ieee && z.length) r.ieee = z[0].ieee;
+    if (r.act >= 2 && r.act <= 4 && !r.act_ieee && outs.length) r.act_ieee = outs[0].ieee;
+    if (r.act === 5 && !r.ir && st.ir.length) r.ir = st.ir[0];
+    const re = () => put(rules, editor());
+    const yesno = r.var <= 2;
+    const parts = [h('h2', { style: 'margin-top:0' }, r.i < 0 ? tr('Nueva regla') : tr('La regla')),
+      lab(tr('Cuando'), sel(TRIG, r.trig, e => { r.trig = +e.target.value; re(); }))];
+    if (r.trig === 0) {
+      parts.push(z.length ? lab(tr('Dispositivo'), sel(z.map(d => [d.ieee, d.name]), r.ieee, e => { r.ieee = e.target.value; r.out = 0; re(); }))
+        : h('p', { class: 'note warn' }, tr('No hay dispositivos Zigbee: se suman en la app Zigbee.')));
+      parts.push(lab(tr('Qué mira'), sel(VARS, r.var, e => { r.var = +e.target.value; if (r.var <= 2 && (r.op === 1 || r.op === 2)) r.op = 3; re(); })));
+      const zd = z.find(d => d.ieee === r.ieee);
+      if (r.var === 0 && zd && zd.outs > 1) parts.push(sel([...Array(zd.outs).keys()].map(k => [k, tr('Salida') + ' ' + (k + 1)]), r.out || 0, e => { r.out = +e.target.value; }));
+      if (r.var !== 7) {
+        parts.push(sel(yesno ? [[0, OPS[0]], [3, tr('cuando pasa a…')]] : OPS.map((o, i) => [i, o]), r.op, e => { r.op = +e.target.value; re(); }));
+        if (r.op !== 0) parts.push(yesno ? sel([[1, tr('sí (prendido, abierta, hay alguien)')], [0, tr('no')]], r.value ? 1 : 0, e => { r.value = +e.target.value; })
+          : h('input', { type: 'number', step: 'any', value: r.value, oninput: e => { r.value = +e.target.value; } }));
+      }
+    } else if (r.trig === 1) {
+      const t = h('input', { type: 'time', value: String(Math.floor(r.at_min / 60)).padStart(2, '0') + ':' + String(r.at_min % 60).padStart(2, '0'),
+        oninput: e => { const [a, b] = e.target.value.split(':'); r.at_min = (+a) * 60 + (+b); } });
+      parts.push(lab(tr('Hora'), t), h('div', { class: 'btns' }, [1, 2, 3, 4, 5, 6, 0].map(d => h('button', { class: 'btn' + (r.days & (1 << d) ? ' pri' : ''), onclick: () => { r.days ^= 1 << d; re(); } }, DAYS[d]))));
+    } else if (r.trig === 3) {
+      parts.push(lab(tr('De qué app (vacío: todas)'), h('input', { type: 'text', value: r.filter, maxlength: 38, oninput: e => { r.filter = e.target.value; } })));
+    }
+    parts.push(lab(tr('Hacer'), sel(ACTS, r.act, e => { r.act = +e.target.value; re(); })));
+    if (r.act >= 2 && r.act <= 4) {
+      parts.push(outs.length ? sel(outs.map(d => [d.ieee, d.name]), r.act_ieee, e => { r.act_ieee = e.target.value; r.act_out = 0; re(); })
+        : h('p', { class: 'note warn' }, tr('No hay dispositivos que se prendan y apaguen.')));
+      const ad = outs.find(d => d.ieee === r.act_ieee);
+      if (ad && ad.outs > 1) parts.push(sel([...[...Array(ad.outs).keys()].map(k => [k, tr('Salida') + ' ' + (k + 1)]), [255, tr('Todas')]],
+        r.act_out >= ad.outs ? 255 : (r.act_out || 0), e => { r.act_out = +e.target.value; }));
+    }
+    else if (r.act === 5) parts.push(st.ir.length ? sel(st.ir.map(n => [n, n]), r.ir, e => { r.ir = e.target.value; }) : h('p', { class: 'note warn' }, tr('No hay códigos IR guardados (app Zigbee, emisor IR).')));
+    else parts.push(lab(r.act === 1 ? tr('Con este texto') : tr('El mensaje (vacío: el de siempre)'),
+      h('textarea', { rows: 3, maxlength: 159, placeholder: tr('{dispositivo} {valor} {hora} {placa} {app} {titulo} {texto}'), oninput: e => { r.text = e.target.value; } }, r.text)));
+    parts.push(lab(tr('Como mucho, una vez cada'), sel(GAPS, GAPS.some(g => g[0] === r.gap_s) ? r.gap_s : 30, e => { r.gap_s = +e.target.value; })));
+    parts.push(h('div', { class: 'btns', style: 'margin-top:14px' },
+      h('button', { class: 'btn pri', onclick: () => post('bot/rule', r).then(() => { editing = null; load(); }).catch(e => toast(e.message, true)) }, tr('Guardar')),
+      h('button', { class: 'btn', onclick: () => { editing = null; load(); } }, tr('Cancelar')),
+      r.i >= 0 ? h('button', { class: 'btn red', onclick: () => post('bot/delete', { i: r.i }).then(() => { editing = null; load(); }) }, tr('Borrar')) : null));
+    return parts;
+  }
+
+  async function load() {
+    try { st = await api('bot'); } catch { return; }
+    const [name, cls] = STATE[st.state] || [st.state, ''];
+    put(head, h('div', { class: 'btns', style: 'justify-content:space-between' },
+        h('div', { class: 'mid' }, h('span', { class: cls }, '● '), name, st.username ? h('span', { class: 'muted' }, '  @' + st.username) : null),
+        h('label', { class: 'muted' }, h('input', { type: 'checkbox', checked: st.on, onchange: e => send({ on: e.target.checked }) }), ' ' + tr('Encendido'))),
+      st.why && st.state !== 'online' ? h('div', { class: 'note' }, st.why) : null,
+      h('div', { class: 'note' }, tr('%s pedidos recibidos · %s mensajes mandados', st.received, st.sent)),
+      lab(st.token ? tr('Token (guardado; pegá otro para cambiarlo)') : tr('Token (lo da @BotFather con /newbot)'), tok),
+      h('div', { class: 'btns', style: 'margin-top:10px' },
+        h('button', { class: 'btn pri', onclick: () => { if (tok.value.trim()) post('bot', { token: tok.value.trim() }).then(() => { tok.value = ''; toast(tr('Guardado')); load(); }).catch(e => toast(e.message, true)); } }, tr('Guardar el token')),
+        st.token ? h('button', { class: 'btn', onclick: () => send({ token: '' }) }, tr('Borrar el token')) : null));
+    put(chats, h('h2', { style: 'margin-top:0' }, tr('Chats vinculados')),
+      st.chats.length ? st.chats.map(c => h('div', { class: 'row' }, h('div', { class: 'grow' }, c.name || '?'), h('button', { class: 'btn', onclick: () => send({ forget: c.id }) }, tr('Olvidar'))))
+        : h('p', { class: 'note' }, tr('Nadie todavía. Sólo los chats vinculados pueden hablar con la placa.')),
+      st.code ? [h('div', { class: 'big', style: 'color:#2AABEE;margin:10px 0' }, String(st.code).replace(/(\d{3})(\d{3})/, '$1 $2')),
+        h('p', {}, tr('Mandale al bot: /vincular %s (vale %s min más)', st.code, Math.ceil(st.code_left / 60))),
+        h('button', { class: 'btn', onclick: () => send({ link_cancel: true }) }, tr('Cancelar'))]
+        : h('button', { class: 'btn pri', onclick: () => send({ link: true }) }, tr('Vincular un chat')));
+    put(cmds, h('h2', { style: 'margin-top:0' }, tr('Comandos')),
+      CMDS.map(([bit, t]) => h('div', {}, h('label', {}, h('input', { type: 'checkbox', checked: !!(st.cmds & bit), onchange: e => send({ cmds: e.target.checked ? st.cmds | bit : st.cmds & ~bit }) }), ' ' + t))));
+    if (!editing) put(rules, h('h2', { style: 'margin-top:0' }, tr('Reglas')),
+      st.rules.length ? st.rules.map((r, i) => h('div', { class: 'row' },
+        h('input', { type: 'checkbox', checked: r.on, onchange: e => post('bot/rule', Object.assign({}, r, { i, on: e.target.checked })).then(load) }),
+        h('div', { class: 'grow' + (r.on ? '' : ' muted') }, r.desc),
+        h('button', { class: 'btn', onclick: () => { editing = Object.assign({}, r, { i }); put(rules, editor()); } }, tr('Editar'))))
+        : h('p', { class: 'note' }, tr('Una regla manda un mensaje o una captura, prende o apaga algo, cuando pasa algo: una puerta que se abre, una hora, un aviso que llega.')),
+      st.rules.length < 16 ? h('button', { class: 'btn pri', style: 'margin-top:10px', onclick: () => {
+        editing = { i: -1, on: true, trig: 0, ieee: '', var: 1, op: 0, value: 1, at_min: 480, days: 127, filter: '', act: 0, act_ieee: '', ir: '', text: '', gap_s: 30, out: 0, act_out: 0 };
+        put(rules, editor()); } }, tr('Nueva regla')) : null);
+    log.textContent = st.log.slice().reverse().join('\n') || tr('Todavía nada.');
+  }
+  put(main, h('h1', {}, tr('Bot de Telegram')),
+    h('p', { class: 'note' }, tr('La placa contesta en un chat de Telegram y avisa lo que pasa: su estado, una captura, los dispositivos Zigbee, los códigos IR. Sólo le hablan los chats vinculados con el código que muestra.')),
+    h('div', { class: 'grid2' }, head, chats), h('div', { class: 'grid2' }, cmds, rules), h('h2', {}, tr('Lo último')), log);
+  clearTimeout(botT);
+  await load();
+  const tick = () => { if (location.hash !== '#bot') return; if (!editing) load(); botT = setTimeout(tick, 2000); };
+  botT = setTimeout(tick, 2000);
+}
+
+/* ---- the phone as a joystick (G24) ----
+ * One more pad for the board's games, through a WebSocket (/api/pad/ws):
+ * the board puts it in its table of pads, so a game reads it as a second
+ * player's USB pad (aos_pad.h). A stick on the left (analog; past half way
+ * it is also the directions), A B L R and Start on the right. Sends
+ * "buttons hat x y" on every change and every half second. */
+function pageMando() {
+  const BIT = { A: 1 << 0, B: 1 << 2, L: 1 << 4, R: 1 << 5, START: 1 << 8 };
+  let ws = null, slot = -1, buttons = 0, sx = 0, sy = 0, sent = '', gone = false, retry = null, beat = null;
+  const dot = h('span', { class: 'mdot' }), who = h('span', {}, tr('Conectando…'));
+  const knob = h('div', { class: 'mknob' }), stick = h('div', { class: 'mstick' }, knob);
+  const btn = (k, label, cls) => h('div', { class: 'mbtn ' + cls, 'data-k': k }, label);
+  const pad = h('div', { class: 'mando' },
+    h('div', { class: 'mtop' }, btn('L', 'L', 'ml'), h('div', { class: 'mmid' }, dot, ' ', who),
+      btn('START', tr('Start'), 'mstart'), h('a', { class: 'mexit', href: '#pantalla' }, '✕'), btn('R', 'R', 'mr')),
+    h('div', { class: 'mrow' }, stick, h('div', { class: 'mab' }, btn('B', 'B', 'mb'), btn('A', 'A', 'ma'))));
+  const send = force => {
+    const m = `${buttons} -1 ${sx} ${sy}`;
+    if (!force && m === sent) return;
+    sent = m;
+    if (ws && ws.readyState === 1) ws.send(m);
+  };
+  function connect() {
+    if (gone) return;
+    const url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/pad/ws?name=' + encodeURIComponent(tr('Celular'));
+    ws = new WebSocket(url);
+    ws.onopen = () => { dot.classList.add('on'); sent = ''; send(true); };
+    ws.onmessage = e => {
+      try {
+        const j = JSON.parse(e.data);
+        slot = j.slot;
+        who.textContent = slot >= 0 ? tr('Jugador %s', slot + 1) : tr('Ya hay cuatro mandos en la placa');
+      } catch {}
+    };
+    ws.onclose = () => {
+      dot.classList.remove('on');
+      if (gone) return;
+      who.textContent = tr('Sin conexión: reintentando…');
+      retry = setTimeout(connect, 1500);
+    };
+  }
+  /* the stick: a finger of its own, anywhere it started inside */
+  let sid = null;
+  const moveStick = e => {
+    const r = stick.getBoundingClientRect(), R = r.width / 2;
+    let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R);
+    const d = Math.hypot(dx, dy);
+    if (d > R) { dx *= R / d; dy *= R / d; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    sx = Math.round(dx / R * 32767);
+    sy = Math.round(dy / R * 32767);
+    send();
+  };
+  stick.addEventListener('pointerdown', e => { sid = e.pointerId; stick.setPointerCapture(sid); moveStick(e); });
+  stick.addEventListener('pointermove', e => { if (e.pointerId === sid) moveStick(e); });
+  const endStick = e => { if (e.pointerId !== sid) return; sid = null; sx = sy = 0; knob.style.transform = ''; send(); };
+  stick.addEventListener('pointerup', endStick);
+  stick.addEventListener('pointercancel', endStick);
+  /* the buttons: each its own fingers */
+  for (const b of pad.querySelectorAll('.mbtn')) {
+    const bit = BIT[b.dataset.k], fingers = new Set();
+    const set = () => {
+      const on = fingers.size > 0;
+      b.classList.toggle('on', on);
+      buttons = on ? buttons | bit : buttons & ~bit;
+      send();
+    };
+    b.addEventListener('pointerdown', e => { fingers.add(e.pointerId); b.setPointerCapture(e.pointerId); if (navigator.vibrate) navigator.vibrate(12); set(); });
+    const up = e => { fingers.delete(e.pointerId); set(); };
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', up);
+  }
+  document.body.append(pad);
+  document.documentElement.classList.add('mando-on');
+  connect();
+  beat = setInterval(() => send(true), 500);
+  put(main, h('h1', {}, tr('Mando')), h('p', { class: 'note' }, tr('El celular es un mando más para los juegos de la placa.')));
+  return () => {
+    gone = true;
+    clearTimeout(retry);
+    clearInterval(beat);
+    if (ws) { ws.onclose = null; ws.close(); }
+    pad.remove();
+    document.documentElement.classList.remove('mando-on');
+  };
 }
 
 /* ---- Claude ---- */
@@ -2334,26 +2533,88 @@ function inDrawIcon(ctx, app, bytes, S) {
   flush();
 }
 const inIcons = { blobs: new Map(), urls: new Map(), queue: Promise.resolve() };
+/* The icon pack the board uses (Settings, Icons): its pictures, so the
+ * portal shows the icons the screen shows. /api/apps/icon_hd says which
+ * pack there is (404 with none) and serves each picture as the pack keeps
+ * it, a QOI file, decoded here. Without a pack, or for an app the pack
+ * has no picture of, the AIC drawing as before. */
+const inHd = { pack: undefined, probing: false, pics: new Map(), queue: Promise.resolve() };
+function inQoi(b) {
+  if (b.length < 22 || b[0] !== 113 || b[1] !== 111 || b[2] !== 105 || b[3] !== 102) return null;
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), w = dv.getUint32(4), hh = dv.getUint32(8);
+  if (!w || !hh || w > 512 || hh > 512) return null;
+  const px = new Uint8ClampedArray(w * hh * 4), idx = new Uint8Array(256);
+  let r = 0, g = 0, bl = 0, a = 255, p = 14, run = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (run > 0) run--;
+    else if (p < b.length - 8) {
+      const b1 = b[p++];
+      if (b1 === 0xFE) { r = b[p++]; g = b[p++]; bl = b[p++]; }
+      else if (b1 === 0xFF) { r = b[p++]; g = b[p++]; bl = b[p++]; a = b[p++]; }
+      else if ((b1 & 0xC0) === 0x00) { const k = (b1 & 63) * 4; r = idx[k]; g = idx[k + 1]; bl = idx[k + 2]; a = idx[k + 3]; }
+      else if ((b1 & 0xC0) === 0x40) { r = (r + ((b1 >> 4) & 3) - 2) & 255; g = (g + ((b1 >> 2) & 3) - 2) & 255; bl = (bl + (b1 & 3) - 2) & 255; }
+      else if ((b1 & 0xC0) === 0x80) { const b2 = b[p++], vg = (b1 & 63) - 32; r = (r + vg - 8 + ((b2 >> 4) & 15)) & 255; g = (g + vg) & 255; bl = (bl + vg - 8 + (b2 & 15)) & 255; }
+      else run = b1 & 63;
+      const k = ((r * 3 + g * 5 + bl * 7 + a * 11) % 64) * 4;
+      idx[k] = r; idx[k + 1] = g; idx[k + 2] = bl; idx[k + 3] = a;
+    }
+    px[i] = r; px[i + 1] = g; px[i + 2] = bl; px[i + 3] = a;
+  }
+  const c = document.createElement('canvas');
+  c.width = w; c.height = hh;
+  c.getContext('2d').putImageData(new ImageData(px, w, hh), 0, 0);
+  return c;
+}
+function inIconsRedraw(id) {
+  for (const k of [...inIcons.urls.keys()]) if (!id || k.startsWith(id + '@')) inIcons.urls.delete(k);
+  document.querySelectorAll('img[data-ic]').forEach(img => {
+    if (!id || img.dataset.ic === id) img.src = inIconUrl(inIcons.apps?.get(img.dataset.ic), img.dataset.ic, +img.dataset.sz);
+  });
+}
 function inIconUrl(app, id, S) {
   const key = id + '@' + S;
   if (inIcons.urls.has(key)) return inIcons.urls.get(key);
   const a = app || { id, name: id, color_a: '3A3A3C', color_b: '1C1C1E' };
+  if (app) (inIcons.apps ||= new Map()).set(id, app);
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  if (inHd.pack === undefined && !inHd.probing) {
+    inHd.probing = true;
+    fetch('/api/apps/icon_hd', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(j => { inHd.pack = j && j.pack || null; if (inHd.pack) inIconsRedraw(); });
+  }
+  if (inHd.pack && !inHd.pics.has(id)) {
+    inHd.pics.set(id, undefined);
+    const want = Math.round(S * dpr);
+    inHd.queue = inHd.queue.then(async () => {
+      try {
+        const r = await fetch(`/api/apps/icon_hd?id=${encodeURIComponent(id)}&size=${want}&p=${encodeURIComponent(inHd.pack)}`);
+        inHd.pics.set(id, r.ok ? inQoi(new Uint8Array(await r.arrayBuffer())) : null);
+      } catch { inHd.pics.set(id, null); }
+      inIconsRedraw(id);
+    });
+  }
   if (a.aic && !inIcons.blobs.has(id)) {
     inIcons.blobs.set(id, undefined);
     inIcons.queue = inIcons.queue.then(async () => {
       try { const r = await fetch('/api/apps/icon?id=' + encodeURIComponent(id)); inIcons.blobs.set(id, r.ok ? new Uint8Array(await r.arrayBuffer()) : null); }
       catch { inIcons.blobs.set(id, null); }
-      for (const k of [...inIcons.urls.keys()]) if (k.startsWith(id + '@')) inIcons.urls.delete(k);
-      document.querySelectorAll('img[data-ic]').forEach(img => { if (img.dataset.ic === id) img.src = inIconUrl(a, id, +img.dataset.sz); });
+      if (!inHd.pics.get(id)) inIconsRedraw(id);
     });
   }
-  const dpr = Math.min(3, window.devicePixelRatio || 1), c = document.createElement('canvas');
+  const c = document.createElement('canvas');
   c.width = c.height = Math.round(S * dpr);
   const ctx = c.getContext('2d');
-  ctx.scale(dpr, dpr);
-  inDrawIcon(ctx, a, inIcons.blobs.get(id), S);
+  const pic = inHd.pics.get(id);
+  if (pic) {
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(pic, 0, 0, c.width, c.height);
+  } else {
+    ctx.scale(dpr, dpr);
+    inDrawIcon(ctx, a, inIcons.blobs.get(id), S);
+  }
   const url = c.toDataURL();
-  if (inIcons.blobs.get(id) !== undefined || !a.aic) inIcons.urls.set(key, url);
+  const settled = pic || (inHd.pack !== undefined && (!inHd.pack || inHd.pics.get(id) === null) && (inIcons.blobs.get(id) !== undefined || !a.aic));
+  if (settled) inIcons.urls.set(key, url);
   return url;
 }
 let inGlyphs = null;
@@ -3370,7 +3631,7 @@ function pageTienda() {
                               : st.last ? (st.last_ok ? tr('Lo último: %s', st.last)
                                   : st.last_kind === 'cancelled' ? tr('Cancelado.') : tr(WHY[st.last_kind] || WHY.other) + ' (' + st.last + ')') : '';
     msg.style.color = !st.busy && st.last && !st.last_ok ? 'var(--orange)' : '';
-    const ask = h('input', { type: 'text', placeholder: 'https://github.com/…/…', style: 'flex:1;min-width:180px' });
+    const ask = h('input', { type: 'text', placeholder: tr('usuario/repositorio'), style: 'flex:1;min-width:180px' });
     const side = h('input', { type: 'file', accept: '.p4app', style: 'display:none', onchange: async e => {
       const f = e.target.files[0];
       if (!f) return;
@@ -3434,7 +3695,7 @@ function pageTienda() {
       if (filter === '+' && a.state === 'absent') return false;
       if (filter === '!' && a.state !== 'update') return false;
       if (filter === '*' && !a.new) return false;
-      if (filter && filter !== '+' && filter !== '!' && filter !== '*' && e.cat !== filter) return false;
+      if (filter && filter !== '+' && filter !== '!' && filter !== '*' && e.cat !== filter && !(e.cats || []).includes(filter)) return false;
       return !text || (L(e.name) + ' ' + L(e.about) + ' ' + L(e.desc) + ' ' + e.file).toLowerCase().includes(text);
     });
     put(box, rows.length ? rows.map(e => card(e, by.get(e.file))) : h('div', { class: 'card pad muted' }, cat.length ? tr('Nada por acá') : tr('Todavía no hay catálogo: "Buscar de nuevo" lo trae.')));
@@ -3958,9 +4219,48 @@ function zbEmu() {
   return { el, draw };
 }
 
+/* Home Assistant by MQTT: the board's devices on the house's broker, the
+ * way Zigbee2MQTT publishes them (aos_zigbee_mqtt.h). The broker is the
+ * MQTT page's. */
+function zbMqtt() {
+  const el = h('div', { class: 'card pad' });
+  let st = null, editing = false;
+  const sw = h('input', { type: 'checkbox', onchange: () => save({ on: sw.checked }) });
+  const base = h('input', { type: 'text', style: 'width:14em', onfocus: () => { editing = true; } });
+  const disc = h('input', { type: 'text', style: 'width:14em', onfocus: () => { editing = true; } });
+  const line = h('p', { class: 'mid' }), note = h('p', { class: 'note' });
+  async function save(body) {
+    try { st = await post('154/zbmqtt', body); editing = false; draw(); }
+    catch (e) { toast(e.message, true); }
+  }
+  function draw() {
+    if (!st) return;
+    sw.checked = st.on;
+    if (!editing) { base.value = st.base; disc.value = st.disc; }
+    const say = {
+      off: tr('Apagado.'),
+      no_broker: tr('Falta el servidor MQTT: cargalo y prendelo en la página MQTT.'),
+      waiting: tr('Conectando con el servidor MQTT...'),
+      no_network: tr('Esperando que la red Zigbee esté armada.'),
+      on: tr('Publicando %s equipos (%s entidades). Comandos de Home Assistant: %s.', st.devices, st.entities, st.commands),
+    };
+    put(line, say[st.state] || st.state);
+  }
+  put(note, tr('Publica los equipos de esta red en el servidor MQTT de casa, y Home Assistant los suma solo (como con Zigbee2MQTT): sus sensores, y sus salidas para manejarlas desde allá. El servidor, su usuario y su contraseña se cargan en la página MQTT.'));
+  put(el, h('h2', {}, tr('Home Assistant por MQTT')),
+    h('label', {}, sw, ' ' + tr('Publicar los equipos')), line,
+    h('div', { class: 'btns' },
+      h('label', {}, tr('Tema base') + ' ', base), h('label', {}, tr('Descubrimiento') + ' ', disc),
+      h('button', { class: 'btn', onclick: () => save({ base: base.value.trim(), disc: disc.value.trim() }) }, tr('Guardar'))),
+    note);
+  const poll = () => api('154/zbmqtt').then(s => { st = s; draw(); }).catch(() => {});
+  poll();
+  return { el, poll };
+}
+
 async function pageZigbee() {
   const status = h('div', { class: 'card pad' }), chans = h('div', { class: 'card pad' }), sniff = h('div', { class: 'card pad' });
-  const devs = h('div', { class: 'card pad' }), caps = h('div', { class: 'card pad' }), net = zbNet(), emu = zbEmu();
+  const devs = h('div', { class: 'card pad' }), caps = h('div', { class: 'card pad' }), net = zbNet(), emu = zbEmu(), zbm = zbMqtt();
   const canvas = h('canvas', { width: 1200, height: 400, style: 'width:100%;height:auto;display:block' });
   let st = null, from = 1, rows = [], chan = 15, pcap = true;
   const act = (what, body) => post('154/' + what, body).then(s => { st = s; draw(); }).catch(e => toast(e.message, true));
@@ -4050,6 +4350,7 @@ async function pageZigbee() {
     net.el.style.display = st.zbhost && st.zbhost.emulating ? 'none' : '';
     net.draw(st);
     emu.draw(st);
+    if (!(load.n = (load.n || 0) + 1) || load.n % 3 === 1) zbm.poll();
   }
   put(chans, h('h2', {}, tr('Canales')), canvas,
     h('div', { class: 'btns', style: 'margin-top:10px' },
@@ -4058,7 +4359,7 @@ async function pageZigbee() {
     h('p', { class: 'note' }, tr('La barra es la energía del canal; el número, los paquetes oídos. Una red Zigbee o Thread se ve como un canal con paquetes.')));
   put(sniff, h('h2', {}, tr('Escuchar')),
     h('div', { class: 'btns' }, chSel, h('label', { class: 'small' }, pcapBox, ' ', tr('Guardar para Wireshark')), goBtn), counts, list);
-  put(main, h('h1', {}, tr('Zigbee y Thread')), status, h('div', { style: 'height:16px' }), net.el, h('div', { style: 'height:16px' }), emu.el,
+  put(main, h('h1', {}, tr('Zigbee y Thread')), status, h('div', { style: 'height:16px' }), net.el, h('div', { style: 'height:16px' }), zbm.el, h('div', { style: 'height:16px' }), emu.el,
     h('div', { style: 'height:16px' }), chans, h('div', { style: 'height:16px' }), sniff,
     h('div', { style: 'height:16px' }), devs, h('div', { style: 'height:16px' }), caps);
   clearTimeout(zbT);
@@ -4071,7 +4372,7 @@ async function pageZigbee() {
   zbT = setTimeout(tick, 1000);
 }
 
-const PAGES = { pantalla: pagePantalla, inicio: pageInicio, tienda: pageTienda, wifi: pageWifi, red: pageRed, ha: pageHa, terminal: pageTerminal, programador: pageProgramador, banco: pageBanco, claude: pageClaude, zigbee: pageZigbee, mqtt: pageMqtt, macropad: pageMacropad, expansion: pageExpansion, archivos: pageArchivos, ajustes: pageAjustes, respaldo: pageRespaldo, firmware: pageFirmware, registro: pageRegistro };
+const PAGES = { pantalla: pagePantalla, inicio: pageInicio, tienda: pageTienda, wifi: pageWifi, red: pageRed, ha: pageHa, terminal: pageTerminal, programador: pageProgramador, banco: pageBanco, claude: pageClaude, zigbee: pageZigbee, mqtt: pageMqtt, bot: pageBot, mando: pageMando, macropad: pageMacropad, expansion: pageExpansion, archivos: pageArchivos, ajustes: pageAjustes, respaldo: pageRespaldo, firmware: pageFirmware, registro: pageRegistro };
 
 /* ---- the apps' own pages (docs/PORTAL-PAGES.md) ----
  * An app brings its page in apps/<x>/web/<x>.js; tools/install_apps.sh puts

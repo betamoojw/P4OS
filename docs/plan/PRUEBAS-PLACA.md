@@ -5,6 +5,78 @@ simulador, contra servidores falsos en la Mac. Este archivo junta, en un solo
 lugar, lo que **sólo la placa puede confirmar**, para ir tachando a medida que
 se prueba.
 
+## Después de la 0.36.0 (2026-11-28)
+
+- [x] Gecko en la placa (2026-11-30). La primera versión cargaba los
+      cuatro mundos y dejaba 39 KB de PSRAM: panic al abrirlo. Con dos
+      mundos en memoria quedan 7,4 MB libres, y anda a 34-43 fps (dibuja
+      a 360x640 y el PPA lo agranda); el sonido, por el hilo del sistema.
+      Falta: llegar a un cambio de mundo (las corridas fueron de 43 a 126
+      m, en la selva).
+- [x] Ruedas y Cauce, la victoria (2026-11-30): de 5 cuadros por segundo
+      con el sonido cortado a 34-37 y entero.
+
+- [x] Las notas de voz de Mensajes en la placa (firmware y apps después de
+      la 0.36.0, instalados el 2026-11-29): suenan bien, y decodificar
+      cuesta 85-87 ms de un núcleo por segundo de voz (56 KB de estado).
+- [ ] Tocar las notificaciones de Mensajes, Correo, Malla y Cielo; que
+      Bolsa sin alertas y los juegos se cierren al salir.
+- [x] Los stickers de Mensajes (2026-11-30): las dos miniaturas que no se
+      decodificaban eran stickers WebP; con libwebp en la app se ven bien
+      en la placa, transparentes sobre el chat.
+
+- [x] Actualizada desde Ajustes, desde GitHub (2026-11-28): diez horas
+      arriba sin fallas, Zigbee de vuelta en su red con los 7 equipos y el
+      contador de tramas por encima de lo guardado, MQTT conectado y el
+      puente publicando, la Tienda actualizó las apps sin errores.
+- [ ] Accesibilidad: texto más grande en los dos pasos (después de
+      reiniciar), más contraste, reducir movimiento (abrir una app, el
+      modo edición, los paneles), el destello con una notificación y con
+      una alarma, y el botón flotante con sus seis acciones, arrastrado a
+      otro lado y después de reiniciar.
+- [ ] Con la placa en inglés: las etiquetas de Datalog (el selector de
+      sensor, la descripción de una línea), el aviso de error GPIO de
+      Infrarrojo, los tipos de aparato de Luces, el error de Ethernet en
+      Ajustes y en Red.
+- [x] Sin publicar todavía (firmware después de la 0.36.0, instalado por
+      OTA el 2026-11-29): los avisos de una app desde atrás en el idioma de
+      la placa. Con la placa en inglés, una corrida de Cartero de 15 s
+      (la colección "Prueba de idioma" contra `fake_api.py --host`) que
+      terminó con otra app adelante: su aviso salió en inglés. El inglés
+      del firmware, ahora comprimido, cargó bien (7848 textos con los de la
+      tarjeta). Falta: un aviso de Infrarrojo con otra app adelante.
+
+## Después de la 0.35.0 (2026-11-27)
+
+- [x] La Tienda con las descargas trabadas por las capturas (arreglo
+      `bf4d1118`, instalado por OTA): entrando a las páginas de Malla y de
+      Grabador y saliendo con las capturas todavía bajando, "Reemplazar" las
+      copiadas a mano reemplazó las 12 (Planeo, Tanques, Vitral, DJ y las 8
+      nuevas) sin un "-2", y los idiomas fr, it y pt se instalaron desde la
+      Tienda. Sin reinicios. Quedan copiadas a mano `blittest` y `pato`, que
+      no son del catálogo.
+
+## El bot de Telegram y el emparejamiento BLE (2026-11-27, sin publicar)
+
+- [x] El bot contra Telegram de verdad (2026-11-27, @P4os_bot del usuario):
+      el token desde el portal, su chat vinculado con el código, `/estado`,
+      `/captura`, `/zigbee` (arrancó la red Zigbee él solo después de un
+      reinicio) y los botones de las dos salidas del módulo de dos relés:
+      los dos relés hicieron clic. Prendido, el bot cuesta ~2 KB de RAM
+      interna (205 → 203 KB libres). Falta: `/ir` con un código guardado.
+      Con la placa en inglés, el pack de idioma de la tarjeta todavía no
+      tiene los textos del bot (quedan en castellano hasta la release).
+- [x] Una regla con un sensor real (2026-11-27): la puerta que se abre
+      (SNZB, IAS) mandó "🔔 sensor puerta: open" al iPhone del usuario.
+- [ ] Una temperatura que pasa de un valor; reenviar los avisos del iPhone.
+- [ ] La RAM interna libre con el bot prendido y apagado (los hilos y sus
+      buferes van a PSRAM; lo único interno son los dos TCB).
+- [ ] El emparejamiento con PIN desde la app Malla (Meshtastic) con la
+      EkoBadge; después, que el iPhone y la computadora sigan emparejándose
+      como antes (la capacidad de E/S pasó a KEYBOARD_DISPLAY: tiene que
+      seguir siendo comparación numérica) y que "Olvidar" en Ajustes no se
+      lleve el vínculo de la EkoBadge.
+
 ## La 0.34.0 publicada (2026-11-25): lo que falta mirar en la placa
 
 - [ ] Actualizar la placa desde Ajustes, Actualización, desde GitHub, a la

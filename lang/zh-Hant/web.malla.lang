@@ -1,0 +1,55 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+no hay ruta	無可用路由
+lo rechazaron	已拒絕
+no hubo respuesta	無應答
+sin radio	無可用無線裝置
+nadie lo confirmó	無人確認
+canal desconocido	未知頻道
+demasiado largo	訊息過長
+sin respuesta	無響應
+límite de uso del canal	已達頻道佔空比限制
+falta su clave pública	缺少對方的公鑰
+demasiados seguidos	連續傳送過多
+nunca	永遠不會
+recién	剛剛
+hace %d min	%d 分鐘前
+hace %d h	%d 小時前
+hace %d d	%d 天前
+Malla	網狀網路
+Mensaje	訊息
+Enviar	傳送
+Tomar canales de una URL	從連結匯入頻道
+Reemplaza los canales del nodo (y su radio, si la URL la trae). El nodo se reinicia.	將替換節點的頻道。如果連結中包含無線電設定，也會一併替換。隨後節點會重啟。
+Aplicar	應用
+Es demasiado largo para la malla	超出網狀網路訊息長度限制
+No es una URL de canales de Meshtastic	不是有效的 Meshtastic 頻道連結
+¿Reemplazar los canales del nodo? Se reinicia.	要替換節點的頻道嗎？節點將重啟。
+Mandado al nodo	已傳送至節點
+Vos	你
+Sin mensajes todavía	目前沒有訊息
+en cola	已排隊
+enviado	已傳送
+repetido	已轉發
+recibido	已送達
+error	失敗
+Canal %d	頻道 %d
+Escribí el primer mensaje directo.	傳送第一條私信。
+Todavía no hay mensajes en este canal.	此頻道暫無訊息。
+%d nodos	%d 個節點
+Nodo	節點
+Visto	最近收到訊號
+Saltos	跳躍
+Batería	電池
+Distancia	距離
+este	本機
+directo	直連
+enchufado	已接入外部電源
+Malla no está abierta en la placa.	開發板尚未開啟 Mesh 應用。
+Abrir Malla en la placa	在開發板上開啟 Mesh
+Conectado	已連線
+Cargando la base de nodos	正在載入節點資料庫
+Conectando	正在連線
+Reintentando	正在重試
+Sin conexión	未連線
+Sin nodo	暫無節點

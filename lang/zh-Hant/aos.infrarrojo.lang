@@ -122,18 +122,32 @@ Probar: apagar	試著:關掉
 Agregar a Controles	新增到遠端
 Prender manda frío a 24 °C (o el primer modo que tenga). Si el aire contesta, es este modelo.	“開機”會傳送 24 °C 製冷命令，或該型號支援的第一個模式。若空調響應，即可確認型號。
 Tocá un comando para probarlo antes de agregarlo.	在新增之前按一個命令來嘗試.
+Ya hay una búsqueda en curso	現在正在進行搜尋.
+Todos	全部
+Buscando con 1 botón. Con dos o tres botones del mismo control se distingue mejor el modelo.	當前使用一個按鍵匹配。採集同一遙控器的兩三個按鍵更容易區分型號。
+Buscando con %d botones del mismo control.	正在根據同一遙控器的 %d 個按鍵搜尋。
+Apuntá el control a la placa y apretá otro botón (no el mismo)…	將遙控器對準開發板，按下另一個不同的按鍵…
+Sumar otro botón	新增其他按鍵
+Cambiar el último botón	替換最後一個按鍵
 Buscando en la base…	在圖書館搜尋...
 Listo.	完成了.
 Ningún control de la base manda algo parecido. Puede ser un modelo que SmartIR no tiene.	圖書館裡沒有遙控器能傳送類似的東西.
-Mandan este mismo código:	它們傳送了這個程式碼:
 Los más parecidos, de más a menos:	最接近的人,最好先:
+Tienen todos los botones leídos:	以下型號匹配所有已採集按鍵：
+Mandan este mismo código:	它們傳送了這個程式碼:
+1 código parecido	1 個相似編碼
+%d códigos parecidos	%d 個相似編碼
+%d %% · %d de %d botones · %s · %s · %s	%d %% · %d/%d 個按鍵 · %s · %s · %s
+Probar	試著
+Ver y agregar	檢視並新增
 Falta la base de códigos	程式碼庫缺失了
 Es infrarrojo_p4.pak, en la carpeta apps de la tarjeta. Se arma con apps/infrarrojo/tools/pack_smartir.py a partir de SmartIR, y tools/install_apps.sh la sube.	這就是 infrarrojo_p4.pak, in the card's apps folder. apps/infrarrojo/tools/pack_smartir.py 透過SmartIR構建了它,/install_apps.sh 接下來,我們就把它上傳了.
 Sin ella se aprenden y se mandan códigos igual.	沒有它,程式碼都會被學習和傳送.
 Marcas	品牌
 Resultados	結果
 ¿De qué control es?	這是哪個遙控器?
-Ya hay una búsqueda en curso	現在正在進行搜尋.
+no se pudo abrir el receptor	無法開啟接收器
+no se pudo abrir el LED	無法啟動 LED
 Aprendido: %s	我學會了: %s
 Botón	按鈕
 Aparato nuevo	新裝置
@@ -183,8 +197,10 @@ Sale por %s	透過 %s 傳送
 No encuentro ese aparato	沒有找到的裝置
 Protocolo desconocido	不知名協議
 Sin duraciones	沒有持續時間
+Esas capturas ya no están	這些採集記錄已不存在
 Pedido desconocido	不知名的請求
 Pedido ilegible	無法讀取的請求
+Ningún control de la base manda algo parecido.	遙控器庫中沒有相似的紅外編碼。
 %d duraciones, %s ms	%d 持續時間 %s ms
 cabecera %s + %s ms, 	標題 %s + %s 主持人 
 %s%d bits por distancia de pulsos: %s	%s%d 按脈衝距離的位元: %s
@@ -228,7 +244,6 @@ crudo · %d duraciones · %u kHz	原材料 · %d 持續時間 %u kHz
 sin código todavía	目前沒有程式碼
 Dirección (hexa)	地址 (六)
 Comando (hexa)	命令 (六)
-Probar	試著
 Código a mano	手動編碼
 Sale por	傳送方式
 La de Cableado	使用接線設定

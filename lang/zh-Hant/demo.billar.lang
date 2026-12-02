@@ -1,0 +1,123 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Recta a la esquina	直線底袋球
+Tiro recto: la 1 a la tronera de la esquina.	直線擊球，將 1 號球打入底袋。
+Corte a 30 grados	30 度切球
+Pegale de costado a la 1 para que vaya a la esquina.	擊打 1 號球側面，將球切入底袋。
+Corte fino	薄切
+Un corte de 60 grados: apenas rozá la 1.	60 度切球，輕擦 1 號球的邊緣。
+Golpe seco	定杆
+Metela y que la blanca quede donde estaba la 1.	打進 1 號球，讓母球停在它原來的位置。
+Retroceso	低杆迴旋
+Pegale abajo a la blanca: que vuelva después del golpe.	擊打母球下部，使其碰撞後向後迴旋。
+Corrido	高杆跟進
+Pegale arriba a la blanca: que siga detrás de la 1.	擊打母球上部，使其撞上 1 號球后繼續向前滾動。
+Por la banda	翻袋球
+La 1 a la tronera del medio de enfrente, de rebote.	讓 1 號球碰庫反彈，落入對側中袋。
+Combinación	組合
+La blanca a la 1, la 1 a la 2, la 2 a la esquina.	用母球擊打 1 號球，再由 1 號球撞擊 2 號球，使 2 號球落入底袋。
+Bola tapada	被擋球
+La 2 tapa el camino: tocá la 1 primero, por la banda.	2 號球擋住了線路，先讓母球碰庫反彈，再打到 1 號球。
+Tres bandas: el paraguas	三庫：傘形線路
+La blanca a la roja, tres bandas y a la amarilla.	用白球先擊紅球，再碰三次庫，最後擊黃球。
+Tres bandas: la vuelta	三庫：繞臺一週
+Pegale fino a la roja y dale la vuelta a la mesa con efecto.	側旋薄切紅球，讓母球繞球檯一週。
+¡Bien hecho!	打得漂亮！
+Casi: otra vez	差一點，再試一次
+Falta: no tocaste ninguna bola	犯規：未碰到任何球
+Falta: con la mesa abierta no se toca primero la 8	犯規：尚未分組，不能先碰 8 號球
+Falta: primero tenías que tocar la 8	犯規：應先碰 8 號球
+Falta: primero tenías que tocar una lisa	犯規：應先碰全色球
+Falta: primero tenías que tocar una rayada	犯規：應先碰花色球
+Falta: la blanca entró	犯規：母球落袋
+Falta: ninguna bola tocó una banda	犯規：沒有球碰庫
+La 8 vuelve a su lugar	8 號球放回置球點
+¡La 8 adentro!	8 號球落袋！
+La 8 entró con falta	8 號球落袋，但有犯規
+La 8 entró antes de tiempo	8 號球過早落袋
+Lisas para %s	%s 打全色球
+Rayadas para %s	%s 打花色球
+Falta: primero tenías que tocar la %d	犯規：應先碰 %d 號球
+¡La 9 adentro!	9 號球落袋！
+Tres faltas seguidas	連續三次犯規
+La 9 vuelve a su lugar	9 號球放回置球點
+¡Carambola!	開侖得分！
+Faltaron bandas	碰庫次數不足
+Mesa limpia: otra vez	已清檯，重新擺球
+Tiro %d de %d, bien %d de %d	第 %d/%d 杆，成功 %d/%d 杆
+Práctica libre	自由練習
+Quedan %d bolas	剩餘 %d 個球
+Mesa abierta	尚未分組
+A la 8	擊打 8 號球
+Faltas seguidas: %d	連續犯規：%d 次
+a %d	先到 %d 分
+Más rápido	加速
+Tocá la mesa para apurar	點按球檯加快程序
+La placa piensa...	電腦正在思考…
+Tira la placa	電腦擊球
+Bola en mano detrás de la línea: arrastrá la blanca	線後自由球：拖動母球
+Bola en mano: arrastrá la blanca	自由球：拖動母球
+Saque: tirá fuerte a la punta	開球：用力擊打最前方的球
+Tira %s	輪到 %s 擊球
+3D	三維
+Arriba	俯視
+Detrás	後方視角
+Bola 8, bola 9 y tres bandas	八球、九球和三庫開侖
+Contra la placa	人機對戰
+De a dos	雙人對局
+Práctica	實踐
+Mesa	球檯
+Ajustes	設定
+Juego	玩法
+Bola 8	八球
+Bola 9	九球
+Tres bandas	三庫開侖
+La placa juega	與電腦對弈
+Principiante	初學
+Aficionado	業餘
+Bueno	高手
+Experto	專家
+Carambolas para ganar	獲勝所需分數
+Volver	返回
+Jugar	開始對局
+Libre, con las quince	自由練習（全部十五球）
+Tiros armados	定式練習
+Madera	木材
+Paño	臺呢
+Listo	完成
+Línea guía	瞄準線
+No	否
+Corta	短線
+Larga	長線
+Sonido	音效
+Sonido: sí	音效：開
+Sonido: no	音效：關
+Roble	橡木
+Nogal	胡桃木
+Caoba	桃花心木
+Negra	黑色
+Verde	綠色
+Azul	藍色
+Bordó	酒紅色
+Gris	灰色
+Turquesa	青綠色
+Vos	你
+La placa	電腦
+Jugador 1	玩家 1
+Jugador 2	玩家 2
+Línea guía: no	瞄準線：關
+Línea guía: corta	瞄準線：短
+Línea guía: larga	瞄準線：長
+Pausa	暫停
+Seguir	繼續對局
+Tiro siguiente	下一杆
+Tiro anterior	上一杆
+Empezar de nuevo	重新開始
+Salir al menú	返回選單
+¡Ganaste!	你贏了！
+Ganó la placa	電腦獲勝
+¡Ganó %s!	%s 獲勝！
+%d entradas, mejor serie %d	共 %d 輪，最佳單杆 %d 分
+Revancha	再來一局
+Menú	選單
+No hay memoria para el billar	記憶體不足，無法啟動檯球

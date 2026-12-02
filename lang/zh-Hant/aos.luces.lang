@@ -10,6 +10,32 @@ no se pudo abrir %s (¿lo tiene otra app?)	無法開啟 %s (有沒有其他應�
 saliendo por %s · %.0f paquetes/s%s%s	透過 %s 傳送 · %.0f 包/秒%s%s
 salida cerrada (%s)%s	輸出已關閉（%s）%s
 Luces	燈光
+dimmer	調光
+rojo	紅色
+verde	綠色
+azul	藍色
+blanco	白色
+ambar	琥珀色
+uv	紫外光
+strobe	頻閃
+pan	水平旋轉
+pan_fino	水平微調
+tilt	俯仰
+tilt_fino	俯仰微調
+fijo	固定
+Dimmer	調光
+RGB (3 canales)	RGB（3 通道）
+RGBW (4 canales)	RGBW（4 通道）
+PAR RGB de 7 canales	7 通道 RGB 帕燈
+PAR RGBWA+UV (6 canales)	RGBWA+UV 帕燈（6 通道）
+Cabeza móvil (6 canales)	搖頭燈（6 通道）
+Cabeza móvil (9 canales)	搖頭燈（9 通道）
+Strobe (2 canales)	頻閃燈（2 通道）
+Máquina de humo	煙霧機
+Dimmer + RGB (4 canales)	調光 + RGB（4 通道）
+Wash RGBW (6 canales)	RGBW 染色燈（6 通道）
+PAR RGBW de 8 canales	8 通道 RGBW 帕燈
+PAR de ejemplo (8 canales)	示例帕燈（8 通道）
 Rojo	紅色
 Verde	綠色
 Azul	藍色
@@ -107,7 +133,6 @@ Cada universo con algún aparato sale 40 veces por segundo como Art-Net (UDP 645
 LOS 512 CANALES COMO SALEN (OSCUROS: SIN APARATO)	512 個輸出通道（暗色表示未分配燈具）
 La salida arranca cerrada cada vez que se abre la app: ▶ arriba la abre. Sigue saliendo con la app en segundo plano. 40 paquetes por segundo, 512 canales, BREAK de 176 µs. Para ver qué llega del otro lado, la app DMX en Analizador.	每次開啟應用時，輸出預設關閉；輕點上方 ▶ 開啟。應用在背景也會繼續執行。每秒傳送 40 包，共 512 通道，BREAK 為 176 µs。可用 DMX 應用的“分析儀”檢查另一端收到的內容。
 Canal %d: %u	通道 %d：%u
-fijo	固定
 sin aparato	未分配燈具
 \nSaliendo por %s: %.1f paquetes/s, %lu mandados.	\n透過 %s 傳送：%.1f 包/秒，已傳送 %lu 包。
 \nSalida cerrada (%s).	\n輸出已關閉（%s）。

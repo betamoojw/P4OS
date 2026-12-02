@@ -1,5 +1,11 @@
 # Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
 # Spanish keys and printf/escape tokens are preserved.
+Inicio	主頁
+Atrás	返回
+Centro de control	控制中心
+Notificaciones	通知
+Captura	截圖
+Bloquear	鎖定
 Hay un respaldo en la tarjeta	記憶卡上有一份備份
 Del %s, de «%.30s» con P4OS %.20s: %d ajustes y %d apps.	%s 的備份，來自「%.30s」（P4OS %.20s），含 %d 項設定及 %d 個應用程式。
 sin fecha	無日期
@@ -24,6 +30,15 @@ Carpeta vacía	空資料夾
 No se pudo guardar el inicio	無法儲存主螢幕
 Carpeta	資料夾
 Español	西班牙語
+Juegos	遊戲
+Sonido e imagen	影音
+Red	網路
+Taller	工作間
+Crear	建立
+Programar	程式設計
+Útiles	實用工具
+Sistema	系統
+Biblioteca de apps	應用資源庫
 Demasiados intentos: esperá %u s	嘗試次數過多，請等待 %u 秒
 Cancelar	取消
 Código incorrecto	密碼錯誤
@@ -60,8 +75,6 @@ Coincide	它匹配.
 grabación de pantalla\x04Grabar	錄屏
 Ajustes	設定
 Detener	停止
-Inicio	主頁
-Bloquear	鎖定
 Home Assistant	Home Assistant
 Sin notificaciones	暫無通知
 Borrar todo	全部清除
@@ -398,6 +411,104 @@ QUÉ SE ANOTA	記錄內容
 CADA	間隔
 EN VIVO	實時
 Un valor que el equipo no tiene en ese momento (fuente desenchufada, canal apagado, medida inválida) queda como celda vacía, nunca repetido. El registro sigue con la app cerrada.	當前無法獲取的數值（如電源未連線、通道關閉或測量無效）以空單元格儲存，不會重複寫入舊值。關閉應用後仍會繼續記錄。
+Eso no parece un token de bot (número:letras)	機器人令牌格式有誤，應為“數字:字母”
+El token del bot	機器人令牌
+Apagado	關
+Falta el token	尚未設定令牌
+Esperando la red	正在等待網路
+Conectando con Telegram…	正在連線 Telegram…
+En línea	線上
+Telegram no reconoce el token	Telegram 無法識別此令牌
+Con problemas, reintentando	連線遇到問題，正在重試
+Bot de Telegram	Telegram 機器人
+%u pedidos recibidos · %u mensajes mandados	已收到 %u 個請求 · 已傳送 %u 條訊息
+TOKEN	令牌
+Guardado	已儲存
+Falta	未設定
+Cambiar	切換
+Cargar	負載
+En Telegram, @BotFather y /newbot te dan el token. También se puede pegar desde el portal, en la página Bot. Nunca se vuelve a mostrar.	在 Telegram 中向 @BotFather 傳送 /newbot 即可獲取令牌。也可以在網頁管理介面的“機器人”頁面貼上令牌。儲存後將無法再次檢視。
+CHATS VINCULADOS	已關聯的聊天
+Olvidar	解除關聯
+Mandale al bot: /vincular %u   (vale %u:%02u más)	向機器人傳送 /link %u（剩餘有效時間 %u:%02u）
+Nadie todavía. Sólo los chats vinculados pueden hablar con la placa.	尚未關聯聊天。只有已關聯的聊天才能與開發板通訊。
+Vincular un chat	關聯聊天
+COMANDOS	命令數
+/estado: cómo está la placa	/status：檢視開發板狀態
+/captura: la pantalla	/screenshot：獲取螢幕截圖
+/zigbee, /prender, /apagar	/zigbee、/on、/off
+/ir: los códigos IR de Zigbee	/ir：檢視 Zigbee 紅外碼
+/aviso: un aviso en la pantalla	/notice：在螢幕上顯示通知
+/reglas: verlas y pausarlas	/rules：檢視或暫停規則
+Las apps pueden mandar mensajes	允許應用傳送訊息
+REGLAS	規則
+Una regla manda un mensaje o una captura, prende o apaga algo, cuando pasa algo: una puerta que se abre, una hora, un aviso que llega.	門開啟、到達指定時間或收到通知時，規則可以傳送訊息或截圖，也可以開啟或關閉裝置。
+Nueva regla	新建規則
+LO ÚLTIMO	最近活動
+Todas	全部
+El valor	數值
+Sólo los avisos de…	只接收以下應用的通知…
+WhatsApp, Home Assistant… (vacío: todos)	WhatsApp、Home Assistant 等（留空表示全部）
+El mensaje	訊息內容
+{dispositivo} {valor} {hora} {placa} {app} {titulo} {texto}	{device} {value} {time} {board} {app} {title} {text}
+Elegí un dispositivo	選擇裝置
+Elegí al menos un día	至少選擇一天
+Elegí qué prender o apagar	選擇要控制的裝置
+Elegí un código IR	選擇紅外碼
+No pude guardar la regla	無法儲存規則
+La regla	規則設定
+Cuando	觸發條件
+Cambia un dispositivo Zigbee	Zigbee 裝置狀態變化
+Es una hora	到達指定時間
+Arranca la placa	開發板啟動
+Llega un aviso	收到通知
+No hay dispositivos Zigbee: se suman en la app Zigbee.	暫無 Zigbee 裝置，請先在 Zigbee 應用中新增。
+Qué mira	監測專案
+Prendido o apagado	開關狀態
+Abierta, movimiento, agua (alarma)	開門、移動或水浸報警
+Temperatura (°C)	溫度（°C）
+Humedad (%)	溼度（%）
+Batería (%)	電量（%）
+Nivel (%)	級別（%）
+Un evento: un botón, un control	按鍵或遙控器事件
+cuando cambia	發生變化時
+cuando pasa a…	變為指定狀態時…
+cuando pasa de…	高於閾值時…
+cuando baja de…	低於閾值時…
+cuando llega a…	達到指定值時…
+prendido	開
+hay alguien	有人
+alarma (abierta…)	報警（門開等）
+apagado	關閉
+no hay nadie	無人
+normal (cerrada…)	正常（門關等）
+do	週日
+lu	週一
+ma	週二
+mi	週三
+ju	週四
+vi	週五
+sá	週六
+De qué app (vacío: todas)	來源應用（留空表示全部）
+Hacer	執行操作
+Mandar un mensaje	傳送訊息
+Mandar una captura	傳送截圖
+Prender un dispositivo	開啟裝置
+Apagar un dispositivo	關閉裝置
+Cambiar un dispositivo	切換裝置開關
+Mandar un código IR	傳送紅外碼
+No hay dispositivos que se prendan y apaguen.	沒有可開關的裝置。
+No hay códigos IR guardados (app Zigbee, emisor IR).	尚未儲存紅外碼，可在 Zigbee 應用的“紅外發射器”中學習。
+Con este texto	訊息文字
+El de siempre (tocá para escribir otro)	預設文字（點按可修改）
+Como mucho, una vez cada	最短觸發間隔
+30 segundos	30 秒
+1 minuto	一分鐘
+5 minutos	五分鐘
+15 minutos	15 分鐘
+1 hora	1 小時
+Borrar	刪除
+Guardar	儲存
 libre	可用
 Buscando…	正在搜尋…
 Sin escanear	尚未掃描
@@ -599,8 +710,6 @@ Todos los días	每天
 Lunes a viernes	工作日
 Fines de semana	週末
 Ya hay seis alarmas	最多可設定 6 個鬧鐘
-Borrar	刪除
-Guardar	儲存
 Sin alarmas. Tocá + para agregar una.	沒有警報,點選+來新增一個.
 Vuelta	計次
 Reiniciar	重置
@@ -615,6 +724,8 @@ Saltar	跳過
 Temporizador terminado	計時結束
 Pomodoro: a descansar	番茄鍾：休息一下
 Pomodoro: a trabajar	番茄鍾：開始專注
+mañana %d:%02d	明天 %d:%02d
+Próxima alarma	下一個鬧鐘
 Longitud	長度
 milímetro	毫米
 centímetro	釐米
@@ -790,6 +901,7 @@ Firmware	韌體
 App de P4OS	P4OS 應用
 Ícono de app	應用圖示
 Documento	文件
+Video	影片
 Archivo	檔案
 menu.txt ordena la pantalla de inicio.	menu.txt 設定主螢幕的應用排列順序。
 modules.txt dice qué hay conectado al header.	modules.txt 宣告擴充套件介面上連線的模組。
@@ -849,6 +961,8 @@ La Tienda no pudo tomar el paquete	商店無法接收安裝套件
 La Tienda está instalando el paquete	商店正在安裝此套件
 No se pudo abrir Fotos	無法開啟照片
 No se pudo abrir Música	無法開啟音樂
+Video lo reproduce: está en la Tienda	請在商店安裝“影片”應用以播放此檔案
+No se pudo abrir Video	無法開啟“影片”應用
 No se pudo abrir el Programador	無法開啟燒錄工具
 Oficina lo abre: está en la Tienda	可使用辦公室套件開啟，請至商店取得。
 No se pudo abrir Oficina	無法開啟辦公室套件
@@ -883,7 +997,6 @@ Es del sistema: %s Con otro nombre, lo que lo busca no lo encuentra.	系統的�
 Cambiar igual	仍然重新命名
 No se pudo crear la carpeta	無法建立資料夾
 Carpeta nueva	新建資料夾
-Crear	建立
 Mover acá	移動到此處
 Pegar acá	貼上到此處
 Quitar de favoritos	取消收藏
@@ -896,6 +1009,7 @@ Reproducir en Música	在音樂中播放
 Abrir en el Programador	在燒錄工具中開啟
 Ver	檢視
 Abrir en Oficina	使用辦公室套件開啟
+Reproducir en Video	用“影片”播放
 Ver el contenido	檢視內容
 Información	資訊
 Mostrar en su carpeta	在資料夾中顯示
@@ -1075,7 +1189,6 @@ Conectá el conector OTG a la computadora	將 OTG 介面連線到電腦
 lo que escribe su firmware, abajo	韌體輸出顯示在下方
 con stub	帶有根管
 con la ROM	透過ROM
-COMANDOS	命令數
 TRANSFERIDO	轉移
 PAQUETES SWD	SWD 資料包
 VELOCIDAD	速度
@@ -1101,7 +1214,6 @@ Frío/calor	熱量/cool
 Auto	汽車
 Seco	乾燥
 Ventilación	只有風扇
-Apagado	關
 No disponible	不可用
 Encendida	開
 Apagada	關
@@ -1566,6 +1678,8 @@ Datos enviados	傳送的資料
 Mensajes/s	訊息/s
 Conexiones	連線
 Sin confirmar	沒有開放
+La placa en Home Assistant	將開發板接入 Home Assistant
+Publica la placa como un equipo de Home Assistant: su CPU, temperatura, memoria, Wi-Fi, tarjeta y firmware, y un botón para reiniciarla.	將開發板釋出為 Home Assistant 裝置，提供 CPU、溫度、記憶體、Wi-Fi、記憶卡和韌體資訊，並提供重啟按鈕。
 Leer mqtt.txt de la tarjeta	讀取 mqtt.txt 從卡
 Vaciar la tabla de tópicos	清除主題表
 La contraseña es incómoda de tipear: poné un mqtt.txt en la raíz de la tarjeta con renglones host=, port=, user=, password=, client_id= y sub=. P4OS la guarda y la borra del archivo. Sin TLS: sólo brokers de la red local.	密碼不便輸入時，可在記憶卡根目錄建立 mqtt.txt，寫入 host=、port=、user=、password=、client_id= 和 sub=。P4OS 讀取後會儲存密碼並從檔案中刪除。未使用 TLS 時，僅應連線至可信本機網路中的 Broker。
@@ -1898,6 +2012,7 @@ Hexa	十六進位制
 Final	結束
 Enviar al puerto…	傳送到串列埠…
 Respaldo	備份
+Accesibilidad	輔助功能
 Tocá otra vez para olvidarlo	再點選,忘記
 No	否
 Sí	是
@@ -2028,17 +2143,22 @@ Mientras está prendida, la placa deja de buscar la red de casa (si ya estaba co
 Compartir la salida: ahora no, porque el cable está compartiendo el Wi-Fi (Red, Cable). Una cosa a la vez.	暫不能共享網路出口：有線介面正在共享 Wi-Fi（網路 → 有線）。一次只能共享給一個網路。
 Compartir la salida: los que se unen a esta red salen por donde sale la placa (el cable, o el Wi-Fi de casa) y llegan a los equipos de esa red. Dale la contraseña sólo a quien dejarías enchufarse ahí.	共享網路出口：加入此熱點的裝置將透過開發板目前的連線（有線網路或家庭 Wi-Fi）聯網，並可存取該網路中的裝置。請僅向您信任的使用者提供密碼。
 Compartir la salida: la placa no tiene por dónde salir ahora. Enchufá el cable (Redes, Ethernet): con esta red prendida la placa no busca el Wi-Fi de casa.	無法共享網路出口：開發板目前沒有可用出口。請連線網線（網路 → 乙太網）；此熱點開啟時，開發板不會搜尋家庭 Wi-Fi。
-Red	網路
 Olvidar esta red	忘記此網路
 La P4 se conecta por el ESP32-C6 de la placa: sólo 2,4 GHz.	P4 透過板載 ESP32-C6 連線網路，僅支援 2.4 GHz。
+MODO REPOSO	待機顯示
+Modo reposo	待機顯示
+El reloj solo	僅顯示時鐘
+El reloj y los widgets	時鐘和小元件
+El reloj sobre la foto	在照片上疊加時鐘
+De noche, rojo y tenue	夜間使用暗紅色
+Probar ahora	立即預覽
+Sin tocarla, en lugar de apagarse la pantalla queda como un reloj grande para verlo de lejos, acostada o parada: con los widgets de la pantalla bloqueada o sobre su foto. Llega cuando la pantalla se apagaría (con Nunca, a los dos minutos) y no sobre un juego o un video. De 22 a 7 se pone roja y tenue. Un toque la saca; con código, queda la pantalla bloqueada.	閒置時，螢幕會顯示遠處也能看清的大時鐘，橫豎屏均可。可以顯示鎖屏小元件，也可以用鎖屏照片作背景。到達熄屏時間後進入待機顯示；若設為“永不”，則在兩分鐘後進入。玩遊戲或播放影片時不會進入。夜間 22 點至次日 7 點使用暗紅色。輕觸螢幕即可退出；已設定密碼時會顯示鎖屏介面。
 ORIENTACIÓN	方向
 La placa no tiene acelerómetro: la orientación se elige acá o en el Centro de control. Las apps que sólo tienen sentido de una forma giran la pantalla mientras están abiertas.	開發板沒有加速度計，請在此處或控制中心選擇螢幕方向。僅支援特定方向的應用會在執行時自動旋轉螢幕。
 BRILLO	亮度
 APAGAR LA PANTALLA	螢幕關閉
 Nunca	從不
-1 minuto	一分鐘
 2 minutos	2分鐘
-5 minutos	五分鐘
 10 minutos	10分鐘
 30 minutos	30分鐘
 Sin tocarla, la pantalla se atenúa diez segundos antes y después se apaga; un toque la despierta. Los juegos, el video y las apps que lo piden la mantienen encendida mientras están al frente.	當未觸動的螢幕在10秒前就暗淡了,然後就關了;觸控會喚醒它。遊戲、影片和應用程式在前面要求它保持它。
@@ -2277,6 +2397,7 @@ Repetí el código nuevo	重複新的程式碼
 Elegí el código nuevo	選擇新的程式碼
 Sin código	沒有程式碼
 Ingresá el código actual	輸入當前程式碼
+Hasta tres widgets a la vez	最多同時顯示三個小元件
 La hora, los mensajes y la música sobre el fondo de pantalla; deslizá hacia arriba para entrar. Aparece al arrancar y cuando la pantalla estuvo apagada el tiempo que elijas.	時間,資訊和音樂在桌布上; 滑到上面進入. 它會出現在啟動時,
 BLOQUEAR	鎖
 Al apagarse la pantalla	當螢幕關閉時
@@ -2297,11 +2418,28 @@ Al medio	居中
 Color de acento	主題色
 Tomado de la foto	從照片取色
 El color de la foto es el de la foto de la pantalla de bloqueo, aclarado; sin foto, el reloj queda blanco.	使用鎖屏照片中提取並調亮的顏色；未設定照片時，時鐘顯示為白色。
+WIDGETS	小元件
+Debajo de la fecha, hasta tres. Cada uno aparece sólo cuando tiene algo para mostrar: una alarma puesta, un sensor conectado, la red Zigbee andando.	日期下方最多可顯示三個小元件。設定了鬧鐘、連線了感測器或 Zigbee 網路正在執行時，對應的小元件才會出現。
 QUÉ SE MUESTRA	顯示內容
 Mensajes	訊息
 Ocultar el texto con código	設定鎖屏密碼後隱藏訊息內容
 Los mensajes son las notificaciones: hoy las de las apps, y las del teléfono por Bluetooth y las de Home Assistant cuando lleguen. Con código y el texto oculto, se ve de qué app son pero no qué dicen.	訊息即通知，目前包括應用通知；之後還會支援透過藍芽接收手機通知以及 Home Assistant 通知。設定鎖屏密碼並隱藏訊息內容後，只顯示通知來源，不顯示正文。
 Bloquear ahora	立即鎖屏
+TEXTO	文字
+Más grande	較大
+El tamaño nuevo se ve después de reiniciar: así toda la pantalla y las apps se arman de nuevo con él.	重啟後生效，系統介面和應用將按新字號重新顯示。
+Agranda el texto de todo el sistema y de las apps. Se aplica al reiniciar.	放大系統和應用中的文字，下次重啟後生效。
+VER	顯示
+Más contraste	增強對比度
+Reducir movimiento	減少動態效果
+Más contraste aclara los textos grises y vuelve casi sólidos los fondos translúcidos. Reducir movimiento saca el zoom al abrir una app, el temblor del modo edición y los deslizamientos: las cosas aparecen.	增強對比度會提高灰色文字的亮度，並使半透明背景接近不透明。減少動態效果會取消應用開啟時的縮放、編輯時的抖動和頁面滑動，直接顯示內容。
+AVISOS	提醒
+Destello en avisos	閃屏提醒
+Probar el destello	測試閃屏
+La pantalla destella cuando llega una notificación o suena una alarma, para verlo aunque no se escuche.	收到通知或鬧鐘響起時，螢幕會閃爍，方便在聽不到聲音時留意提醒。
+TOQUE	觸控
+Botón flotante	懸浮按鈕
+Un botón que queda sobre todo y se arrastra a cualquier lado. Al tocarlo: Inicio, Atrás, Centro de control, Notificaciones, Captura y Bloquear, sin gestos ni el botón BOOT.	按鈕始終顯示在最上層，可拖到任意位置。點按即可使用主螢幕、返回、控制中心、通知、截圖和鎖屏，無需手勢或 BOOT 鍵。
 PORTAL WEB	網頁
 En la red	在網路上
 Por Wi-Fi	透過 Wi-Fi
@@ -2400,7 +2538,7 @@ APPS EN SEGUNDO PLANO	背景中的應用
 Automático (de fábrica)	自動 (預設)
 Cerrar al salir	接近離開
 Mantener abiertas	保持開放
-Al salir de una app, Automático la cierra si ocupa 1 MB de PSRAM o más y no tiene nada andando; Cerrar al salir la cierra si no tiene nada andando; Mantener abiertas la deja, como antes. Andando es usar pines del header, sonar, el micrófono, grabar o trabajar en segundo plano. Con menos de 8 MB de PSRAM libre se cierran también las escondidas que no tienen nada andando.	退出應用時，“自動”會關閉佔用至少 1 MB PSRAM 且沒有任務執行的應用；“退出時關閉”會關閉沒有任務執行的應用；“保持開啟”則保留應用。執行任務包括佔用擴充套件引腳、播放聲音、使用麥克風、錄製或後臺工作。可用 PSRAM 少於 8 MB 時，也會關閉沒有任務執行的隱藏應用。
+Al salir de una app, Automático cierra las de la tarjeta que no tienen nada andando, y de las del sistema las que ocupan 1 MB de PSRAM o más; Cerrar al salir cierra cualquiera que no tenga nada andando; Mantener abiertas las deja, como antes. Andando es usar pines del header, sonar, el micrófono, grabar o trabajar en segundo plano (registrar, una corrida, una alerta). Con menos de 8 MB de PSRAM libre se cierran también las escondidas que no tienen nada andando.	離開應用時，“自動”會關閉沒有任務執行的記憶卡應用，以及佔用至少 1 MB PSRAM 的空閒系統應用。“離開時關閉”會關閉所有空閒應用，“保持開啟”會繼續保留應用。佔用排針、播放聲音、使用麥克風、錄製或執行後臺任務（如記錄、執行或提醒）都算作執行中。當可用 PSRAM 少於 8 MB 時，也會關閉已隱藏的空閒應用。
 ABIERTAS AHORA	現在開放
 Ninguna, fuera de Ajustes	除了設定之外
 Lo que ocupa cada una se mide al salir de ella. Tocar una la cierra.	每個人的手裡拿著什麼東西,都會被測量.
@@ -2551,7 +2689,6 @@ No se pudo.	操作失敗。
 CPU	處理器
 Tareas	任務
 Memoria	記憶體
-Sistema	系統
 Pila	堆疊
 tareas	任務
 por cable	有線連線
@@ -2609,7 +2746,6 @@ regular	公平
 débil	軟弱
 conectando	連線
 falló	失敗
-apagado	關閉
 Tarjeta microSD	微SD卡
 %s (%d %% usado)	%s (%d %% 使用)
 %d bits a %u MHz	%d 在 %u MHz
@@ -2665,7 +2801,13 @@ coordinador	協調器
 canal	頻道
 No se pudo armar la red: ¿el C6 tiene su firmware nuevo? Tienda, Sistema, Firmware de la radio (C6)	無法啟動網路。請在“商店 → 系統 → 無線韌體 (C6)”中檢查 C6 韌體是否已更新。
 La red no tomó el pedido	網路未接受請求
+Publica los equipos de esta red en el servidor MQTT de casa, y Home Assistant los suma solo (como con Zigbee2MQTT): sus sensores, y sus salidas para manejarlas desde allá.	將此網路中的裝置釋出到家中的 MQTT 伺服器。Home Assistant 會自動新增感測器和可控輸出，方式與 Zigbee2MQTT 相同。
+Falta el servidor MQTT: cargalo y prendelo en la app MQTT (o en la página MQTT del portal).	尚未設定 MQTT 伺服器。請在 MQTT 應用或管理網頁的 MQTT 頁面完成設定並啟用。
+Conectando con el servidor MQTT...	正在連線 MQTT 伺服器…
+Esperando que la red Zigbee esté armada.	正在等待 Zigbee 網路啟動。
+Publicando %d equipos (%d entidades) en %s. Comandos de Home Assistant: %lu.	正在釋出 %d 臺裝置（%d 個實體）到 %s。已收到來自 Home Assistant 的 %lu 條命令。
 Sumar Zigbee 3.0	新增 Zigbee 3.0 裝置
+Home Assistant por MQTT	透過 MQTT 接入 Home Assistant
 contacto	門窗觸點
 movimiento	移動
 agua	水浸
@@ -2690,7 +2832,6 @@ medidor	計量
 eléctrico	電氣測量
 No se pudo guardar	無法儲存
 Ponele un nombre	命名
-Guardado	已儲存
 No se pudo guardar (¿hay tarjeta?)	無法儲存。請檢查記憶卡。
 Nombre del equipo	裝置名稱
 Nombre del código	遙控碼名稱
@@ -2716,7 +2857,6 @@ sin noticias desde que arrancó la placa	開發板啟動後尚無上報
 se fue	已離網
 no contestó	沒有回應
 configurándolo	正在設定
-hay alguien	有人
 nadie	無人
 salida %d: %s	輸出 %d：%s
 prendida	開
@@ -2802,7 +2942,6 @@ Poné la IP del osciloscopio para empezar.	輸入要啟動的顯微鏡 。
 Desconectar	斷開連線
 En marcha	執行
 Única	單身
-Captura	截圖
 V/div	V/div
 Posición · tocá para 0	位置 · 0 的鍵
 Disparo	觸發器
@@ -2814,6 +2953,122 @@ Detenido	停止了
 sin conectar	未連線
 Sin osciloscopio	沒有示波器
 media	平均值
+No hay memoria	記憶體不足
+No pude conectar con %.60s	無法連線到 %.60s
+Se cortó la conexión	連線已斷開
+Telegram no contestó	Telegram 未響應
+La respuesta llegó cortada	響應不完整
+Telegram contestó algo que no entiendo	無法解析 Telegram 的響應
+La cola de salida está llena: se perdió un mensaje	發件箱已滿，一條訊息未能傳送
+Arranco la red Zigbee	正在啟動 Zigbee 網路
+abierta	開放
+hay movimiento	移動
+hay agua	水浸
+batería 	電量 
+(sin noticias)	（暫無更新）
+Hora: %s · encendida hace %ud %02uh %02um\n	時間：%s · 執行時間：%u 天 %02u 小時 %02u 分鐘\n
+Red: %s, %d dBm\n	網路：%s，%d dBm\n
+cable	有線網路
+Memoria libre: %u KB interna, %u KB PSRAM\n	可用記憶體：內部 %u KB，PSRAM %u KB\n
+En pantalla: %s\n	螢幕顯示：%s\n
+el inicio	主螢幕
+Zigbee: %d dispositivos\n	Zigbee：%d 臺裝置\n
+Batería: %d %%\n	電量：%d %%\n
+alarma (abierta, movimiento, agua)	報警（開門、移動或水浸）
+un evento (botón, control)	事件（按鍵或遙控器）
+(todas)	（全部）
+Cuando %s se prende o se apaga	當 %s 的開關狀態改變時
+Cuando %s se prende	當 %s 開啟時
+Cuando %s se apaga	當 %s 關閉時
+Cuando %s da alarma (se abre, movimiento, agua)	當 %s 報警時（開門、移動或水浸）
+Cuando %s vuelve a normal	當 %s 恢復正常時
+Cuando %s ve a alguien	當 %s 檢測到有人時
+Cuando %s deja de ver a alguien	當 %s 不再檢測到有人時
+Cuando %s hace algo (un botón, un control)	當 %s 觸發事件時（按鍵或遙控器）
+Cuando cambia %s de %s	當 %s（裝置 %s）變化時
+Cuando %s de %s pasa de %g	當 %s（裝置 %s）高於 %g 時
+Cuando %s de %s baja de %g	當 %s（裝置 %s）低於 %g 時
+Cuando %s de %s es %s	當 %s（裝置 %s）為 %s 時
+Cuando %s de %s es %g	當 %s（裝置 %s）為 %g 時
+todos los días	每天
+A las %02d:%02d, %s	在 %02d:%02d，%s
+Cuando arranca la placa	當開發板啟動時
+Cuando llega un aviso de \"%s\"	當收到來自“%s”的通知時
+Cuando llega un aviso	當收到通知時
+mandar un mensaje	傳送訊息
+mandar una captura	傳送截圖
+prender %s	開啟 %s
+apagar %s	關閉 %s
+cambiar %s	切換 %s 的開關狀態
+mandar el código IR \"%s\"	傳送紅外碼“%s”
+Soy %s. Esto sé hacer:\n	我是 %s。可以使用以下命令：\n
+/captura: lo que muestra la pantalla	/screenshot：檢視當前螢幕
+/zigbee: los dispositivos, con botones	/zigbee：檢視裝置及控制按鈕
+/prender <nombre>, /apagar <nombre>	/on <名稱>、/off <名稱>
+/ir: los códigos IR guardados	/ir：檢視已儲存的紅外碼
+/aviso <texto>: un aviso en la pantalla	/notice <內容>：在螢幕上顯示通知
+/reglas: las reglas, para prenderlas y apagarlas	/rules：檢視、啟用或暫停規則
+La red Zigbee no estaba andando: la arranco. Los dispositivos aparecen a medida que hablan; probá /zigbee en un minuto.	Zigbee 網路原先未執行，正在啟動。裝置上報後會陸續出現，請稍後再試 /zigbee。
+No hay dispositivos Zigbee (o la red Zigbee no está andando).	沒有 Zigbee 裝置，或 Zigbee 網路尚未執行。
+Dispositivos Zigbee:	Zigbee 裝置：
+¿Qué prendo? /prender <nombre>	要開啟哪個裝置？請輸入 /on <名稱>
+¿Qué apago? /apagar <nombre>	要關閉哪個裝置？請輸入 /off <名稱>
+La red Zigbee no estaba andando: la arranco. Probá de nuevo en un minuto.	Zigbee 網路原先未執行，正在啟動。請稍後重試。
+No encuentro \"%s\" entre los que se prenden y apagan.	在可控制開關的裝置中找不到“%s”。
+Prendo %s.	正在開啟 %s。
+Apago %s.	正在關閉 %s。
+No pude mandarle la orden a %s.	無法向 %s 傳送命令。
+Mando \"%s\".	正在傳送“%s”。
+No pude mandar \"%s\".	無法傳送“%s”。
+No hay un código IR que se llame \"%s\".	沒有名為“%s”的紅外碼。
+No hay códigos IR guardados. Se aprenden en la app Zigbee, con un emisor IR.	尚未儲存紅外碼。請在 Zigbee 應用中使用紅外發射器學習。
+Los códigos IR guardados:	已儲存的紅外碼：
+No hay reglas. Se arman en la app Bot de la placa o en su página del portal.	尚無規則。請在開發板的“機器人”應用或對應的管理網頁中建立。
+Las reglas:	規則：
+Pausar %d	暫停 %d
+Activar %d	恢復 %d
+¿Qué aviso? /aviso <texto>	通知內容是什麼？請輸入 /notice <內容>
+Listo, está en la pantalla.	通知已顯示在螢幕上。
+Ya hay ocho chats vinculados: olvidá alguno en la app Bot.	已關聯八個聊天，請先在“機器人”應用中解除一個關聯。
+Ese código no sirve. Abrí la app Bot en la placa, tocá Vincular un chat y mandame el número que muestra.	關聯碼無效。請在開發板的“機器人”應用中點按“關聯聊天”，然後傳送螢幕上顯示的數字。
+Chat vinculado: %s	已關聯聊天：%s
+Vinculado. Hola, %s.	已關聯。你好，%s。
+Este chat no está vinculado con la placa. En la placa: app Bot, Vincular un chat; después mandame /vincular y el número que muestra.	此聊天尚未關聯開發板。請在開發板的“機器人”應用中點按“關聯聊天”，然後向我傳送 /link 和螢幕上顯示的數字。
+Este chat ya está vinculado.	此聊天已關聯。
+%s pidió /%s	%s 請求了 /%s
+No conozco ese comando (o está apagado en la app Bot). /ayuda dice cuáles hay.	無法識別該命令，或命令已在“機器人”應用中停用。輸入 /help 檢視命令列表。
+Este chat no está vinculado	此聊天尚未關聯
+Prendido	開
+No pude mandar la orden	無法傳送命令
+%s tocó %s	%s 點按了 %s
+prender	開
+apagar	關閉
+Mando \"%s\"	正在傳送“%s”
+No pude mandarlo	傳送失敗
+Regla %d activada	規則 %d 已恢復
+Regla %d en pausa	規則 %d 已暫停
+Esa regla ya no está	該規則已不存在
+Eso ya no está	該專案已不存在
+Hablo con comandos: /ayuda dice cuáles.	請輸入命令。輸入 /help 檢視可用命令。
+No pude hablar con Telegram	無法連線 Telegram
+En línea como @%s	已透過 @%s 上線
+Otro programa usa este bot (un webhook u otro getUpdates)	其他程式正在使用此機器人（webhook 或另一個 getUpdates 請求）
+Qué sé hacer	可用命令
+Cómo está la placa	開發板狀態
+Lo que muestra la pantalla	當前螢幕
+Los dispositivos Zigbee	Zigbee 裝置
+Los códigos IR guardados	已儲存的紅外碼
+Un aviso en la pantalla	螢幕通知
+Las reglas	規則列表
+No pude sacar la captura (hace falta la tarjeta).	無法截圖，請確認已插入記憶卡。
+Telegram no aceptó un mensaje: %.50s	Telegram 拒絕了訊息：%.50s
+✅ {placa} arrancó	✅ {board} 已啟動
+Regla %d: %.70s	規則 %d：%.70s
+No pude mandar: %.60s	傳送失敗：%.60s
+Bot prendido	機器人已啟用
+Bot apagado	機器人已停用
+Token nuevo guardado	已儲存新令牌
+Token borrado	令牌已清除
 no se encuentra el servidor (DNS)	伺服器未找到 (DNS)
 no se pudo conectar	無法連線
 la placa todavía no tiene hora para validar el certificado	開發板還沒有時間驗證證書
@@ -2849,7 +3104,6 @@ Play	播放
 Volumen -	音量 -
 Volumen +	音量 +
 Casa	家庭
-Taller	工作間
 Banco	測試臺
 Modbus	Modbus
 MQTT	MQTT
@@ -2858,6 +3112,16 @@ Extractor	排煙器
 Luz banco	工作檯照明
 Abrir Terminal en la Mac y compilar	在 Mac 上開啟終端機並編譯
 Salir monitor	結束監視器
+no es un objeto JSON	不是 JSON 物件
+falta \"pages\"	缺少“pages”欄位
+hace falta al menos una página	至少需要一個頁面
+demasiadas páginas (8 como mucho)	頁面過多，最多支援 8 頁
+una página no es un objeto	頁面不是物件
+una página no tiene nombre	頁面缺少名稱
+\"buttons\" no es una lista	“buttons”不是列表
+una página tiene más de 15 botones	每頁最多支援 15 個按鈕
+un botón no es un objeto ni null	按鈕必須是物件或 null
+no se entiende el JSON	無法解析 JSON
 Falta la combinación de teclas	關鍵組合是缺失的
 No conozco esa tecla	我不知道那個鑰匙.
 Falta el texto	文字缺失
@@ -2911,6 +3175,13 @@ El broker rechazó la conexión	經紀人拒絕了連線
 El broker no contestó al CONNECT	經紀人沒有回答連線.
 El broker dejó de contestar	經紀人停止回答
 Se perdió la conexión con el broker	與經紀人失聯
+ha\x04Reiniciar	重啟
+CPU 0	CPU 核心 0
+CPU 1	CPU 核心 1
+RAM interna libre	可用內部記憶體
+Dirección IP	IP 地址
+Tarjeta libre	記憶卡可用空間
+Encendida desde	已啟動
 No se encontró ese nombre	沒有找到這個名字.
 No hay memoria para empezar	沒有足夠的記憶來開始
 Páginas web	網頁
@@ -2946,7 +3217,6 @@ La fuente no aceptó %s	電源沒有接受 %s
 modelo	模型
 lectura	閱讀
 encender	啟動
-apagar	關閉
 orden demasiado larga	命令太長
 se cortó la conexión	連線丟了
 respuesta demasiado larga	反應太長
@@ -2958,8 +3228,21 @@ no se encuentra «%s»	«%s找不到“ ”
 no quedan conexiones libres	沒有自由連線
 %s:%d no contesta	%s:%d 沒有回答.
 %s:%d no respondió a *IDN?	%s:%d 沒有回答身份證?
+Zigbee: emulando	Zigbee：正在模擬裝置
+Zigbee: buscando una red	Zigbee：正在搜尋網路
+Zigbee: abierta para unir	Zigbee：允許加入
+Zigbee: 1 equipo	Zigbee：1 臺裝置
+Zigbee: %d equipos	Zigbee：%d 臺裝置
+Zigbee: no arrancó	Zigbee：啟動失敗
 Todavía no hay sensores. Conectá uno al header o agregalo en Módulos.	還沒有感測器。請將感測器連接到排針，或在「模組」中新增。
 Lo que miden los sensores conectados: CO₂, temperatura, humedad…	已連接感測器的測量值：CO₂、溫度、濕度等。
+Puerta	門
+Agua	水
+Humo	煙霧
+Gas	燃氣
+Batería baja	電量低
+Salida %d	輸出 %d
+Acción	行動
 No hay lugar para mas alarmas	沒有更多的報警空間
 Elegi al menos un dia	選擇至少一個天
 todos los dias	每天
@@ -3053,7 +3336,6 @@ Que notificaciones mostrar	顯示哪些通知
 Las llamadas pasan igual si esta puesto \"Llamadas siempre\"	電話仍然透過如果 \"總是打電話\" 現在
 Wifi	Wi-Fi
 Bluetooth	藍芽
-Notificaciones	通知
 Menu	選單
 Hora	時間
 Tactil	觸控
@@ -3445,10 +3727,13 @@ el C6 no aceptó empezar	C6不會啟動
 se cortó al mandar la imagen	在傳送影象時,連結斷裂
 el C6 rechazó la imagen	C6 拒絕了影象
 el C6 no activó la imagen	C6 沒有啟用影象
+la imagen no entra en la ranura	映象超出分割槽容量
 la placa está ocupada	開發板正忙
 no se pudo guardar	不能儲存
 falta id	沒有ID
 sin ícono AIC	沒有AIC圖示
+no hay un pack de íconos	沒有圖示包
+el pack no tiene ese ícono	圖示包中沒有此圖示
 red o contraseña inválidas (WPA2: de 8 a 63 caracteres)	無效的網路或密碼 (WPA2: 8至63個字元)
 \"mode\": console o keys; \"host\": true o false; \"pins\": 21/23, 25/27 o both; \"layout\": latam o us	\"模式\":控制檯或鍵; \"接待者\":真實或假; \"針\": 21/23, 25/27 或是兩者; \"佈局\"拉坦或我們
 el USB está cambiando de modo	在 USB 是切換模式
@@ -3481,6 +3766,7 @@ texto vacío	空文字
 ya hay 8 avisos	已經有8個警報.
 el nombre va con a-z, 0-9 y guiones	這個名字是 a-z,0-9和字串
 idioma no disponible	此語言不可用
+Celular	手機
 falta \"on\"	缺失 \"在\"
 la radio está ocupada	無線模組正忙
 no hay enlace que congelar	沒有結冰的聯絡.
@@ -3555,7 +3841,6 @@ no hay volcado	沒有垃圾
 clave desconocida	不知名鑰匙
 se leen al arrancar: reiniciar para aplicar	在啟動時讀取:重新啟動
 la otra ranura no tiene una imagen	另一個插槽沒有影象
-abierta	開放
 Esta clave (%s %s) no está en la lista de la placa. Mirá su pantalla: tenés %d segundos para permitirla.	此金鑰（%s %s）不在開發板的清單中。請檢視開發板螢幕，在 %d 秒內授權。
 La placa está preguntando por otra clave; probá de nuevo en un rato.	開發板正在請求授權另一把金鑰，請稍後重試。
 La placa no permitió la clave.	開發板未授權此金鑰。
@@ -3608,17 +3893,26 @@ open: ¿qué app? («apps» las lista)\n	open：請指定應用（執行 apps �
 open: no encuentro «%s»\n	open：找不到“%s”\n
 %-12s desde %-16s hace %u min (%s)\n	%-12s 來自 %-16s，%u 分鐘前連線（%s）\n
 Reiniciando la placa...\n	正在重啟開發板…\n
+[comando]	[命令]
 esta lista	顯示此幫助清單
+[-la] [ruta...]	[-la] [路徑…]
 lo que hay en una carpeta (-l con detalle)	列出資料夾內容（-l 顯示詳細資訊）
+[carpeta]	[資料夾]
 cambia de carpeta (sola: la raíz de la tarjeta)	切換資料夾（不帶引數時進入儲存卡根目錄）
 la carpeta en la que estás	顯示目前資料夾
+archivo...	檔案…
 muestra archivos	顯示檔案內容
+[-n N] archivo	[-n N] 檔案
 las primeras líneas	顯示檔案開頭幾行
 las últimas líneas	顯示檔案末尾幾行
+origen destino	源路徑 目標路徑
 copia un archivo	複製檔案
 mueve o renombra	移動或重新命名
+[-rf] ruta...	[-rf] 路徑…
 borra (-r: carpetas con todo adentro)	刪除（-r：刪除資料夾及其全部內容）
+[-p] carpeta...	[-p] 資料夾…
 crea carpetas	建立資料夾
+carpeta...	資料夾…
 borra carpetas vacías	刪除空資料夾
 crea archivos vacíos	建立空檔案
 el espacio de la tarjeta y los pendrives	顯示儲存卡和 隨身碟的空間
@@ -3637,10 +3931,26 @@ atrás, en la pantalla	在裝置螢幕上返回上一頁
 quiénes están conectados por SSH	檢視透過 SSH 連線的使用者
 reinicia la placa	重啟開發板
 limpia la pantalla	清空螢幕
+texto...	文字…
 escribe lo que le pasen	輸出傳入的引數
+[estado]	[狀態]
 cierra la sesión (también Ctrl-D)	結束會話（也可按 Ctrl-D）
 %s: no existe ese comando; «help» muestra los que hay.\n	%s：沒有此命令，執行 help 檢視可用命令。\n
 «help» muestra los comandos; Ctrl-D o «exit» para salir.\n	執行 help 檢視命令，按 Ctrl-D 或輸入 exit 退出。\n
+el puerto %s no se pudo abrir (¿lo tiene otra app?)	無法開啟埠 %s，請檢查是否被其他應用佔用
+no hay un W5500 que conteste en el puerto	埠上的 W5500 未響應
+no se pudo preparar el W5500	無法配置 W5500
+no se pudo crear la interfaz de red	無法建立網路介面
+no se pudo unir el W5500 a la red	無法將 W5500 接入網路
+el W5500 no arrancó	W5500 啟動失敗
+la tarjeta dejó de tomar datos	記憶卡已停止寫入資料
+llegó al tamaño máximo	已達到大小上限
+no hay memoria para capturar	記憶體不足，無法捕獲資料
+Ethernet no está andando	乙太網未執行
+no hay tarjeta donde guardar	沒有可用於儲存資料的記憶卡
+no se pudo crear el archivo en la tarjeta	無法在記憶卡上建立檔案
+Ultrasonido	超聲波感測器
+Anemómetro	風速計
 Zigbee: 0x%04x no contestó (dormido): tocale el botón	Zigbee：0x%04x 沒有回應（休眠中），請按一下裝置按鈕
 Zigbee: entró un equipo (0x%04x), preguntándole qué es	Zigbee：裝置已加入 (0x%04x)，正在查詢裝置資訊
 mantenido	長按
@@ -3674,7 +3984,6 @@ preguntó qué atributos tiene %s	請求列出 %s 的屬性
 preguntó qué comandos tiene %s	請求列出 %s 的命令
 comando general 0x%02x en %s	通用命令 0x%02x，目標 %s
 Prender	開啟
-Cambiar	切換
 mandó %s a la luz	已向燈傳送 %s
 pidió que se identifique %u s	請求裝置識別自身，持續 %u 秒
 comando 0x%02x de %s	命令 0x%02x，目標 %s
@@ -3726,8 +4035,9 @@ con llave	已鎖定
 a medias	未完全鎖好
 baja	低
 alta	高
-prendido	開
 inteligente	智慧
+Zigbee se detuvo	Zigbee 已停止
+La radio del C6 no respondió. Reiniciá la placa para que vuelva; el registro dice por qué.	C6 無線模組未響應。請重啟開發板以恢復連線，詳情請檢視日誌。
 bloqueo de teclas	按鍵鎖
 acción	動作
 posición	位置
@@ -3751,6 +4061,7 @@ factor de potencia	功率因數
 frecuencia	頻率
 energía entregada	發電量
 salida %d	輸出 %d
+Bot	機器人
 Calculadora	計算器
 Calendario	日曆
 Claude	Claude
@@ -3768,10 +4079,12 @@ ARKANOS	阿卡諾斯
 Deriva	星際漂流
 Atasco	交通堵塞
 Bastión	堡壘
+Billar	檯球
 Blackjack	黑龍江
 BLE	BLE
 Blit test	影象傳輸測試
 Bolsa	股票
+Botonera	音效板
 Burbujas	泡沫
 Buscaminas	礦山掃描機
 Cámaras	攝像頭
@@ -3779,7 +4092,9 @@ CAN	CAN
 Caños	管道拼圖
 Cartero	郵差
 CAS	標準化法
+Cauce	水渠
 Chatarra	查塔拉
+Cielo	天空
 Claude Jump	克勞德跳躍
 Claudito	克勞迪託
 Clima	天氣
@@ -3797,13 +4112,20 @@ Mi casa	家庭狀態
 Estudio	工作室
 Flappy	快樂的
 2043	2043
+Gecko	壁虎
 Gemas	寶石
 Golf	高爾夫球
+Golfito	迷你高爾夫
+Grabador	監控
 Hockey de mesa	氣墊球
 Impresoras 3D	3D 印表機
 Lógica	邏輯
 tap	打點
 Luces	燈光
+Lumbre	燈火
+Malla	網狀網路
+Marcador	記分牌
+Parejas	記憶配對
 Juegos de mesa	桌遊
 Metegol	桌上足球
 Mila	邁拉
@@ -3812,13 +4134,16 @@ Neon Snakes	尼奧蛇
 Oficina	辦公室套件
 Pato goma	帕託古馬
 Pinball 3D	彈丸 3D
+Corsario	海盜船
 Pixel Art	畫素藝術
 Monitor serie	串列埠繪圖
+Puentes	搭橋
 PWM	PWM
 Python	字串
 Radio	無線電
 Grabadora	記錄器
 RF	頻率
+Ruedas	車輪
 Simon	西蒙
 Solitario	接龍
 SSH	SSH
@@ -3830,7 +4155,7 @@ Tortuga	小海龜
 Traductor	翻譯工具
 Truco	Truco 紙牌
 Turbo	渦輪
-Video	影片
+Visión	視覺識別
 Visor 3D	3D 顯示器
 Vitral	彩色玻璃
 VNC	其他

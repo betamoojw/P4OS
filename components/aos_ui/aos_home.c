@@ -21,6 +21,7 @@
  * so the wiggle moves the icons a few pixels and nothing is scaled or faded
  * as a whole page.
  */
+#include "aos_a11y.h"
 #include "aos_internal.h"
 #include "aos_hal.h"
 #include "aos_theme.h"
@@ -91,6 +92,8 @@ static lv_obj_t *s_dock_cells[AOS_MENU_DOCK_MAX];
 static lv_obj_t *s_dock_badges[AOS_MENU_DOCK_MAX];
 static int s_ndock;
 static int s_npages;
+static int s_ntotal;              /* the pages and the App Library after them */
+static int s_lib = -1;             /* the library's page, -1 without one (editing) */
 
 static lv_obj_t *s_root, *s_pages, *s_dots, *s_dock_panel, *s_done_btn, *s_add_btn;
 static lv_obj_t *s_page_obj[MAX_PAGES];
@@ -163,7 +166,9 @@ static lv_obj_t *badge_create(lv_obj_t *parent, int count, int32_t icon_x2, int3
     lv_label_set_text_fmt(l, count > 99 ? "99+" : "%d", count);
     lv_obj_center(l);
     lv_obj_update_layout(b);
-    lv_obj_set_pos(b, icon_x2 - lv_obj_get_width(b) + 12, icon_y1 - 12);
+    /* the cell clips what sticks out of it, so the badge never starts above
+     * its top: a home icon sits 6 px down, and its badge with it */
+    lv_obj_set_pos(b, icon_x2 - lv_obj_get_width(b) + 12, LV_MAX(0, icon_y1 - 12));
     lv_obj_set_flag(b, LV_OBJ_FLAG_HIDDEN, count <= 0);
     return b;
 }
@@ -223,7 +228,7 @@ static void wiggle(lv_obj_t *cell, bool on, int phase)
 {
     lv_anim_delete(cell, wiggle_cb);
     lv_obj_set_style_translate_x(cell, 0, 0);
-    if (!on) return;
+    if (!on || aos_a11y_reduce_motion()) return;
     lv_anim_t a;
     lv_anim_init(&a);
     lv_anim_set_var(&a, cell);
@@ -774,8 +779,16 @@ static void pages_scrolled(lv_event_t *e)
 {
     const aos_geo_t *g = aos_ui_geo();
     int p = (lv_obj_get_scroll_x(s_pages) + g->w / 2) / g->w;
-    p = LV_CLAMP(0, p, s_npages - 1);
+    p = LV_CLAMP(0, p, s_ntotal - 1);
     if (p != s_page) { s_page = p; dots_refresh(); }
+    if (p == s_lib) aos_library_fill();
+}
+
+/* away from the library, its icons go (they are PSRAM: aos_library.c) */
+static void pages_scroll_end(lv_event_t *e)
+{
+    (void)e;
+    if (s_page != s_lib) aos_library_drop();
 }
 
 static void long_press_empty(lv_event_t *e)
@@ -891,6 +904,8 @@ static bool s_suspended, s_want_build;
 
 static void forget_objects(void)
 {
+    aos_library_sheet_close();
+    aos_library_forget();
     memset(s_page_obj, 0, sizeof s_page_obj);
     memset(s_dock_cells, 0, sizeof s_dock_cells);
     memset(s_dock_badges, 0, sizeof s_dock_badges);
@@ -911,6 +926,8 @@ static void build(void)
     const aos_geo_t *g = aos_ui_geo();
     layout_compute();
     folder_close(false);
+    aos_library_sheet_close();
+    aos_library_forget();
     lv_obj_clean(s_root);
     memset(s_page_obj, 0, sizeof s_page_obj);
     memset(s_dock_cells, 0, sizeof s_dock_cells);
@@ -926,6 +943,7 @@ static void build(void)
     lv_obj_add_flag(s_pages, LV_OBJ_FLAG_SCROLL_ONE);
     lv_obj_set_scrollbar_mode(s_pages, LV_SCROLLBAR_MODE_OFF);
     lv_obj_add_event_cb(s_pages, pages_scrolled, LV_EVENT_SCROLL, NULL);
+    lv_obj_add_event_cb(s_pages, pages_scroll_end, LV_EVENT_SCROLL_END, NULL);
     /* while editing too: a swipe turns the page, an icon held a moment drags
      * (cell_event), and held against an edge it takes the next page along */
     lv_obj_add_event_cb(s_pages, long_press_empty, LV_EVENT_LONG_PRESSED, NULL);
@@ -969,6 +987,19 @@ static void build(void)
         if (s_editing) wiggle(p->cell, true, i);
     }
 
+    /* the App Library after the pages, but not while editing: nothing is
+     * dropped on it */
+    s_lib = !s_editing && aos_library_on() && s_npages < MAX_PAGES ? s_npages : -1;
+    s_ntotal = s_npages + (s_lib >= 0);
+    if (s_lib >= 0) {
+        lv_obj_t *pg = lv_obj_create(s_pages);
+        lv_obj_remove_style_all(pg);
+        lv_obj_set_pos(pg, s_lib * g->w, 0);
+        lv_obj_set_size(pg, g->w, L.grid_h);
+        lv_obj_add_flag(pg, LV_OBJ_FLAG_EVENT_BUBBLE);
+        aos_library_create(pg, g->w);
+    }
+
     /* page dots */
     s_dots = lv_obj_create(s_root);
     lv_obj_remove_style_all(s_dots);
@@ -976,7 +1007,7 @@ static void build(void)
     lv_obj_set_flex_flow(s_dots, LV_FLEX_FLOW_ROW);
     lv_obj_set_style_pad_column(s_dots, 14, 0);
     lv_obj_remove_flag(s_dots, LV_OBJ_FLAG_CLICKABLE);
-    for (int i = 0; i < s_npages; i++) {
+    for (int i = 0; i < s_ntotal; i++) {
         lv_obj_t *d = lv_obj_create(s_dots);
         lv_obj_remove_style_all(d);
         lv_obj_set_size(d, 14, 14);
@@ -986,10 +1017,11 @@ static void build(void)
     }
     lv_obj_update_layout(s_dots);
     lv_obj_set_pos(s_dots, (g->w - lv_obj_get_width(s_dots)) / 2, L.dots_y + 12);
-    lv_obj_set_flag(s_dots, LV_OBJ_FLAG_HIDDEN, s_npages < 2);
-    if (s_page >= s_npages) s_page = s_npages - 1;
+    lv_obj_set_flag(s_dots, LV_OBJ_FLAG_HIDDEN, s_ntotal < 2);
+    if (s_page >= s_ntotal) s_page = s_ntotal - 1;
     dots_refresh();
     lv_obj_scroll_to_x(s_pages, s_page * g->w, LV_ANIM_OFF);
+    if (s_page == s_lib) aos_library_fill();
 
     /* dock */
     s_dock_panel = lv_obj_create(s_root);
@@ -999,7 +1031,7 @@ static void build(void)
     lv_obj_set_pos(s_dock_panel, L.side - 6, L.dock_y);
     lv_obj_set_style_radius(s_dock_panel, 44, 0);
     lv_obj_set_style_bg_color(s_dock_panel, lv_color_white(), 0);
-    lv_obj_set_style_bg_opa(s_dock_panel, LV_OPA_20, 0);
+    lv_obj_set_style_bg_opa(s_dock_panel, aos_a11y_glass(LV_OPA_20), 0);
     lv_obj_remove_flag(s_dock_panel, LV_OBJ_FLAG_SCROLLABLE);
     int32_t slot = dock_w / L.dock_n;
     int32_t used = s_ndock * slot, x0 = (dock_w - used) / 2;
@@ -1463,6 +1495,7 @@ bool aos_home_back(void)
     if (s_suspended) return false;
     if (aos_wedit_close()) return true;
     if (s_folder_ov) { folder_close(true); return true; }
+    if (aos_library_sheet_open()) { aos_library_sheet_close(); return true; }
     if (s_editing) { aos_home_edit(false); return true; }
     if (s_page != 0) { lv_obj_scroll_to_x(s_pages, 0, LV_ANIM_ON); return true; }
     return false;

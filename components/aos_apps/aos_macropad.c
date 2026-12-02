@@ -221,22 +221,22 @@ static void save_locked(void)
  * fixed quietly (a missing "buttons"). */
 static const char *validate(cJSON *d)
 {
-    if (!cJSON_IsObject(d)) return "no es un objeto JSON";
+    if (!cJSON_IsObject(d)) return _("no es un objeto JSON");
     cJSON *pages = cJSON_GetObjectItem(d, "pages");
-    if (!cJSON_IsArray(pages)) return "falta \"pages\"";
+    if (!cJSON_IsArray(pages)) return _("falta \"pages\"");
     int np = cJSON_GetArraySize(pages);
-    if (np < 1) return "hace falta al menos una página";
-    if (np > AOS_MP_PAGES) return "demasiadas páginas (8 como mucho)";
+    if (np < 1) return _("hace falta al menos una página");
+    if (np > AOS_MP_PAGES) return _("demasiadas páginas (8 como mucho)");
     cJSON *p;
     cJSON_ArrayForEach(p, pages) {
-        if (!cJSON_IsObject(p)) return "una página no es un objeto";
-        if (!cJSON_IsString(cJSON_GetObjectItem(p, "name"))) return "una página no tiene nombre";
+        if (!cJSON_IsObject(p)) return _("una página no es un objeto");
+        if (!cJSON_IsString(cJSON_GetObjectItem(p, "name"))) return _("una página no tiene nombre");
         cJSON *b = cJSON_GetObjectItem(p, "buttons");
         if (!b) b = cJSON_AddArrayToObject(p, "buttons");
-        if (!cJSON_IsArray(b)) return "\"buttons\" no es una lista";
-        if (cJSON_GetArraySize(b) > AOS_MP_SLOTS) return "una página tiene más de 15 botones";
+        if (!cJSON_IsArray(b)) return _("\"buttons\" no es una lista");
+        if (cJSON_GetArraySize(b) > AOS_MP_SLOTS) return _("una página tiene más de 15 botones");
         cJSON *x;
-        cJSON_ArrayForEach(x, b) if (!cJSON_IsObject(x) && !cJSON_IsNull(x)) return "un botón no es un objeto ni null";
+        cJSON_ArrayForEach(x, b) if (!cJSON_IsObject(x) && !cJSON_IsNull(x)) return _("un botón no es un objeto ni null");
     }
     return NULL;
 }
@@ -255,7 +255,7 @@ void aos_macropad_load(void)
             if (txt && fread(txt, 1, (size_t)n, f) == (size_t)n) {
                 txt[n] = 0;
                 cJSON *d = cJSON_Parse(txt);
-                const char *why = d ? validate(d) : "no se entiende el JSON";
+                const char *why = d ? validate(d) : _("no se entiende el JSON");
                 if (why) {
                     aos_hal_log(TAG, "%s: %s; using the default layout", path, why);
                     cJSON_Delete(d);
@@ -318,7 +318,7 @@ char *aos_macropad_print(void)
 bool aos_macropad_replace(const char *json, char *err, size_t err_len)
 {
     cJSON *d = json ? cJSON_Parse(json) : NULL;
-    const char *why = d ? validate(d) : "no se entiende el JSON";
+    const char *why = d ? validate(d) : _("no se entiende el JSON");
     if (why) {
         if (err) snprintf(err, err_len, "%s", why);
         cJSON_Delete(d);

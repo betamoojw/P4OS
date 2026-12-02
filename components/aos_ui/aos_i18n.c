@@ -164,33 +164,69 @@ static const char *marked(const char *es)
     return ring[slot];
 }
 
-const char *aos_tr(const char *es)
+/* Whose code is asking. An app's _() used to be looked up in the catalogue
+ * of the app in FRONT, so a toast or a notice an app made from behind
+ * (Infrarrojo's GPIO error, the end of a run in Cartero) came out with the
+ * front app's strings, which do not have it: in Spanish. aos_dynapp tells
+ * which app's code an address is in; the firmware's own code is in none,
+ * and keeps the old way (the front app's, then the system's), which is
+ * right for the helpers that translate what an app hands them. */
+static aos_i18n_owner_fn s_owner;
+
+void aos_i18n_set_owner(aos_i18n_owner_fn fn)
+{
+    s_owner = fn;
+}
+
+static const catalog_t *app_catalog(const void *pc)
+{
+    if (!s_owner || !pc) {
+        return &s_app;
+    }
+    const char *front = NULL;
+    for (int i = 0; i < APP_CATS; i++)
+        if (s_cats[i].id[0] && s_appc == &s_cats[i].cat) front = s_cats[i].id;
+    char id[48];
+    if (!s_owner(pc, front, id, sizeof id)) {
+        return &s_app;          /* the firmware's own code */
+    }
+    for (int i = 0; i < APP_CATS; i++)
+        if (s_cats[i].id[0] && !strcmp(s_cats[i].id, id)) return &s_cats[i].cat;
+    return &s_none;             /* an app whose catalogue is not loaded: the system's only */
+}
+
+static const char *tr_in(const catalog_t *app, const char *key, uint32_t h)
+{
+    const char *hit = catalog_find(app, key, h);
+    return hit ? hit : catalog_find(&s_system, key, h);
+}
+
+/* noinline: the return address has to be the caller's */
+__attribute__((noinline)) const char *aos_tr(const char *es)
 {
     if (!es || !*es) {
         return es;
     }
-    if (!s_system.count && !s_app.count) {
+    if (!strcmp(s_code, BASE_CODE)) {
         return es;              /* nothing loaded: the common case, no hashing */
     }
 
-    uint32_t h = hash32(es);
-    const char *hit = catalog_find(&s_app, es, h);
-    if (!hit) {
-        hit = catalog_find(&s_system, es, h);
-    }
+    const char *hit = tr_in(app_catalog(__builtin_return_address(0)), es, hash32(es));
     if (hit) {
         return hit;
     }
     return mark_untranslated() ? marked(es) : es;
 }
 
-const char *aos_trc(const char *ctx, const char *es)
+__attribute__((noinline)) const char *aos_trc(const char *ctx, const char *es)
 {
-    if (!ctx || !*ctx || !es || !*es) {
-        return aos_tr(es);
-    }
-    if (!s_system.count && !s_app.count) {
+    if (!es || !*es || !strcmp(s_code, BASE_CODE)) {
         return es;
+    }
+    const catalog_t *app = app_catalog(__builtin_return_address(0));
+    if (!ctx || !*ctx) {
+        const char *hit = tr_in(app, es, hash32(es));
+        return hit ? hit : (mark_untranslated() ? marked(es) : es);
     }
 
     char key[160];
@@ -199,11 +235,7 @@ const char *aos_trc(const char *ctx, const char *es)
         return es;              /* does not fit: better Spanish than the other sense */
     }
 
-    uint32_t h = hash32(key);
-    const char *hit = catalog_find(&s_app, key, h);
-    if (!hit) {
-        hit = catalog_find(&s_system, key, h);
-    }
+    const char *hit = tr_in(app, key, hash32(key));
     if (hit) {
         return hit;
     }
@@ -419,9 +451,69 @@ static const aos_lang_pack_t *embedded_pack(const char *code)
     return NULL;
 }
 
-/* Mutable copy of an embedded catalogue. catalog_parse() unescapes IN PLACE,
- * and the embedded blob is in flash and const: without a copy, the first
- * unescape() writes into read-only memory. */
+/* Mutable copy of an embedded catalogue (it is zlib in
+ * the flash, tools/gen_lang.py embed): catalog_parse() unescapes IN PLACE,
+ * so it needed a copy anyway. On the board the decompressor is the P4's
+ * ROM's (tinfl, no flash spent), its state on the heap: it is 11 KB, too
+ * much for the stack of whoever changes the language. The simulator has
+ * zlib. */
+static bool inflate_to(const aos_lang_column_t *f, char *out)
+{
+#ifndef ESP_PLATFORM
+    uLongf n = f->plain_size;
+    return uncompress((Bytef *)out, &n, f->blob, f->compressed_size) == Z_OK && n == f->plain_size;
+#else
+    tinfl_decompressor *d = malloc(sizeof *d);
+    if (!d) {
+        return false;
+    }
+    tinfl_init(d);
+    size_t in = f->compressed_size, n = f->plain_size;
+    tinfl_status st = tinfl_decompress(d, f->blob, &in, (mz_uint8 *)out, (mz_uint8 *)out, &n,
+                                       TINFL_FLAG_PARSE_ZLIB_HEADER | TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF);
+    free(d);
+    return st == TINFL_STATUS_DONE && n == f->plain_size && in == f->compressed_size;
+#endif
+}
+
+/* Reserve the key bytes at the front of the result. As we insert keys there,
+ * the write pointer never overtakes the next unread value. */
+static char *join_columns(const aos_lang_file_t *file)
+{
+    size_t key_bytes = file->keys->plain_size;
+    size_t value_bytes = file->values.plain_size;
+    char *keys = malloc(key_bytes);
+    char *text = malloc(key_bytes + value_bytes + 1);
+    if (!keys || !text || !inflate_to(file->keys, keys) || !inflate_to(&file->values, text + key_bytes))
+        goto failed;
+
+    char *key = keys, *value = text + key_bytes, *write = text;
+    char *key_end = keys + key_bytes, *end = value + value_bytes;
+    while (key < key_end && value < end) {
+        char *k = memchr(key, '\n', key_end - key);
+        char *v = memchr(value, '\n', end - value);
+        if (!k || !v) goto failed;
+        size_t n = (size_t)(k - key);
+        memcpy(write, key, n);
+        write[n] = '\t';
+        write += n + 1;
+        n = (size_t)(v - value) + 1;
+        memmove(write, value, n);
+        write += n;
+        key = k + 1;
+        value = v + 1;
+    }
+    if (key != key_end || value != end) goto failed;
+    *write = 0;
+    free(keys);
+    return text;
+
+failed:
+    free(keys);
+    free(text);
+    return NULL;
+}
+
 static char *embedded_dup(const char *code, const char *file)
 {
     const aos_lang_pack_t *p = embedded_pack(code);
@@ -430,30 +522,8 @@ static char *embedded_dup(const char *code, const char *file)
     }
     for (int i = 0; i < p->nfiles; i++) {
         if (strcmp(p->files[i].file, file) == 0) {
-            size_t n = p->files[i].plain_size;
-            char *copy = malloc(n + 1);
-            if (copy) {
-#ifdef ESP_PLATFORM
-                /* The decompressor is too large for the UI task's stack. */
-                tinfl_decompressor *decoder = malloc(sizeof(*decoder));
-                size_t actual = n, input = p->files[i].compressed_size;
-                bool ok = false;
-                if (decoder) {
-                    tinfl_init(decoder);
-                    ok = tinfl_decompress(decoder, p->files[i].blob, &input,
-                        (mz_uint8 *)copy, (mz_uint8 *)copy, &actual,
-                        TINFL_FLAG_PARSE_ZLIB_HEADER | TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF)
-                        == TINFL_STATUS_DONE && actual == n && input == p->files[i].compressed_size;
-                    free(decoder);
-                }
-#else
-                uLongf actual = n;
-                bool ok = uncompress((Bytef *)copy, &actual, p->files[i].blob,
-                    p->files[i].compressed_size) == Z_OK && actual == n;
-#endif
-                if (!ok) { free(copy); return NULL; }
-                copy[n] = 0;
-            }
+            char *copy = join_columns(&p->files[i]);
+            if (!copy) aos_hal_log("i18n", "could not unpack %s/%s", code, file);
             return copy;
         }
     }
@@ -601,7 +671,14 @@ static void forget_all(void)
     for (int i = 0; i < APP_CATS; i++) { catalog_free(&s_cats[i].cat); s_cats[i].id[0] = 0; }
 }
 
+static bool set_lang(const char *code, bool save);
+
 bool aos_i18n_set(const char *code)
+{
+    return set_lang(code, true);
+}
+
+static bool set_lang(const char *code, bool save)
 {
     if (!code || !*code) {
         return false;
@@ -615,7 +692,7 @@ bool aos_i18n_set(const char *code)
         forget_all();
         catalog_free(&s_system);
         snprintf(s_code, sizeof(s_code), "%s", BASE_CODE);
-        aos_hal_pref_set_str(PREF_KEY, BASE_CODE);
+        if (save) aos_hal_pref_set_str(PREF_KEY, BASE_CODE);
         aos_cjk_language(BASE_CODE);
         aos_hal_log("i18n", "language: es (source, no pack)");
         return true;
@@ -636,7 +713,7 @@ bool aos_i18n_set(const char *code)
     s_system = fresh;
     aos_cjk_language(code);
     snprintf(s_code, sizeof(s_code), "%s", code);
-    aos_hal_pref_set_str(PREF_KEY, s_code);
+    if (save) aos_hal_pref_set_str(PREF_KEY, s_code);
     aos_hal_log("i18n", "language: %s, %d strings (%s)", s_code, s_system.count, where);
     return true;
 }
@@ -653,9 +730,14 @@ void aos_i18n_init(void)
     }
     if (!aos_i18n_set(saved)) {
         /* The card with the pack on it may simply not be in the slot. Keep the
-         * preference so the language comes back when it is, and run in Spanish
-         * meanwhile - which is exactly what the source already says. */
-        aos_hal_log("i18n", "pack '%s' not available, starting in es", saved);
+         * preference so the
+         * language comes back when it is there, and run meanwhile in the
+         * firmware's English, closer to most than the Spanish source. */
+        if (strcmp(saved, "en") && set_lang("en", false)) {
+            aos_hal_log("i18n", "pack '%s' not available, in English until it is", saved);
+        } else {
+            aos_hal_log("i18n", "pack '%s' not available, starting in es", saved);
+        }
     }
 }
 

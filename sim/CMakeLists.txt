@@ -69,7 +69,7 @@ if(NOT DEFINED P4OS_SIM_APPS)
         arkanos topos cjump g2043 claudito camaras pixel neon blackjack truco lua video doom chatarra
         visor3d mapas monsterhop turbo mila golf notas eeprom dibujo pwm infrarrojo can vnc rf datalog
         impresoras cartero ssh sudoku solitario bolsa vuelos mesa metegol hockey traductor oficina estudio
-        tanques tortuga plotter estado asteroides sumar vitral dj vuelo)
+        tanques tortuga plotter estado asteroides sumar vitral dj vuelo grabador vision marcador botonera)
 endif()
 set(AOS_DYNAPP_SRC "")
 foreach(a ${P4OS_SIM_APPS})
@@ -198,6 +198,7 @@ add_executable(p4os_sim
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_access.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_claude.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_mqtt.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_bot.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_sysmon.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_system.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_portal/aos_portal_macropad.c
@@ -241,6 +242,7 @@ add_executable(p4os_sim
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_logring.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_radio.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_notif.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_snd.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_steps.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_device_name.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_link.c
@@ -309,7 +311,7 @@ if(EXISTS ${AOS_ESP_JPEG_INC}/esp_jpeg_dec.h)
 endif()
 
 target_compile_options(p4os_sim PRIVATE -Wall -Wextra -Wno-unused-parameter)
-target_compile_definitions(p4os_sim PRIVATE AOS_SIM_BUILTIN AOS_SIM
+target_compile_definitions(p4os_sim PRIVATE AOS_SIM_BUILTIN AOS_SIM AOS_THEME_DYNAMIC
     AOS_CJK_DEFAULT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../assets/cjk/cjk.bin")
 target_link_libraries(p4os_sim PRIVATE lvgl ${SDL2_LIBRARIES} m aos_cjson ZLIB::ZLIB Threads::Threads
     $<$<BOOL:${AOS_LUA_SRC}>:aos_lua>

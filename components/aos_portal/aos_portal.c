@@ -16,6 +16,8 @@
  *   POST /api/nav?to=home|back|rotate  POST /api/open?id=
  *   GET  /api/apps                     [{id,name,color_a,color_b,aic,text}], for the pages that draw icons
  *   GET  /api/apps/icon?id=            that app's AIC icon blob (aos_icon_ops.h), 404 if it has none
+ *   GET  /api/apps/icon_hd             {"pack": name} of the icon pack in use, 404 with none
+ *   GET  /api/apps/icon_hd?id=&size=   that app's picture in the pack (QOI, its nearest size at or above)
  *   GET  /api/apps/boot                the apps that start with the board, hidden (aos_ui.h)
  *   POST /api/apps/boot?id=&on=0|1     one on or off that list, as the app itself would
  *   GET  /api/player                   what plays, and the pipeline's ring and underruns
@@ -43,10 +45,12 @@
  *   GET  /api/eth, POST /api/eth       Ethernet on a W5500 of the header (aos_portal_eth.c)
  *   GET  /api/claude ...               the Claude plan's usage and its sign-in (aos_portal_claude.c)
  *   GET  /api/mqtt ...                 MQTT: the topics seen, publish, settings (aos_portal_mqtt.c)
+ *   GET  /api/bot ...                  the Telegram bot: settings, chats, rules (aos_portal_bot.c)
  *   GET  /api/sysmon[?hist=0]          the Monitor: CPU, tasks, memory, network, card (aos_portal_sysmon.c)
  *   POST /api/panel/qos?dma=&cache=[&save=1]  the AXI arbiter's priorities for the panel's refresh (aos_portal_sysmon.c)
  *   GET  /api/macropad ...             the Macro pad's layout, trying a button (aos_portal_macropad.c)
  *   GET  /api/expansion ...  /api/sensors ...  the header, modules.txt, the sensors (aos_portal_modules.c)
+ *   GET  /api/pad/ws[?name=]          WebSocket: the phone as one more pad for the games (#mando)
  *   GET  /api/log?from=                the log ring since a position
  *   GET  /api/log?prev=1&from=         the previous boot's tail (kept across a restart)
  *   /api/ota, /api/coredump            firmware updates and the last panic (aos_portal_system.c)
@@ -66,6 +70,7 @@
 #include "aos_flasher.h"
 #include "aos_menu.h"
 #include "aos_icon_ops.h"
+#include "aos_icon_pack.h"
 #include "aos_portal_bench.h"
 #include "aos_portal_eth.h"
 #include "aos_portal_radio.h"
@@ -81,6 +86,7 @@
 #include "aos_access.h"
 #include "aos_portal_claude.h"
 #include "aos_portal_mqtt.h"
+#include "aos_portal_bot.h"
 #include "aos_portal_sysmon.h"
 #include "aos_portal_system.h"
 #include "aos_portal_macropad.h"
@@ -441,6 +447,28 @@ static void api_app_icon(aos_httpd_req_t *r)
     if (aos_httpd_begin(r, 200, "application/octet-stream", (long)len, NULL)) aos_httpd_write(r, ops, len);
 }
 
+/* The icon pack's picture, so the portal shows the icons the screen shows:
+ * the QOI file as the pack keeps it, which the page decodes (a few lines of
+ * JavaScript) instead of the board making a PNG of it. */
+static void api_app_icon_hd(aos_httpd_req_t *r)
+{
+    char id[48], sz[8], pack[AOS_ICON_PACK_NAME_MAX + 1];
+    bool has_id = aos_httpd_query(r, "id", id, sizeof id);
+    int32_t size = aos_httpd_query(r, "size", sz, sizeof sz) ? atoi(sz) : 120;
+    size_t len = 0;
+    uint8_t *q = aos_icon_pack_read_qoi(has_id ? id : NULL, size, &len, pack, sizeof pack);
+    if (!has_id) {
+        if (!pack[0]) { send_err(r, 404, _("no hay un pack de íconos")); return; }
+        cJSON *o = cJSON_CreateObject();
+        cJSON_AddStringToObject(o, "pack", pack);
+        send_cjson(r, 200, o);
+        return;
+    }
+    if (!q) { send_err(r, 404, _("el pack no tiene ese ícono")); return; }
+    if (aos_httpd_begin(r, 200, "image/qoi", (long)len, "Cache-Control: max-age=60\r\n")) aos_httpd_write(r, q, len);
+    free(q);
+}
+
 /* -------------------------------------------------------------------------- */
 /* Wi-Fi                                                                       */
 /* -------------------------------------------------------------------------- */
@@ -487,7 +515,12 @@ static void usb_dev_json(cJSON *a, const aos_usb_host_info_t *in)
     cJSON_AddStringToObject(h, "vendor", in->vendor);
     cJSON_AddStringToObject(h, "product", in->product);
     cJSON_AddNumberToObject(h, "bytes", (double)in->bytes);
-    cJSON_AddStringToObject(h, "error", in->error);
+    if (in->why) {      /* the HAL's N_() key, translated here */
+        char e[sizeof in->error + 64];
+        if (in->err) snprintf(e, sizeof e, "%s (%s)", _(in->why), in->err);
+        else snprintf(e, sizeof e, "%s", _(in->why));
+        cJSON_AddStringToObject(h, "error", e);
+    } else cJSON_AddStringToObject(h, "error", in->error);
     cJSON_AddStringToObject(h, "path", in->path);
     cJSON_AddItemToArray(a, h);
 }
@@ -1605,6 +1638,40 @@ static void api_log(aos_httpd_req_t *r)
     free(buf);
 }
 
+/* The phone as a joystick (the #mando page): a WebSocket that holds one of
+ * the board's pad places while it is open. The page sends "buttons hat x
+ * y" (decimal: aos_hal_pad_virtual_set's) when anything changes and every
+ * half second besides; the place is let go when the page goes or says
+ * nothing for 3 s. It answers its place once: {"slot": N} (player N+1). */
+static void api_pad_ws(aos_httpd_req_t *r)
+{
+    char name[40] = "";
+    aos_httpd_query(r, "name", name, sizeof name);
+    if (!aos_httpd_ws_accept(r)) { send_err(r, 400, "WebSocket only"); return; }
+    int slot = aos_hal_pad_virtual_open(name[0] ? name : _("Celular"));
+    char msg[64];
+    snprintf(msg, sizeof msg, "{\"slot\": %d}", slot);
+    aos_httpd_ws_send_text(r, msg);
+    if (slot < 0) return;
+    aos_hal_log("portal", "a phone is pad %d", slot + 1);
+    for (;;) {
+        char b[64];
+        int n = aos_httpd_ws_recv(r, b, sizeof b, 3000);
+        if (n <= 0) break;
+        unsigned long buttons = 0;
+        int hat = -1, x = 0, y = 0;
+        if (sscanf(b, "%lu %d %d %d", &buttons, &hat, &x, &y) >= 2) {
+            if (x < -32767) x = -32767;
+            if (x > 32767) x = 32767;
+            if (y < -32767) y = -32767;
+            if (y > 32767) y = 32767;
+            aos_hal_pad_virtual_set(slot, (uint32_t)buttons, (int8_t)hat, (int16_t)x, (int16_t)y);
+        }
+    }
+    aos_hal_pad_virtual_close(slot);
+    aos_hal_log("portal", "pad %d let go", slot + 1);
+}
+
 static void restart_later(void *arg) { aos_hal_reboot(); }
 
 static void api_restart(aos_httpd_req_t *r)
@@ -1626,10 +1693,10 @@ static void api_restart(aos_httpd_req_t *r)
  * the address anyway. */
 static void serve_card_file(aos_httpd_req_t *r, const char *dir, const char *name)
 {
-    if (!*name || name[0] == '.' || strlen(name) > 64) { aos_httpd_send_text(r, 404, "no existe"); return; }
+    if (!*name || name[0] == '.' || strlen(name) > 64) { aos_httpd_send_text(r, 404, _("no existe")); return; }
     for (const char *c = name; *c; c++)
         if (!isalnum((unsigned char)*c) && *c != '.' && *c != '_' && *c != '-') {
-            aos_httpd_send_text(r, 404, "no existe");
+            aos_httpd_send_text(r, 404, _("no existe"));
             return;
         }
     const char *root = aos_hal_path_sd_root();
@@ -1639,7 +1706,7 @@ static void serve_card_file(aos_httpd_req_t *r, const char *dir, const char *nam
     FILE *f = root ? fopen(path, "rb") : NULL;
     if (!f || stat(path, &st) || S_ISDIR(st.st_mode)) {
         if (f) fclose(f);
-        aos_httpd_send_text(r, 404, "no existe");
+        aos_httpd_send_text(r, 404, _("no existe"));
         return;
     }
     if (aos_httpd_begin(r, 200, ctype_of(name), (long)st.st_size, NULL)) {      /* the server says no-store already */
@@ -1663,11 +1730,11 @@ static void serve_card_lang(aos_httpd_req_t *r, const char *rest)
 {
     const char *slash = strchr(rest, '/');
     size_t n = slash ? (size_t)(slash - rest) : 0;
-    if (n < 2 || n > 8) { aos_httpd_send_text(r, 404, "no existe"); return; }
+    if (n < 2 || n > 8) { aos_httpd_send_text(r, 404, _("no existe")); return; }
     for (size_t i = 0; i < n; i++)
         if ((rest[i] < 'a' || rest[i] > 'z') &&
             !(n == 7 && (!strncmp(rest, "zh-Hans/", 8) || !strncmp(rest, "zh-Hant/", 8)))) {
-            aos_httpd_send_text(r, 404, "no existe"); return;
+            aos_httpd_send_text(r, 404, _("no existe")); return;
         }
     char dir[16];
     snprintf(dir, sizeof dir, "lang/%.*s", (int)n, rest);
@@ -1685,7 +1752,7 @@ static void serve_asset(aos_httpd_req_t *r, const char *path)
     }
     if (!strncmp(path, "/web/", 5)) { serve_card_web(r, path + 5); return; }
     if (!strncmp(path, "/lang/", 6)) { serve_card_lang(r, path + 6); return; }
-    aos_httpd_send_text(r, 404, "no existe");
+    aos_httpd_send_text(r, 404, _("no existe"));
 }
 
 static void handler(aos_httpd_req_t *r)
@@ -1703,6 +1770,7 @@ static void handler(aos_httpd_req_t *r)
     else if (post && !strcmp(p, "open")) api_open(r);
     else if (get && !strcmp(p, "apps")) api_apps(r);
     else if (get && !strcmp(p, "apps/icon")) api_app_icon(r);
+    else if (get && !strcmp(p, "apps/icon_hd")) api_app_icon_hd(r);
     else if ((get || post) && !strcmp(p, "apps/boot")) api_apps_boot(r, post);
     else if (!strcmp(p, "wifi")) api_wifi(r);
     else if (get && !strcmp(p, "wifi/scan")) api_wifi_scan(r);
@@ -1759,11 +1827,13 @@ static void handler(aos_httpd_req_t *r)
     else if (aos_portal_eth(r, m, p)) {}
     else if (aos_portal_claude(r, m, p)) {}
     else if (aos_portal_mqtt(r, m, p)) {}
+    else if (aos_portal_bot(r, m, p)) {}
     else if (aos_portal_sysmon(r, m, p)) {}
     else if (aos_portal_system(r, m, p)) {}
     else if (aos_portal_macropad(r, m, p)) {}
     else if (aos_portal_modules(r, m, p)) {}
     else if (get && !strcmp(p, "player")) api_player(r);
+    else if (get && !strcmp(p, "pad/ws")) api_pad_ws(r);
     else if (get && !strcmp(p, "log")) api_log(r);
     else if (post && !strcmp(p, "restart")) api_restart(r);
     else send_err(r, 404, _("no existe"));

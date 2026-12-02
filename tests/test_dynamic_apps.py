@@ -25,9 +25,9 @@ class DynamicApps(unittest.TestCase):
         self.folder = Path(self.temp.name)
         self.hosts = {board: {'exports': {'host_call'}} for board in builder.BOARDS}
 
-    def compile(self, abi=101, float_abi='ilp32f', init=True):
+    def compile(self, abi=101, float_abi='ilp32f', init=True, source_text=None):
         source = self.folder / 'app.c'
-        source.write_text(f'int aos_app_abi(void) {{ return {abi}; }}\n' +
+        source.write_text(source_text or f'int aos_app_abi(void) {{ return {abi}; }}\n' +
                           ('extern void host_call(void);\n'
                            'void aos_app_init(void) { host_call(); }\n' if init else ''))
         output = self.folder / 'app.so'
@@ -59,3 +59,13 @@ class DynamicApps(unittest.TestCase):
     def test_missing_entry_rejected(self):
         with self.assertRaisesRegex(ValueError, 'missing function aos_app_init'):
             builder.validate_so(self.compile(init=False), self.hosts)
+
+    def test_vision_module_uses_its_own_factory(self):
+        engine = self.compile(source_text='extern void host_call(void);\n'
+                              'const void *ve_module_api(void) {host_call(); return 0;}')
+        result = builder.validate_so(engine, self.hosts, module='vision')
+        self.assertTrue(result['module'])
+        self.assertIsNone(result['abi'])  # VE_ABI is checked on the target.
+        self.assertEqual(result['imports'], 1)
+        with self.assertRaisesRegex(ValueError, 'missing function ve_module_api'):
+            builder.validate_so(self.compile(), self.hosts, module='vision')

@@ -273,6 +273,9 @@ void aos_hal_rtc_alarm_clear(void);
 
 int  aos_hal_brightness_get(void);          /* 0..100 */
 void aos_hal_brightness_set(int percent);   /* command 0x51 of the AMOLED panel */
+/* P4OS: a brightness for a while (standby), neither saved nor what
+ * aos_hal_brightness_get() says; 0 gives the chosen one back. */
+void aos_hal_brightness_hold(int percent);
 
 /* --------------------------------------------------------------------------
  * Gestures from the touch controller itself
@@ -868,6 +871,31 @@ bool aos_hal_spk_is_open(void);
 void aos_hal_spk_close(void);
 
 /* --------------------------------------------------------------------------
+ * An app's sound, pulled by the system (aos_snd.c; firmware 0.37)
+ *
+ * For a game that makes its sound itself: instead of topping the speaker's
+ * queue up from its frame timer (a slow frame then leaves it dry and the
+ * sound breaks: Ruedas' fanfare over a results screen at 5 fps), it hands
+ * the system a fill() and the system's own thread, above LVGL and on the
+ * other core, keeps queue_ms of sound queued (20..500; 40-60 is a game's)
+ * by asking it for n samples at a time, mono, 16 bits, at 'rate'.
+ *
+ * fill() runs in that thread: what it reads (the voices) the app guards
+ * with a lock of its own, which its play() takes too, and it never blocks
+ * for long. Do not call aos_hal_snd_close() while holding that lock. It
+ * opens the streaming speaker (aos_hal_spk_open) and close() closes it; an
+ * app closed or unloaded with its stream open loses it first. One stream
+ * at a time in the system: open() replaces the fill of another.
+ * -------------------------------------------------------------------------- */
+typedef void (*aos_hal_snd_fill_t)(int16_t *out, int n, void *arg);
+bool aos_hal_snd_open(uint32_t rate, int queue_ms, aos_hal_snd_fill_t fill, void *arg);
+void aos_hal_snd_close(void);
+bool aos_hal_snd_is_open(void);
+/* aos_dynapp, before a module's code goes: a stream whose fill() is in
+ * [lo, hi) is closed. */
+void aos_hal_snd_forget_code(uintptr_t lo, uintptr_t hi);
+
+/* --------------------------------------------------------------------------
  * Raw microphone
  *
  * PCM samples straight out of the microphone (the ES7210 on P4OS, one of its
@@ -1344,6 +1372,11 @@ enum {
     AOS_BLE_EV_INDICATE,
     AOS_BLE_EV_WRITE,               /* a write with response came back */
     AOS_BLE_EV_SUBSCRIBE,           /* the CCCD write came back */
+    AOS_BLE_EV_PASSKEY,             /* pairing: the device shows a PIN, answer with
+                                       aos_hal_ble_gatt_passkey (since 0.35) */
+    AOS_BLE_EV_SECURITY,            /* pairing or encryption ended: status 0 the link is
+                                       encrypted (data[0] 1 if authenticated, data[1] 1 if
+                                       bonded), otherwise NimBLE's code (since 0.35) */
 };
 
 typedef struct {
@@ -1358,8 +1391,8 @@ typedef struct {
 } aos_ble_gatt_ev_t;
 
 /* Connects (stopping the scan meanwhile, which comes back by itself),
- * exchanges the MTU and discovers everything. Pairing is not offered: the
- * bonds' store is the phone's. */
+ * exchanges the MTU and discovers everything. Pairing, when the device
+ * wants it, is asked apart: aos_hal_ble_gatt_pair below. */
 bool aos_hal_ble_gatt_connect(const uint8_t addr[6], uint8_t addr_type);
 void aos_hal_ble_gatt_disconnect(void);
 /* reason: why it FAILED or why the link went (NimBLE's codes; 0x208 the
@@ -1377,6 +1410,22 @@ bool aos_hal_ble_gatt_write(uint16_t handle, const void *data, size_t len, bool 
 bool aos_hal_ble_gatt_subscribe(uint16_t value_handle, int mode);
 /* Answers, notifications and errors, oldest first, off a ring of 64. */
 int  aos_hal_ble_gatt_events(aos_ble_gatt_ev_t *out, int max);
+
+/* Pairing with the device the client is connected to (since 0.35), for the
+ * ones that keep their characteristics behind encryption: a Meshtastic node,
+ * a lock, a watch. Asked once READY. A device bonded before only encrypts
+ * again (no PIN); a new one pairs: if it shows a PIN, AOS_BLE_EV_PASSKEY
+ * arrives and the app asks the user for it; at the end, AOS_BLE_EV_SECURITY.
+ * The keys are kept (bonded) unless forgotten. A device that lost its keys
+ * (reflashed) is paired again once by itself. */
+bool aos_hal_ble_gatt_pair(void);
+/* The PIN the device shows (0..999999), after AOS_BLE_EV_PASSKEY. */
+bool aos_hal_ble_gatt_passkey(uint32_t passkey);
+/* The link is encrypted now. */
+bool aos_hal_ble_gatt_secure(void);
+/* Drops the keys kept for that device (the next pairing asks for a PIN
+ * again). The phone's and the computer's are not touched. */
+bool aos_hal_ble_gatt_forget(const uint8_t addr[6], uint8_t addr_type);
 
 /* --------------------------------------------------------------------------
  * Crypto: the pieces a pairing or key-exchange protocol is made of
@@ -2201,6 +2250,16 @@ bool aos_hal_hid_gamepad_get(int index, aos_gamepad_t *out);    /* index 0..AOS_
 /* up/down/left/right from the hat and the left stick (past half way) */
 enum { AOS_DPAD_UP = 1, AOS_DPAD_DOWN = 2, AOS_DPAD_LEFT = 4, AOS_DPAD_RIGHT = 8 };
 uint8_t aos_hal_hid_gamepad_dpad(const aos_gamepad_t *pad);
+/* A pad that is not on USB (since 0.35: a phone through the portal's #mando
+ * page). It takes a free place in the same table, so the games read it as
+ * one more pad (aos_pad.h, a second player's index) and a USB pad plugged
+ * in later takes the next one. open: its place (0..AOS_GAMEPAD_MAX-1), -1
+ * when they are all taken. set: buttons numbered as a USB pad's (bit 0 =
+ * button 1: A, bit 2 B, bit 4 L, bit 5 R, bit 8 START, aos_pad.h), hat -1
+ * or 0..7, the stick -32767..32767. close frees the place. From any task. */
+int  aos_hal_pad_virtual_open(const char *name);
+void aos_hal_pad_virtual_set(int slot, uint32_t buttons, int8_t hat, int16_t x, int16_t y);
+void aos_hal_pad_virtual_close(int slot);
 
 /* P4OS: USB MIDI devices on the host (aos_usb_midi_p4.c): keyboards, pads,
  * controllers. Messages in a queue (the oldest dropped when nobody reads
@@ -2674,6 +2733,13 @@ int  aos_hal_tcp_accept(int listener, int timeout_ms, char *peer, int peer_len);
  * length, 0 when none came; from, if given, gets "a.b.c.d:port". send sends
  * one to host:port (a name, an address, the broadcast 255.255.255.255 or a
  * multicast group); len or AOS_TCP_ERR_*. Close with aos_hal_tcp_close. */
+/* One ping (aos_nettools.c, both HALs; 2026-11-29, Estado de la casa asked
+ * for it): an ICMP echo, or where there is no ICMP the time a TCP connect
+ * to port 80 takes to be answered or refused. The round trip in ms (>= 0),
+ * or AOS_TCP_ERR_DNS, _TIMEOUT, _CONNECT. Blocks up to timeout_ms: from a
+ * worker thread, never LVGL's task. Takes none of the slots above. */
+int  aos_hal_ping(const char *host, int timeout_ms);
+
 int  aos_hal_udp_open(int port, const char *group);
 int  aos_hal_udp_recv(int handle, void *buf, int max, int timeout_ms, char *from, int from_len);
 int  aos_hal_udp_send(int handle, const char *host, int port, const void *data, int len);
@@ -2783,6 +2849,34 @@ typedef struct {
 aos_h264_t *aos_hal_h264_open(void);
 int         aos_hal_h264_decode(aos_h264_t *dec, const uint8_t *nal, int len, aos_h264_pic_t *pic);
 void        aos_hal_h264_close(aos_h264_t *dec);
+
+/* P4OS (since 0.35): the other way, pictures to H.264, for an app that
+ * records or streams (the security recorder, an RTSP camera). The board's
+ * hardware encoder (aos_h264_enc_p4.c; libx264 in the simulator):
+ * constrained baseline, Annex B (each NAL with its start code, the SPS and
+ * PPS before every key frame), so the output goes as it is into an .h264
+ * file, an MP4 muxer or RTP.
+ *
+ *   open    w and h multiples of 16 (up to 1920x1088), fps 1..30, bitrate
+ *           in bit/s, gop the frames from one key frame to the next (0: two
+ *           seconds' worth). NULL when the encoder is taken (the screen
+ *           recording uses it: one at a time) or there is no memory.
+ *   frame   one picture, RGB565 in LVGL's byte order (what aos_hal_jpeg_
+ *           decode and the camera give) of src_w x src_h, rows stride_px
+ *           apart; the PPA scales it to the encoder's size when it differs.
+ *           key asks for a key frame now (a viewer just connected). *out
+ *           points at the coded frame, valid until the next call; its
+ *           length is returned, -1 on an error. *is_key, when given, says
+ *           whether it is one (an IDR, with SPS and PPS).
+ *   close   lets the encoder go.
+ *
+ * From a worker or a thread of the app's, never from LVGL's task: a frame
+ * at 1280x720 takes ~10 ms of hardware and the conversion. */
+typedef struct aos_h264_enc aos_h264_enc_t;
+aos_h264_enc_t *aos_hal_h264_enc_open(int w, int h, int fps, int bitrate, int gop);
+int             aos_hal_h264_enc_frame(aos_h264_enc_t *e, const uint16_t *rgb565, int src_w, int src_h,
+                                       int stride_px, bool key, const uint8_t **out, bool *is_key);
+void            aos_hal_h264_enc_close(aos_h264_enc_t *e);
 
 /* P4OS: a decoded picture to the screen by the PPA (board: aos_video_p4.c).
  * The block (sx, sy, sw, sh) of 'pic' (I420, BT.601 limited range, as

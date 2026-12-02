@@ -37,6 +37,8 @@
 #include "aos_sys_glyphs.h"
 #include "aos_icon_pack.h"
 #include "aos_lock.h"
+#include "aos_internal.h"
+#include "aos_a11y.h"
 #include "aos_access.h"
 #include "aos_eth.h"
 #include "aos_flasher.h"
@@ -61,13 +63,14 @@ static void *big_calloc(size_t n)
 #endif
 
 enum { PG_ROOT = 0, PG_WIFI, PG_DISPLAY, PG_SOUND, PG_WALL, PG_EXP, PG_LANG, PG_TIME, PG_ABOUT, PG_USB,
-       PG_STORAGE, PG_UPDATE, PG_DIAG, PG_LOCK, PG_BT, PG_DEV, PG_PORTAL, PG_NETS, PG_ETH, PG_BACKUP, PG_COUNT };
+       PG_STORAGE, PG_UPDATE, PG_DIAG, PG_LOCK, PG_BT, PG_DEV, PG_PORTAL, PG_NETS, PG_ETH, PG_BACKUP, PG_A11Y, PG_COUNT };
 
 static const char *const PG_TITLE[PG_COUNT] = { N_("Ajustes"), N_("Wi-Fi"), N_("Pantalla"), N_("Sonido"), N_("Fondo"),
                                                 N_("Expansión"), N_("Idioma"), N_("Fecha y hora"), N_("Acerca de"),
                                                 "USB", N_("Almacenamiento"), N_("Actualización"), N_("Diagnóstico"),
                                                 N_("Pantalla de bloqueo"), "Bluetooth", N_("Desarrollador"),
-                                                N_("Portal web"), N_("Redes"), "Ethernet", N_("Respaldo") };
+                                                N_("Portal web"), N_("Redes"), "Ethernet", N_("Respaldo"),
+                                                N_("Accesibilidad") };
 
 static struct {
     lv_obj_t *root, *page, *kb, *ta, *overlay;
@@ -844,7 +847,9 @@ static void build_eth(lv_obj_t *p)
         row(g, NULL, 0, _("Lo usa"), v, false, NULL, NULL);
         note(p, _("Una app está usando el puerto. Ethernet vuelve solo unos segundos después de que lo suelte."));
     } else if (!e.running) {
-        note(p, e.err[0] ? _(e.err) : _("No arrancó."));
+        char why[128];
+        aos_eth_err_text(e.err, aos_tr, why, sizeof why);
+        note(p, e.err[0] ? why : _("No arrancó."));
     } else {
         g = group(p, _("ESTADO"));
         if (e.link) snprintf(v, sizeof v, "%d Mbit/s, %s", e.speed_mbps, e.full_duplex ? _("dúplex completo") : _("medio dúplex"));
@@ -893,6 +898,7 @@ static void build_root(lv_obj_t *p)
             !lc.enabled ? _("No") : aos_lock_pin_len() ? _("Con código") : _("Sí"), true, open_cb, (void *)PG_LOCK);
     }
     row(g, AOS_SYM_VOLUME_HIGH, 0xFF375F, _("Sonido"), NULL, true, open_cb, (void *)PG_SOUND);
+    row(g, AOS_SYM_HUMAN, 0x0A84FF, _("Accesibilidad"), NULL, true, open_cb, (void *)PG_A11Y);
     row(g, AOS_SYM_PALETTE, 0x30B0C7, _("Fondo de pantalla"), NULL, true, open_cb, (void *)PG_WALL);
     row(g, AOS_SYM_VIEW_GRID_OUTLINE, 0xFF9F0A, _("Editar inicio"), NULL, true, edit_home_cb, NULL);
     note(p, _("En el modo edición, «+ Widget» suma al inicio el reloj, los sensores, Home Assistant y más; tocá un widget para elegir su tamaño y qué muestra, o para quitarlo."));
@@ -1193,6 +1199,54 @@ static void off_cb(lv_event_t *e)
     show(PG_DISPLAY);
 }
 
+/* Standby (aos_standby.c) */
+static void sb_on_cb(lv_event_t *e)
+{
+    aos_standby_cfg_t c;
+    aos_standby_get_cfg(&c);
+    c.on = lv_obj_has_state(lv_event_get_target(e), LV_STATE_CHECKED);
+    aos_standby_set_cfg(&c);
+}
+static void sb_style_cb(lv_event_t *e)
+{
+    aos_standby_cfg_t c;
+    aos_standby_get_cfg(&c);
+    c.style = (uint8_t)(uintptr_t)lv_event_get_user_data(e);
+    aos_standby_set_cfg(&c);
+    show(PG_DISPLAY);
+}
+static void sb_night_cb(lv_event_t *e)
+{
+    aos_standby_cfg_t c;
+    aos_standby_get_cfg(&c);
+    c.night = lv_obj_has_state(lv_event_get_target(e), LV_STATE_CHECKED);
+    aos_standby_set_cfg(&c);
+}
+static void sb_bright_cb(lv_event_t *e)
+{
+    aos_standby_cfg_t c;
+    aos_standby_get_cfg(&c);
+    c.bright = (uint8_t)lv_slider_get_value(lv_event_get_target(e));
+    aos_standby_set_cfg(&c);
+}
+static void sb_try_cb(lv_event_t *e) { (void)e; aos_standby_enter(); }
+
+static void build_standby(lv_obj_t *p)
+{
+    aos_standby_cfg_t c;
+    aos_standby_get_cfg(&c);
+    lv_obj_t *g = group(p, _("MODO REPOSO"));
+    row_switch(g, AOS_SYM_CLOCK_OUTLINE, 0xFF9F0A, _("Modo reposo"), c.on, sb_on_cb);
+    static const char *const ST[] = { N_("El reloj solo"), N_("El reloj y los widgets"), N_("El reloj sobre la foto") };
+    for (int i = 0; i < 3; i++)
+        row(g, AOS_SYM_CLOCK_OUTLINE, 0x5E5CE6, _(ST[i]), c.style == i ? AOS_SYM_CHECK : NULL, false, sb_style_cb,
+            (void *)(uintptr_t)i);
+    row_switch(g, AOS_SYM_MOON_WANING_CRESCENT, 0xB3261E, _("De noche, rojo y tenue"), c.night, sb_night_cb);
+    row_slider(g, AOS_SYM_BRIGHTNESS_6, c.bright, sb_bright_cb);
+    row(g, AOS_SYM_CLOCK_OUTLINE, 0x34C759, _("Probar ahora"), NULL, false, sb_try_cb, NULL);
+    note(p, _("Sin tocarla, en lugar de apagarse la pantalla queda como un reloj grande para verlo de lejos, acostada o parada: con los widgets de la pantalla bloqueada o sobre su foto. Llega cuando la pantalla se apagaría (con Nunca, a los dos minutos) y no sobre un juego o un video. De 22 a 7 se pone roja y tenue. Un toque la saca; con código, queda la pantalla bloqueada."));
+}
+
 static void build_display(lv_obj_t *p)
 {
     lv_obj_t *g = group(p, _("ORIENTACIÓN"));
@@ -1211,6 +1265,7 @@ static void build_display(lv_obj_t *p)
         row(g, AOS_SYM_TIMER_OUTLINE, 0x8E8E93, _(OFF_LBL[i]), off == OFF_S[i] ? AOS_SYM_CHECK : NULL, false, off_cb,
             (void *)(uintptr_t)OFF_S[i]);
     note(p, _("Sin tocarla, la pantalla se atenúa diez segundos antes y después se apaga; un toque la despierta. Los juegos, el video y las apps que lo piden la mantienen encendida mientras están al frente."));
+    build_standby(p);
 }
 
 static void sys_snd_cb(lv_event_t *e)
@@ -2702,6 +2757,19 @@ static void lock_hide_cb(lv_event_t *e)
 
 static void lock_now_cb(lv_event_t *e) { aos_lock_now(); }
 
+/* a widget on or off; its index in the switch's user data */
+static void lock_widget_cb(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    const char *id;
+    if (!aos_lock_widget_at((int)(intptr_t)lv_obj_get_user_data(sw), &id, NULL, NULL)) return;
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    if (!aos_lock_widget_set(id, on)) {
+        lv_obj_remove_state(sw, LV_STATE_CHECKED);
+        aos_ui_toast(_("Hasta tres widgets a la vez"), 1800);
+    }
+}
+
 static void build_lock(lv_obj_t *p)
 {
     aos_lock_cfg_t c;
@@ -2743,6 +2811,17 @@ static void build_lock(lv_obj_t *p)
         row(g, NULL, 0, _(COL[i]), c.clock_color == i ? AOS_SYM_CHECK : NULL, false, lock_clock_cb, (void *)(intptr_t)(2 << 8 | i));
     note(p, _("El color de la foto es el de la foto de la pantalla de bloqueo, aclarado; sin foto, el reloj queda blanco."));
 
+    if (aos_lock_widget_count()) {
+        g = group(p, _("WIDGETS"));
+        for (int i = 0; i < aos_lock_widget_count(); i++) {
+            const char *id, *name, *glyph;
+            aos_lock_widget_at(i, &id, &name, &glyph);
+            lv_obj_t *r = row_switch(g, glyph, 0x5E5CE6, _(name), aos_lock_widget_on(id), lock_widget_cb);
+            lv_obj_set_user_data(lv_obj_get_child(r, -1), (void *)(intptr_t)i);
+        }
+        note(p, _("Debajo de la fecha, hasta tres. Cada uno aparece sólo cuando tiene algo para mostrar: una alarma puesta, un sensor conectado, la red Zigbee andando."));
+    }
+
     g = group(p, _("QUÉ SE MUESTRA"));
     row_switch(g, AOS_SYM_BELL, 0xFF453A, _("Mensajes"), c.show_notifs, lock_notifs_cb);
     row_switch(g, AOS_SYM_MUSIC, 0xFF375F, _("Música"), c.show_music, lock_music_cb);
@@ -2751,6 +2830,82 @@ static void build_lock(lv_obj_t *p)
 
     g = group(p, NULL);
     action_row(g, _("Bloquear ahora"), AOS_C_ACCENT, lock_now_cb);
+}
+
+/* ---- Accessibility (aos_a11y.h) ---- */
+
+static uint8_t s_a11y_boot_text = 0xFF;     /* the text size the screens were built with */
+
+static void a11y_text_cb(lv_event_t *e)
+{
+    aos_a11y_t a;
+    aos_a11y_get(&a);
+    a.text = (uint8_t)(uintptr_t)lv_event_get_user_data(e);
+    aos_a11y_set(&a);
+    show(PG_A11Y);
+}
+
+/* which switch: its user data */
+enum { A11Y_CONTRAST, A11Y_MOTION, A11Y_FLASH, A11Y_BUTTON };
+static void a11y_sw_cb(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    aos_a11y_t a;
+    aos_a11y_get(&a);
+    switch ((int)(intptr_t)lv_obj_get_user_data(sw)) {
+    case A11Y_CONTRAST: a.contrast = on; break;
+    case A11Y_MOTION: a.motion = on; break;
+    case A11Y_FLASH: a.flash = on; break;
+    default: a.button = on; break;
+    }
+    aos_a11y_set(&a);
+    /* the shell's screens drawn again with the new grey and glass */
+    if ((int)(intptr_t)lv_obj_get_user_data(sw) == A11Y_CONTRAST) aos_ui_restyle();
+}
+
+static void a11y_try_cb(lv_event_t *e) { (void)e; aos_a11y_alert(); }
+static void a11y_restart_cb(lv_event_t *e) { (void)e; lv_timer_create(reboot_cb, 300, NULL); }
+
+static lv_obj_t *a11y_switch(lv_obj_t *g, const char *glyph, uint32_t color, const char *label, bool on, int which)
+{
+    lv_obj_t *r = row_switch(g, glyph, color, label, on, a11y_sw_cb);
+    lv_obj_set_user_data(lv_obj_get_child(r, -1), (void *)(intptr_t)which);
+    return r;
+}
+
+static void build_a11y(lv_obj_t *p)
+{
+    aos_a11y_t a;
+    aos_a11y_get(&a);
+    if (s_a11y_boot_text == 0xFF) s_a11y_boot_text = a.text;
+
+    lv_obj_t *g = group(p, _("TEXTO"));
+    static const char *const SZ[] = { N_("Normal"), N_("Grande"), N_("Más grande") };
+    for (int i = 0; i < 3; i++)
+        row(g, i == 0 ? AOS_SYM_FORMAT_SIZE : NULL, 0x0A84FF, _(SZ[i]), a.text == i ? AOS_SYM_CHECK : NULL, false,
+            a11y_text_cb, (void *)(uintptr_t)i);
+    if (a.text != s_a11y_boot_text) {
+        g = group(p, NULL);
+        action_row(g, _("Reiniciar ahora"), AOS_C_ACCENT, a11y_restart_cb);
+        note(p, _("El tamaño nuevo se ve después de reiniciar: así toda la pantalla y las apps se arman de nuevo con él."));
+    } else {
+        note(p, _("Agranda el texto de todo el sistema y de las apps. Se aplica al reiniciar."));
+    }
+
+    g = group(p, _("VER"));
+    a11y_switch(g, AOS_SYM_CONTRAST_CIRCLE, 0x8E8E93, _("Más contraste"), a.contrast, A11Y_CONTRAST);
+    a11y_switch(g, AOS_SYM_MOTION_PAUSE, 0x30D158, _("Reducir movimiento"), a.motion, A11Y_MOTION);
+    note(p, _("Más contraste aclara los textos grises y vuelve casi sólidos los fondos translúcidos. Reducir movimiento saca el zoom al abrir una app, el temblor del modo edición y los deslizamientos: las cosas aparecen."));
+
+    g = group(p, _("AVISOS"));
+    a11y_switch(g, AOS_SYM_FLASH_ALERT, 0xFF9F0A, _("Destello en avisos"), a.flash, A11Y_FLASH);
+    if (a.flash) action_row(g, _("Probar el destello"), AOS_C_ACCENT, a11y_try_cb);
+    note(p, _("La pantalla destella cuando llega una notificación o suena una alarma, para verlo aunque no se escuche."));
+
+    g = group(p, _("TOQUE"));
+    a11y_switch(g, AOS_SYM_CIRCLE_DOUBLE, 0x5E5CE6, _("Botón flotante"), a.button, A11Y_BUTTON);
+    note(p, _("Un botón que queda sobre todo y se arrastra a cualquier lado. Al tocarlo: Inicio, Atrás, Centro de control, Notificaciones, Captura y Bloquear, sin gestos ni el botón BOOT."));
 }
 
 /* ---- The portal's address, for About ---- */
@@ -3263,7 +3418,7 @@ static void build_bg(lv_obj_t *p)
     pick_row(g, _("Automático (de fábrica)"), bm == AOS_UI_BG_AUTO, bg_mode_cb, (void *)AOS_UI_BG_AUTO);
     pick_row(g, _("Cerrar al salir"), bm == AOS_UI_BG_CLOSE, bg_mode_cb, (void *)AOS_UI_BG_CLOSE);
     pick_row(g, _("Mantener abiertas"), bm == AOS_UI_BG_KEEP, bg_mode_cb, (void *)AOS_UI_BG_KEEP);
-    note(p, _("Al salir de una app, Automático la cierra si ocupa 1 MB de PSRAM o más y no tiene nada andando; Cerrar al salir la cierra si no tiene nada andando; Mantener abiertas la deja, como antes. Andando es usar pines del header, sonar, el micrófono, grabar o trabajar en segundo plano. Con menos de 8 MB de PSRAM libre se cierran también las escondidas que no tienen nada andando."));
+    note(p, _("Al salir de una app, Automático cierra las de la tarjeta que no tienen nada andando, y de las del sistema las que ocupan 1 MB de PSRAM o más; Cerrar al salir cierra cualquiera que no tenga nada andando; Mantener abiertas las deja, como antes. Andando es usar pines del header, sonar, el micrófono, grabar o trabajar en segundo plano (registrar, una corrida, una alerta). Con menos de 8 MB de PSRAM libre se cierran también las escondidas que no tienen nada andando."));
 
     g = group(p, _("ABIERTAS AHORA"));
     aos_app_t *alive[8];
@@ -3392,6 +3547,7 @@ static void fill(lv_obj_t *col, int pg, bool back)
     case PG_BACKUP: build_backup(col); break;
     case PG_DIAG: build_diag(col); break;
     case PG_LOCK: build_lock(col); break;
+    case PG_A11Y: build_a11y(col); break;
     case PG_DEV: build_dev(col); break;
     case PG_PORTAL: build_access(col); break;
     case PG_NETS: build_nets(col); break;
@@ -3532,6 +3688,7 @@ static void settings_show(aos_app_t *self, void *inst)
         { "expansion", PG_EXP }, { "language", PG_LANG }, { "time", PG_TIME }, { "about", PG_ABOUT },
         { "usb", PG_USB }, { "storage", PG_STORAGE }, { "update", PG_UPDATE }, { "backup", PG_BACKUP }, { "diag", PG_DIAG },
         { "lock", PG_LOCK }, { "bluetooth", PG_BT }, { "developer", PG_DEV }, { "portal", PG_PORTAL },
+        { "accessibility", PG_A11Y },
     };
     for (size_t i = 0; i < sizeof K / sizeof K[0]; i++) {
         if (strcmp(arg, K[i].key)) continue;

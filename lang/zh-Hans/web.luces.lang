@@ -30,6 +30,31 @@ Corte	切换
 5 s	5 秒
 Mitad	半程渐变
 Todo fundido	全程渐变
+dimmer	调光
+rojo	红色
+verde	绿色
+azul	蓝色
+blanco	白色
+ambar	琥珀色
+uv	紫外光
+strobe	频闪
+pan	水平旋转
+pan_fino	水平微调
+tilt	俯仰
+tilt_fino	俯仰微调
+Dimmer	调光
+RGB (3 canales)	RGB（3 通道）
+RGBW (4 canales)	RGBW（4 通道）
+PAR RGB de 7 canales	7 通道 RGB 帕灯
+PAR RGBWA+UV (6 canales)	RGBWA+UV 帕灯（6 通道）
+Cabeza móvil (6 canales)	摇头灯（6 通道）
+Cabeza móvil (9 canales)	摇头灯（9 通道）
+Strobe (2 canales)	频闪灯（2 通道）
+Máquina de humo	烟雾机
+Dimmer + RGB (4 canales)	调光 + RGB（4 通道）
+Wash RGBW (6 canales)	RGBW 染色灯（6 通道）
+PAR RGBW de 8 canales	8 通道 RGBW 帕灯
+PAR de ejemplo (8 canales)	示例帕灯（8 通道）
 Luces	灯光
 La app Luces no está abierta en la placa (%s)	开发板上的“灯光”应用未打开（%s）
 Buscando la app…	正在查找应用…

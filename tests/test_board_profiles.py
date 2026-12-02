@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import re
 import unittest
+from rv32_harness import run_c
 
 ROOT = Path(__file__).resolve().parents[1]
 CC = os.environ.get("CC") or shutil.which("cc") or shutil.which("gcc")
@@ -71,6 +72,7 @@ static unsigned short framebuffer[AOS_PANEL_W * AOS_PANEL_H];
 #include "ast_gfx.h"
 #include "tg_gfx.h"
 #include "tq_scene.h"
+#include "bi_render.h"
 _Static_assert(AOS_PANEL_W == {width}, "host native stride");
 _Static_assert(AOS_PANEL_W * AOS_PANEL_H * 2 == {width * 1280 * 2}, "frame bytes");
 _Static_assert(GF_MAXPX == {width * 1280}, "golf canvas capacity");
@@ -79,8 +81,66 @@ _Static_assert(JM_MAX_TILES == {((w+15)//16) * ((h+15)//16)}, "board games tile 
 _Static_assert(TQ_FRAME_PIXELS == {width * 1280}, "tank framebuffer capacity");
 _Static_assert(AST_TILE_COUNT(AOS_PANEL_W, AOS_PANEL_H) == {w*h//256}, "asteroids tile capacity");
 _Static_assert(TGX_MAX_TILES == {w*h//256}, "turtle tile capacity");
+_Static_assert(BI_SW == {width} && BI_SH == 1280 && BI_NT == {w*h//256}, "billiards renderer and tile grid");
 ''', "-DAOS_DYNAMIC_APP=1", *("-I" + str(ROOT / "apps" / app / "main")
-                              for app in ("golf", "mesa", "asteroides", "tortuga", "tanques")))
+                              for app in ("golf", "mesa", "asteroides", "tortuga", "tanques", "billar")))
+
+    def test_golfito_rotated_framebuffer_corners(self):
+        source = (ROOT / 'apps/golfito/main/golfito.c').read_text(encoding='utf-8')
+        panel = source[source.index('static void panel_surf('):source.index('static void img_surf(')]
+        run_c(self, '''
+#include "aos_hal.h"
+#include "gt_draw.h"
+static int native_w, rotation;
+int aos_hal_display_get_rotation(void) {return rotation;}
+int aos_hal_screen_w(void) {return rotation % 180 ? 1280 : native_w;}
+int aos_hal_screen_h(void) {return rotation % 180 ? native_w : 1280;}
+void *memset(void *p, int value, size_t len) {
+    for (size_t i=0; i<len; i++) ((unsigned char *)p)[i] = value;
+    return p;
+}
+''' + panel + '''
+int test_main(void) {
+    gt_surf_t s;
+    for (native_w=720; native_w<=800; native_w+=80) {
+        for (rotation=0; rotation<360; rotation+=90) {
+            panel_surf(&s, NULL, rotation);
+            if (s.w!=aos_hal_screen_w() || s.h!=aos_hal_screen_h()) return 1;
+            for (int y=0; y<s.h; y+=s.h-1) for (int x=0; x<s.w; x+=s.w-1) {
+                int px=x, py=y;
+                if (rotation==90) {px=native_w-1-y; py=x;}
+                if (rotation==180) {px=native_w-1-x; py=1279-y;}
+                if (rotation==270) {px=y; py=1279-x;}
+                if (gt_idx(&s,x,y)!=py*native_w+px) return 2;
+            }
+        }
+    }
+    return 0;
+}
+''', '-DAOS_DYNAMIC_APP=1', '-DAOS_SIM', '-I'+str(ROOT/'components/aos_hal/include'),
+              '-I'+str(ROOT/'apps/golfito/main'))
+
+    def test_gecko_screen_coverage_and_camera(self):
+        source = (ROOT / 'apps/gecko/main/gecko.c').read_text(encoding='utf-8')
+        start = source.index('static gk_view_t panel_view')
+        view = source[start:source.index('\n}', start) + 2]
+        run_c(self, '#include "gk_gfx.h"\n' + view + '''
+int test_main(void) {
+    /* The emulator starts in machine mode with floating-point state disabled. */
+    __asm__ volatile ("csrs mstatus, %0" :: "r"(0x2000) : "memory");
+    const gk_view_t views[] = {panel_view(720,1280), panel_view(800,1280),
+                               panel_view(1280,720), panel_view(1280,800)};
+    const int widths[] = {720,800,1280,1280}, heights[] = {1280,1280,720,800};
+    const int horizons[] = {230,230,100,111}, centres[] = {180,200,320,320};
+    for (int i=0; i<4; i++) {
+        const gk_view_t *v = &views[i];
+        if (v->W*2!=widths[i] || v->H*2!=heights[i]) return 1;
+        if (v->W>GK_WMAX || v->H>GK_HMAX) return 2;
+        if (v->hor!=horizons[i] || v->cx!=centres[i]) return 3;
+    }
+    return 0;
+}
+''', '-I'+str(ROOT/'apps/gecko/main'), '-march=rv32imaf_zicsr', '-mabi=ilp32f')
 
     def test_header_conversion(self):
         for board in (5, 7, 8, 101):

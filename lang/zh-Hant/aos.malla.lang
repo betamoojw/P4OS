@@ -1,0 +1,217 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+en	接收
+(%d nuevos) %s	（%d 條新訊息）%s
+No hay memoria para la malla	記憶體不足，無法啟動網狀網路
+Sin el paquete de emojis en la tarjeta se mandan igual, pero no se ven.	記憶卡上缺少表情包時仍可傳送表情，但本機無法顯示。
+No se pudo encolar el mensaje	無法將訊息加入傳送佇列
+Reaccionar	回應
+Emparejando…	正在配對…
+No se pudo pedir el emparejamiento	無法請求配對
+Se cortó mientras emparejaba	配對過程中連線已斷開
+Escribí el PIN en el nodo	在節點上輸入 PIN 碼
+Compará el número con el del nodo	與節點顯示的數字核對
+El nodo pide el PIN	節點要求輸入 PIN 碼
+El emparejamiento falló (¿PIN equivocado?)	配對失敗（PIN 碼有誤？）
+El emparejamiento no terminó a tiempo	配對超時
+El Bluetooth está apagado	藍芽已關閉
+Sin memoria	記憶體不足
+Conectando por Bluetooth…	正在透過藍芽連線…
+El Bluetooth no aceptó la conexión	藍芽連線被拒絕
+El nodo no aceptó la conexión	節點拒絕連線
+No es un nodo Meshtastic	此裝置並非 Meshtastic 節點
+Se cortó el Bluetooth	藍芽連線已斷開
+El nodo pide emparejar con PIN	節點要求使用 PIN 碼配對
+No se pudo abrir el puerto	無法開啟埠
+Se desconectó el puerto	埠已斷開
+No se encontró la dirección	未找到地址
+No quedan conexiones libres	沒有可用連線
+El nodo no contesta	節點未響應
+El nodo cerró la conexión	節點已關閉連線
+Todos	所有人
+Sin región	未設定地區
+bien	沒有問題.
+no hay ruta	無可用路由
+lo rechazaron	已拒絕
+no hubo respuesta	無應答
+sin radio	無可用無線裝置
+nadie lo confirmó	無人確認
+canal desconocido	未知頻道
+demasiado largo	訊息過長
+sin respuesta	無響應
+límite de uso del canal	已達頻道佔空比限制
+falta su clave pública	缺少對方的公鑰
+demasiados seguidos	連續傳送過多
+no autorizado	未獲授權
+error	失敗
+Primario	主頻道
+Canal %d	頻道 %d
+Canales cambiados desde el portal: el nodo se reinicia	管理網頁已更改頻道，節點將重啟
+No se pudo escribir al nodo	無法寫入節點
+No se pudo empezar la conexión	無法建立連線
+Cancelar	取消
+Falta la dirección del nodo	缺少節點地址
+Emparejamiento olvidado: la próxima vez pide el PIN	已清除配對，下次連線時將要求輸入 PIN 碼
+Buscando nodos Meshtastic cerca…	正在尋找附近的 Meshtastic 節點…
+Conectar con el nodo	連線節點
+Ahora	現在
+Desconectar y olvidar	斷開並忘記節點
+Emparejar de nuevo	重新配對
+Por USB o serie	透過 USB 或串列埠
+%d puerto USB enchufado. El nodo va a 115200 salvo que lo hayas cambiado.	已連線 %d 個 USB 埠。節點的預設波特率為 115200。
+Enchufá el nodo al USB de la placa, o a un UART del conector.	將節點接入開發板的 USB 埠或排針上的 UART。
+Por Wi-Fi (TCP)	透過 Wi-Fi（TCP）
+Un nodo con Wi-Fi atiende a los clientes en el puerto 4403.	啟用 Wi-Fi 的節點透過 4403 埠提供服務。
+Conectar	連線
+Por Bluetooth	透過藍芽
+El Bluetooth de la placa está apagado.	開發板藍芽已關閉。
+Prender el Bluetooth	開啟藍芽
+Este firmware todavía no empareja con PIN: sólo anda con un nodo en modo sin PIN.	當前韌體暫不支援 PIN 碼配對，僅可連線無需 PIN 碼的節點。
+El PIN tiene seis cifras	PIN 碼為六位數字
+Emparejar	配對
+Escribí este PIN en el nodo para emparejarlo.	在節點上輸入此 PIN 碼以完成配對。
+¿El nodo muestra este mismo número?	節點上顯示的是同一數字嗎？
+No es el mismo	不一致
+Es el mismo	一致
+Listo	完成
+Escribí el PIN de seis cifras que muestra el nodo. Uno sin pantalla suele usar 123456.	輸入節點顯示的六位 PIN 碼。無螢幕節點通常使用 123456。
+Hacen falta los dos nombres	請填寫長名稱和短名稱
+Nombre cambiado	名稱已更改
+No se pudo mandar al nodo	無法傳送至節點
+Nombre del nodo	節點名稱
+Nombre largo (hasta 24 letras)	長名稱（最多 24 個字母）
+Nombre largo	長名稱
+Nombre corto (hasta 4)	短名稱（最多 4 個字母）
+Guardar	儲存
+Radio cambiada: el nodo se reinicia	無線設定已更改，節點將重啟
+El nodo no está conectado	節點未連線
+Cambiar la radio	更改無線設定
+El nodo se reinicia para tomar la región y el preset nuevos. Todos los nodos de una malla tienen que usar el mismo preset.	節點將重啟以應用新的地區和預設。同一網狀網路中的所有節點必須使用相同預設。
+Cambiar	更改
+sin cifrar	未加密
+clave predeterminada	預設金鑰
+Canal guardado	頻道已儲存
+Canal borrado	頻道已刪除
+Borrar el canal	刪除頻道
+Los mensajes de este canal dejan de llegar a este nodo.	此節點將停止接收該頻道的訊息。
+Borrar	刪除
+primario	主頻道
+secundario	次頻道
+Nombre (hasta 11 letras; vacío en el primario es el del preset)	名稱（最多 11 個字母，主頻道留空時使用預設名稱）
+Nombre	名稱
+El nodo ya tiene los ocho canales	節點已使用全部八個頻道
+Todavía no se conocen los canales del nodo	尚未獲取節點的頻道資訊
+Compartir los canales	分享頻道
+Escaneálo con la app de Meshtastic del teléfono para sumarse a estos canales.	使用手機上的 Meshtastic 應用掃描二維碼即可加入這些頻道。
+Canales cambiados: el nodo se reinicia	頻道已更改，節點將重啟
+No es una URL de canales de Meshtastic	不是有效的 Meshtastic 頻道連結
+Reemplaza los canales del nodo por estos %d: %s. Si trae la radio, también. El nodo se reinicia.	將節點的頻道替換為以下 %d 個：%s。若連結包含無線設定，也將一併替換。節點將重啟。
+Tomar estos canales	匯入這些頻道
+Reemplazar	替換
+Tomar canales de una URL	從連結匯入頻道
+Pegá una URL https://meshtastic.org/e/#... (también se puede desde la página del portal).	貼上 https://meshtastic.org/e/#... 連結（也可在管理網頁操作）。
+Revisar	檢查
+Conexión	連線
+Ningún nodo elegido.	尚未選擇節點。
+Por	連線方式
+conectado	已連線
+recibiendo la base de nodos	正在接收節點列表
+conectando	連線
+reintentando	正在重試
+parado	已停止
+Estado	狀態
+Último error	最近一次錯誤
+Paquetes (in / out)	封包（接收 / 傳送）
+Reintentar ya	立即重試
+Este nodo	本節點
+Firmware	韌體
+Equipo	硬體
+Rol	角色
+Nodos conocidos	已知節點
+PIN fijo %06lu	固定 PIN 碼 %06lu
+sin PIN	無需 PIN 碼
+PIN al azar en su pantalla	螢幕顯示隨機 PIN 碼
+apagado	關閉
+Cambiar el nombre	更改名稱
+Radio LoRa	LoRa 無線設定
+Región	地區
+Preset	預設
+Saltos como máximo	最大跳數
+El nodo usa una radio a medida, sin preset: guardar la pasa a un preset.	當前節點使用自定義無線設定。儲存後將改用預設。
+Guardar la radio	儲存無線設定
+Canales	頻道
+Agregar canal	新增頻道
+Compartir (QR)	分享二維碼
+Tomar una URL	匯入連結
+Vos	你
+Sin mensajes todavía	目前沒有訊息
+Mensajes directos	私信
+Conectá un nodo Meshtastic por USB, Wi-Fi o Bluetooth para chatear con la malla.	透過 USB、Wi-Fi 或藍芽連線 Meshtastic 節點，即可與網內節點聊天。
+en cola	已排隊
+enviado	已傳送
+repetido	已轉發
+recibido	已送達
+1 salto	1 跳
+%d saltos	%d 跳
+Escribí el primer mensaje directo.	傳送第一條私信。
+Todavía no hay mensajes en este canal.	此頻道暫無訊息。
+Es demasiado largo para la malla	超出網狀網路訊息長度限制
+cifrado de punta a punta	端到端加密
+con la clave del canal	使用頻道金鑰
+Mensaje	訊息
+Chats	聊天
+Nodos	節點列表
+Mapa	地圖
+Nodo	節點
+nunca	永遠不會
+recién	剛剛
+hace %d min	%d 分鐘前
+hace %d h	%d 小時前
+hace %d d	%d 天前
+Conectado	已連線
+Cargando %d nodos	正在載入 %d 個節點
+Conectando…	正在連線…
+Reintentando	正在重試
+Sin conexión	未連線
+Ningún nodo mandó su posición todavía.	尚無節點上報位置。
+enchufado	已接入外部電源
+%s1 salto	%s1 跳
+%s%d saltos	%s%d 跳
+directo	直連
+este	本機
+%d nodo	%d 個節點
+%d nodos	%d 個節點
+Los nodos aparecen acá cuando el tuyo manda su lista.	本節點傳送列表後，其他節點會顯示在這裡。
+Buscando la ruta…	正在查詢路由…
+Pedido: la telemetría llega cuando conteste	已請求遙測，節點響應後顯示結果
+Pedido: la posición llega cuando conteste	已請求位置，節點響應後顯示結果
+Traceroute	路由跟蹤
+Esperando la respuesta…	正在等待應答…
+No hubo respuesta	無應答
+Ida	去程
+Vuelta	回程
+mín.	分鐘
+máx.	最高
+lecturas	讀數
+Este nodo ya no está en la lista.	該節點已從列表中移除。
+sin datos todavía	暫無資料
+Telemetría	遙測
+Posición	位置
+En el mapa	在地圖中檢視
+Quitar favorito	取消收藏
+Favorito	收藏
+Visto	最近收到訊號
+Señal	訊號
+Saltos	跳躍
+Batería	電池
+aire	空中
+Uso del canal	頻道利用率
+Encendido	執行時長
+Ambiente	環境
+Distancia	距離
+cifrados con su clave pública	使用對方公鑰加密
+Tensión	電壓
+Uso del canal (verde) y aire (naranja)	頻道利用率（綠色）和空中佔用率（橙色）
+Temperatura	溫度
+Humedad	溼度
+Presión	氣壓

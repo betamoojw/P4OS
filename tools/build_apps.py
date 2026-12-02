@@ -105,20 +105,25 @@ def validate_so(path, hosts, module=False):
     if dyn is None:
         raise ValueError(f'{path}: missing dynamic symbol table')
     undefined = {s.name for s in dyn.iter_symbols() if s.name and s['st_shndx'] == 'SHN_UNDEF'}
-    entry = 'emu_module_abi' if module else 'aos_app_abi'
-    init = 'emu_module_core' if module else 'aos_app_init'
-    for name in (entry, init):
+    if module == 'vision':
+        # The app checks VE_ABI in the table returned by the factory.
+        # Calling it also runs the engine's target-side C++ constructors.
+        abi_getter, init, expected = None, 've_module_api', None
+    elif module:
+        abi_getter, init = 'emu_module_abi', 'emu_module_core'
+        expected = int(re.search(r'#define EMU_CORE_ABI\s+(\d+)',
+                                 (ROOT / 'apps/emulador/main/emu_core.h').read_text()).group(1))
+    else:
+        abi_getter, init, expected = 'aos_app_abi', 'aos_app_init', ABI
+    for name in ([abi_getter, init] if abi_getter else [init]):
         syms = dyn.get_symbol_by_name(name)
         if not syms or syms[0]['st_shndx'] == 'SHN_UNDEF' or syms[0]['st_info']['type'] != 'STT_FUNC':
             raise ValueError(f'{path}: missing function {name}')
-    disasm = subprocess.check_output([tool('objdump'), '-d', '--disassemble=' + entry, str(path)], text=True)
-    match = re.search(r'\b(?:c\.)?li\s+a0,\s*(-?\d+)', disasm)
-    expected = ABI
-    if module:
-        expected = int(re.search(r'#define EMU_CORE_ABI\s+(\d+)',
-                                (ROOT / 'apps/emulador/main/emu_core.h').read_text()).group(1))
-    if not match or int(match.group(1)) != expected:
-        raise ValueError(f'{path}: cannot confirm {entry} == {expected}')
+    if abi_getter:
+        disasm = subprocess.check_output([tool('objdump'), '-d', '--disassemble=' + abi_getter, str(path)], text=True)
+        match = re.search(r'\b(?:c\.)?li\s+a0,\s*(-?\d+)', disasm)
+        if not match or int(match.group(1)) != expected:
+            raise ValueError(f'{path}: cannot confirm {abi_getter} == {expected}')
     for board, host in hosts.items():
         missing = undefined - host['exports']
         if missing:
@@ -132,7 +137,7 @@ def validate_so(path, hosts, module=False):
         if local and local.encode() in data:
             raise ValueError(f'{path}: embeds local source path {local}')
     return dict(file=str(path.relative_to(ROOT)), bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
-                abi=expected, imports=len(undefined), boards=list(hosts), module=module)
+                abi=expected, imports=len(undefined), boards=list(hosts), module=bool(module))
 
 
 def build_app(app, profile, hosts, output, check_only=False):
@@ -178,10 +183,12 @@ def build_app(app, profile, hosts, output, check_only=False):
             raise ValueError(f'{app}/{profile}: instruction-set flags differ from firmware')
     so = build / (app + '.so')
     files = [validate_so(so, hosts)]
+    if app == 'vision' and not (build / 'modules/engine.so').is_file():
+        raise ValueError(f'{app}/{profile}: missing modules/engine.so')
     for mod in sorted((build / 'modules').glob('*.so')):
         if (ROOT / 'apps' / mod.stem).is_dir():
             raise ValueError(f'{mod}: module name collides with an app')
-        files.append(validate_so(mod, hosts, module=True))
+        files.append(validate_so(mod, hosts, module=app))
     return files
 
 

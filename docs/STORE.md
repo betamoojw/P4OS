@@ -303,6 +303,12 @@ each app:
   files: `"files":[{"path":"fonts/emoji.pak","url":"v0.28.0/emoji.pak","size":16203453,"sha256":"…"}]`.
   In this repository they are listed in `store/system.json`.
 
+An app in two categories (Tortuga, a game that teaches programming) says
+`"cat": ["programar", "juegos"]` in its `store.json`; its line keeps
+`"cat"` as the first, which is its own (the App Library's, the order of
+the list, and all a firmware before 0.37 reads), and adds
+`"cats":["juegos"]`, the others, where the Store shows it too.
+
 **`<file>-<profile>.p4app`**, the package: a zip **without compression** whose
 paths are the card's, plus a `p4app.json` that says what it is.
 

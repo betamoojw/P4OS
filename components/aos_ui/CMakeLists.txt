@@ -19,3 +19,9 @@ idf_component_register(
 if(NOT CMAKE_BUILD_EARLY_EXPANSION AND AOS_I18N_SELFTEST)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE AOS_I18N_SELFTEST=1)
 endif()
+
+# AOS_C_DIM as a call in the firmware's own code (aos_theme.h, aos_a11y.c);
+# the apps built apart keep the constant
+if(NOT CMAKE_SCRIPT_MODE_FILE)
+    target_compile_definitions(${COMPONENT_LIB} PUBLIC AOS_THEME_DYNAMIC)
+endif()

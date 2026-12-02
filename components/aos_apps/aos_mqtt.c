@@ -95,6 +95,20 @@ typedef struct {
     xsub_t           xs[XSUBS];
 } big_t;
 
+
+/* the others that want each message (aos_mqtt_add_handler) */
+#define MAX_HANDLERS 4
+static aos_mqtt_handler_t s_handlers[MAX_HANDLERS];
+
+bool aos_mqtt_add_handler(aos_mqtt_handler_t fn)
+{
+    for (int i = 0; i < MAX_HANDLERS; i++) {
+        if (s_handlers[i] == fn) return true;
+        if (!s_handlers[i]) { s_handlers[i] = fn; return true; }
+    }
+    return false;
+}
+
 static big_t *B;
 #define s_top (B->top)
 #define s_ser (B->ser)
@@ -730,6 +744,39 @@ void aos_mqtt_set_enabled(bool on)
 
 void aos_mqtt_reconnect(void) { M.kick = true; }
 
+/* ---- availability: a last will, and "online" on each connection ----
+ * One per session, for whoever publishes for Home Assistant here (the
+ * Zigbee bridge, the board as a device): p4os/<name>/status, "offline"
+ * from the broker when the board goes without a word, "online" retained
+ * when it connects. */
+static volatile bool s_avail;
+static char s_avail_topic[64];
+
+const char *aos_mqtt_avail_topic(void)
+{
+    if (!s_avail_topic[0]) {
+        const char *d = aos_hal_device_name();
+        char id[40];
+        size_t k = 0;
+        for (; d && *d && k + 1 < sizeof id; d++) {
+            char c = *d;
+            if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_') id[k++] = c;
+        }
+        id[k] = 0;
+        snprintf(s_avail_topic, sizeof s_avail_topic, "p4os/%s/status", k ? id : "p4os");
+    }
+    return s_avail_topic;
+}
+
+void aos_mqtt_availability(bool on)
+{
+    if (on == s_avail) return;
+    s_avail = on;
+    aos_mqtt_avail_topic();
+    M.kick = true;                      /* the will goes with the CONNECT: a new session */
+}
+
 bool aos_mqtt_import_file(void)
 {
     const char *root = aos_hal_path_sd_root();
@@ -918,9 +965,15 @@ static bool send_connect(const aos_mqtt_config_t *c)
     k += put_str(b + k, "MQTT", 4);
     b[k++] = 4;                         /* 3.1.1 */
     bool user = c->user[0] != 0, pass = user && c->pass[0];
-    b[k++] = (uint8_t)(0x02 | (user ? 0x80 : 0) | (pass ? 0x40 : 0));
+    bool will = s_avail;
+    /* clean session; the will (QoS 1, retained) when asked for */
+    b[k++] = (uint8_t)(0x02 | (user ? 0x80 : 0) | (pass ? 0x40 : 0) | (will ? 0x04 | 0x08 | 0x20 : 0));
     k += put_u16(b + k, (uint16_t)c->keepalive);
     k += put_str(b + k, M.cid, strlen(M.cid));
+    if (will) {
+        k += put_str(b + k, s_avail_topic, strlen(s_avail_topic));
+        k += put_str(b + k, "offline", 7);
+    }
     if (user) k += put_str(b + k, c->user, strlen(c->user));
     if (pass) k += put_str(b + k, c->pass, strlen(c->pass));
     size_t n;
@@ -1085,6 +1138,13 @@ static bool on_packet(const uint8_t *b, int have, uint32_t total, int hdr, int *
         uint16_t pid = qos ? rd16(v + 2 + tl) : 0;
         uint32_t plen = total - (uint32_t)hdr - (uint32_t)off;
         table_put((const char *)v + 2, tl, v + off, (size_t)(vn - off), plen, qos, retain);
+        if (s_handlers[0] && tl < AOS_MQTT_TOPIC_MAX) {
+            char topic[AOS_MQTT_TOPIC_MAX];
+            memcpy(topic, v + 2, tl);
+            topic[tl] = '\0';
+            size_t pl = (size_t)(vn - off) < AOS_MQTT_PAYLOAD_MAX ? (size_t)(vn - off) : AOS_MQTT_PAYLOAD_MAX;
+            for (int i = 0; i < MAX_HANDLERS && s_handlers[i]; i++) s_handlers[i](topic, v + off, pl);
+        }
         if (qos == 1) return send_simple(0x40, pid);
         if (qos == 2) return send_simple(0x50, pid);
         return true;
@@ -1279,6 +1339,7 @@ static void service_thread(void *arg)
             bump();
             unlock();
             aos_hal_log("mqtt", "connected to %s:%d as %s", c.host, c.port, M.cid);
+            if (s_avail) aos_mqtt_publish(s_avail_topic, "online", 1, true);
             bool alive = send_subscribe(true) && resend_inflight(true);
             /* a first PINGREQ at once: the round trip for the counters */
             static const uint8_t PING0[2] = { 0xC0, 0 };

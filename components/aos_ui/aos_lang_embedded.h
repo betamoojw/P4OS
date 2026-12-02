@@ -9,10 +9,15 @@
 #include <stddef.h>
 
 typedef struct {
-    const char *file;   /* "_sistema.lang", "demo.2043.lang", ... */
-    const unsigned char *blob; /* zlib-compressed UTF-8 catalogue */
+    const unsigned char *blob; /* zlib-compressed, newline-terminated rows */
     size_t compressed_size;
     size_t plain_size;
+} aos_lang_column_t;
+
+typedef struct {
+    const char *file;
+    const aos_lang_column_t *keys;  /* shared by locales with the same rows */
+    aos_lang_column_t values;
 } aos_lang_file_t;
 
 typedef struct {

@@ -1,5 +1,322 @@
 # Changelog
 
+## 0.37.0 — 2026-11-30
+
+Five new games, standby, apps' own notifications, voice messages and
+stickers in Mensajes, and the games' sound no longer breaking.
+
+- **Golfito** (new, `apps/golfito`): mini golf in six worlds, each with its
+  own colours, walls, hazards and life around it: Coconut Bay, Candy
+  Kingdom, Jade Temple, Orbit Nine, Midnight Fair and Deep Reef. 36 holes
+  with windmills, turnstiles, pendulums, tunnels, bridges, magnets,
+  portals, ramps, water, sand and ice, every par checked by a shot finder;
+  pulled back like a slingshot, 1 to 4 players taking turns. A hole is
+  painted on a thread of its own while a bar fills, and a frame redraws
+  only what moves. No pack.
+- **Puentes** (new, `apps/puentes`, "Bridges"): build a bridge of beams,
+  steel, cables and road over a gap within a budget, and watch a truck,
+  cars, a train or a ship (drawbridges) find out whether it holds; beams
+  coloured by their stress, which bend and snap. 30 levels in five places,
+  snow and wind; every one checked passable for three stars. XPBD physics
+  on a thread of its own. No pack.
+- **Ruedas** (new, from AmoledOS, remade): wheels of coloured beads that
+  share a slot where they cross; 36 levels in seven layouts, each with the
+  least moves found by a solver.
+- **Cauce** (new, from AmoledOS, remade, "Runnel"): a sliding puzzle in a
+  wooden box, a groove to lay from the entry to the hole for a steel ball;
+  48 levels with their least moves.
+- **Gecko** (new, from AmoledOS, remade): an endless runner over the
+  jungle, a temple, the desert and a glacier, three lanes, logs, beams and
+  corners. Its art is a pack the Store installs with it (3.7 MB); two
+  worlds in memory at a time, about 35 fps on the board.
+- **The icon packs** (3D toy and Line) have the six new apps: 121 in all.
+- **The games' wins without stutter**: Ruedas', Cauce's and Parejas'
+  results set a style to the same value every frame, which redrew the
+  whole screen at 5 frames a second on the board; now 34-37.
+- **All five new games** in English, German, French, Italian and
+  Portuguese, with their Store cards in the five too.
+
+- **Standby** (Settings, Display): left alone, instead of switching off,
+  the screen becomes a big clock to see from across the room, lying down
+  (the clock on the left, the widgets on the right) or standing (the clock
+  above, the widgets under it): the clock alone, with the lock screen's
+  widgets, or over its photo. From 22 to 7 it turns red and dim. It comes
+  when the screen would go off, never over a game or a video; a touch ends
+  it, and with a code the lock screen is under it. "Try it now" in
+  Settings, and `standby` in the simulator's scripts. Its brightness is
+  held for the while (`aos_hal_brightness_hold`), never saved over yours.
+- **Games' sound pulled by the system** (`aos_hal_snd_open`): a thread of
+  the system's keeps the speaker fed from the app's `fill()`, above LVGL and
+  on the other core, so a slow frame no longer breaks the sound (Ruedas'
+  and Cauce's fanfares came out in pieces over a results screen at 5 fps,
+  fixed in the games themselves too). A module unloaded with its sound
+  open loses it first. `tests/snd_host`; `docs/APPS-P4.md`.
+- **Mensajes draws stickers**: static WebP stickers as pictures, with
+  their transparency, bigger when touched; animated ones show their
+  thumbnail. libwebp's decoder inside the app (+76 KB).
+- **Mensajes plays voice messages** (Telegram's Ogg Opus): play and pause
+  with its progress on the message, downloaded first when it is not yet;
+  stopped on leaving the chat. libopus's decoder (BSD-3, fixed point) goes
+  inside the app (+116 KB), nothing in the firmware.
+- **Mensajes, Correo, Malla and Cielo** use the apps' own notifications:
+  touching one opens the chat, the mail or the inbox, the channel, the
+  satellite of the pass; one per chat or account, replaced by the next and
+  withdrawn once read.
+- **An app in two categories of the Store**: `"cat": ["programar",
+  "juegos"]` in its `store.json`. The first stays its own (the App
+  Library's, and all an older firmware reads); the Store shows it under
+  both, on the board and in the portal. **Tortuga** is the first, in
+  Programming and in Games.
+- **For the apps that speak a protocol of their own**: `aos_tls_starttls`
+  (TLS on a connection that spoke in the clear first: IMAP on 143, SMTP
+  on 587; the same verification, and closed on failure, never on in the
+  clear), the server's certificate after connecting (`aos_tls_peer_cert`,
+  `aos_tls_peer_not_after`, for watching certificates expire, TLS 1.3
+  too), and one ping (`aos_hal_ping`: ICMP, or a TCP connect where there
+  is none). A test on the Mac against `tools/fake_mail.py`,
+  `tests/tls_host`.
+- **Card apps no longer stay in the background for nothing.** Leaving one,
+  the automatic mode (Settings, Developer) closes it unless it has
+  something under way: its code and its memory are pieces of PSRAM, and
+  every app kept for nothing fragments it for the next one. The system's
+  own small apps (Settings, Files) are still kept, and so are the apps with
+  work to do: Datalog logging, Grabador watching, Mensajes and Correo
+  waiting for messages, Estado watching the house. Five apps now ask for
+  the background only while they need it: **Bolsa** with an alert armed,
+  **Cartero** with a run or a request under way, **Impresoras 3D** while a
+  machine prints, **Bluetooth LE** while it logs to CSV or publishes to
+  MQTT, the **Serial Plotter** while it reads a port.
+- **Apps have notifications of their own** (`aos_ui_notify`, `aos_ui.h`):
+  under the app's name, through the same policy as the phone's (do not
+  disturb, the categories, the sound), into the same banner, centre and
+  lock screen, and **touching one opens the app on what it is about** (a
+  chat, a mail), and takes it off the list. A key of the app's own makes a
+  new one take the old one's place, or withdraws it. Mensajes, Malla,
+  Correo and Cielo used the providers' internal door until now. The
+  simulator's scripts have `notify <app> <arg> <title>`.
+- **358 KB of the firmware's flash back** (it had 5% free, now 9%): the
+  English the firmware carries for a board with no card goes compressed
+  (230 KB of text, 87 KB in the flash), inflated into PSRAM with the
+  decompressor in the P4's ROM; and **German comes only from the Store**,
+  like Portuguese, French and Italian. A board left in German with no
+  German on its card shows English until the pack is there, and keeps
+  German as its choice. `tools/gen_lang.py embed en`;
+  `docs/plan/FLASH.md` has what fills the flash and what else could go.
+- **An app's texts in the board's language from behind too**: a toast or a
+  notice an app made while another one was in front was looked up in the
+  front app's catalogue, which does not have it, and came out in Spanish
+  (Infrarrojo's GPIO error, the end of a run in Cartero, the messages
+  Infrarrojo leaves for its portal page). `_()` now finds the catalogue of
+  the app whose code asks: `aos_dynapp` knows where each module's code is
+  (`aos_i18n_set_owner`). The firmware's own code keeps the front app's
+  catalogue, then the system's. A test on the Mac, `tests/i18n_host`.
+
+## 0.36.0 — 2026-11-28
+
+Four new games, accessibility, and the Zigbee devices and the board itself
+in Home Assistant.
+
+- **Parejas** (new, `apps/memotest`, "Pairs"): the memory game. Cards
+  that turn over in 3D with their shadow and sound, six boards from 4×3 to
+  6×6 and five themes drawn by the game, each with its back; alone against
+  the clock or counting tries (records and stars), two on the same screen,
+  or against the board at four levels of memory, from Dreamy to Flawless.
+- **Lumbre** (new, `apps/lumbre`): a turn-based roguelike in
+  high-resolution pixel art. A well of twelve floors made from the run's
+  seed (crypt, mushroom caves, flooded ruins, the forge), where you see what
+  is lit and remember the rest in blue; four heroes with two skills each,
+  fourteen monsters, four bosses, unidentified potions and scrolls, cinders
+  that buy heroes and upgrades at the camp, and a daily run. Its art is a
+  pack the Store installs with it (`lumbre_p4.pak`).
+- **Billar** (new, `apps/billar`, "Billiards"): 8-ball, 9-ball and three
+  cushions in 3D, upright. Rolling, sliding and spinning balls, spin chosen
+  on the cue ball, the cue pulled back in a slot, a camera that turns round
+  the table; the board at four levels working out its shots with the same
+  physics, two on one screen, and practice with eleven set-up shots. No
+  pack: the table, the room and the sounds are made by the app.
+- **Corsario** (new, `apps/piratas`, "Corsair"): a pirate ship among
+  islands drawn live in 3D on Planeo's engine, with a sea of moving waves.
+  Five worlds with their weather (the Caribbean at noon, a volcano at dusk,
+  fog and ghost ships by moonlight, a storm, the ice of the north), four
+  missions in each (buoys, smuggling past the navy, races, an escorted
+  convoy), sailing by the wind, broadsides, a shipyard and a free voyage
+  with ports. Lying down; no pack.
+- **The four games in five languages**, and English and German reviewed
+  (two German sentences said the opposite).
+- **Names and errors in the board's language that came in Spanish**:
+  Luces' fixture types and channel words, the GPIO sensors' names (Flow,
+  Rain, Pulses...) in Modules, Datalog and the portal, Ethernet's errors
+  ("no W5500 answers on the port"), and the errors Cartero and Infrarrojo
+  make in their worker threads. What is stored stays as it was. Pato
+  goma's texts in German, French, Italian and Portuguese too.
+- **Accessibility** (Settings, Accessibility): **larger text** in two
+  steps for the whole system and the apps (at the next restart), **more
+  contrast** (lighter secondary text, the shell's glass nearly solid),
+  **reduce motion** (no zoom opening an app, no wiggle in edit mode, no
+  sliding panels), **flash alerts** (the screen flashes for a notification
+  or an alarm) and a **floating button** over everything, dragged anywhere,
+  with Home, Back, Control centre, Notifications, Screenshot and Lock.
+  Bold text comes later, as a fonts pack on the card (the firmware has no
+  room for it).
+- **MQTT: a last will for Home Assistant.** With the Zigbee bridge or the
+  board as a device on, the session carries a will on `p4os/<name>/status`
+  ("offline", retained) and publishes "online" when it connects; every
+  entity uses it, so Home Assistant marks them unavailable when the board
+  goes. `tools/fake_mqtt.py` now delivers wills too.
+- **The board itself in Home Assistant over MQTT**: CPU, chip temperature,
+  memory, Wi-Fi, the card's free space, uptime, firmware and the last
+  reset's reason as sensors, and a restart button, with the discovery. A
+  switch in the MQTT app and on the portal's MQTT page (`docs/MQTT.md`).
+- **Zigbee: the network's frame counter kept across restarts.** After a
+  morning of restarts the board came back with its outgoing NWK frame
+  counter below what the devices last took, and they dropped everything it
+  sent as replays (a two-relay module ignored every command for seven
+  minutes, "not delivered" each time, while the board heard it). It is now
+  kept in the preferences every 1024 frames, and the board starts 16384
+  above the last kept.
+- **Zigbee devices in Home Assistant over MQTT**: the devices of the
+  board's own network published on the MQTT broker at home the way
+  Zigbee2MQTT does it, with Home Assistant's discovery, so they appear
+  there by themselves: sensors (Tuya datapoints included, with their units
+  and classes), outputs as switches and dimmers as lights, which Home
+  Assistant drives back. A switch in the Zigbee app's My network and a
+  card on the portal's Zigbee page; the broker is the MQTT app's
+  (`docs/MQTT.md`). The MQTT service lets other code hear each message
+  (`aos_mqtt_add_handler`).
+- **Zigbee's link to the C6 no longer loses spinel frames quietly**, which
+  is what could stop the whole board, and on an update's first boot undo
+  the update. The stack talks to the C6's radio through a loopback socket
+  and the C6 link: a full queue on either side dropped a piece of a frame
+  without a word, and an answer the stack never got was, two seconds later,
+  "the radio failed" and a reset of it; a reset whose answer was lost too
+  ended in an abort (seen on the first boot after the update to 0.35.1,
+  while the devices announced themselves again). Both ways now wait for
+  room, what came late or was lost is counted and said in the log, and if
+  the radio still does not come back from its reset, Zigbee stops with a
+  notification saying so instead of the board restarting.
+
+## 0.35.1 — 2026-11-27
+
+The Store no longer runs out of downloads after an app's page.
+
+- **The Store kept its downloads taken after an app's page**: leaving a
+  page while its pictures came held both download slots for good, and
+  every install or replacement after it failed with "could not start the
+  download (-2)", and another page's pictures never came. The pictures'
+  slots that ended are now given back at once, and an install takes the
+  slot of one still coming. A test in `tests/store_fw_host` for it, and the
+  service builds there again (it had come to need LVGL's headers).
+
+## 0.35.0 — 2026-11-27
+
+Eight new apps, a Telegram bot of the board's own, the phone as a gamepad,
+the App Library and widgets on the lock screen.
+
+- **Marcador** (new, `apps/marcador`): a scorekeeper with seven ways of
+  keeping the score, each drawn and sounding like the real thing: matches
+  on green baize for truco (squares of five, "malas" and "buenas"), beans
+  dragged across a wooden table, a mechanical tally counter with its
+  rolling digits, a stadium scoreboard with lamps and a horn, a
+  table-tennis flip card (padel and tennis too), an abacus and a
+  chalkboard; players, undo, the game's history and a portal page. All of
+  it drawn and synthesised by the app: no packs.
+- **Botonera** (new, `apps/botonera`): a soundboard of big buttons for the
+  card's WAV and MP3, several at once, looping or not, each with its own
+  volume; pages, editing, recording a new sound with the microphone, and a
+  portal page to upload sounds and play them from the phone.
+- **Visión** (new, `apps/vision`): a USB webcam that sees, on the board
+  itself with Espressif's esp-dl: faces, people, the 80 kinds of thing of
+  COCO, hands and their gesture, and QR and EAN/UPC codes. Boxes with their
+  names on the live picture, a sound and a note when something appears, a
+  photo with the boxes, and its portal page. The models come in packs: the
+  faces, people and codes (0.6 MB) with the app, COCO (3 MB) and the hands
+  (1.5 MB) as extras. Measured on the board: faces at about 20 frames a
+  second, people at 10.
+- **Malla** (new, `apps/malla`, GPL-3.0): a Meshtastic client over USB,
+  TCP or Bluetooth (with the node's PIN): the channels' chats and direct
+  messages with their receipts, the nodes, the map, telemetry with graphs,
+  traceroute, and the node's settings, channels and their QR code.
+- **Mensajes** (new, `apps/mensajes`): Telegram with your own account, by
+  MTProto 2.0 written in C, with no server in the middle: signing in with
+  the number, the code and the two-step password, the chats, and sending
+  and receiving. Its portal page.
+- **Correo** (new, `apps/correo`): mail over IMAP and SMTP, several
+  accounts set up by themselves (Gmail, Outlook, iCloud, Fastmail, Yahoo,
+  or by hand) with a word on each one's app password, a unified inbox,
+  threads and folders. Its portal page.
+- **Cielo** (new, `apps/cielo`): tonight's sky from where the board is, as
+  a dome or towards the horizon, dragged and pinched, turning with the
+  Earth; each object's card (magnitude, distance, rising, culminating,
+  setting) and a night mode.
+- **Grabador** (new, `apps/grabador`): a USB webcam as a security camera.
+  It records an H.264 MP4 when something moves, from a few seconds before,
+  with zones, hours, sensitivity and a space limit; a note through the
+  Telegram bot; an IP camera over RTSP for Frigate, VLC or Cámaras; its page
+  in the portal with the camera live and the recordings to download. Armed,
+  it starts with the board.
+- **Video plays MP4 with H.264** (Grabador's recordings, and any
+  Constrained Baseline MP4), and another app can open a file in it.
+- **The phone as a pad** (`docs/GAMEPAD.md`): the portal's new Mando page
+  is a stick and A, B, L, R and Start; the board reads it as one more pad,
+  so a phone can be the second player of the two-player games with no
+  change to them. Over a WebSocket, the portal's first.
+- **H.264 for the apps** (`aos_hal_h264_enc_*`): the board's hardware
+  encoder, for an app that records or streams (the security recorder, an
+  RTSP camera). Libx264 in the simulator. The screen recording and an app
+  take turns with it.
+- **The status bar shows the Zigbee radio and the bot**, next to the apps'
+  own glyphs (Datalog logging, a printer printing), through the same
+  `aos_ui_status_icon_set`: Zigbee green with the board's network up,
+  orange while it is open for devices to join, purple while emulating a
+  device (paler while it looks for a network), grey starting, red if it
+  could not start, cyan scanning or sniffing; the bot's robot blue online,
+  grey connecting, orange with a problem. Up to six glyphs instead of four.
+- **Infrarrojo finds the remote with several buttons and one kind**: up to
+  four buttons of one remote searched together, televisions, air
+  conditioners, fans or lights, each result tried or added with a tap, on
+  the board and from the portal's page.
+- **The board's Telegram bot** (`docs/BOT.md`): a bot of your own (made
+  with Telegram's BotFather) through which the board answers in a chat —
+  its state, a screenshot, the Zigbee devices with buttons, the IR codes kept with a
+  Zigbee blaster, a notice on its screen — and rules that send a message or
+  a screenshot, or switch a Zigbee device or send an IR code, when a device
+  changes, at an hour, when the board starts or when a notification
+  arrives. Only chats linked with a code the board shows can use it. The
+  Bot app and the portal's Bot page set it up; apps can send through it
+  (`aos_bot_send`). Nothing of it is in memory until it is switched on.
+- **Bluetooth: the apps' GATT client pairs with a PIN** (`docs/BLUETOOTH.md`,
+  "Pairing with a device"), for Meshtastic nodes and other devices that keep
+  their characteristics behind encryption. Six bonds instead of three;
+  Settings' "forget" leaves the devices' keys alone.
+- **The App Library**, the home screen's last page: every app on the
+  board, those taken off the home screen too, in the Store's categories
+  (games, sound and picture, network, workshop, create, programming,
+  utilities, system), a card each with its first three apps big and the
+  rest as a cluster that opens the whole category; a search pill on top.
+  Its icons are made only while the page is on screen.
+- **Widgets on the lock screen**, under the date, up to three, chosen in
+  Settings, Lock screen: the next alarm, the sensors (the first two
+  quantities, as the home screen's card picks them) and the Zigbee network
+  with its devices, in the status bar's colours. Each shows only when it
+  has something to say; services register more with
+  `aos_ui_register_lock_widget()`.
+- **The portal shows the icon pack's icons**: the Inicio page draws the
+  same pictures the screen does (`/api/apps/icon_hd`, the pack's QOI
+  decoded in the browser), and the old drawings without a pack.
+- **A boot mark**: a chip that pops in with its pins lighting up one by one
+  and the name closing in, over the real progress bar.
+- **Archivos opens .mp4 and .avi in Video**, as it opens pictures in
+  Fotos; without Video on the card, it says it is in the Store.
+- **The home screen's badges** (the Store's updates, unread messages) no
+  longer lose their top: they started 6 px above the icon's cell, which
+  clips them.
+- **Both icon packs (3D toy and Line) have the new apps** (Grabador,
+  Malla, Mensajes, Correo, Cielo, Bot, Marcador, Botonera), now 112 apps
+  each.
+- Tortuga repaints where the turtle was (bits of it stayed on the board).
+- Tanques: a back button to the title on the story and the free battle.
+- Cielo no longer hangs the board while it works out the passes.
+
 ## 0.34.2 — 2026-11-26
 
 The icon packs with Vision, and a warning about the C6's firmware.

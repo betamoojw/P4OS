@@ -76,6 +76,20 @@ el emisor Zigbee %s	Zigbee 紅外線發射器 %s
 el emisor Zigbee %s (no está en la red)	Zigbee 紅外線發射器 %s（未入網）
 el LED de la placa	開發板的 LED
 Cargando…	正在載入…
+Todos los tipos	全部型別
+Teles y audio	電視和音響
+Aires	空調
+Ventiladores	粉絲
+Luces	燈光
+%s %% · %s de %s botones	%s %% · 已匹配 %s/%s 個按鈕
+%s %%	%s %%
+%s códigos parecidos	%s 個相似編碼
+Probar	試聽
+Agregar	新增
+¿De qué control es? Marcá hasta cuatro capturas de botones distintos del mismo control: con dos o tres se distingue mejor el modelo.	這是哪款遙控器？請從同一遙控器的不同按鈕中勾選最多四條採集記錄。選兩到三條更容易辨別型號。
+Buscando… %s %%	正在搜尋… %s %%
+Buscar en la base (%s)	搜尋碼庫（%s）
+Ningún control de la base manda algo parecido.	遙控器庫中沒有相似的紅外編碼。
 Escuchar	聽我說
 Abierta en la placa	在板上開啟
 Va por el emisor Zigbee: %s	已交給 Zigbee 紅外線發射器傳送：%s
@@ -112,6 +126,7 @@ sale por %s	透過 %s 傳送
 Todavía no hay aparatos. Creá uno abajo, importalo, o agregalo desde Códigos en la placa.	在下面建立一個,進口一個或從板上的程式碼中新增一個.
 Nombre del botón	按鈕名稱
 Aparato nuevo…	新的裝置...
+Hasta cuatro botones	最多四個按鈕
 Guardar en	儲存到
 Botón	按鈕
 Nombre del aparato nuevo	新裝置名稱
@@ -142,7 +157,6 @@ Un código: Broadlink en base64, Pronto (0000 006D …), Tuya, o duraciones [900
 dirección y comando en hexa	在 hex 中的地址和命令
 Aparatos	裝置
 Aprender	學習
-Agregar	新增
 Crear	建立
 Importar un aparato (un JSON bajado de acá) o un archivo de SmartIR de televisor, ventilador o luz:	匯入裝置 (下載的JSON) 或用於電視,風扇或燈具的SmartIR檔案:
 Mandar un código	傳送一個程式碼

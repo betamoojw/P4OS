@@ -1,0 +1,57 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Apagado	关闭
+Sin cámara	无摄像头
+Arrancando la cámara…	正在启动摄像头…
+Vigilando	正在监测
+Grabando	正在录制
+Con problemas	遇到问题
+La app no está abierta	应用尚未打开
+Grabador	监控
+Tamaño	视大小
+Cuadros por segundo	每秒帧数
+Calidad	画质
+Baja (0,8 Mbit/s)	低（0.8 Mbit/s）
+Media (1,5 Mbit/s)	中（1.5 Mbit/s）
+Alta (3 Mbit/s)	高（3 Mbit/s）
+Muy alta (5 Mbit/s)	很高（5 Mbit/s）
+Sensibilidad al movimiento	移动检测灵敏度
+Baja	低
+Media	平均值
+Alta	高级
+Grabar desde antes del movimiento	移动前预录时长
+Nada	无
+2 segundos	2 秒
+3 segundos	3 秒
+5 segundos	5 秒
+Seguir grabando después	移动后继续录像时长
+10 segundos	10 秒
+20 segundos	20 秒
+30 segundos	30 秒
+1 minuto	一分钟
+Cortar las grabaciones cada	录像分段时长
+5 minutos	五分钟
+10 minutos	10分钟
+Espacio para grabaciones	录像存储空间
+Sólo a ciertas horas	仅在指定时段
+de	来源
+a	至
+Avisar por el bot de Telegram	通过 Telegram 机器人通知
+Cámara IP por RTSP (Frigate, VLC, Cámaras)	RTSP 网络摄像头（Frigate、VLC、摄像头应用）
+Grabando a mano	手动录像
+Grabando: hay movimiento	录像中：检测到移动
+Mirando (desarmado)	预览中（未布防）
+cuadros/s	帧/秒
+%s mirando por RTSP	%s 人正通过 RTSP 观看
+Desarmar	撤防
+Armar	布防
+Detener	停止
+Grabar ahora	立即录像
+Bajar	下载
+¿Borrar esta grabación?	要删除这段录像吗？
+Borrar	删除
+Todavía no hay grabaciones. Armá la cámara: graba cuando algo se mueve.	暂无录像。启用布防后，检测到移动时会自动录像。
+La app no está abierta en la placa.	开发板尚未打开此应用。
+Abrirla	打开
+Grabaciones	录音
+Ajustes	设置

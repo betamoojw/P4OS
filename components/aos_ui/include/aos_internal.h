@@ -65,6 +65,16 @@ void aos_home_tick(void);                /* once a second: widgets */
 /* An app's icon at 'size', squircle with the app's gradient. */
 lv_obj_t *aos_home_app_icon(lv_obj_t *parent, const aos_app_t *app, int32_t size);
 
+/* The App Library, the home screen's last page (aos_library.c): there when a
+ * service said how to group the apps; filled only while it is on screen. */
+bool aos_library_on(void);
+void aos_library_create(lv_obj_t *page, int32_t w);
+void aos_library_fill(void);
+void aos_library_drop(void);
+void aos_library_forget(void);          /* its page was deleted with the home screen */
+bool aos_library_sheet_open(void);
+void aos_library_sheet_close(void);
+
 /* ---- status bar (aos_statusbar.c) ---- */
 void aos_statusbar_create(lv_obj_t *layer);
 void aos_statusbar_layout(void);         /* orientation changed */
@@ -146,6 +156,27 @@ void        aos_wedit_config(const char *type, int w, int h, const char *arg, ao
 bool        aos_wedit_close(void);                  /* true if a sheet was open */
 bool        aos_wedit_open(void);
 const char *aos_wedit_glyph(const char *type);      /* the described glyph, or a generic one */
+
+/* Standby (aos_standby.c; Settings, Display): a clock across the room
+ * instead of the screen going off. */
+typedef struct {
+    bool    on;
+    uint8_t style;              /* 0 the clock, 1 with the widgets, 2 over the photo */
+    bool    night;              /* red and dim from 22 to 7 */
+    uint8_t bright;             /* percent of the panel */
+} aos_standby_cfg_t;
+void aos_standby_get_cfg(aos_standby_cfg_t *out);
+void aos_standby_set_cfg(const aos_standby_cfg_t *cfg);
+bool aos_standby_enter(void);   /* now ("Try it") */
+void aos_standby_exit(void);
+bool aos_standby_active(void);
+void aos_standby_tick(bool keep_awake);    /* aos_ui_tick */
+void aos_standby_layout(void);  /* the orientation changed */
+
+/* A notification touched in the banner or the centre: an app's own
+ * (aos_ui_notify) opens its app on its argument and leaves the list; true
+ * when it did (aos_app_notif.c). */
+bool        aos_ui_notif_open(uint32_t uid);
 
 #ifdef __cplusplus
 }

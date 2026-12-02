@@ -1,0 +1,35 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Par	配對
+Cruce	交點
+Ocho	八字形
+Cadena	鏈環
+Flor	鮮花
+Trébol	四葉草
+Cruz	十字形
+Triángulo	三角形
+Ronda	圓環
+Nivel %d	關卡 %d
+%s · %d ruedas	%s · %d 個轉輪
+¡Perfecto!	完美!
+¡Muy bien!	非常好!
+¡Resuelto!	解開了！
+%d movimiento · mínimo %d	已走 %d 步 · 最少 %d 步
+%d movimientos · mínimo %d	已走 %d 步 · 最少 %d 步
+Se puede en %d. Tu récord: %d.	最少 %d 步可解。你的最佳成績是 %d 步。
+Ése era el último nivel.	這是最後一關。
+Tan pocos como se puede.	步數越少越好。
+Primero resolvé el nivel anterior	請先解開上一關
+Cada color con su marca	為每種顏色顯示不同標記
+Cuentas lisas	純色珠子
+%d de %d	%d / %d
+MOVIMIENTOS	步數
+MÍNIMO	最少
+Ruedas	車輪
+Cada color en su rueda, una perla en cada cruce	讓同色珠子歸入對應的轉輪，每個交點放一顆珍珠
+%d ruedas · %d cuentas · 1 cruce	%d 個轉輪 · %d 顆珠子 · 1 個交點
+%d ruedas · %d cuentas · %d cruces	%d 個轉輪 · %d 顆珠子 · %d 個交點
+Arrastrá una rueda y las cuentas la siguen; un toque la gira un lugar. Una cuenta pasa de una rueda a otra sólo por un cruce.	拖動轉輪會帶動珠子，輕點一下轉一格。珠子只能在交點換到另一個轉輪上。
+Niveles	關卡
+Otra vez	重試
+Siguiente	下一關

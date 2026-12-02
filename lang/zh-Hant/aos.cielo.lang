@@ -1,0 +1,287 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+dom	太陽
+lun	星期一
+mar	星期四
+mié	結婚
+jue	Thu
+vie	星期五
+sáb	衛星
+N	北
+NE	東北
+E	東
+SE	東南
+S	南
+SO	西南
+O	西
+NO	西北
+M a.l.	百萬光年
+mil a.l.	千光年
+a.l.	光年
+Siempre sobre el horizonte	始終位於地平線上方
+Culmina	過中天
+No sale en las próximas 24 h	未來 24 小時內不會升起
+Salió	已升起
+Sale	升起
+Se pone	落下
+Altura	地平高度
+Acimut	方位角
+Estrella	星星
+Magnitud	星等
+Distancia	距離
+Clase	型別
+Espectro	光譜
+AR / Dec (J2000)	赤經 / 赤緯（J2000）
+Nuestra estrella	太陽系的恆星
+Satélite de la Tierra	地球的衛星
+Planeta	行星
+UA	天文單位
+Diámetro	直徑
+Iluminada	受照比例
+Fase	月相
+Luna nueva	新月
+Creciente	蛾眉月
+Cuarto creciente	上弦月
+Gibosa creciente	盈凸月
+Luna llena	滿月
+Gibosa menguante	虧凸月
+Cuarto menguante	下弦月
+Menguante	殘月
+AR / Dec	赤經 / 赤緯
+Tamaño	視大小
+Satélite	人造衛星
+Altitud	軌道高度
+Iluminado	日照
+sí	是
+no, en sombra	否，位於陰影中
+Pasada visible	可見過境
+Pasada (no visible)	過境（不可見）
+máx.	最高
+Calculando pasadas...	正在計算過境時間…
+Sin pasadas sobre 10° en 3 días	未來三天沒有高度超過 10° 的過境
+pausa	已暫停
+Ahora	現在
+Volver a ahora	返回當前時間
+Falta el pack del cielo (cielo_p4.pak)	缺少星空資源包（cielo_p4.pak）
+La placa todavía no tiene hora	開發板尚未校時
+Sin memoria	記憶體不足
+Pasada visible a las %s: sale por el %s y sube a %d°	可見過境時間 %s：從%s升起，最高可達 %d°
+Ese satélite ya no se sigue	已停止跟蹤這顆衛星
+Sol	太陽
+Luna	月球
+Mercurio	汞
+Venus	金星
+Marte	火星
+Júpiter	木星
+Saturno	土星
+Urano	天王星
+Neptuno	海王星
+Andrómeda	仙女座
+Máquina Neumática	唧筒座
+Ave del Paraíso	天燕座
+Acuario	寶瓶座
+Águila	天鷹座
+Altar	天壇座
+Aries	白羊座
+Auriga	御夫座
+Boyero	牧夫座
+Cincel	鵰具座
+Jirafa	鹿豹座
+Cáncer	巨蟹座
+Perros de Caza	獵犬座
+Can Mayor	大犬座
+Can Menor	小犬座
+Capricornio	摩羯座
+Quilla	船底座
+Casiopea	仙后座
+Centauro	半人馬座
+Cefeo	仙王座
+Ballena	鯨魚座
+Camaleón	變色龍座
+Compás	圓規座
+Paloma	天鴿座
+Cabellera de Berenice	后髮座
+Corona Austral	南冕座
+Corona Boreal	北冕座
+Cuervo	烏鴉座
+Copa	巨爵座
+Cruz del Sur	南十字座
+Cisne	天鵝座
+Delfín	海豚座
+Dorado	劍魚座
+Dragón	天龍座
+Caballito	小馬座
+Erídano	波江座
+Horno	天爐座
+Géminis	雙子座
+Grulla	天鶴座
+Hércules	武仙座
+Reloj	時鐘座
+Hidra	長蛇座
+Hidra Macho	水蛇座
+Indio	印第安座
+Lagarto	蠍虎座
+Leo	獅子座
+León Menor	小獅座
+Liebre	天兔座
+Libra	天秤座
+Lobo	豺狼座
+Lince	天貓座
+Lira	天琴座
+Mesa	山案座
+Microscopio	顯微鏡座
+Unicornio	麒麟座
+Mosca	蒼蠅座
+Escuadra	矩尺座
+Octante	南極座
+Ofiuco	蛇夫座
+Orión	獵戶座
+Pavo	孔雀座
+Pegaso	飛馬座
+Perseo	英仙座
+Fénix	鳳凰座
+Pintor	繪架座
+Pez Austral	南魚座
+Piscis	雙魚座
+Popa	船尾座
+Brújula	羅盤座
+Retículo	網罟座
+Flecha	天箭座
+Sagitario	人馬座
+Escorpio	天蠍座
+Escultor	玉夫座
+Escudo	盾牌座
+Serpiente	巨蛇座
+Sextante	六分儀座
+Tauro	金牛座
+Telescopio	望遠鏡座
+Triángulo	三角座
+Triángulo Austral	南三角座
+Tucán	杜鵑座
+Osa Mayor	大熊座
+Osa Menor	小熊座
+Vela	船帆座
+Virgo	室女座
+Pez Volador	飛魚座
+Zorra	狐狸座
+Sirio	天狼星
+Canopo	老人星
+Arturo	大角星
+Proción	南河三
+Aldebarán	畢宿五
+Espiga	角宿一
+Pólux	北河三
+Régulo	軒轅十四
+Cástor	北河二
+Denébola	五帝座一
+Polar	北極星
+Alfard	星宿一
+El Persa	印第安座 α 星
+Alfa Centauri	南門二
+Nebulosa del Cangrejo	蟹狀星雲
+Cúmulo de la Mariposa	蝴蝶星團
+Cúmulo de Ptolomeo	托勒密星團
+Nebulosa de la Laguna	礁湖星雲
+Cúmulo del Pato Salvaje	野鴨星團
+Gran Cúmulo de Hércules	武仙座大星團
+Nebulosa del Águila	鷹狀星雲
+Nebulosa Omega	歐米伽星雲
+Nebulosa Trífida	三葉星雲
+Cúmulo de Sagitario	人馬座星團
+Nube Estelar de Sagitario	人馬座恆星雲
+Nebulosa de la Haltera	啞鈴星雲
+Galaxia de Andrómeda	仙女座星系
+Galaxia del Triángulo	三角座星系
+Gran Nebulosa de Orión	獵戶座星雲
+El Pesebre	蜂巢星團
+Las Pléyades	昴星團
+Galaxia del Remolino	渦狀星系
+Nebulosa del Anillo	環狀星雲
+Galaxia del Ojo Negro	黑眼星系
+Galaxia de Bode	波德星系
+Galaxia del Cigarro	雪茄星系
+Molinete Austral	南風車星系
+Nebulosa del Búho	貓頭鷹星雲
+Galaxia del Molinete	風車星系
+Galaxia del Sombrero	草帽星系
+Cúmulo abierto	疏散星團
+Cúmulo globular	球狀星團
+Nebulosa difusa	瀰漫星雲
+Nebulosa planetaria	行星狀星雲
+Galaxia espiral	旋渦星系
+Galaxia elíptica	橢圓星系
+Galaxia irregular	不規則星系
+Resto de supernova	超新星遺蹟
+Objeto de Messier	梅西耶天體
+Sin red	網路未連線
+Órbitas actualizadas	軌道資料已更新
+La respuesta no trae órbitas	響應中沒有軌道資料
+No se pudieron bajar las órbitas	無法獲取軌道資料
+Modo nocturno	夜間模式
+Todo en rojo, para no perder la vista	螢幕以紅色顯示，以保留暗視力
+Figuras de las constelaciones	星座連線
+Nombres de las constelaciones	星座名稱
+Nombres de las estrellas	恆星名稱
+Vía Láctea	銀河
+Objetos de Messier	梅西耶天體
+Cúmulos, nebulosas y galaxias	星團、星雲和星系
+Planetas	行星
+Satélites	人造衛星
+Cuadrícula de altura y acimut	地平座標網格
+Suelo	地面
+Tapa lo que está bajo el horizonte	隱藏地平線以下的天體
+Cielo de día	白晝天空
+El cielo se aclara con el Sol	天空隨太陽昇起而變亮
+Cuántas estrellas	恆星數量
+Más o menos débiles que lo normal	調整顯示的恆星亮度範圍
+Qué se ve	顯示內容
+Sí	是
+No	否
+Pasadas	衛星過境
+Avisos de pasadas visibles	可見過境提醒
+También con la app en segundo plano	應用在後臺時也提醒
+Cuánto antes	提前提醒時間
+Satélites y órbitas	衛星與軌道
+Lugar	觀測地點
+Estrellas: Yale Bright Star Catalogue. Objetos de Messier: HEASARC (NASA). Figuras y Vía Láctea: propias de Cielo. Órbitas: CelesTrak. En la página Cielo del portal se busca el lugar por su nombre y se ven las pasadas.	恆星資料來自耶魯亮星星表，梅西耶天體資料來自美國航天局 HEASARC。星座連線和銀河由本應用繪製，衛星軌道來自 CelesTrak。可在管理網頁的星空頁面按名稱搜尋地點和檢視過境時間。
+Ajustes	設定
+Latitud entre -90 y 90, longitud entre -180 y 180	緯度範圍為 -90 至 90，經度範圍為 -180 至 180
+Mi lugar	我的地點
+Clima no tiene un lugar elegido	天氣應用尚未選擇地點
+Nombre	名稱
+Latitud (sur negativa)	緯度（南緯為負）
+Longitud (oeste negativa)	經度（西經為負）
+Guardar	儲存
+El de Clima	使用天氣應用的位置
+En la página Cielo del portal se busca el lugar por su nombre.	可在管理網頁的星空頁面按名稱搜尋地點。
+Fecha y hora	日期和時間
+ene	1月
+feb	2月
+mar.	三月
+abr	4月
+may	5月
+jun	6月
+jul	7月
+ago	8月
+sep	9月
+oct	10月
+nov	11月
+dic	12月
+Ir	前往
+Esta noche	今晚
+Abajo, en el cielo: las flechas mueven una hora (sostenidas, un día) y « » cambian la velocidad del tiempo, hacia adelante o hacia atrás.	星圖底部的箭頭每次調整一小時，長按調整一天。使用 « » 改變時間快進或倒退的速度。
+Bajando las órbitas...	正在獲取軌道資料…
+Hasta 12 satélites	最多跟蹤 12 顆衛星
+Próximas pasadas sobre 10°	即將發生的過境（高度超過 10°）
+mag	星等
+visible	可見
+no visible	不可見
+Ninguna en los próximos tres días.	未來三天內沒有過境。
+Elegí satélites más abajo.	請在下方選擇衛星。
+Órbitas	軌道資料
+Bajadas hace	已獲取
+días	天
+Todavía no hay órbitas	暫無軌道資料
+Actualizar las órbitas	更新軌道資料
+Satélites a seguir	要跟蹤的衛星
+Cuando estén las órbitas aparece acá la lista para elegir.	獲取軌道資料後，可在此選擇衛星。

@@ -117,6 +117,7 @@ Bus).
 | Atasco | Traffic Jam | Trânsito |
 | Bastión | Bastion | Bastião |
 | Bolsa | Stocks | Bolsa |
+| Botonera | Soundboard | Painel de sons |
 | Burbujas | Bubbles | Bolhas |
 | Buscaminas | Minesweeper | Campo minado |
 | Cámaras | Cameras | Câmeras |
@@ -133,17 +134,31 @@ Bus).
 | Impresoras 3D | 3D Printers | Impressoras 3D |
 | Lógica | Logic | Lógica |
 | Luces | Lights | Luzes |
+| Marcador | (Scorekeeper) | Placar |
 | Juegos de mesa | Board games | Jogos de mesa |
 | Metegol | Table Football | Pebolim |
 | Oficina | Office | Escritório |
 | Radio | Radio | Rádio |
 | Grabadora | Recorder | Gravador |
+| Grabador | Recorder | Vigilância |
 | Solitario | Solitaire | Paciência |
 | Topos | Whack-a-Mole | Toupeiras |
 | Traductor | Translator | Tradutor |
 | Video | Video | Vídeo |
 | Visor 3D | 3D Viewer | Visor 3D |
 | Vuelos | Flights | Voos |
+| Parejas | Pairs | Pares |
+| Lumbre | Lumbre | Lumbre |
+| Billar | Billiards | Bilhar |
+| Corsario | Corsair | Corsário |
+| Cielo | Sky | Céu |
+| Correo | Mail | Mail |
+| Malla | Mesh | Malha |
+| Mensajes | Messages | Mensagens |
+
+Grabador (la cámara de seguridad) no puede llamarse como Grabadora, la
+grabadora de audio, aunque en inglés las dos sean "Recorder": por eso
+lleva el nombre de lo que hace.
 
 Metegol se traduce porque el inglés también lo traduce (Table Football):
 la regla es la del inglés.

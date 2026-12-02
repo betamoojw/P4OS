@@ -1,0 +1,94 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Demasiado larga para ese material	超出這種材料的長度上限
+Esa viga ya está	這裡已經有一根梁
+No se puede dentro de la roca	不能在岩石內部搭建
+Fuera de la zona de obra	超出建造區域
+No entran más vigas	梁的數量已達上限
+%d,%d m  $%d	%d.%d 米  $%d
+Empezá en un anclaje o un nudo	請從錨點或節點開始搭建
+El valle	山谷
+El cañón	峽谷
+El puerto	港口
+La montaña	山地
+La llanura	平原
+El arroyo	溪流
+Triángulos	三角桁架
+Desde abajo	從下方支撐
+La isla	小島
+Dos autos	兩輛汽車
+El camión	卡車
+La grieta	裂谷
+El escalón	臺階
+Colgante	懸索橋
+El pilar	橋墩
+Ida y vuelta	雙向通行
+El gran cañón	大峽谷
+El muelle	棧橋
+El velero	帆船
+El levadizo	開合橋
+El colectivo	公交車
+El carguero	貨輪
+La bahía	海灣
+Primera nevada	初雪
+Ventisca	暴風雪
+Cuesta helada	冰坡
+La cumbre	山頂
+El quitanieves	掃雪車
+Tormenta	風暴
+La trocha	窄軌鐵路
+El viaducto	高架橋
+Carga pesada	過載
+El río ancho	寬河
+Ventarrón	大風
+El último puente	最後一座橋
+Calzada	橋面
+Madera	木材
+Acero	鋼材
+Tirante	纜索
+Hidráulico	液壓桿
+Sonido: sí	音效：開
+Sonido: no	音效：關
+Cómo se juega	玩法說明
+Arrastrá desde un anclaje o un nudo para tender una viga y soltá en un punto de la grilla, dentro del largo que permite el material.\n\nLa calzada es por donde ruedan los vehículos. Madera y acero arman los triángulos que la sostienen; el tirante, un cable, sólo tira, y el hidráulico se acorta mientras pasa un barco.\n\nCon Probar cruzan los vehículos. En la vista de fuerzas, lo estirado va de amarillo a rojo y lo comprimido de celeste a azul: lo que llega al límite se rompe.\n\nGastá poco para ganar estrellas. Dos dedos acercan y mueven la vista.	從錨點或節點拖出一根梁，在網格點鬆手。跨度不能超過材料的長度上限。\n\n車輛在橋面上行駛。用木材或鋼材搭成三角形來支撐橋面。纜索只能受拉，液壓桿會在船只經過時縮短。\n\n點“測試”讓車輛過橋。在受力檢視中，受拉構件由黃變紅，受壓構件由淺藍變深藍。達到極限的構件會斷裂。\n\n花費越少，獲得的星星越多。用雙指縮放或移動檢視。
+Entendido	得到了.
+Puentes	搭橋
+Armá el puente. Que pasen todos.	搭一座橋，讓大家都能到達對岸。
+%d de %d estrellas	已獲得 %d/%d 顆星
+Jugar	開始對局
+Pasá cuatro niveles del lugar anterior	在上一個世界透過四關
+Pasá el nivel anterior	先透過上一關
+Presupuesto %s	預算 %s
+Primero armá un puente	請先搭一座橋
+$%d/m	每米 $%d
+Borrar	刪除
+Probar	測試
+Arrastrá desde un anclaje para tender una viga	從錨點拖出一根梁
+Grilla fina	精細網格
+Grilla 1 m	1 米網格
+Seguir	自動滾動
+Fuerzas	受力
+Tracción	拉力
+Compresión	壓力
+¡El puente aguantó!	橋撐住了！
+Cruzaron, pero te pasaste	順利過橋，但超出了預算
+¡Se vino abajo!	橋塌了！
+Un vehículo se cayó.	有車輛掉下去了。
+Un vehículo no pudo seguir.	有車輛無法繼續前進。
+El barco chocó contra el puente.	船撞上了橋。
+Se acabó el tiempo.	時間到。
+Hacelo más barato para ganar estrellas.	降低造價可以獲得更多星星。
+¡Nuevo récord!	新紀錄！
+Todos llegaron al otro lado.	大家都到達了對岸。
+Costó %s	造價 %s
+Dos estrellas: %s  ·  tres: %s	兩星：%s  ·  三星：%s
+Editar	編輯
+Otra vez	重試
+Probar otra vez	再次測試
+Siguiente	下一關
+Niveles	關卡
+¡Llegaron!	成功過橋！
+¡Cuidado!	小心！
+Pasa un barco...	有船要透過……
+La carga se asienta...	荷載正在就位……
+Cruzando...	正在過橋……

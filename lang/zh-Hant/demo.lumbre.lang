@@ -1,0 +1,249 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+La Cripta	地下墓穴
+Las Cuevas de Hongos	蘑菇洞窟
+Las Ruinas Inundadas	水淹遺蹟
+La Forja	熔爐
+Brena	布蕾娜
+la Guardiana	守衛
+Placas, escudo y espada. Aguanta lo que otros no y devuelve los golpes.	身披板甲，手持利劍與盾牌。她能扛住別人承受不住的攻擊，還能反擊。
+Embestida	盾擊
+Baluarte	堅壁
+Golpe de escudo a un vecino: lo empuja y lo deja aturdido.	用盾牌猛擊身旁的敵人，將其擊退並擊暈。
+Cinco turnos: recibís la mitad del daño y devolvés cada golpe.	持續五回合：受到的傷害減半，每次捱打都會反擊。
+Iska	伊絲卡
+la Sombra	影行者
+Dos cuchillos y una capucha. Pega el doble a quien no la vio venir.	兜帽下藏著兩把短刀。敵人毫無防備時，她能打出雙倍傷害。
+Paso sombrío	暗影步
+Desvanecerse	隱身
+Salta a una casilla que ves, hasta cinco de distancia.	躍至視野內的一個格子，最遠五格。
+Ocho turnos invisible; el primer golpe hace el triple.	隱身八回合，首次攻擊造成三倍傷害。
+Ceniza	辛妮莎
+la Bruja	女巫
+Un bastón con una brasa viva. Poca carne, mucho fuego.	杖端有一簇不滅的火種。她身板單薄，火力卻很猛。
+Brasa	火矢
+Escarcha	凍
+Una brasa a un enemigo que ves: lo quema.	向視野中的敵人射出火種，使其燃燒。
+Hiela a todos los que tenés cerca durante tres turnos.	凍結身邊的所有敵人，持續三回合。
+Tobías	托比亞斯
+el Farolero	點燈人
+Un farol en una pértiga: ve más lejos que nadie y espanta a los muertos.	長杆上的燈籠讓他比誰都看得遠，也能嚇退亡靈。
+Fogonazo	閃光
+Farol	燈籠
+Un destello: aturde a los que ves cerca y quema a los muertos.	強光會擊暈附近看得見的敵人，並灼傷亡靈。
+Deja un farol encendido en el piso; ilumina y aleja a las ánimas.	在地上留一盞燈，照亮道路，驅趕幽魂。
+Rata gigante	巨鼠
+Rápida y cobarde: huye cuando la lastimás y vuelve con otras.	動作快，膽子小。受傷時會逃跑，再帶著同伴回來。
+Esqueleto	骷髏
+Se vuelve a armar si no lo rematás con fuego o luz.	除非用火或光將其徹底消滅，否則散架後還會拼起來。
+Ánima	幽魂
+Atraviesa paredes y roba brasa. Le teme a la luz fuerte.	穿牆而過，偷走火種。懼怕強光。
+Murciélago	蝙蝠
+Vuela sin rumbo fijo y muy rápido.	飛得又快又亂。
+Escupehongo	噴孢菇
+No se mueve, pero escupe esporas venenosas de lejos.	無法移動，但能從遠處噴射毒孢子。
+Babosa	蛞蝓
+Lenta y dura; su baba envenena.	移動緩慢，卻很耐打，留下的黏液有毒。
+Escarabajo	甲蟲
+Acorazado. Si quedás en línea, embiste.	全身披甲。一旦與你排成直線，就會衝過來。
+Ahogado	溺亡者
+Lento y fuerte. En el agua se cura.	緩慢而有力，在水裡能恢復生命。
+Anguila	鰻魚
+Vive en el agua honda y muerde a quien pasa por la orilla.	棲息在深水裡，會咬沿岸行走的人。
+Sapo	蟾蜍
+Salta dos casillas y te trae con la lengua.	一躍兩格，用舌頭將你捲到身邊。
+Diablillo	小惡魔
+Vuela, guarda distancia y tira fuego.	會飛，總是拉開距離投擲火焰。
+Autómata	機關人偶
+Una guardia de bronce: lenta, blindada y brutal.	青銅衛士，行動緩慢，裝甲堅固，下手兇狠。
+Escoria	爐渣怪
+Cuando la golpeás fuerte se parte en dos.	受到重擊時會一分為二。
+Escorita	小爐渣怪
+Un pedazo de escoria, todavía caliente.	一小塊仍在發燙的爐渣。
+La Abadesa de Hueso	白骨女院長
+Levanta a los muertos y dispara almas.	喚醒亡者，射出幽魂。
+Madre Micelio	菌絲之母
+No se mueve: escupe esporas y pare bichos.	無法移動，但會噴射孢子，孵出毒蟲。
+El Rey Ahogado	溺亡之王
+Se hunde en el agua y sale al lado tuyo.	沉入水中，再從你身旁浮現。
+El Herrero de Ceniza	灰燼鐵匠
+Su martillo prende fuego el piso.	他的鐵錘能點燃地面。
+Poción roja	紅色藥水
+Poción naranja	橙色藥水
+Poción celeste	天藍色藥水
+Poción verde	綠色藥水
+Poción violeta	紫色藥水
+Poción blanca	白色藥水
+Poción de curación	治療藥水
+Poción de brasa	火種藥水
+Poción de vigor	活力藥水
+Poción de luz	光明藥水
+Poción de veneno	毒藥水
+Poción de llamarada	烈焰藥水
+Cierra heridas y corta el veneno.	治癒傷口並解除中毒。
+Llena tu brasa.	補滿火種。
+Te da más vida para siempre.	永久提高生命上限。
+Tu luz llega mucho más lejos por un rato.	暫時大幅擴大照明範圍。
+Mejor no tomarla.	最好別喝。
+Estalla en llamas alrededor tuyo.	在你周圍引發一圈烈焰。
+Pergamino de sello rojo	紅印卷軸
+Pergamino de sello azul	藍印卷軸
+Pergamino de sello verde	綠印卷軸
+Pergamino del mapa	製圖卷軸
+Pergamino del salto	躍遷卷軸
+Pergamino del sueño	沉眠卷軸
+Dibuja el piso entero en tu memoria.	讓你記住整層地圖。
+Te lleva a otro lugar del piso.	將你傳送到本層的另一處。
+Duerme a todos los enemigos que ves.	使視野內的所有敵人沉睡。
+Espada	劍
+Hacha	斧
+Maza	釘頭錘
+Dagas	雙匕首
+Bastón	法杖
+Martillo	戰錘
+Cuero	皮革
+Cota de malla	鎖子甲
+Placas	板甲
+Túnica rúnica	符文長袍
+Anillo de vida	生命戒指
+Anillo de brasa	火種戒指
+Anillo de luz	光明戒指
+Anillo de fuerza	力量戒指
+Más vida mientras lo llevás.	佩戴時提高生命上限。
+Más brasa y se recupera antes.	提高火種上限，加快恢復速度。
+Tu luz llega más lejos.	擴大照明範圍。
+Pegás más fuerte.	提高攻擊傷害。
+%d monedas	%d 枚金幣
+Ascua	餘燼
+No sabés qué hace hasta tomarla.	喝下後才知道它有什麼用。
+No sabés qué dice hasta leerlo.	讀過才知道上面寫了什麼。
+ A veces aturde.	 有時會擊暈敵人。
+ A veces pega dos veces.	 有時會連擊兩次。
+ Da más brasa.	 增加火種。
+ Golpes muy desparejos.	 每次攻擊的傷害相差很大。
+Daño %d-%d.	傷害 %d–%d。
+Defensa %d.	防禦 %d。
+Cuenta para el puntaje.	計入得分。
+Un pedazo de la Ascua. Se guarda aunque mueras: se gasta en el campamento.	一枚心火餘燼。即使陣亡也能保留，可在營地使用。
+Nivel %d	關卡 %d
+Más vida y más fuerza	生命和力量都提高
+%s se desarma... por ahora.	%s 散架了……暫時如此。
+Cae %s.	%s 倒下了。
+La Ascua	心火
+Llegá al altar	抵達祭壇
+Se abre el camino	道路開啟了
+Juntás %s.	你撿起了%s。
+Una ascua: se guarda aunque mueras.	一枚餘燼，即使陣亡也能保留。
+Agarrás: %s.	你獲得了%s。
+La bolsa está llena.	揹包已滿。
+Abrís el cofre.	你開啟了寶箱。
+¡Golpe desde las sombras!	來自暗處的一擊！
+%s queda aturdido.	%s 被擊暈了。
+Una escalera baja. Tocá a tu héroe (o A) para bajar.	這裡有向下的樓梯。輕點英雄或按 A 鍵即可下樓。
+¡La Ascua arde otra vez!	心火重燃！
+Ganaste	你贏了
+Te falta brasa (%d).	火種不足（需要 %d）。
+Ya dejaste tres faroles en este piso.	你已在本層留下三盞燈了。
+Te plantás detrás del escudo.	你舉盾架起防禦。
+Te desvanecés.	你的身影消失了。
+No hay lugar para el farol.	這裡沒有地方放燈。
+Dejás un farol encendido.	你留下了一盞亮著的燈。
+Era: %s.	原來是%s。
+Tomás: %s.	你喝下了%s。
+Leés: %s.	你閱讀了%s。
+Te sacás: %s.	你卸下了%s。
+Te ponés: %s.	你裝備了%s。
+Dejás: %s.	你丟下了%s。
+La Abadesa levanta a los muertos.	白骨女院長喚醒了亡者。
+Madre Micelio pare un bicho.	菌絲之母孵出了一隻怪物。
+El Rey Ahogado se hunde.	溺亡之王沉入水中。
+El Herrero llama a sus diablillos.	灰燼鐵匠召來了小惡魔。
+%s te vio.	%s 發現了你。
+¡El escarabajo embiste!	甲蟲衝過來了！
+¡La lengua del sapo te arrastra!	蟾蜍用舌頭將你捲了過去！
+El ánima te roba brasa.	幽魂偷走了你的火種。
+Tu luz vuelve a ser la de siempre.	你的照明範圍恢復正常了。
+El esqueleto se vuelve a armar.	骷髏又拼起來了。
+No hay adónde saltar.	沒有可以躍至的格子。
+No hay a quién apuntarle.	沒有可以瞄準的敵人。
+No tenés pociones para tomar.	你沒有可喝的藥水。
+envenenado	中毒
+Brasa %d/%d	火種 %d/%d
+Piso %d · Nivel %d	第 %d 層 · 等級 %d
+%d monedas · %d ascuas	%d 枚金幣 · %d 枚餘燼
+Poción	藥水
+Bolsa	揹包
+Bajar	下樓
+Agarrar	拾取
+Esperar	待一點.
+Daño %d-%d · Defensa %d · Luz %d	傷害 %d–%d · 防禦 %d · 照明 %d
+La bolsa	揹包
+Tomar	飲用
+Leer	讀取
+Sacar	離開
+Ponerse	裝備
+Soltar	丟棄
+Tocá algo para verlo.	輕點想檢視的東西。
+Cerrar	關閉
+Pausa	暫停
+piso	地面
+Seguir	繼續對局
+Cómo se juega	玩法說明
+Sonido: sí	音效：開
+Sonido: no	音效：關
+Rendirse	放棄
+Guardar y salir	儲存並退出
+Experiencia %d de %d	經驗 %d/%d
+Vida %d de %d · Daño %d-%d · Coraza %d	生命 %d/%d · 傷害 %d–%d · 護甲 %d
+Duerme.	沉睡中。
+Congelado.	已凍結。
+Aturdido.	已眩暈。
+Se quema.	燃燒中。
+Piso	地面
+Pared	牆
+Puerta	門
+Escalera hacia abajo	向下的樓梯
+Agua baja	淺水
+Agua honda: no se puede cruzar	深水，無法透過
+Lava: no se puede cruzar	熔岩，無法透過
+El altar de la Ascua	心火祭壇
+Un cofre: chocalo para abrirlo	寶箱，走過去即可開啟
+Una antorcha	火把
+Tu farol	你的燈籠
+La Ascua arde otra vez	心火重燃
+Se apagó tu luz	你的燈熄滅了
+Te rendiste.	你放棄了這次探險。
+Te mató: %s, en el piso %d.	%s 在第 %d 層擊敗了你。
+Caíste en el piso %d.	你倒在了第 %d 層。
+Nivel %d · %d monedas · %d enemigos	等級 %d · %d 枚金幣 · 擊敗 %d 個敵人
+Puntaje: %d	得分：%d
+Te llevás %d ascuas al campamento.	你帶回了 %d 枚餘燼。
+Partida del día: tu mejor puntaje hoy es %u.	每日挑戰：你今天的最高分是 %u。
+Volver	返回
+Otra vez	重試
+Al campamento	返回營地
+El campamento	營地
+Tenés %d ascuas. Las juntás en el pozo y no se pierden al morir.	你有 %d 枚餘燼。餘燼可在井中收集，即使陣亡也不會失去。
+%s, %s: ya viene con vos	%s，%s：已加入隊伍
+Sumar a %s, %s (%d)	招募%s，%s（%d）
+Raíces: más vida al empezar	樹根：提高初始生命
+Brasero: más brasa al empezar	火盆：增加初始火種
+Alforja: algo más en la bolsa	鞍袋：開局多帶一件物品
+Partidas: %u · Piso más hondo: %d · Victorias: %d	探險 %u 次 · 最深第 %d 層 · 勝利 %d 次
+Bajá doce pisos del pozo hasta la Ascua y volvé a encenderla. Cada tres pisos cambia el lugar y espera un guardián.	深入井下十二層，找到祭壇，重燃心火。每三層地貌都會變化，還有一名守衛等著你。
+Tocá una casilla para caminar hasta ahí; tocá un enemigo al lado tuyo para pegarle. Tocá a tu héroe para esperar, agarrar lo que hay o bajar la escalera. Mantené apretado sobre algo para ver qué es.	輕點格子走過去，輕點相鄰的敵人便可攻擊。輕點英雄可以等待、拾取腳下的物品或下樓。長按可檢視詳情。
+Abajo están tus dos habilidades (gastan brasa, que vuelve sola), la poción rápida, la bolsa y esperar.	螢幕底部有兩個技能，以及快捷藥水、揹包和等待按鈕。釋放技能會消耗火種，火種會自行恢復。
+Ves lo que alumbra tu luz y lo que alumbran las antorchas. Las pociones y los pergaminos no dicen qué son hasta que los usás.	你只能看見自己的燈光或火把照亮的地方。藥水和卷軸的效果要等用過才知道。
+Si morís, se pierde todo menos las ascuas: en el campamento compran héroes nuevos y mejoras. La partida del día es el mismo pozo para todos.	陣亡後只能保住餘燼。回到營地，可用餘燼招募英雄、購買升級。每日挑戰中，所有玩家探索的都是同一口井。
+Con joystick: la cruz camina (dos direcciones, en diagonal), A agarra, espera o baja, B abre la bolsa, L y R son las habilidades, START pausa. Al apuntar, la cruz mueve el cuadro, A confirma y B cancela.	使用手柄時，按方向鍵移動，同時按兩個方向可斜走。A 鍵拾取、等待或下樓，B 鍵開啟揹包，L 和 R 鍵施放技能，START 鍵暫停。瞄準時用方向鍵移動選框，A 鍵確認，B 鍵取消。
+Entendido	得到了.
+Se suma en el campamento.	可在營地招募。
+Bajar al pozo	下井
+Seguir la partida	繼續探險
+Partida del día (hoy: %u)	每日挑戰（今日：%u）
+Partida del día	每日挑戰
+Campamento	營地
+Ayuda	幫助
+Bajás al pozo. Que no se apague tu luz.	你沿著井壁向下。別讓燈火熄滅。
+Piso %d de %d	第 %d 層，共 %d 層
+Falta el arte de Lumbre (lumbre_p4.pak). Instalalo desde la Tienda junto con el juego.	缺少 Lumbre 美術資源（lumbre_p4.pak）。請從商店隨遊戲一起安裝。

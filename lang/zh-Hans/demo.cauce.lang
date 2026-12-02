@@ -1,0 +1,27 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Arce	枫木
+Cerezo	樱桃木
+Fresno	白蜡木
+Tu mejor: %d	你的最佳成绩：%d
+Sin resolver	尚未解开
+Nivel %d	关卡 %d
+¡Todos resueltos!	全部解开了！
+¡Adentro!	球进了！
+En %d movimiento. El mínimo es %d.	用了 %d 步，最少 %d 步。
+En %d movimientos. El mínimo es %d.	用了 %d 步，最少 %d 步。
+¡Perfecto: con el mínimo!	完美！以最少步数完成！
+¡Récord! Antes: %d	新纪录！原纪录为 %d 步
+Tu mejor sigue siendo %d	你的最佳纪录仍为 %d 步
+Probá llegar con menos movimientos	试试用更少的步数完成
+%d de %d estrellas	已获得 %d/%d 颗星
+Jugar el nivel %d	开始第 %d 关
+Movimientos	步数
+Mínimo	最少步数
+Deshacer	撤销
+Reiniciar	重启
+Deslizá las piezas hasta unir la entrada roja con la salida azul.	滑动拼块，将红色入口与蓝色出口连通。
+Niveles	关卡
+Otra vez	重试
+Siguiente	下一关
+Deslizá las piezas, uní la entrada con la salida y la bolita rueda.	滑动拼块，连通入口和出口，球就会滚过去。

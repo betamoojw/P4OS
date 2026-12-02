@@ -1415,6 +1415,234 @@
     "b": "una webcam USB dentro de un recuadro de detección",
     "c": "una carita en un recuadro de detección con su etiqueta"
    }
+  },
+  {
+   "id": "aos.malla",
+   "name": "Malla",
+   "group": "nuevas",
+   "colors": [
+    "#34C77B",
+    "#0B6B44"
+   ],
+   "juguete": {
+    "a": "tres nodos de radio en malla",
+    "b": "un nodo LoRa con su antena y ondas",
+    "c": "un globo de mensaje sobre una malla"
+   }
+  },
+  {
+   "id": "aos.mensajes",
+   "name": "Mensajes",
+   "group": "nuevas",
+   "colors": [
+    "#3AA0F0",
+    "#1A5FB4"
+   ],
+   "juguete": {
+    "a": "dos globos de diálogo",
+    "b": "una ventana de chat con globos",
+    "c": "un globo grande escribiendo"
+   }
+  },
+  {
+   "id": "aos.correo",
+   "name": "Correo",
+   "group": "nuevas",
+   "colors": [
+    "#3AA0FF",
+    "#0A4FB8"
+   ],
+   "juguete": {
+    "a": "un sobre cerrado con lacre",
+    "b": "un sobre abierto con la carta",
+    "c": "un buzón con la bandera"
+   }
+  },
+  {
+   "id": "aos.cielo",
+   "name": "Cielo",
+   "group": "nuevas",
+   "colors": [
+    "#1A2E5C",
+    "#070D1C"
+   ],
+   "juguete": {
+    "a": "un telescopio y estrellas",
+    "b": "un planeta con anillo",
+    "c": "la Luna y una estación espacial"
+   }
+  },
+  {
+   "id": "aos.bot",
+   "name": "Bot",
+   "group": "nuevas",
+   "colors": [
+    "#5AC8FA",
+    "#1C7ED6"
+   ],
+   "juguete": {
+    "a": "la cabeza de un robot",
+    "b": "un robot con un globo de diálogo",
+    "c": "un robot con un engranaje"
+   }
+  },
+  {
+   "id": "aos.grabador",
+   "name": "Grabador",
+   "group": "nuevas",
+   "colors": [
+    "#64748B",
+    "#1E293B"
+   ],
+   "juguete": {
+    "a": "la cámara de vigilancia con la luz roja de grabando",
+    "b": "una webcam con un cartel rojo de REC",
+    "c": "una pantalla con alguien detectado y el punto rojo"
+   }
+  },
+  {
+   "id": "aos.botonera",
+   "name": "Botonera",
+   "group": "nuevas",
+   "colors": [
+    "#5E5CE6",
+    "#2A1F7A"
+   ],
+   "juguete": {
+    "a": "una grilla de botones de arcade, uno encendido",
+    "b": "un botón rojo grande que suena",
+    "c": "cuatro pads y una nota"
+   }
+  },
+  {
+   "id": "aos.marcador",
+   "name": "Marcador",
+   "group": "nuevas",
+   "colors": [
+    "#2F7D4A",
+    "#12361F"
+   ],
+   "juguete": {
+    "a": "los fósforos del truco sobre el paño",
+    "b": "un cuentaganado mecánico",
+    "c": "un tablero de estadio"
+   }
+  },
+  {
+   "id": "demo.memotest",
+   "name": "Parejas",
+   "group": "nuevas",
+   "colors": [
+    "#FF6B8B",
+    "#7B2CBF"
+   ],
+   "juguete": {
+    "a": "una carta boca abajo y su pareja dada vuelta",
+    "b": "cuatro cartas: un par descubierto",
+    "c": "una carta dándose vuelta"
+   }
+  },
+  {
+   "id": "demo.lumbre",
+   "name": "Lumbre",
+   "group": "nuevas",
+   "colors": [
+    "#E8582A",
+    "#2A1420"
+   ],
+   "juguete": {
+    "a": "una antorcha en el muro de piedra",
+    "b": "espada y escudo cruzados",
+    "c": "un arco de piedra con luz adentro"
+   }
+  },
+  {
+   "id": "demo.billar",
+   "name": "Billar",
+   "group": "nuevas",
+   "colors": [
+    "#1F8A46",
+    "#3F2615"
+   ],
+   "juguete": {
+    "a": "la bola 8",
+    "b": "las bolas en el triángulo",
+    "c": "la bola blanca y el taco"
+   }
+  },
+  {
+   "id": "demo.piratas",
+   "name": "Corsario",
+   "group": "nuevas",
+   "colors": [
+    "#1E6E9E",
+    "#F0A050"
+   ],
+   "juguete": {
+    "a": "el barco a vela sobre las olas",
+    "b": "un cañón",
+    "c": "una isla con palmera y el barco"
+   }
+  },
+  {
+   "id": "demo.ruedas",
+   "name": "Ruedas",
+   "group": "nuevas",
+   "colors": [
+    "#9A5F2E",
+    "#3A2010"
+   ],
+   "juguete": {
+    "a": "dos ruedas de metal que se cruzan, con cuentas"
+   }
+  },
+  {
+   "id": "demo.gecko",
+   "name": "Gecko",
+   "group": "nuevas",
+   "colors": [
+    "#3E9A2A",
+    "#123A20"
+   ],
+   "juguete": {
+    "a": "un gecko amarillo con manchas, corriendo"
+   }
+  },
+  {
+   "id": "demo.cauce",
+   "name": "Cauce",
+   "group": "nuevas",
+   "colors": [
+    "#C98B4E",
+    "#5A3418"
+   ],
+   "juguete": {
+    "a": "un bloque de madera con su canaleta y la bolita"
+   }
+  },
+  {
+   "id": "demo.puentes",
+   "name": "Puentes",
+   "group": "nuevas",
+   "colors": [
+    "#F2A33A",
+    "#2F6FB8"
+   ],
+   "juguete": {
+    "a": "un puente de vigas sobre el barranco, con un camión"
+   }
+  },
+  {
+   "id": "demo.golfito",
+   "name": "Golfito",
+   "group": "nuevas",
+   "colors": [
+    "#3FC8F0",
+    "#1060B0"
+   ],
+   "juguete": {
+    "a": "un green de minigolf con su molino, la pelota y el hoyo"
+   }
   }
  ]
 }

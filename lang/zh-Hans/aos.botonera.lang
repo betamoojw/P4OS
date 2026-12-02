@@ -1,0 +1,69 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Cortar	剪切
+Superponer	叠加播放
+Mantener	按住播放
+Un toque lo hace sonar y otro lo corta.	点按一次播放，再次点按停止。
+Cada toque lo hace sonar de nuevo, encima de lo que ya suena.	每次点按都会重新播放，可与正在播放的声音叠加。
+Suena mientras el dedo está apoyado.	按住时播放，松开即停止。
+Listo	完成
+Ninguno	无
+Sin nombre	未命名
+¿Vaciar? Tocá de nuevo	要清除吗？再点一次
+Vaciar	清除
+Nombre del botón	按钮名称
+Botón %d	按钮 %d
+Probar	试听
+Sonido	音效
+Elegir	选择
+Nombre	名称
+Color	颜色
+Ícono	图标
+Al tocarlo	点按时
+Repetir en bucle	循环播放
+Volumen	音量
+Mover	移动
+No hay sonidos en %s. Grabá uno o subilos desde el portal.	%s 中没有声音文件。请录制声音或通过管理网页上传。
+Elegir un sonido	选择声音
+Grabar uno nuevo	录制新声音
+Guardado como %s	已保存为 %s
+No quedó nada grabado	未录到声音
+No se pudo abrir el micrófono	无法打开麦克风
+Grabando... (hasta %d segundos)	正在录音…（最长 %d 秒）
+Tocá el botón rojo para grabar	点按红色按钮开始录音
+Grabar un sonido	录制声音
+Usar este	使用这辆
+Escuchar	试听
+Grabar otro	重新录制
+Efectos	影响
+Ambiente	环境音
+Aplausos	掌声
+Bocina	角
+Redoble	连续鼓点
+Tadá	登场音效
+Campana	钟声
+Correcto	答对了
+Error	错误
+Láser	激光声
+Boing	弹簧声
+Trombón triste	失落的长号
+Sirena	警笛
+Tic tac	滴答声
+Ritmo	节拍
+Lluvia	雨
+Viento	风声
+Latido	心跳声
+No se pudo abrir el parlante	无法打开扬声器
+Suenan los primeros %d segundos	仅播放前 %d 秒
+No se pudo leer %s	无法读取 %s
+Vacío	空白
+Página %d de %d	第 %d/%d 页
+Editar	编辑
+Preparando los sonidos de ejemplo...	正在准备示例音效…
+Tocá dónde ponerlo (también en otra página)	点按放置位置，也可放到其他页面
+Tocá un botón, o el nombre de la página, para cambiarlo	点按按钮或页面名称进行编辑
+No se pudo guardar la botonera	无法保存音效面板
+Nombre de la página	页面名称
+Página %d	页面 %d
+Tocá de nuevo para borrar la página (los sonidos quedan en la tarjeta)	再点一次删除页面，声音文件仍保留在卡上
+Parar todo	全部停止

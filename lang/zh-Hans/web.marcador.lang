@@ -1,0 +1,31 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Paño y fósforos	台呢与火柴
+Porotos	豆子
+Cuentaganado	手按计数器
+Tablero de estadio	体育场记分牌
+Cartel de mesa	翻页记分牌
+Ábaco	算盘
+Pizarrón	黑板
+Marcador	记分牌
+sets · games	盘 · 局
+games, y %s en el actual	局，当前局得分 %s
+Partidas ganadas: %d	获胜场次：%d
+Se reinició la cuenta	分数已重置
+reinicio	重置
+¿Borrar la partida "%s"? No se puede deshacer.	要删除比赛“%s”吗？此操作无法撤销。
+Partida borrada	已删除比赛
+Tiempo de juego %s	比赛用时 %s
+a %d	先到 %d 分
+Bajar el historial (CSV)	下载比赛记录（CSV）
+Abierta en la placa	已在开发板上打开
+Abrir Marcador en la placa	在开发板上打开记分牌
+Borrar	删除
+Historial	历史记录
+Tiempo	用时
+Jugador	玩家
+Cambio	分数变化
+Queda	当前比分
+Todavía no se anotó nada	暂无得分记录
+Todavía no hay partidas guardadas. Se empiezan en la placa, con Marcador.	暂无已保存的比赛。请在开发板的记分牌中开始比赛。
+Las partidas que lleva la placa: los puntajes y el historial de cada una.	查看开发板记录的比赛、每场的比分和得分记录。

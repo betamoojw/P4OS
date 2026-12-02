@@ -1,6 +1,6 @@
 # Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
 # Spanish keys and printf/escape tokens are preserved.
-No es un AVI de MJPEG	没有MJPEGAVI
+No es un video que se pueda leer	无法播放此视频
 Sin sonido	没有声音
 Videos	视频
 1 video en %s	1 个视频，位于 %s
@@ -11,4 +11,3 @@ No hay videos en la tarjeta.\n\nCopiá archivos .avi de MJPEG a la carpeta video
 Abriendo...	开放...
 No hay lugar para la tarea de video	没有视频任务的空间
 No hay memoria para este video	没有足够的内存来录像
-No es un AVI de MJPEG que se pueda leer	没有可读的MJPEGAVI

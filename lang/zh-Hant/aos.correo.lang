@@ -1,0 +1,196 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Mensaje reenviado	轉發郵件
+De	發件人
+Asunto	主題
+Fecha	日期
+El mensaje es muy grande: se bajó sólo el principio.	郵件過大，僅下載了開頭部分。
+Gmail no deja entrar con tu contraseña de siempre: pide una contraseña de aplicación. Activá la verificación en dos pasos en tu cuenta de Google, buscá \"Contraseñas de aplicaciones\" en Seguridad, creá una para Correo y escribila acá (son 16 letras; los espacios no importan).	Gmail 需要應用專用密碼。請在 Google 賬戶中啟用兩步驗證，在“安全性”中找到“應用專用密碼”，為郵件應用建立密碼後在此輸入（16 個字母，可忽略空格）。
+Outlook pide una contraseña de aplicación: con la verificación en dos pasos activada, creala en account.microsoft.com, en Seguridad. Microsoft está pasando sus cuentas a OAuth2, que Correo todavía no tiene: si la contraseña de aplicación no anda, la cuenta no se puede usar por ahora. Para mandar usa el puerto 587 con STARTTLS.	Outlook 需要應用密碼。請啟用雙重驗證，然後在 account.microsoft.com 的“安全性”中建立應用密碼。微軟正逐步改用 OAuth2，而郵件應用暫未支援。如果應用密碼無效，此賬戶暫時無法使用。發件使用 587 埠和 STARTTLS。
+iCloud pide una contraseña de app: entrá a account.apple.com, Inicio de sesión y seguridad, Contraseñas de apps, y creá una para Correo. El usuario del correo entrante es lo que va antes de la @. Para mandar usa el puerto 587 con STARTTLS.	iCloud 需要應用專用密碼。請在 account.apple.com 的“登入與安全”中開啟“App 專用密碼”，為郵件應用建立密碼。收件使用者名稱是郵箱地址中 @ 前的部分。發件使用 587 埠和 STARTTLS。
+Fastmail pide una contraseña de app: Configuración, Privacidad y seguridad, Contraseñas de apps; elegí acceso por IMAP y SMTP.	Fastmail 需要應用密碼。請在“設定 → 隱私與安全 → 應用密碼”中選擇 IMAP 和 SMTP 訪問許可權。
+Yahoo pide una contraseña de aplicación: Información de la cuenta, Seguridad de la cuenta, Generar contraseña de aplicación.	Yahoo 需要應用密碼。請在“賬戶資訊 → 賬戶安全”中選擇“生成應用密碼”。
+Otro	其他
+Con un servidor propio o de tu proveedor, los datos te los da quien te da el correo. Correo prueba imap.<dominio> y smtp.<dominio> con SSL/TLS; si no son esos, cambialos abajo.	如果使用自建或服務商提供的郵件伺服器，請向管理員查詢連線資訊。應用預設使用 SSL/TLS 連線 imap.<domain> 和 smtp.<domain>，如有不同，請在下方修改。
+Cancelar	取消
+La placa no abre enlaces: escanealo con el teléfono para abrirlo ahí.	請用手機掃描並開啟連結。開發板本身無法開啟網頁連結。
+Cerrar	關閉
+No se pudo llegar al servidor	無法連線伺服器
+La conexión segura falló (certificado o cifrado)	安全連線失敗，請檢查證書和加密設定
+La placa todavía no tiene hora: sin hora no se puede verificar el certificado	開發板尚未校時，無法驗證證書
+El servidor no aceptó el usuario o la contraseña	伺服器拒絕了使用者名稱或密碼
+El servidor contestó algo inesperado	伺服器返回了意外響應
+Este firmware todavía no cifra con STARTTLS (puertos 143 y 587). Usá SSL/TLS (993 y 465) si el servidor lo tiene, o esperá la próxima versión.	此韌體暫不支援 STARTTLS（埠 143 和 587）。如果伺服器支援 SSL/TLS，請改用埠 993 和 465，或等待韌體更新。
+Falta la contraseña	請輸入密碼
+Conectando...	連線...
+Al día	已是最新
+Al día, esperando correo	已同步，正在等待新郵件
+Sin conexión	未連線
+Sin red	網路未連線
+Entrada	收件箱
+Enviados	傳送
+Borradores	草稿箱
+Archivo	歸檔
+Papelera	已刪除郵件
+No deseado	垃圾郵件
+Todos los mensajes	所有郵件
+Destacados	已加星標
+La cuenta no tiene carpeta de archivo	此賬戶沒有歸檔資料夾
+Archivado	已歸檔
+Borrado	已刪除
+Movido	移動
+Mover a	移至
+Correo	郵件
+Tu correo en la placa: varias cuentas, la bandeja de todas juntas, conversaciones y avisos cuando llega algo. Funciona con Gmail, Outlook, iCloud, Fastmail o cualquier servidor IMAP y SMTP.	可在開發板上管理多個郵箱，透過統一收件箱檢視郵件，按會話瀏覽並接收新郵件通知。支援 Gmail、Outlook、iCloud、Fastmail 及其他 IMAP 和 SMTP 郵箱。
+Agregar una cuenta	新增賬戶
+Probando de nuevo...	正在重試…
+Todas las entradas	所有收件箱
+Todavía sin carpetas: conectando...	暫無資料夾，正在連線…
+Para:	收件人：
+(sin asunto)	（無主題）
+Marcar como no leído	標為未讀
+Marcar como leído	標記為已讀
+Quitar la estrella	移除星標
+Destacar	新增星標
+Archivar	歸檔
+Mover a...	移至…
+Borrar	刪除
+Trayendo...	正在獲取…
+Nada que coincida	沒有匹配的郵件
+No hay mensajes	沒有郵件
+Traer más viejos	獲取更早的郵件
+Actualizando...	正在更新…
+Para buscar en el servidor, abrí una carpeta de una cuenta	要在伺服器上搜尋，請先開啟某個賬戶下的資料夾
+Buscando en el servidor...	正在伺服器上搜尋…
+Lista	列表
+Buzones	郵箱
+Buscar	搜尋
+%d en el servidor	伺服器上有 %d 封
+No se pudo buscar	搜尋失敗
+No se pudo	操作失敗
+%d correos nuevos	%d 封新郵件
+Lo más que guarda en la tarjeta	記憶卡快取上限
+Caché vaciada	快取已清空
+Se borran los mensajes guardados en la tarjeta (no los del servidor): se vuelven a bajar al abrirlos.	將刪除記憶卡中快取的郵件。伺服器上的郵件會保留，再次開啟時會重新下載。
+Vaciar	沒有任何東西
+Ajustes	設定
+Cuentas	賬戶
+Opciones	選項
+Agrupar por conversación	按會話分組
+Avisar del correo nuevo con la app en segundo plano	在後臺接收新郵件通知
+Correo se queda conectado esperando (IDLE) y avisa apenas llega algo.	郵件應用會保持連線並等待新郵件（IDLE），收到後立即通知。
+Abrir Correo al prender la placa	開發板啟動時開啟郵件
+En la tarjeta	記憶卡
+Mensajes guardados: %s de %s	已快取郵件：%s，上限 %s
+Cambiar el tope	更改上限
+Los adjuntos que guardás van a la carpeta Correo de la tarjeta.	已儲存的附件位於記憶卡的 Correo 資料夾中。
+La dirección de correo no está bien escrita	郵箱地址格式不正確
+Faltan los servidores	請填寫伺服器地址
+Las dos conexiones andan: cuenta guardada	收發連線均正常，賬戶已儲存
+Se borra la cuenta de la placa, con lo que guardó en la tarjeta. En el servidor no se toca nada.	將從開發板移除此賬戶並清除記憶卡中的相關快取。伺服器上的郵件會保留。
+Borrar la cuenta	移除賬戶
+Servidor	伺服器
+Puerto	埠
+Seguridad	安全
+Usuario	使用者名稱
+Sin cifrar, la contraseña viaja a la vista: sólo para un servidor de tu red.	此連線未加密，密碼將以明文傳輸。僅適用於本地網路的伺服器。
+Cuenta nueva	新賬戶
+Proveedor	郵箱服務商
+Tu nombre (el que ven los demás)	發件人姓名（收件人可見）
+Dirección de correo	郵箱地址
+Contraseña de aplicación	應用專用密碼
+Contraseña	密碼
+(la que está guardada)	（已儲存的密碼）
+Probando la conexión...	正在測試連線…
+Guardar igual	仍然儲存
+Probando...	正在測試…
+Probar y guardar	測試並儲存
+Servidores	伺服器
+Entrante (IMAP)	收件（IMAP）
+Saliente (SMTP)	發件（SMTP）
+En la placa	開發板上
+Nombre de la cuenta	賬戶名稱
+Personal, Trabajo...	個人、工作…
+Color	顏色
+Firma	簽名
+Se agrega al final de lo que escribís	自動附在郵件正文末尾
+Guardar lo enviado en la carpeta Enviados	將已傳送的郵件儲存在“已傳送”資料夾
+Gmail lo guarda solo: con Gmail, apagado.	Gmail 會自動儲存已傳送的郵件，使用 Gmail 時請關閉此項。
+Primero agregá una cuenta	請先新增賬戶
+escribió	寫道
+Hay una dirección que no está bien escrita	郵箱地址格式不正確
+Falta a quién mandarlo	請填寫收件人
+Enviando...	正在傳送…
+Borrador guardado	草稿已儲存
+No se pudo guardar el borrador	草稿儲存失敗
+No se pudo enviar	不能傳送
+Enviado	已傳送
+Guardar como borrador	存為草稿
+Descartar	丟棄
+¿Qué hacemos con lo que escribiste?	如何處理已撰寫的郵件？
+No entran más adjuntos	附件數量已達上限
+Es demasiado para un correo (20 MB en total)	郵件過大（總大小上限為 20 MB）
+Respuesta	回覆
+Reenviar	轉發
+Mensaje nuevo	新郵件
+Enviar	傳送
+Para	收件人
+nombre o dirección	姓名或郵箱地址
+Cc	抄送
+Cco (no lo ven los demás)	密送（其他收件人不可見）
+Cc y Cco	抄送和密送
+Adjuntar	新增附件
+Escribí acá	寫在這裡.
+No hay tarjeta	未檢測到記憶卡
+La tarjeta	儲存卡
+Subir	上一級
+La carpeta está vacía	此資料夾為空
+Enlace	鏈路
+No se pudo mostrar la imagen	無法顯示圖片
+Cargando la imagen...	正在載入圖片…
+Ver el resto del mensaje	顯示其餘正文
+Guardado en	已儲存至
+Oficina no está instalada	尚未安裝辦公應用
+Bajando el adjunto...	正在下載附件…
+No se pudo guardar en la tarjeta	無法儲存到記憶卡
+No se pudo bajar el adjunto	附件下載失敗
+Ver	檢視
+Abrir con Oficina	用辦公應用開啟
+Guardar en la tarjeta	儲存到記憶卡
+Adjuntos	附件
+ - se baja al guardarlo	 · 儲存時下載
+Enlaces del mensaje	郵件中的連結
+El mensaje no tiene enlaces	這封郵件沒有連結
+Ver los enlaces	顯示連結
+Guardar el mensaje en la tarjeta	將郵件儲存到記憶卡
+No se pudo abrir el mensaje	無法開啟郵件
+Probar de nuevo	再試一次
+Abriendo...	開放...
+Cc:	抄送：
+Seguir escribiendo	繼續撰寫
+Las imágenes de internet no se bajan: avisan a quien las manda que abriste el correo.	為避免向發件人透露郵件已被開啟，應用不會下載網路圖片。
+El mensaje pesa %s: se bajó el principio, y los adjuntos se bajan al guardarlos.	郵件大小為 %s。目前僅下載了開頭部分，儲存附件時將下載對應檔案。
+El mensaje es muy largo: se muestra el principio.	郵件過長，僅顯示開頭部分。
+Responder	回覆
+A todos	回覆全部
+Más	更多
+ene	1月
+feb	2月
+mar	3月
+abr	4月
+may	5月
+jun	6月
+jul	7月
+ago	8月
+sep	9月
+oct	10月
+nov	11月
+dic	12月
+dom	太陽
+lun	星期一
+mar (día)	週二
+mié	結婚
+jue	Thu
+vie	星期五
+sáb	衛星
+ayer	昨天

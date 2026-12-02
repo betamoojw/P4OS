@@ -7,6 +7,23 @@ No hay red	沒有網路連線
 No hay memoria	記憶體不足
 No se pudo empezar el pedido	無法啟動請求
 Los scripts cambiaron variables del entorno, pero no hay ninguno activo	指令碼變更了環境變數，但目前沒有作用中的指令碼
+la placa todavía está con el pedido anterior	開發板仍在處理上一個請求
+no se encontró /data/cartero/web/pedido.json	找不到 /data/cartero/web/pedido.json
+no se pudo empezar el pedido	無法發起請求
+no se encontró el servidor (DNS)	未找到伺服器（DNS）
+no se pudo conectar	無法連線
+no se pudo enviar el pedido	無法傳送請求
+la respuesta se cortó	響應不完整
+la respuesta no es HTTP	響應不是 HTTP 格式
+no hay memoria	記憶體不足
+la placa todavía no tiene hora (para verificar el certificado)	開發板尚未校時，無法驗證證書
+el certificado del servidor no se pudo verificar	無法驗證伺服器證書
+no se pudo establecer la conexión segura (TLS)	無法建立安全連線（TLS）
+la dirección no es http:// ni https://	地址必須以 http:// 或 https:// 開頭
+se acabó el tiempo de espera	請求超時
+cancelado	取消
+demasiadas redirecciones	重定向次數過多
+falló el pedido	請求失敗
 No se encontró el servidor (DNS)	找不到伺服器（DNS）
 No se pudo conectar	無法連線
 No se pudo enviar el pedido	無法傳送請求
@@ -129,6 +146,7 @@ Tests	測試
 JavaScript con pm, como en Postman. La placa corre lo común (sin expresiones regulares ni clases); el portal, todo.	使用與 Postman 相同的 pm JavaScript。開發板支援常用子集，不支援正規表示式和類別；管理網頁支援完整功能。
 Suelto: sin guardar en una colección	鬆：未保存在集合中
 Enviar	傳送
+https://api.ejemplo.com/v1/usuarios  o  {{base}}/usuarios	https://api.example.com/v1/users 或 {{base}}/users
 Parámetros	參數
 Encabezados	標頭
 Cuerpo	本文

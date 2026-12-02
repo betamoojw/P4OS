@@ -25,6 +25,26 @@ moves a white outline to the nearest button in that direction and A presses
 it. The outline appears with the first press of the pad, so whoever plays
 by touch never sees it. Board games put a cursor on the board the same way.
 
+## The phone as a pad (#mando, since 0.35)
+
+The portal's **Mando** page turns a phone into one more pad: a stick on the
+left (analog; past half way it is also the directions) and A, B, L, R and
+Start on the right, several fingers at once, a short buzz on each press.
+The page talks to the board over a WebSocket (`GET /api/pad/ws`, the first
+the portal has: over HTTPS a request per key press would pay a handshake
+each time) and the board puts it in its table of pads with
+`aos_hal_pad_virtual_open`: a game reads it as a USB pad in the next free
+place, so the second player of Metegol, Hockey or Juegos de mesa can be a
+phone and nothing in the games changed. It says on top which player it is.
+
+- It sends "buttons hat x y" on every change and every half second; the
+  board lets the place go when the page closes or says nothing for 3 s,
+  and the page reconnects by itself.
+- The WebSocket holds one of the portal's eight connections while it is
+  open: two phones, two of them.
+- A USB pad plugged in afterwards takes the next free place; up to four
+  pads in all, phones included.
+
 ## Game by game
 
 | Game | Controls |
@@ -36,6 +56,7 @@ by touch never sees it. Board games put a cursor on the board the same way.
 | Blackjack | A deals / hits / next hand · B stands (and clears, refuses insurance) · L double · R split · START menu |
 | Burbujas | stick aims by speed, D-pad in fine steps (up = straight up) · A shoots · B swaps the bubble · START pause |
 | Buscaminas | D-pad moves a cursor · A digs (or chords) · B flags · START new board · L/R difficulty |
+| Cauce | D-pad slides the piece next to the gap that way · B or L undo · R restart · START levels · in the level list the D-pad walks the levels, A opens one, START plays the next · results: D-pad and A, START next level, B levels |
 | Chatarra | D-pad walks a cell at a time · A talks, opens, fights or uses what is in front · START menu · L/R zoom · in every menu and fight, D-pad + A, B back; on the scrap belt a claw (A grabs, B ends) |
 | Claude Jump | D-pad or stick walks · START pause · L/R costumes in the shop |
 | Claudito | left/right go along the action bar, A presses · with the sponge or the hand, the D-pad moves it and A held is the finger · B strokes it (or wakes it) |
@@ -44,8 +65,10 @@ by touch never sees it. Board games put a cursor on the board the same way.
 | Doom | stick or D-pad moves and turns · A fire / Enter · B use / back · L/R strafe, both together next weapon · START menu (held 2 s leaves) |
 | Flappy | A flaps, starts and retries · START pause |
 | Fusión | D-pad slides the tiles · B or L undo · START pause · menu, pause, achievements and the end: D-pad and A (START plays from the menu, B closes the pause and the achievements) |
+| Gecko | left/right (D-pad, stick or L/R) change lane, and turn at a corner · up or A jump · down or B duck · START pause; in the menus D-pad + A, B back, START runs again |
 | Gemas | D-pad moves a frame · A picks a jewel, a direction swaps it · START pause |
 | Golf | stick turns the line by speed, D-pad by 0.25° · L/R club · A is every tap of the swing and the putt · B from the 3D view back to the map · up/down move the putt's marker · START pause |
+| Golfito | D-pad or stick aims (left/right turn the aim, up/down the power), L/R fine-tune · A shoots (the first press shows the aim) · B looks at the hole and back · START pause · menus and panels: D-pad and A, B back |
 | Hockey de mesa | D-pad or stick pushes the mallet · A held pushes it fast (a shot) · B takes it back to the goal · START pause; a second gamepad plays player 2, with its directions turned (they sit at the other end) · against the board both gamepads play player 1 · menus: D-pad and A, B back, START plays |
 | Juegos de mesa | D-pad moves a frame from cell to cell · A takes a piece and sets it down (and rolls the dice) · B puts it back · L/R undo/redo · START the menu; in the sheets and panels the D-pad and A, B back |
 | Lua (Atrapa) | D-pad or stick steers the basket · A or START plays · START pause; in the app, the D-pad goes down the scripts and A opens one |
@@ -55,6 +78,8 @@ by touch never sees it. Board games put a cursor on the board the same way.
 | Neon Snakes | D-pad or stick turns · START pause |
 | Pinball 3D | L or left the left flippers, R or right the right ones · A launches (held, it charges) · up nudges · START pause · in the carousel left/right pick a table, A or START plays, up the settings |
 | Planeo | Left stick or D-pad: roll and pitch · A / B throttle up / down · L / R the pedals (rudder), both together change the camera · START pause · menus: D-pad and A, B back |
+| Puentes | Building: D-pad moves a cursor on the grid · A starts a beam on a joint and lays it where the cursor is, then goes on from its end · B lets go, or undoes · L/R change the material · START tests · Testing: L the speed, R the forces, D-pad moves the view, A, B or START back to building · menus: D-pad and A, B back, L/R change the place |
+| Ruedas | D-pad picks a wheel (a frame shows which) · A turns it clockwise one place, B the other way · L undo · R restart · START the levels · levels: D-pad over the tiles (up/down to the next layout), A plays, START plays the next unsolved · results: D-pad and A, B the levels, START the next level |
 | Simon | the four directions are the four pads, clockwise from the top left (up green) · A or START starts |
 | Solitario | D-pad walks the piles (up/down in a column choose how many cards) · A picks up and drops (on the same pile, to its best place) · B cancels · L undo · R hint · START menu; in the panels D-pad + A, B back |
 | Sudoku | D-pad walks the cells · A places the chosen number · B notes it · L/R change the number · START pause (with hint, undo, restart and menu); menus and shop D-pad + A, B back |

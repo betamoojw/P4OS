@@ -332,6 +332,9 @@ static void estado_put(bool force)
     aos_hal_live_put(CT_APP_ID, "estado", "application/json", b, strlen(b));
 }
 
+/* why goes in Spanish (an N_() key, or a parser's message): the timer may run
+ * with another app in front, whose catalogue _() would use; the page
+ * translates it (BOARD_ERRS in web/cartero.js) */
 static void web_refuse(int n, const char *why)
 {
     char b[600];
@@ -356,7 +359,7 @@ static void live_take(void)
         if (!strncmp(msg, "send", 4)) {
             int num = atoi(msg + 4);
             if (CA.web && !CA.web->done) {
-                web_refuse(num, "la placa todavía está con el pedido anterior");
+                web_refuse(num, N_("la placa todavía está con el pedido anterior"));
                 continue;
             }
             if (CA.web) {
@@ -368,7 +371,7 @@ static void live_take(void)
             size_t len = 0;
             char *t = ct_read_file(path, 8u * 1024 * 1024, &len);
             if (!t) {
-                web_refuse(num, "no se encontró /data/cartero/web/pedido.json");
+                web_refuse(num, N_("no se encontró /data/cartero/web/pedido.json"));
                 continue;
             }
             char err[160];
@@ -382,7 +385,7 @@ static void live_take(void)
             j->max_body = CA.st.max_kb * 1024;
             if (!ct_job_start(j)) {
                 ct_job_free(j);
-                web_refuse(num, "no se pudo empezar el pedido");
+                web_refuse(num, N_("no se pudo empezar el pedido"));
                 continue;
             }
             CA.web = j;
@@ -398,16 +401,20 @@ static void live_take(void)
 
 /* ---- the timer and the life cycle -------------------------------------------------------------- */
 
+static void bg_update(void);
+
 static void jobs_check(void)
 {
     if (CA.job && CA.job->done && !M.job_seen) {
         M.job_seen = true;
         ct_job_finished(CA.job);
+        if (CA.hidden) bg_update();
     }
     if (CA.web && CA.web->done) {
         ct_job_free(CA.web);
         CA.web = NULL;
         estado_put(true);
+        if (CA.hidden) bg_update();
     }
 }
 
@@ -479,12 +486,25 @@ static bool back(aos_app_t *self, void *inst)
     }
 }
 
+/* In the background only while it has something under way: a run, a
+ * send, the portal's request through the board. With nothing, leaving
+ * closes it (2026-11-29: a card app kept for nothing only takes PSRAM);
+ * what it was doing is in its files. hide() runs before the system
+ * decides; a job that ends behind lets go of the flag. */
+static void bg_update(void)
+{
+    if (!CA.self) return;
+    if (job_busy() || (CA.web && !CA.web->done)) CA.self->desc.flags |= AOS_APP_FLAG_BACKGROUND;
+    else CA.self->desc.flags &= ~AOS_APP_FLAG_BACKGROUND;
+}
+
 static void hide(aos_app_t *self, void *inst)
 {
     (void)self;
     (void)inst;
     CA.hidden = true;
     if (CA.screen == CT_SCR_REQ) ct_req_commit();
+    bg_update();
 }
 
 static void show(aos_app_t *self, void *inst)
@@ -582,7 +602,7 @@ static bool ct_init(aos_app_t *app)
     app->desc.color_a  = 0x5E5CE6;
     app->desc.color_b  = 0x2C2A8C;
     app->desc.order    = 134;
-    app->desc.flags    = AOS_APP_FLAG_BACKGROUND;
+    app->desc.flags    = AOS_APP_FLAG_BACKGROUND;     /* while it has work: bg_update() */
     aos_icon_set_ops(app, CT_ICON, sizeof CT_ICON);
     app->create  = create;
     app->destroy = destroy;

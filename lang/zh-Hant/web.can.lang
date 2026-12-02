@@ -71,6 +71,8 @@ GNC	壓縮天然氣
 propano	丙烷
 eléctrico	電動
 sin OBD	無 OBD 支援
+encendida · %d códigos	亮 · %d 個故障碼
+apagada · %d códigos	滅 · %d 個故障碼
 código %d	程式碼 %d
 CAN	CAN
 Abierta en la placa	在板上開啟

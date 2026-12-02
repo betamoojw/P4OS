@@ -1,0 +1,125 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Caras	面孔
+Personas	人們
+Objetos	物體
+Manos	雙手
+Códigos	條碼
+cara	人臉
+caras	人臉
+persona	人
+personas	人員
+objeto	物體
+objetos	物體
+mano	手掌
+manos	手部
+código	條碼
+códigos	條碼
+bicicleta	腳踏車
+auto	汽車
+moto	摩托車
+avión	飛機
+colectivo	公交車
+tren	火車
+camión	卡車
+barco	船
+semáforo	交通訊號燈
+hidrante	消防栓
+cartel de pare	停車標誌
+parquímetro	停車計時器
+banco	長椅
+pájaro	鳥
+gato	貓
+perro	狗
+caballo	馬
+oveja	綿羊
+vaca	牛
+elefante	大象
+oso	熊
+cebra	斑馬
+jirafa	長頸鹿
+mochila	揹包
+paraguas	雨傘
+cartera	手提包
+corbata	領帶
+valija	行李箱
+frisbee	飛盤
+esquís	雙板滑雪板
+tabla de snow	單板滑雪板
+pelota	球
+barrilete	風箏
+bate	棒球棒
+guante de béisbol	棒球手套
+patineta	滑板
+tabla de surf	衝浪板
+raqueta	網球拍
+botella	瓶子
+copa de vino	高腳酒杯
+taza	杯子
+tenedor	餐叉
+cuchillo	餐刀
+cuchara	勺子
+bol	碗
+banana	香蕉
+manzana	蘋果
+sándwich	三明治
+naranja	橙色
+brócoli	西蘭花
+zanahoria	胡蘿蔔
+pancho	熱狗
+pizza	披薩
+dona	甜甜圈
+torta	蛋糕
+silla	椅子
+sillón	沙發
+planta	盆栽
+cama	床
+mesa	餐桌
+inodoro	馬桶
+televisor	電視
+notebook	膝上型電腦
+mouse	滑鼠
+control remoto	遙控器
+teclado	鍵盤
+celular	手機
+microondas	微波爐
+horno	烤箱
+tostadora	烤麵包機
+pileta de cocina	水槽
+heladera	冰箱
+libro	書
+reloj	時鐘
+florero	花瓶
+tijera	剪刀
+osito de peluche	泰迪熊
+secador de pelo	吹風機
+cepillo de dientes	牙刷
+uno	一
+dos	二
+tres	三
+cuatro	四
+cinco	五
+pulgar arriba	豎起拇指
+ok	OK 手勢
+llamame	打電話手勢
+pulgar abajo	拇指朝下
+No hay cámara ni fotos de prueba en la placa.	開發板未連線攝影機，也沒有測試照片。
+Esperando la imagen de la cámara…	正在等待攝影機畫面…
+Cargando el modelo…	正在載入模型…
+Falta el paquete de modelos de este modo: bajalo desde la Tienda.	缺少此模式的模型包，請從商店下載。
+Falta el motor de visión: instalá la app de nuevo.	缺少視覺引擎，請重新安裝應用。
+El modelo no cargó.	模型載入失敗。
+Visión	視覺識別
+Conectando…	正在連線…
+Fotos de prueba	測試照片
+Umbral	閾值
+En la imagen ahora	當前畫面中的識別結果
+Abrir Visión en la placa	在開發板上開啟視覺識別
+Sacar una foto	拍照
+La placa manda la imagen y lo que encuentra mientras esta página está abierta. Las fotos quedan en la carpeta de Fotos de la tarjeta, con los recuadros.	開啟此頁面時，開發板會傳送畫面和識別結果。拍攝的照片會連同識別框一起儲存到記憶卡的照片資料夾中。
+Leídos hace poco	最近讀取
+Copiado	已複製
+No se pudo copiar	複製失敗
+Copiar	複製
+Nada por ahora.	暫無內容。
+Visión no está abierta en la placa.	開發板尚未開啟視覺識別應用。

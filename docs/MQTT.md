@@ -126,6 +126,57 @@ It works over `GET /api/mqtt`, `/api/mqtt/topics` and
 `/api/mqtt/topic?t=<topic>`, and `POST /api/mqtt/publish`, `/config`,
 `/reconnect` and `/clear` (`components/aos_portal/aos_portal_mqtt.c`).
 
+## Zigbee devices for Home Assistant
+
+Since 0.35.2 the devices joined to the board's own Zigbee network (the
+Zigbee app, My network) can be published on the same broker, the way
+Zigbee2MQTT publishes its own, so a Home Assistant at home picks them up
+with its MQTT integration and nothing else
+(`components/aos_apps/aos_zigbee_mqtt.c`). It is switched on in My network
+(*Home Assistant over MQTT*) or on the portal's Zigbee page, which also
+changes the topics; the broker is the one set up here.
+
+| Topic | What |
+|---|---|
+| `p4os/zigbee/<ieee>` | the device's state, retained: `{"temperature":21.5,"state_l1":"ON","dp1":21.5,...}` |
+| `p4os/zigbee/<ieee>/set/l<ep>` | `ON`, `OFF` or `TOGGLE` for an output |
+| `p4os/zigbee/<ieee>/set/bri<ep>` | 0-254 for a dimmer |
+| `p4os/zigbee/<ieee>/set/dp<n>` | `ON` or `OFF` for a Tuya datapoint that is a yes/no |
+| `p4os/zigbee/bridge/state` | `online`, retained |
+| `homeassistant/<component>/p4os_<ieee>/<what>/config` | the discovery, one per entity, retained |
+
+`<ieee>` is written as Zigbee2MQTT writes it (`0x00124b001234abcd`). What
+the board reads into values is published: temperature, humidity, battery,
+voltage, occupancy, an IAS zone (door, motion, water, smoke, gas, with its
+low battery), each output (a switch, or a light with brightness for a
+dimmer), the last button pressed, the measured values the board knows
+(CO2, pressure, power...), the Tuya datapoints its table names (numbers as
+sensors with their unit and class, yes/no ones as switches) and the signal.
+The state goes out when it changes and every five minutes; a device that
+leaves the network has its configs emptied, so Home Assistant drops it. The
+service subscribes to `p4os/zigbee/+/set/#` by itself.
+
+Every entity has `p4os/<name>/status` as its availability: the board
+publishes "online" there when it connects, and the broker publishes
+"offline" (its last will) when it goes without a word. Tried in the simulator against `tools/fake_mqtt.py` (the
+two-relay module switched by a command, a Tuya sensor's temperature,
+humidity and battery with their classes); not yet against a real Home
+Assistant.
+
+## The board itself in Home Assistant
+
+Since 0.35.2 the board can show up in Home Assistant as a device of its
+own, "P4OS <name>" (`components/aos_apps/aos_mqtt_device.c`): switched on
+in the MQTT app (Connection, *The board in Home Assistant*) or on the
+portal's MQTT page. Every 30 s it publishes `p4os/<name>/state`, retained,
+with the two cores' load, the chip's temperature, the internal RAM and the
+PSRAM free, the Wi-Fi's signal and address, the card's free space, the
+uptime, the firmware and the last reset's reason, each a sensor through
+the discovery (the diagnostic ones marked so); and a **Restart** button,
+`p4os/<name>/restart` with `PRESS`. `<name>` is the board's name, so two
+boards on one broker are two devices. Switching it off empties its configs
+on the broker and Home Assistant drops the device.
+
 ## Testing without a house
 
 `tools/fake_mqtt.py` is an MQTT 3.1.1 broker written with the standard library

@@ -7,6 +7,23 @@ No hay red	无网络连接
 No hay memoria	内存不足
 No se pudo empezar el pedido	无法启动请求
 Los scripts cambiaron variables del entorno, pero no hay ninguno activo	脚本更改了环境变量，但当前没有活动脚本
+la placa todavía está con el pedido anterior	开发板仍在处理上一个请求
+no se encontró /data/cartero/web/pedido.json	找不到 /data/cartero/web/pedido.json
+no se pudo empezar el pedido	无法发起请求
+no se encontró el servidor (DNS)	未找到服务器（DNS）
+no se pudo conectar	无法连接
+no se pudo enviar el pedido	无法发送请求
+la respuesta se cortó	响应不完整
+la respuesta no es HTTP	响应不是 HTTP 格式
+no hay memoria	内存不足
+la placa todavía no tiene hora (para verificar el certificado)	开发板尚未校时，无法验证证书
+el certificado del servidor no se pudo verificar	无法验证服务器证书
+no se pudo establecer la conexión segura (TLS)	无法建立安全连接（TLS）
+la dirección no es http:// ni https://	地址必须以 http:// 或 https:// 开头
+se acabó el tiempo de espera	请求超时
+cancelado	取消
+demasiadas redirecciones	重定向次数过多
+falló el pedido	请求失败
 No se encontró el servidor (DNS)	找不到服务器（DNS）
 No se pudo conectar	无法连接
 No se pudo enviar el pedido	无法发送请求
@@ -129,6 +146,7 @@ Tests	测试
 JavaScript con pm, como en Postman. La placa corre lo común (sin expresiones regulares ni clases); el portal, todo.	使用与 Postman 相同的 pm JavaScript。开发板支持常用子集，不支持正则表达式和类；管理网页支持完整功能。
 Suelto: sin guardar en una colección	松散：未保存在集合中
 Enviar	发送
+https://api.ejemplo.com/v1/usuarios  o  {{base}}/usuarios	https://api.example.com/v1/users 或 {{base}}/users
 Parámetros	参数
 Encabezados	标头
 Cuerpo	正文

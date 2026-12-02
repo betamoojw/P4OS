@@ -1,0 +1,111 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Paño y fósforos	臺呢與火柴
+Porotos	豆子
+Cuentaganado	手按計數器
+Tablero de estadio	體育場記分牌
+Cartel de mesa	翻頁記分牌
+Ábaco	算盤
+Pizarrón	黑板
+Truco y juegos de mesa: cuadrados de cinco fósforos, malas y buenas	適用於特魯科及桌遊：每五根火柴擺成一個方格，分上下半場計分
+Un montón en la mesa y cada uno arrastra los suyos	將一堆豆子放在桌上，各人拖動自己的豆子
+El contador de mano: lo apretás y suma	每按一次，手持計數器加一
+Lámparas, reloj de juego, tiempos y bocina	指示燈、比賽時鐘、節次和鳴笛
+Los números que se dan vuelta, para ping-pong y pádel	適用於乒乓球和板式網球的翻頁計分牌
+Cuentas de madera que se corren de a una	每次撥動一顆木珠
+Palitos o cuentas con tiza; el borrador deshace	用粉筆畫計數線或寫總分，用板擦撤銷
+No se pudo abrir la partida	無法開啟比賽
+Tocá otra vez para borrarla	再點一次刪除
+Marcador	記分牌
+Nueva	新建
+Todavía no hay partidas	暫無比賽
+Tocá Nueva y elegí con qué llevar la cuenta	點按「新建」選擇計分方式
+%s · ganó %.20s	%s · %.20s 獲勝
+%s · 1 jugada	%s · 1 次得分
+%s · %d jugadas	%s · %d 次得分
+¿Con qué llevan la cuenta?	選擇計分方式
+Hasta cuántos	目標分數
+Desde cuánto	起始值
+Jugadores y reglas	玩家與規則
+Nombre de la partida	比賽名稱
+Contadores: %d	計數器：%d
+Jugadores: %d	玩家：%d
+Sin meta	無目標分數
+Otro	其他
+Se juega a	目標得分
+Malas y buenas	分上下半場（malas、buenas）
+De corrido	連續計分
+Cómo se cuenta	計分方式
+Blancos	白豆
+Pintos	花斑豆
+Negros	黑色
+Mezclados	混合
+Meta	目標
+Fútbol	足球
+Básquet	籃球
+Handball	手球
+Hockey	曲棍球
+Otro deporte	其他運動
+Deporte	運動專案
+Minutos por tiempo	每節分鐘數
+Tiempos	節數
+Reloj para adelante	正計時
+Cuenta regresiva	倒計時
+Reloj	計時方式
+Ping-pong	乒乓球
+Pádel y tenis	板式網球和網球
+Libre	自由計分
+Reglas	一般棋子可向後吃子
+Al mejor de (sets)	盤數賽制
+Al mejor de (games)	局數賽制
+Palitos	劃線計數
+Cuentas	累計總分
+Qué se escribe	記錄內容
+Sumando	加分
+Restando	減分
+Cada anotación	每次記錄
+Desde	起始值
+Listo	完成
+Empezar	開始
+No hay nada para deshacer	沒有可撤銷的記錄
+Se reinició la cuenta	分數已重置
+Punto para	本分歸屬
+Historial	歷史記錄
+Todavía no se anotó nada	暫無得分記錄
+Deshacer	撤銷
+Cerrar	關閉
+Anotar	分數
+Anotar puntos	記分
+Cuenta en cero. Deshacer la vuelve atrás	分數已清零，可撤銷以恢復
+Sonido prendido	音效開啟
+Sonido apagado	音效關閉
+Anotar puntos...	記分…
+Poner la cuenta en cero	重置分數
+Apagar el sonido	關閉音效
+Prender el sonido	開啟音效
+¡Ganó %s!	%s 獲勝！
+Partidas ganadas:	已勝局數：
+Seguir	繼續比賽
+Revancha	再來一局
+Games	比賽記錄
+Sets	落下
+Sólo se puede deshacer el último punto	僅能撤銷最後一次得分
+El partido terminó: poné la cuenta en cero desde el menú	比賽已結束，請從選單重置分數
+TIEMPO	節次
+T+	下一節
+Tiempo +	增加一節
+El reloj vuelve al principio del tiempo	計時器將重置到本節開始
+Terminó el tiempo: pasá al siguiente	本節已結束，請進入下一節
+Ya es el último tiempo	已是最後一節
+Nosotros	我方
+Ellos	對方
+Local	主隊
+Visitante	客隊
+Contador %d	計數器 %d
+Jugador %d	玩家 %d
+Se pasa: no cuenta	超過目標，本次不計分
+malas	上半場
+buenas	下半場
+BUENAS	下半場
+MALAS	上半場
+Se borra sólo lo último que se escribió	只能擦除最後一次記錄

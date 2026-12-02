@@ -1,0 +1,59 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Cortar	剪切
+Superponer	叠加播放
+Mantener	按住播放
+Un toque lo hace sonar y otro lo corta.	点按一次播放，再次点按停止。
+Cada toque lo hace sonar de nuevo, encima de lo que ya suena.	每次点按都会重新播放，可与正在播放的声音叠加。
+Suena mientras el dedo está apoyado.	按住时播放，松开即停止。
+Efectos	影响
+Botonera	音效板
+Abierta en la placa	已在开发板上打开
+La Botonera no está abierta en la placa: los botones de acá suenan allá cuando está al frente.	开发板尚未打开音效板。音效板在前台运行时，点这里的按钮即可在开发板上播放声音。
+La Botonera está abierta pero detrás de otra app: traela al frente para que suene.	音效板正在后台运行，请在开发板上将它切换到前台再播放。
+La placa está grabando un sonido.	开发板正在录音。
+Lista para sonar	可以播放
+Sin la app al frente	应用不在前台
+Abrir en la placa	在开发板上打开
+Parar todo	全部停止
+Listo	完成
+Editar	编辑
+Todavía no hay botonera: abrí la app en la placa una vez y crea los sonidos de ejemplo y la grilla.	尚未创建音效板。请先在开发板上打开一次应用，生成示例音效和按钮布局。
+Vacío	空白
+Página %d	页面 %d
+Página	页面
+¿Borrar la página %s? Los sonidos quedan en la tarjeta.	要删除页面 %s 吗？音效文件会保留在存储卡上。
+Borrar página	删除页
+Tocá un botón para cambiarlo. Los cambios se guardan solos y la placa los toma enseguida.	点按按钮即可编辑。更改会自动保存，并立即在开发板上生效。
+Apoyá el dedo en un botón para que suene en la placa. Varios a la vez también.	按住按钮即可在开发板上播放音效，也可以同时按住多个按钮。
+(vacío)	（空）
+Botón %d	按钮 %d
+Sonido	音效
+Elegí un sonido de la tarjeta, o subí uno abajo.	请选择存储卡上的音效，或在下方上传。
+Cerrar	关闭
+Esa página está llena	该页面已满
+%s no está en la tarjeta.	存储卡上没有 %s。
+Nombre	名称
+Color	颜色
+Ícono	图标
+Al tocarlo	点按时
+Repetir en bucle	循环播放
+Volumen	音量
+Mover	移动
+A otra página...	移至其他页面…
+Vaciar	清除
+No hay botones libres en esta página	此页面没有空闲按钮
+Puesto en el botón %d	分配给按钮 %d
+No hay sonidos en la carpeta sonidos de la tarjeta.	存储卡的 sonidos 文件夹中没有音效。
+en: %s	使用位置：%s
+A un botón	分配给按钮
+Bajar	下载
+%s lo usan %d botones. ¿Borrarlo igual?	%s 已分配给 %d 个按钮。仍要删除吗？
+¿Borrar %s? No se puede deshacer.	要删除 %s 吗？此操作无法撤销。
+Borrado	已删除
+Borrar	删除
+%s no es WAV ni MP3	%s 不是 WAV 或 MP3 文件
+Subido: %s	已上传：%s
+Subir sonidos	上传音色
+WAV o MP3, cortos: la placa usa hasta un minuto de cada uno. También se graban desde la app, con el micrófono.	支持 WAV 和 MP3。每个音效最多使用一分钟，建议上传短音频。也可在开发板的应用中使用麦克风录音。
+Sonidos	音色

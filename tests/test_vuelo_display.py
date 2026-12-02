@@ -1,4 +1,4 @@
-"""Check flight quality, panel coverage and touch alignment on both geometries."""
+"""Check flight and pirate game frame coverage on both panel geometries."""
 import unittest
 
 from rv32_harness import ROOT, run_c
@@ -6,13 +6,21 @@ from rv32_harness import ROOT, run_c
 
 class VueloDisplay(unittest.TestCase):
     def test_all_qualities_fill_the_two_landscape_panels(self):
-        source = (ROOT / 'apps/vuelo/main/vuelo.c').read_text(encoding='utf-8')
-        dimension = source[source.index('static int render_dimension'):source.index('uint32_t vr_now_us')]
+        for app, timer in [('vuelo', 'vr_now_us'), ('piratas', 'prr_now_us')]:
+            with self.subTest(app=app):
+                self.check_app(app, timer)
+
+    def check_app(self, app, timer):
+        source = (ROOT / f'apps/{app}/main/{app}.c').read_text(encoding='utf-8')
+        shared = (ROOT / 'components/aos_hal/include/aos_scaled_frame.h').read_text(encoding='utf-8')
+        helper = shared[shared.index('static inline bool aos_frame_present'):]
+        dimension = source[source.index('static int render_dimension'):source.index(f'uint32_t {timer}')]
         present = source[source.index('static bool ppa_show'):source.index('static void present')]
         run_c(self, '''
 #include <stdint.h>
 #include <stdbool.h>
 #define VA_QUALITIES 3
+#define PA_QUALITIES 3
 #define AOS_PANEL_H 1280
 typedef struct {int SW, SH, fw[1], fh[1]; uint16_t *fr[1];} app_t;
 static uint16_t back;
@@ -25,13 +33,13 @@ static bool add_rect(int x,int y,int w,int h){
     int *r=rect[count++]; r[0]=x; r[1]=y; r[2]=x+w; r[3]=y+h; return true;
 }
 static bool aos_hal_display_blit_into_fit(uint16_t *b,int x,int y,int w,int h,
-        uint16_t *src,int sw,int sh,int stride,bool be) { return add_rect(x,y,w,h); }
+        const uint16_t *src,int sw,int sh,int stride,bool be) { return add_rect(x,y,w,h); }
 static bool aos_hal_display_blit_into(uint16_t *b,int x,int y,int w,int h,const uint16_t *src) {
     if(src[0] || src[w*h-1]) return false;
     return add_rect(x,y,w,h);
 }
 static bool aos_hal_display_flip(uint16_t *b){return b==&back;}
-''' + dimension + present + '''
+''' + helper + dimension + present + '''
 int test_main(void) {
     static const int heights[2][3]={{180,240,288},{200,266,320}};
     static const int widths[3]={320,426,512};

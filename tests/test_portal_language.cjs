@@ -194,10 +194,17 @@ test('app catalogues cannot overwrite portal or another app translations', async
   assert.equal(ctx.pageTranslator('two')('Pantalla'), 'Second app');
   assert.equal(ctx.pageTranslator('one')('Inicio'), 'Home');
 });
-test('app pages bind their scoped catalogues, including newly merged pages', () => {
-  for (const page of ['cartero', 'impresoras', 'can', 'luces', 'modbus', 'bolsa', 'estado', 'estudio', 'logica', 'metegol', 'oficina', 'plotter', 'traductor', 'vuelos']) {
-    const pageSource = fs.readFileSync(path.join(root, 'apps', page, 'web', `${page}.js`), 'utf8');
-    assert.match(pageSource, new RegExp(`window\\.P4OS\\.forPage\\('${page}'\\)`));
+test('shipped app pages bind their own catalogues', () => {
+  const apps = path.join(root, 'apps');
+  for (const app of fs.readdirSync(apps)) {
+    const web = path.join(apps, app, 'web');
+    if (!fs.existsSync(web)) continue;
+    for (const file of fs.readdirSync(web).filter(name => /\.m?js$/.test(name))) {
+      const source = fs.readFileSync(path.join(web, file), 'utf8');
+      if (!source.includes('.registerPage(')) continue;
+      const id = path.parse(file).name;
+      assert.ok(source.includes(`forPage('${id}')`), `${app}/web/${file} needs its own translation catalogue`);
+    }
   }
 });
 test('legacy SD app pages retain translations without replacing portal words', async () => {

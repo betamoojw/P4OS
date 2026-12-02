@@ -1,0 +1,82 @@
+# amoledos-lang 1   es -> de
+# demo.cauce.lang
+#
+# Una linea por cadena: el espanol, un TAB, la traduccion.
+# Los \n van escapados a proposito; el cargador los desescapa.
+# Una linea sin traducir (las dos mitades iguales) se ve en espanol.
+
+#: apps/cauce/main/cauce.c:107
+Arce	Ahorn
+
+#: apps/cauce/main/cauce.c:107
+Cerezo	Kirsche
+
+#: apps/cauce/main/cauce.c:107
+Fresno	Esche
+
+#: apps/cauce/main/cauce.c:611
+Tu mejor: %d	Dein Rekord: %d
+
+#: apps/cauce/main/cauce.c:613
+Sin resolver	Noch nicht gelöst
+
+#: apps/cauce/main/cauce.c:627
+Nivel %d	Level %d
+
+#: apps/cauce/main/cauce.c:1252
+¡Todos resueltos!	Alle gelöst!
+
+#: apps/cauce/main/cauce.c:1252
+¡Adentro!	Eingelocht!
+
+#: apps/cauce/main/cauce.c:1254
+En %d movimiento. El mínimo es %d.	In %d Zug. Das Minimum ist %d.
+
+#: apps/cauce/main/cauce.c:1256
+En %d movimientos. El mínimo es %d.	In %d Zügen. Das Minimum ist %d.
+
+#: apps/cauce/main/cauce.c:1259
+¡Perfecto: con el mínimo!	Perfekt: mit den wenigsten Zügen!
+
+#: apps/cauce/main/cauce.c:1261
+¡Récord! Antes: %d	Neuer Rekord! Vorher: %d
+
+#: apps/cauce/main/cauce.c:1263
+Tu mejor sigue siendo %d	Dein Rekord bleibt %d
+
+#: apps/cauce/main/cauce.c:1265
+Probá llegar con menos movimientos	Versuch es mit weniger Zügen
+
+#: apps/cauce/main/cauce.c:1408
+%d de %d estrellas	%d von %d Sternen
+
+#: apps/cauce/main/cauce.c:1409
+Jugar el nivel %d	Level %d spielen
+
+#: apps/cauce/main/cauce.c:1666
+Movimientos	Züge
+
+#: apps/cauce/main/cauce.c:1666
+Mínimo	Minimum
+
+#: apps/cauce/main/cauce.c:1705
+Deshacer	Rückgängig
+
+#: apps/cauce/main/cauce.c:1708
+Reiniciar	Neu starten
+
+#: apps/cauce/main/cauce.c:1714
+#: apps/cauce/main/cauce.c:1721
+Deslizá las piezas hasta unir la entrada roja con la salida azul.	Schiebe die Teile, bis der rote Eingang mit dem blauen Ausgang verbunden ist.
+
+#: apps/cauce/main/cauce.c:1776
+Niveles	Level
+
+#: apps/cauce/main/cauce.c:1779
+Otra vez	Nochmal
+
+#: apps/cauce/main/cauce.c:1782
+Siguiente	Weiter
+
+#: apps/cauce/main/cauce.c:1822
+Deslizá las piezas, uní la entrada con la salida y la bolita rueda.	Schiebe die Teile, verbinde Eingang und Ausgang, und die Kugel rollt.

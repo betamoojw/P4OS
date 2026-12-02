@@ -22,6 +22,7 @@
  */
 #include "vu_app.h"
 #include "aos_icon_ops.h"
+#include "aos_scaled_frame.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -388,28 +389,7 @@ static void canvas_show(app_t *a, int i)
 
 static bool ppa_show(app_t *a, int i)
 {
-    if (a->SW != aos_hal_screen_w() || a->SH != aos_hal_screen_h()) return false;
-    uint16_t *back = aos_hal_display_back();
-    if (!back) return false;
-    int W = a->fw[i], H = a->fh[i];
-    /* the largest whole sixteenth, centred */
-    int k = (a->SW * 16) / W;
-    if ((a->SH * 16) / H < k) k = (a->SH * 16) / H;
-    int dw = W * k / 16, dh = H * k / 16;
-    int x = (a->SW - dw) / 2, y = (a->SH - dh) / 2;
-    if (!aos_hal_display_blit_into_fit(back, x, y, dw, dh, a->fr[i], W, H, W, false)) return false;
-    /* At 3x the frame can leave a pixel at either edge. Panel buffers
-     * circulate between the game and LVGL, so their old edge is visible. */
-    static const uint16_t black[AOS_PANEL_H] __attribute__((aligned(64))) = {0};
-    for (int col = 0; col < a->SW - dw; col++) {
-        int px = col < x ? col : col + dw;
-        if (!aos_hal_display_blit_into(back, px, 0, 1, a->SH, black)) return false;
-    }
-    for (int row = 0; row < a->SH - dh; row++) {
-        int py = row < y ? row : row + dh;
-        if (!aos_hal_display_blit_into(back, 0, py, a->SW, 1, black)) return false;
-    }
-    return aos_hal_display_flip(back);
+    return aos_frame_present(a->SW, a->SH, a->fr[i], a->fw[i], a->fh[i]);
 }
 
 static void present(app_t *a)

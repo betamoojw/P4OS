@@ -13,6 +13,7 @@
 
 #include "lvgl.h"
 #include "aos_app.h"
+#include "aos_hal.h"
 #include <stdbool.h>
 
 #ifdef __cplusplus
@@ -121,6 +122,11 @@ void        aos_ui_boot_start_run(void);
  * does too. Up to four apps at once: false when the bar is full. From any
  * thread: the bar draws it at its next tick, within 200 ms. */
 bool        aos_ui_status_icon_set(const char *app_id, const char *glyph, uint32_t rgb);
+/* The system services' glyphs (the Zigbee radio, the Telegram bot): fn is
+ * called from the bar's tick, on LVGL's thread, once a second, and sets
+ * them with aos_ui_status_icon_set under ids of their own ("sys.*"). One
+ * provider; aos_apps registers it (aos_sys_status.c). */
+void        aos_ui_status_provider(void (*fn)(void));
 /* The system's clipboard (aos_textsel.c): plain UTF-8 text, up to 16 KB,
  * shared by every text field (hold one: Cortar, Copiar, Pegar), the apps
  * and the portal (/api/clip). set(NULL or "") empties it. get copies it
@@ -206,6 +212,26 @@ void aos_ui_hwmouse_handler(aos_hwmouse_cb_t cb);
  * opens as usual. */
 bool        aos_ui_open_app_with(const char *id, const char *arg);
 const char *aos_ui_take_open_arg(const char *id);
+
+/* ---- an app's own notifications (aos_app_notif.c) ----
+ * Mensajes' message, Correo's mail, Cielo's satellite pass: a notification
+ * of the app's, under the app's name, through the same policy as the
+ * phone's (do not disturb, the categories in Settings, the sound) into the
+ * same banner, centre and lock screen. Touching it opens the app with 'arg'
+ * (NULL: just the app), which it takes with aos_ui_take_open_arg() from its
+ * show(), and takes it off the list.
+ *
+ * 'key' is the app's name for it, any text: a new one with the same key
+ * takes the old one's place ("3 new mails"), and aos_ui_notify_withdraw()
+ * takes it away (the chat was read). NULL: each one is new and stays.
+ * Returns its uid, or 0 when the policy dropped it.
+ *
+ * Callable from any task (an app's worker thread too). Since firmware 0.37:
+ * an app that calls it says so with "fw_min" in its store.json. */
+uint32_t    aos_ui_notify(const char *app_id, aos_notif_category_t category, const char *key,
+                          const char *title, const char *message, const char *arg);
+void        aos_ui_notify_withdraw(const char *app_id, const char *key);
+uint32_t    aos_ui_notify_uid(const char *app_id, const char *key);
 
 /* The size of the container an app gets, for the current orientation. */
 void aos_ui_app_area(int32_t *w, int32_t *h);
@@ -293,6 +319,28 @@ void aos_ui_toast(const char *text, uint32_t ms);
  * clear LV_OBJ_FLAG_EVENT_BUBBLE on itself. Register before aos_ui_init(). */
 typedef void (*aos_widget_create_t)(lv_obj_t *card, int32_t w, int32_t h, const char *arg);
 void aos_ui_register_widget(const char *type, aos_widget_create_t create);
+
+/* The lock screen's widgets: small capsules under its date (a glyph and a
+ * short line), the ones chosen in Settings, Lock screen, up to three. A
+ * service registers one with its id, its name (a Spanish literal, N_() it)
+ * and its glyph (aos_sym_28); fill() is called on the LVGL task every few
+ * seconds while the lock screen shows, writes the line (and may change the
+ * glyph and its colour, 0 for white) and returns false when it has nothing
+ * to say now (no alarm set, no sensor): the capsule hides. */
+typedef bool (*aos_lock_widget_fill_t)(char *text, size_t n, const char **glyph, uint32_t *rgb);
+void aos_ui_register_lock_widget(const char *id, const char *name, const char *glyph, aos_lock_widget_fill_t fill);
+
+/* The App Library (the home screen's last page) groups the apps by the
+ * Store's categories: fn() says an app's ("juegos", "medios", "red",
+ * "taller", "crear", "programar", "utiles", "sistema"), by its id; NULL or
+ * another word puts it in "utiles". Without it there is no library. */
+typedef const char *(*aos_app_category_fn)(const char *id);
+void aos_ui_set_app_category(aos_app_category_fn fn);
+
+/* aos_dynapp: whether an app is one of the card's (a .so). Leaving it, the
+ * automatic background mode closes it unless it has something to do;
+ * without it, every app is treated as one of the firmware's. */
+void aos_ui_set_card_app_fn(bool (*fn)(const char *id));
 
 /* What the home screen's edit mode needs to offer a registered type: its
  * name and a line about it (Spanish literals, translated where they are

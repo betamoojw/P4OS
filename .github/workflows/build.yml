@@ -37,7 +37,7 @@ concurrency:
 env:
   NOT_IN_RELEASE: pato
   # carried over from the latest published release into each new one
-  CARRIED_PACKS: monsterhop_p4.pak turbo_p4.pak golf_p4.pak mila_p4.pak mila_p4.pak.1 mila_p4.pak.2 infrarrojo_p4.pak pinball_zombis_p4.pak pinball_robots_p4.pak pinball_jungla_p4.pak pinball_circo_p4.pak pinball_casino_p4.pak pinball_piratas_p4.pak bastion_p4.pak bastion_p4.pak.1 bastion_p4.pak.2 bastion_luna_p4.pak bastion_selva_p4.pak bastion_magma_p4.pak bastion_hielo_p4.pak bastion_orbita_p4.pak bastion_cristal_p4.pak bastion_cienaga_p4.pak bastion_nebula_p4.pak bastion_colmena_p4.pak bastion_nucleo_p4.pak mesa_p4.pak mesa_marmol_p4.pak mesa_vidrio_p4.pak mesa_metal_p4.pak metegol_p4.pak metegol_rio_p4.pak metegol_madrid_p4.pak metegol_munich_p4.pak metegol_londres_p4.pak metegol_mexico_p4.pak metegol_tokio_p4.pak metegol_avella_rojo_p4.pak metegol_avella_celeste_p4.pak sudoku_p4.pak vuelos_p4.pak hockey_p4.pak hockey_neon_p4.pak hockey_hielo_p4.pak oficina_p4.pak tanques_p4.pak tanques_luna.pak tanques_playa.pak tortuga_p4.pak zigbee_oui.bin zigbee_tuya.txt juguete.pak linea.pak cielo_p4.pak vision_p4.pak vision_coco_p4.pak vision_manos_p4.pak lumbre_p4.pak gecko_p4.pak
+  CARRIED_PACKS: monsterhop_p4.pak turbo_p4.pak golf_p4.pak mila_p4.pak mila_p4.pak.1 mila_p4.pak.2 infrarrojo_p4.pak pinball_zombis_p4.pak pinball_robots_p4.pak pinball_jungla_p4.pak pinball_circo_p4.pak pinball_casino_p4.pak pinball_piratas_p4.pak bastion_p4.pak bastion_p4.pak.1 bastion_p4.pak.2 bastion_luna_p4.pak bastion_selva_p4.pak bastion_magma_p4.pak bastion_hielo_p4.pak bastion_orbita_p4.pak bastion_cristal_p4.pak bastion_cienaga_p4.pak bastion_nebula_p4.pak bastion_colmena_p4.pak bastion_nucleo_p4.pak mesa_p4.pak mesa_marmol_p4.pak mesa_vidrio_p4.pak mesa_metal_p4.pak metegol_p4.pak metegol_rio_p4.pak metegol_madrid_p4.pak metegol_munich_p4.pak metegol_londres_p4.pak metegol_mexico_p4.pak metegol_tokio_p4.pak metegol_avella_rojo_p4.pak metegol_avella_celeste_p4.pak sudoku_p4.pak vuelos_p4.pak hockey_p4.pak hockey_neon_p4.pak hockey_hielo_p4.pak oficina_p4.pak tanques_p4.pak tanques_luna.pak tanques_playa.pak tortuga_p4.pak zigbee_oui.bin zigbee_tuya.txt juguete.pak linea.pak cielo_p4.pak vision_p4.pak vision_coco_p4.pak vision_manos_p4.pak lumbre_p4.pak gecko_p4.pak vision_texto_p4.pak voz_es_es_ta.bin voz_es_es_zl0_sg.bin voz_en_us_ta.bin voz_en_us_lh0_sg.bin voz_de_de_ta.bin voz_de_de_gl0_sg.bin voz_fr_fr_ta.bin voz_fr_fr_nk0_sg.bin voz_it_it_ta.bin voz_it_it_cm0_sg.bin linux_p4.pak
 
 jobs:
   languages:
@@ -61,8 +61,12 @@ jobs:
 
   firmware:
     runs-on: ubuntu-latest
-    # IDF 5.5: the ESP32-C6 link (esp_hosted 1.4) is only validated there
-    container: espressif/idf:release-v5.5
+    # IDF 5.5: the ESP32-C6 link (esp_hosted 1.4) is only validated there.
+    # The image brings v5.5.7's tools; tools/idf-patches/pin.sh then puts its
+    # IDF at the commit P4OS is built with, the same as the Mac's, and patches
+    # it (docs/BUILDING.md, "ESP-IDF"). A rolling image had built the releases
+    # with another IDF than the board's builds.
+    container: espressif/idf:v5.5.7
     strategy:
       fail-fast: false
       matrix:
@@ -76,12 +80,13 @@ jobs:
           fetch-depth: 0
       - name: tools
         # m4 to curl: CAS's engine (GMP's configure wants m4 and a native cc)
-        run: apt-get update && apt-get install -y --no-install-recommends zsh zip binutils m4 bzip2 xz-utils curl make gcc g++ libc6-dev perl
+        run: apt-get update && apt-get install -y --no-install-recommends zsh zip binutils m4 bzip2 xz-utils curl make gcc g++ libc6-dev perl patch
       - name: firmware
         shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git describe --tags --always --dirty
+          tools/idf-patches/pin.sh
           . $IDF_PATH/export.sh
           tools/build_fw.sh ${{ matrix.profile }}
       - name: bundle
@@ -108,7 +113,7 @@ jobs:
   apps:
     needs: firmware
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.5
+    container: espressif/idf:v5.5.7
     strategy:
       fail-fast: false
       matrix:
@@ -121,7 +126,7 @@ jobs:
           fetch-depth: 0
       - name: tools
         # m4 to curl: CAS's engine (GMP's configure wants m4 and a native cc)
-        run: apt-get update && apt-get install -y --no-install-recommends zsh zip binutils m4 bzip2 xz-utils curl make gcc g++ libc6-dev perl
+        run: apt-get update && apt-get install -y --no-install-recommends zsh zip binutils m4 bzip2 xz-utils curl make gcc g++ libc6-dev perl patch
       - name: this share
         id: share
         shell: bash
@@ -144,6 +149,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
+          tools/idf-patches/pin.sh
           . $IDF_PATH/export.sh
           CAS_WORK=/tmp/cas-work apps/cas/engine/build_engine.sh
       # without its engine CAS cannot be built, and build_apps.sh would stop
@@ -178,6 +184,7 @@ jobs:
         id: apps
         shell: bash
         run: |
+          tools/idf-patches/pin.sh
           . $IDF_PATH/export.sh
           PROFILE=${{ matrix.profile }} tools/ci_apps.sh ${{ matrix.shard }} 6 .appcache
       # a tag's own cache is of use to nobody: the branches keep theirs, and
@@ -204,7 +211,7 @@ jobs:
     if: "!startsWith(github.ref, 'refs/tags/')"
     needs: apps
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.5
+    container: espressif/idf:v5.5.7
     strategy:
       fail-fast: false
       matrix:
@@ -223,6 +230,7 @@ jobs:
         shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          tools/idf-patches/pin.sh
           . $IDF_PATH/export.sh
           PROFILE=${{ matrix.profile }} tools/ci_apps.sh --check ${{ matrix.shard }} 6 .appcache > /tmp/check.log 2>&1 || true
           cat /tmp/check.log
@@ -313,12 +321,13 @@ jobs:
   # (Settings, Update, or tools/install_c6.sh)
   c6:
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.5
+    container: espressif/idf:v5.5.7
     steps:
       - uses: actions/checkout@v5
       - name: firmware of the ESP32-C6
         shell: bash
         run: |
+          tools/idf-patches/pin.sh
           . $IDF_PATH/export.sh
           tools/build_c6.sh
           mkdir -p out

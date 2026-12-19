@@ -60,12 +60,14 @@ class DynamicApps(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing function aos_app_init'):
             builder.validate_so(self.compile(init=False), self.hosts)
 
-    def test_vision_module_uses_its_own_factory(self):
-        engine = self.compile(source_text='extern void host_call(void);\n'
-                              'const void *ve_module_api(void) {host_call(); return 0;}')
-        result = builder.validate_so(engine, self.hosts, module='vision')
-        self.assertTrue(result['module'])
-        self.assertIsNone(result['abi'])  # VE_ABI is checked on the target.
-        self.assertEqual(result['imports'], 1)
-        with self.assertRaisesRegex(ValueError, 'missing function ve_module_api'):
-            builder.validate_so(self.compile(), self.hosts, module='vision')
+    def test_modules_use_their_own_factory(self):
+        for app, factory in [('vision', 've_module_api'), ('scummvm', 'svm_module_api')]:
+            with self.subTest(app=app):
+                engine = self.compile(source_text='extern void host_call(void);\n'
+                                      f'const void *{factory}(void) {{host_call(); return 0;}}')
+                result = builder.validate_so(engine, self.hosts, module=app)
+                self.assertTrue(result['module'])
+                self.assertIsNone(result['abi'])  # Table ABI is checked on the target.
+                self.assertEqual(result['imports'], 1)
+                with self.assertRaisesRegex(ValueError, f'missing function {factory}'):
+                    builder.validate_so(self.compile(), self.hosts, module=app)

@@ -1,0 +1,88 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Menú	選單
+Teclado	鍵盤
+Mouse	滑鼠
+Discos	軟盤
+Deslizá para mover el mouse	滑動手指移動滑鼠
+Izquierdo	左鍵
+Derecho	右鍵
+Guardando	正在儲存
+No hay un disco para arrancar. En el menú, Discos: elegí uno para A: o C:, o arrancá de C: (la carpeta dos/c, con FreeDOS).	沒有可用的啟動盤。請開啟選單中的“磁碟”，為 A: 或 C: 選擇磁碟，或直接從 C: 啟動 FreeDOS（位於 dos/c 資料夾）。
+Tocá para abrir el menú	點選開啟選單
+Encendiendo la PC...	正在啟動電腦…
+No	關
+Sí	開
+%.1f MHz, %.0f%% del procesador de la placa	%.1f MHz，佔用開發板 CPU 的 %.0f%%
+Seguir	繼續
+Apagar y prender	關機後重新啟動
+Salir	退出
+Mudo	靜音
+Volumen	音量
+Velocidad	速度
+Lo más rápido	全速
+Muchos juegos de la época van demasiado rápido en una PC rápida: 4,77 MHz es la XT de IBM. La velocidad cambia en el momento.	許多老遊戲在高速電腦上執行過快。IBM XT 的主頻為 4.77 MHz，可作為參考。調整速度後立即生效。
+Los cambios de abajo valen al apagar y prender la PC.	以下設定在模擬電腦關機並重新啟動後生效。
+Procesador	處理器
+Placa de video	顯示卡
+Mouse (en COM1)	滑鼠（COM1）
+Memoria	記憶體
+Ninguna	無
+Memoria extendida	擴充套件記憶體
+El 286 tiene modo real y modo protegido, como un AT: los programas para 8086, 80186 y 286, HIMEM, los extensores de DOS y Windows 3.x en modo estándar, que pide 1 MB extendido. Sin coprocesador.	與 IBM AT 一樣，286 支援真實模式和保護模式，可執行 8086、80186 和 286 程式、HIMEM、DOS 擴充套件器，以及標準模式下的 Windows 3.x（需 1 MB 擴充套件記憶體）。不支援協處理器。
+Unidad	驅動器
+(vacía)	（空）
+Sacar el disquete	彈出軟盤
+Ninguno	無
+No hay imágenes de disquete en la carpeta dos/ de la tarjeta (.img, .ima).	記憶卡的 dos/ 資料夾中沒有軟盤映象（.img、.ima）。
+No hay carpetas ni imágenes de disco rígido en dos/.	dos/ 中沒有資料夾或硬碟映象。
+El disquete cambia en el momento: el programa lo ve como un disco nuevo.	更換軟盤後立即生效，程式會將其識別為新磁碟。
+Una carpeta de dos/ es un disco rígido: lo que DOS escribe vuelve a la tarjeta. El cambio vale al apagar y prender la PC.	dos/ 下的資料夾可用作硬碟，DOS 寫入的內容會儲存到記憶卡。更換硬碟後，請將模擬電腦關機再啟動。
+Arrancar de	啟動盤
+Los juegos que arrancan solos de un disquete, desde A:. FreeDOS está en C:, la carpeta dos/c.	能從軟盤自行啟動的遊戲請選擇 A:。FreeDOS 位於 C:，對應 dos/c 資料夾。
+Escribir FreeDOS en dos/c de nuevo	將 FreeDOS 重新寫入 dos/c
+Colores	顏色
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Suave	柔和
+Marcada	明顯
+Máscara de monitor	顯示器蔭罩
+Brillo	亮度
+4:3, como el monitor	4:3（原顯示器比例）
+Llenar	填充
+Forma	畫面比例
+Las líneas de barrido se ven en los modos de 200 líneas (CGA, EGA y el 13h del VGA).	掃描線在 200 行顯示模式下可見（CGA、EGA 和 VGA 的 13h 模式）。
+Siempre	始終顯示
+Nunca	從不
+Sin teclado físico	未連線實體鍵盤時顯示
+Teclado en pantalla	螢幕鍵盤
+Con \"Sin teclado físico\", se oculta solo cuando hay un teclado conectado. La tecla Teclado de la barra lo muestra y lo oculta igual. Shift, Ctrl y Alt tocados solos esperan la tecla siguiente.	選擇 \"未連線實體鍵盤時顯示\" 後，接入鍵盤時會自動隱藏螢幕鍵盤。隨時可用工具欄的“鍵盤”按鈕切換顯示。單獨點選 Shift、Ctrl 或 Alt 後，該鍵會保持按下，直到按下下一個鍵。
+Lento	慢速
+Normal	正常
+Rápido	快速
+Muy rápido	很快
+Mouse con el dedo	觸控滑鼠
+El dedo sobre la imagen mueve el mouse como un touchpad: tocar es hacer clic, tocar con dos dedos es el botón derecho, y dejar el dedo quieto un momento aprieta el izquierdo para arrastrar. Un mouse USB o Bluetooth anda solo. DOS lo ve en COM1 (CuteMouse).	螢幕可當作觸控板使用。滑動手指移動滑鼠，單指輕點相當於單擊左鍵，雙指輕點相當於單擊右鍵，單指長按後滑動即可拖動。也可直接使用 USB 或藍芽滑鼠。DOS 透過 COM1 識別滑鼠（CuteMouse）。
+Teclas	按鍵
+Joystick de la PC	電腦搖桿
+El joystick de la placa	開發板手柄
+La cruz y la palanca son el joystick del puerto de juegos; A y B sus botones. L y R, las teclas de abajo. Cambia al apagar y prender la PC.	十字鍵和搖桿控制遊戲埠上的模擬搖桿，A、B 對應搖桿按鈕。L、R 對應下方設定的按鍵。模擬電腦關機再啟動後生效。
+La cruz son las flechas; A, B, L y R, las teclas de abajo.	十字鍵對應方向鍵，A、B、L、R 對應下方設定的按鍵。
+Botón A	A 鍵
+Botón B	B 鍵
+Botón L	L 鍵
+Botón R	R 鍵
+Teclas en los botones	手柄按鍵對映
+START abre este menú.	按 START 開啟此選單。
+FreeDOS está en dos/c de nuevo	已將 FreeDOS 重新寫入 dos/c
+No se pudo escribir FreeDOS	無法寫入 FreeDOS
+Imagen	畫面
+Controles	操控
+Falta memoria	記憶體不足
+No hay un disco para arrancar: falta la carpeta dos/c	缺少 dos/c 資料夾，沒有可用的啟動盤
+Otra app está usando el procesador	其他應用正在使用處理器
+Color	顏色
+Fósforo verde	綠色熒光屏
+Fósforo ámbar	琥珀色熒光屏
+Blanco y negro	黑白

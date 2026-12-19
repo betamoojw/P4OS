@@ -1,5 +1,297 @@
 # Changelog
 
+## Unreleased
+
+- **ESP-IDF v5.5.7**, pinned, the same for the CI and for builds at home
+  (`tools/idf-patches/pin.sh`, docs/BUILDING.md): the releases had been
+  built with the CI's rolling v5.5 image, and the board's own builds with
+  an older IDF. From v5.5.7 and the commits before it, for this board: the
+  ESP32-P4's boot no longer trips on stale flash data in the L1 cache
+  after the bootloader (`esp_mmu_map_init`), the DSI's clock on the rev
+  1.3 chip, reads of the flash that could come back wrong while it is
+  written with the code running from PSRAM, the PPA's and 2D-DMA's races,
+  the P4's vector registers kept across task switches, `malloc()` no
+  longer drains the internal RAM kept for DMA before going to PSRAM, every
+  DMA stopped before a restart, the SD card's controller recovered after a
+  failed transfer, and mbedtls' and the HTTP server's fixes. Measured at
+  boot: 3.5 KB more internal RAM free than the IDF of the board's own
+  builds, PSRAM the same within 64 KB.
+- **mbedtls stays at 3.6.7**: v5.5.7's 3.6.8 makes Espressif's Zigbee
+  library (a binary built on v5.5.6) fault in `crypto_secure_msg` as soon
+  as the network runs; reported in espressif/esp-zigbee-sdk#957.
+- **The SPI bus lock fix** (espressif/esp-idf#18527) is now in the
+  releases too: only the builds at home had it.
+- **The USB host's DMA buffers in PSRAM** (PSRAM first), which the older
+  IDF did not allow (a CP2102 serial port read garbage): on v5.5.7 the same
+  port reads clean and a pendrive reads at full speed, and about 12 KB more
+  internal RAM stay free. P4OS's copy of the host library stays as it was:
+  v5.5.7's changes to it brought that garbage back.
+
+## 0.41.0 — 2026-12-13
+
+- **Linux** (`apps/linux`), a new app of the Store: a RISC-V computer
+  emulated on the board (RV32IMA with Sv32 paging, after semu) that boots
+  a real Linux 6.12 with an MMU to a root shell, with busybox, htop, `sl`
+  and ascii-invaders. Its interpreter runs some 7.5 million instructions a
+  second on the board; the prompt is up 7 s after power on, and closing
+  the app keeps the whole machine on the card, back in 1.6 s. Linux has
+  the board's network (DHCP, `ping`, `wget`; 10.0.2.2 is the board). The
+  kernel and its 32 MB ext4 disk come as a pack of 7 MB; a newer pack's
+  disk is offered in place of yours, which is kept as `rootfs.ext4.old`.
+  In French, Italian and Portuguese too, and in both icon styles (the
+  packs have 134 apps).
+- **Fixed: closing a big app opened from a page other than the first
+  could restart the board** (DOS or the Amiga, say): the home screen,
+  let go for the app, was asked to scroll before it was made again.
+
+## 0.40.1 — 2026-12-11
+
+The DOS app, updated in the Store; the firmware is 0.40.0's.
+
+- **Windows 3.0, 3.1 and 3.11 run in standard mode** (`WIN /S`): the 286
+  has its protected mode now (descriptors, the four rings, gates, tasks,
+  its exceptions, LOADALL), 1 to 4 MB of extended memory chosen in the menu,
+  the A20 line, INT 15h's block moves and the AT's ways back to real mode
+  that DOSX and HIMEM.SYS use. On the board Program Manager is up some 20 s
+  after opening the app, and an idle Windows (which polls INT 2Fh 1689h
+  instead of halting) leaves the core at 3 %. Windows is not in the app:
+  you bring your own disks; `apps/dos/README.md` has how to install it.
+- **The interpreter, four times faster on the board**: from 1.2 to about
+  5 million instructions a second, a 286 at 40 MHz (one loop function,
+  threaded dispatch, lazy flags for shifts and MUL, the rare paths out of
+  the common one), measured on a busy loop with no waits.
+- **Fixed: a file changed in place came back to the card as zeros** outside
+  the bytes changed (the C: made from the card's folder emptied its copy
+  before reading the rest from it). Windows' Setup hit it in USER.EXE; any
+  program that rewrites part of a save file did too. In 0.40.0.
+
+## 0.40.0 — 2026-12-10
+
+Old computers and consoles, as apps of the Store, each tried on the board
+(`docs/plan/RETRO.md`, `docs/plan/PRUEBAS-PLACA.md`). The ROMs that are
+not free are in none of them: the person copies their own to the card.
+
+- **Arduboy**: the little console's games (`.hex`) from the card, on a
+  console drawn in the colours you choose, with palettes and screen
+  effects for its 128x64 picture; at full speed on the board.
+- **ZX Spectrum**: the 48K, the 128K, the +2 and the +2A/+3 (their ROMs
+  come with it: Amstrad lets emulators give them away), tapes, snapshots
+  and disks, its keyboard on the screen; 50 frames a second at half a core.
+- **Commodore 64 and 128**: disks, tapes and cartridges, the 1541 exact or
+  fast, the SID on the other core; the 128 with its 80 columns, the Z80
+  and CP/M. The joystick on the screen can be hidden.
+- **ScummVM**: LucasArts', Sierra's and Revolution's adventures, one
+  engine loaded at a time; by finger, touchpad, mouse or joystick. The four
+  games ScummVM may give away come as packs in the Store.
+- **DOS**: a PC XT/AT (an 8088 or a 286, CGA/EGA/VGA, AdLib and Sound
+  Blaster) booting FreeDOS, which it writes to the card. Its interpreter
+  runs some 5 million instructions a second on the board, a 286 at 40 MHz.
+- **TI-99/4A**: its cartridges and disks, with the person's ROMs.
+- **Amiga**: an Amiga 500 with the person's Kickstart or the free AROS,
+  floppies in DF0: and DF1:, the picture as a touchpad. "Frames drawn:
+  automatic" draws every other picture while a heavy game would fall
+  behind, so it always runs at its speed. A disk whose loader looks for a
+  protected track the image lacks is said so.
+- The seven in French, Italian and Portuguese (Amiga in German too), and
+  in both icon styles: the packs have 133 apps each.
+
+## 0.39.1 — 2026-12-09
+
+- **CAS loads again.** 0.39.0's loader kept a place of the file's size for
+  a big module's image, and CAS's image (5.55 MB, its .bss) is bigger than
+  its file (5.4 MB): it was left out at boot. The place is now the image's
+  size, read from the ELF's segments, and one size class above it, where
+  the heap looks for it.
+- **An app can say it is big** (`AOS_APP_FLAG_BIG`): the home screen and
+  its HD icons are let go when it opens, without waiting for the system to
+  see it take 3 MB. The Translator (an 11.3 MB model, which found 10.7 MB)
+  and Vision say so; the Translator lets the wallpaper's photo go too.
+- **The Translator reads out loud**: a speaker reads the translation in its
+  language, and another what was typed (in the language detected, with
+  "Detectar"); a second tap stops it. It uses the board's voices
+  (`aos_hal_say`), parts of the system in the Store; with no voice for the
+  translation's language its speaker does not show.
+
+## 0.39.0 — 2026-12-09
+
+- **Vision reads text on the board.** The detector exported here at
+  512 x 384 (the same PP-OCRv6 model, 40 % faster than Espressif's 736 x
+  736, and it reads as well), the frame read in place instead of copied,
+  and the loader no longer cuts PSRAM's largest block in two when it opens
+  a big module (the image's place is kept before the file is read). About
+  1.2 s a frame with a webcam.
+- **Monitor says what the memory holds.** Its Memory section has two new
+  cards: the PSRAM by use (frame buffers, the system's code, fonts and
+  variables, LVGL's drawing, the wallpaper's photos, the HD icons, the
+  language, the card apps' code, the rest, free) and the internal RAM
+  (IRAM code, variables, task stacks with the biggest named, the DMA
+  reserve, small blocks, other blocks, free). `aos_hal_mem_book()`.
+- **More PSRAM for the big apps.** Vision lets the wallpaper's photos go
+  while it is in front (1.8 MB each, back on the way home), as Cameras in
+  HD and Bastion did; any app can ask for it from the start
+  (`aos_ui_wall_photo_spare`). Two frame buffers instead of three are an
+  option (`fbs` = 2 in `/api/tune`): 1.8 MB more for everything, Doom the
+  same at 35 fps, Monster Hop 20.8 -> 18.2. The default stays three.
+- **A search in the Store**, on the board and on the portal's Store page:
+  every word typed is looked for in each app's name and what it is, in
+  every language the catalogue has ("ajedrez" finds Chess on a board in
+  English), its file and its categories, without minding case or accents.
+  With a chip on ("Updates") it searches among those.
+- **The C6 no longer loses the radio at boot.** A board could boot with no
+  Wi-Fi and restart itself at 38 s, most often on the first boot after an
+  update (which opens every app) and now and then on plain restarts: the
+  C6 left its first radio request unanswered while the P4 was busy
+  booting. The Wi-Fi now starts once the boot is done (~2.5 s later than
+  before); a build that made the failure happen on every boot was cured
+  by it, and 7 boots in a row of the normal one were fine, the heaviest
+  included (`docs/C6.md`). Also: the apps' cache goes with an update, and
+  a lost interrupt of the C6's SDIO is found within 100 ms.
+- **The board speaks** (`aos_hal_say()`, `docs/VOICE.md`): PicoTTS with
+  its voices on the card (castellano, English, Deutsch, français, italiano;
+  each one a part of the system in the Store),
+  loaded when it first speaks and let go after 30 s. Charla reads answers
+  out loud, and its microphone button sends what is said to a
+  speech-to-text service (OpenAI, Groq, whisper on the LAN) and reads the
+  answer. `/api/say` for trying it; `aos_hal_http_request_bin()` sends a
+  binary body.
+- **Vision reads text** (a sixth mode, Texto): PP-OCRv6 on the board finds
+  the lines of a sign, a label or a page and reads them in reading order;
+  each copies with a tap, and all of them are read out loud or sent to the
+  Translator, which opens on them and translates from "Detectar". Its models
+  are an extra pack, `vision_texto_p4.pak` (1.9 MB).
+- **AI Chat** (Charla), a new app: a chat with language models over the
+  network, Anthropic's and OpenAI's protocols, so also OpenRouter, Groq,
+  Gemini, Mistral, DeepSeek and a model on a computer of the LAN (Ollama,
+  LM Studio, llama.cpp). The answer is drawn as it is written and can be
+  stopped; conversations stay on the card, keys in the board's preferences.
+  Its portal page loads keys and services from a computer
+  (`apps/charla/README.md`). Needs this firmware.
+- **HTTP read while it arrives**: `aos_hal_http_request_stream()` and
+  `aos_hal_http_read()` give an app the body of a long answer (server-sent
+  events, dechunked) as it comes, with up to five minutes for the first
+  byte; releasing it closes the connection. `tools/fake_llm.py` is a fake
+  LLM service for both protocols.
+- **AirPlay to receivers that ask for encryption** (`et=1`: an AirPort
+  Express and receivers of its time): the board sends them its sound in
+  AES with the key under RSA, as iTunes did. Those that ask only for
+  FairPlay or MFi stay greyed out (`docs/NETWORK-AUDIO.md`).
+- **USB hubs and both ports at once**: a keyboard on 21/23 and a hub with a
+  pendrive and a webcam on 25/27, all plugged in at boot, could panic the
+  USB host three different ways and roll a new firmware back. There is one
+  enumerator; a hub's ports now wait their turn as the root ports did, and
+  the three places it fell tolerate the case too (`components/usb/P4OS.md`).
+- **The icon packs** (3D toy and Line) with AI Chat: 126 apps each. AI
+  Chat, Monitor's memory cards and Vision's text mode in Portuguese,
+  French and Italian too.
+- `docs/USB.md`: why a transaction translator cannot be added to
+  ESP-IDF's host (its descriptor DMA cannot do split transactions), and how
+  to wire slow and fast devices meanwhile.
+
+## 0.38.0 — 2026-12-07
+
+Three apps for the workbench, a new game, the board's sound on network
+speakers, a setup assistant, hubs on the USB host that say what they have,
+a firmware 650 KB smaller and a clock widget in five faces.
+
+- **ADB** (new, `apps/adb`): Android phones and tablets from the board,
+  over USB or Wi-Fi, by ADB and fastboot: their details (model, Android,
+  battery, storage, screen), a live logcat with filters, a shell, their
+  files and apps, a screenshot saved to the card, and fastboot to flash
+  bootloader images. The board's ADB key is made once and kept, so a device
+  that allowed it is not asked again. Tried with an RK3566 tablet.
+- **Analizador USB** (new, `apps/analizador_usb`, "USB analyser"): what is
+  plugged into the board's USB host, hubs and all, its descriptors
+  explained field by field, a HID device's reports live, control requests
+  written by hand, and the bulk speed of a test device. A device the
+  system holds (a keyboard, a pendrive) is seen without opening it, and a
+  system keyboard's or mouse's reports live through the driver's copy;
+  each device's serial number and what it draws from its hub; each hub
+  with its ports, its supply and what it has; and a device the board
+  refused behind a hub, with what to do. Tried with a keyboard, an iPhone,
+  a gamepad and a powered 7-port hub.
+- **Central MQTT** (new, `apps/mqttx`, "MQTT hub"): an MQTT explorer with a
+  broker of the board's own; the devices at home connect to it, and a
+  bridge carries their messages to and from Home Assistant's broker or
+  another one. The topics as a tree, their values and history, publish by
+  hand.
+- **Explorador** (new, `apps/rover`, "Explorer"): an armed rover on five
+  planets the board draws live in 3D (Rust, Frost, Spore, Ember, Prism):
+  little martians in silver suits, robots, giant spiders and saucers; hunts,
+  patrols, escorts, rescues, defences and a boss on each planet, 25
+  missions and a free mode; a garage for its engine, armour, weapons and
+  paint. Two sticks on the screen, or a gamepad. 26-30 fps on the board.
+  No pack.
+- **Corsario** (Piratas) faster on the board: 17-20 fps became 22-28; its
+  triangles sorted by radix instead of insertion, no libm sines in a frame,
+  the instruments drawn by both cores, and samples that cannot show skipped.
+- **The icon packs** (3D toy and Line) have the four new apps: 125 in all.
+- **All four new apps** in English, German, French, Italian and Portuguese,
+  with their Store cards in the five too.
+- **More connections for the apps**: 16 TCP and UDP handles instead of 10
+  (`aos_hal_tcp_*`, `aos_hal_udp_*`), for a network speaker, the MQTT
+  broker's clients and the rest at once.
+- **A setup assistant** for a new board: the language (the six, a pack the
+  card lacks fetched from the Store once there is network), a test of the
+  touch on five targets that works out a correction when touches land off,
+  and two fingers at once, the Wi-Fi, the time zone and the board's name, a
+  short guide to the gestures and the portal, and the apps by theme from
+  the Store (icons, a dozen games, the workshop, the house and the network,
+  everyday things, making things), installed in the background. A board
+  that is updated never sees it; Settings, About, "Asistente de inicio"
+  opens it again.
+- **The Control Centre**: a long title no longer runs into the artist on
+  the now-playing tile, and "Grabar" there says Record, not Write, in
+  English (the Programador's keeps its own).
+
+- **Hubs on the USB host**: plugging one in no longer restarts the board
+  (a hub that dropped off while being set up hit an assert in ESP-IDF's
+  hub driver), and one failed transfer no longer gives a hub up until it is
+  unplugged (tried again, up to three in a row). The hubs show in Settings,
+  USB, and in `/api/usb`, with their ports and their supply. A keyboard,
+  mouse or pad behind a USB 2.0 hub on 25/27 cannot work, as it needs a
+  transaction translator ESP-IDF's host does not have (on 21/23 it does
+  work): Settings, the USB analyser and `/api/usb` now say so, where it
+  used to be simply missing (`docs/USB.md`; doing the translator ourselves
+  is `docs/plan/USB-TT.md`).
+- For the apps, USB: a device's descriptors as the host read them
+  (`aos_hal_usb_descriptors`), its serial number and its hub's
+  (`aos_hal_usb_device_detail`), a copy of the HID driver's reports
+  (`aos_hal_usb_hid_watch`), and the devices refused behind a hub
+  (`aos_hal_usb_refused`).
+
+- **The Store's names in the board's language**: 28 apps (Explorer,
+  Corsair, Billiards, Table Football, Flights, Translator...) showed their
+  Spanish name in the Store in every language, while the home screen had
+  them translated; the catalogue now takes the same names.
+- **The Store installs several times faster**: each file of a package was
+  checked against every other package's receipt, reading and parsing all of
+  them (about a hundred) once per file: 5 s for Billar's 6 files, 12 s for
+  the Serial Plotter's 12, on the board. They are read once per install
+  now; and after an install of an app a catalogue lists, only its own state
+  is read again, not the catalogue and every receipt (2.7 s more each).
+  Each install leaves one line in the log with where its time went.
+- **A crash says why, even when its dump cannot**: the panic's reason, the
+  registers and the code addresses on the stack go to the log that a
+  restart keeps (the panic handler printed them only to the serial port),
+  and the next boot copies that log to the card, `/crash/`, next to the
+  core dump. `tools/coredump.sh` names each address.
+
+- **The board's sound on a network speaker**: AirPlay (the receivers that
+  take it unencrypted), Google Cast and DLNA (Sonos, Denon, Yamaha, many
+  TVs), found on their own and chosen from a picker on the Control Centre's
+  now-playing tile, like the iPhone's. The whole mix goes, a second or two
+  late, in stereo at 44.1 kHz: the music and the radio straight from the
+  decoder, a 44.1 kHz file untouched. If the speaker drops it, the sound
+  comes back to the board.
+- **The firmware is 650 KB smaller**: built for size (`-Os`) but for the
+  drawing, the HAL, PNG and the link to the radio chip, which stay at -O2.
+  Nothing measured on the board got slower (boot, redraws, the card, TLS),
+  and the flash has 16 % free instead of 9 %, with all of this release in.
+- **The clock widget in five faces and as a strip**: digital, analogue,
+  flip cards, with seconds, and a calendar's sheet, chosen in its sheet in
+  the home screen's edit mode (or on the portal's Home page), in a new 4 x 1
+  size as well as the others.
+
 ## 0.37.0 — 2026-11-30
 
 Five new games, standby, apps' own notifications, voice messages and

@@ -11,11 +11,11 @@ idf_component_register(
     SRCS "aos_hal_p4.c" "aos_hal_stubs.c" "aos_notif.c" "aos_device_name.c" "aos_snd.c"
          "aos_net_p4.c" "aos_tcp.c" "aos_http.c" "aos_ws.c" "aos_logring.c" "aos_image_p4.c"
          "aos_audio_p4.c" "aos_audio.c" "aos_radio.c" "aos_aac_esp.c"
-         "aos_tls.c" "aos_fetch.c" "aos_crypto.c" "aos_nettools_p4.c"
+         "aos_tls.c" "aos_fetch.c" "aos_netout.c" "aos_netout_disc.c" "aos_netout_dlna.c" "aos_netout_cast.c" "aos_netout_raop.c" "aos_crypto.c" "aos_tts.c" "aos_nettools_p4.c"
          "aos_stats.c" "aos_tasks_p4.c"
          "aos_jpeg_p4.c" "aos_h264.c" "aos_h264_enc_p4.c"
          "aos_usb_p4.c" "aos_usb_net_p4.c" "aos_usb_hid_p4.c" "aos_usb_devs_p4.c" "aos_usb_midi_p4.c" "aos_usb_serial_p4.c" "aos_usb_uvc_p4.c" "aos_usb_uac_p4.c" "aos_usb_raw_p4.c" "aos_live.c" "aos_hid_keys.c"
-         "aos_retro_p4.c" "aos_lvmem.c" "aos_flashop_p4.c" "aos_worker_p4.c" "aos_ota_p4.c" "aos_coredump_p4.c" "aos_panel_p4.c" "aos_code_p4.c"
+         "aos_retro_p4.c" "aos_lvmem.c" "aos_flashop_p4.c" "aos_worker_p4.c" "aos_ota_p4.c" "aos_coredump_p4.c" "aos_panic_p4.c" "aos_panel_p4.c" "aos_code_p4.c"
          "aos_draw_accel_p4.c" "aos_video_p4.c" "aos_screenrec_p4.c"
     INCLUDE_DIRS "include"
     LDFRAGMENTS "psram.lf"
@@ -23,7 +23,7 @@ idf_component_register(
     PRIV_REQUIRES aos_board waveshare__esp32_p4_wifi6_touch_lcd_5 waveshare__esp_lcd_hx8394 espressif__esp_lcd_touch
                   esp_lcd esp_driver_ppa esp_driver_sdmmc sdmmc fatfs esp_mm app_update esp_hw_support
                   esp_wifi esp_netif esp_event lwip espressif__esp_wifi_remote espressif__esp_hosted
-                  espressif__mdns
+                  espressif__mdns picotts
                   esp_driver_jpeg espressif__esp_new_jpeg espressif__libpng espressif__esp_h264
                   esp_driver_i2s espressif__esp_codec_dev espressif__esp_audio_codec
                   esp_driver_tsens bootloader_support spi_flash esp_partition espcoredump
@@ -36,3 +36,11 @@ idf_component_register(
 # library's malloc, every one of them is small enough to land in internal RAM,
 # and on the board a home screen and Wi-Fi left 3,8 KB of it (2026-09-28).
 target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=lv_malloc_core" "-Wl,--wrap=lv_realloc_core")
+
+# The panic's reason and registers to the log ring before the panic handler
+# runs (aos_panic_p4.c): the UART it prints them to has nobody reading.
+target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_panic_handler")
+
+# esp_hosted's wait for the C6's SDIO interrupt, in slices that look at DAT1
+# again (aos_hal_p4.c, __wrap_sdmmc_io_wait_int): a lost edge stalled the link.
+target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=sdmmc_io_wait_int")

@@ -452,7 +452,9 @@ static const char *host_state_text(uint32_t *color)
     if (!aos_hal_usb_host_on()) return _("Apagado.");
     aos_usb_dev_t dv[10];
     int n = aos_hal_usb_devices(dv, 10);
-    if (n <= 0) {
+    aos_usb_refused_t rf[4];
+    int nr = aos_hal_usb_refused(rf, 4);
+    if (n <= 0 && nr <= 0) {
         *color = 0xFF9F0A;
         return _("Esperando dispositivos en el conector de 40 pines.");
     }
@@ -468,6 +470,17 @@ static const char *host_state_text(uint32_t *color)
         o += snprintf(t + o, sizeof t - o, "%s%s (%s%s): %s", o ? "\n" : "", name,
                       dv[i].port == AOS_HAL_USB_HOST_HEADER ? AOS_USB_FS_PINS : AOS_USB_HS_PINS, dv[i].hub_port ? ", hub" : "",
                       use[0] ? use : _("sin uso todavía"));
+    }
+    /* what a hub has and the host could not take: a slow device behind a
+     * fast hub (aos_hal_usb_refused) */
+    for (int i = 0; i < nr && o < sizeof t; i++) {
+        *color = 0xFF9F0A;
+        o += snprintf(t + o, sizeof t - o, "%s", o ? "\n" : "");
+        o += snprintf(t + o, sizeof t - o,
+                      _("Puerto %d del hub (25/27): un dispositivo lento (teclado, mouse, joystick) que acá no anda. "
+                        "Detrás de un hub de alta velocidad necesita un traductor (TT) que la placa no tiene: pasá el "
+                        "hub a 21/23 o enchufalo directo."),
+                      rf[i].hub_port);
     }
     /* why a pendrive is not mounted (the HAL's key, aos_usb_p4.c) */
     (void)N_("sin FAT32 que montar: exFAT y NTFS no se leen");
@@ -499,7 +512,11 @@ static void usb_refresh(void)
     int hn = aos_hal_usb_host_on() ? aos_hal_usb_host_devices(hi, AOS_USB_HOST_MAX) : -1;
     aos_usb_dev_t dv[10];
     int nd = aos_hal_usb_devices(dv, 10);
-    int key = (mode << 4) | (aos_hal_usb_busy() << 3) | (aos_hal_usb_connected() << 2) | ((hn + 1) << 8) | (nd << 20);
+    aos_usb_refused_t rf[4];
+    int nr = aos_hal_usb_refused(rf, 4);
+    int key = (mode << 4) | (aos_hal_usb_busy() << 3) | (aos_hal_usb_connected() << 2) | ((hn + 1) << 8) | (nd << 20) |
+              (nr << 26);
+    for (int i = 0; i < nr; i++) key = key * 31 + rf[i].hub_addr * 16 + rf[i].hub_port;
     for (int i = 0; i < hn; i++) key ^= (hi[i].device | hi[i].mounted << 1) << (12 + 2 * i);
     /* and what each device is used for, which drivers say a moment later */
     for (int i = 0; i < nd; i++)
@@ -2996,6 +3013,9 @@ static void build_time(lv_obj_t *p)
     note(p, _("La hora llega por la red (SNTP). La placa no tiene reloj con pila todavía."));
 }
 
+/* the setup assistant again (aos_setup.c): idioma, pantalla, Wi-Fi, hora, Tienda */
+static void setup_cb(lv_event_t *e) { (void)e; aos_setup_start(); }
+
 static void build_about(lv_obj_t *p)
 {
     char v[64];
@@ -3003,6 +3023,7 @@ static void build_about(lv_obj_t *p)
     row(g, NULL, 0, _("Placa"), aos_hal_board_name(), false, NULL, NULL);
     row(g, NULL, 0, _("Firmware"), aos_hal_firmware_version(), false, NULL, NULL);
     row(g, NULL, 0, _("Nombre en la red"), aos_hal_device_name(), true, name_cb, NULL);
+    row(g, NULL, 0, _("Asistente de inicio"), NULL, true, setup_cb, NULL);
     build_portal(p);
     g = group(p, _("MEMORIA"));
     uint32_t fi = 0, fp = 0;

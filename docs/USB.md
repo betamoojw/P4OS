@@ -299,12 +299,36 @@ half a second later (most likely the 5 V dipping, through the wires from
 pin 1, at the moment of plugging in); and once the hub refused a port
 status request right after powering its ports and stayed out until it was
 unplugged. A hub with its own supply also gives the devices their 5 V. The
-hubs themselves do not show in the devices list (the library does not
-announce them to its clients); what hangs from them does, with the hub's
-port. On 25/27 a High-Speed hub
+library does not announce the hubs themselves to its clients; since
+2026-12-07 `aos_usb_devs_p4.c` finds them in its address list once a second
+and lists them with the rest (class 0x09, uses "hub"), and asks each one,
+without waiting, its ports (its hub descriptor) and its supply (GET_STATUS,
+again every 5 s): `aos_hal_usb_device_detail()` gives them as `ports` and
+`power`, and as `hub_ports` and `hub_power` for what hangs from it. What
+hangs from a hub shows with the hub's port. On 25/27 a High-Speed hub
 runs at High Speed; a Full- or Low-Speed device behind a High-Speed hub
 needs split transactions, which ESP-IDF does not do (a keyboard behind a
-High-Speed hub on 25/27 does not work; on 21/23 it does).
+High-Speed hub on 25/27 does not work; on 21/23 it does). Since 2026-12-07 such a refusal shows: the library tells the
+firmware (`aos_p4_usb_hub_refused`, `components/usb/hub.c`), and
+`aos_hal_usb_refused()` lists the hub ports with a device the host refused,
+while the hub says something is plugged into them (asked once a second,
+without waiting; the refusal itself disables the port, which the library
+reports as a disconnection at once). Settings, USB, says it in orange and
+`/api/usb` has them in `refused`.
+
+Why it cannot simply be added: the two cores are Synopsys DWC_otg 4.00a,
+and ESP-IDF's host runs them in descriptor (scatter-gather) DMA, which the
+core cannot do split transactions in; the mode is one for the whole host,
+not per channel. Linux's dwc2 says the same and keeps that mode off for
+this reason; TinyUSB does splits with the core in slave or buffer DMA. A
+translator of our own means rewriting the lower half of the host for
+25/27, or another USB stack there with every P4OS driver ported to it:
+left aside for now (2026-12-07, `docs/plan/USB-TT.md`). **The way to wire
+it:** keyboards, mice, pads, MIDI, USB-serial adapters on 21/23 (a hub
+there is fine: everything behind it runs at Full Speed); pendrives,
+webcams, sound cards on 25/27, behind a hub too. Tried on 2026-12-07 with
+a powered 7-port hub on 25/27 holding a pendrive (mounted, High Speed)
+and a webcam at once, and a keyboard on 21/23.
 
 ### The devices
 
@@ -468,7 +492,12 @@ but a CP2102 serial port then read 400 KB/s of repeated garbage, which no
 cable at 115200 baud carries, and closing the port in the middle of it
 aborted in Espressif's CDC-ACM driver (a restart). Back in internal RAM,
 the same port read nothing until the ESP32 behind it was reset, and then
-its boot log, clean. A camera that declares
+its boot log, clean. **Since ESP-IDF v5.5.7 (2026-12-16) the buffers are in
+PSRAM again**: the same kind of ESP32 on a CP2102 reads nothing until it is
+reset and then its boot log, 2964 bytes, clean, with no garbage while idle
+and no fault on closing; a Kingston pendrive on the Full Speed port reads a
+1.5 MB file at 960-970 KB/s, that port's top; and the internal RAM free goes
+from about 135 KB to about 147 KB with the same use. A camera that declares
 no name shows as "Webcam vid:pid". `/api/usb` `cameras` lists each with
 its MJPEG sizes, and `camera_stream` the one streaming.
 
@@ -545,6 +574,40 @@ transfer refused until the host was started again, which the app does by
 itself when the box is the only device on it. Never send a vendor request
 the bare FX2 does not know: the host keeps it out and the device cannot be
 opened again until it is plugged anew.
+
+### Looking without opening
+
+Since 2026-12-06, for the USB analyser (`apps/analizador_usb`), three things
+an app can see of any device without opening it, so also of one the board's
+drivers hold (a keyboard, a pendrive, a webcam), and without a single
+request reaching it:
+
+- `aos_hal_usb_descriptors(addr, buf, max)`: the device descriptor and the
+  active configuration's whole descriptor, as the host library read them
+  when the device came (`aos_usb_devs_p4.c` keeps every device open, so
+  they stay there).
+- `aos_hal_usb_device_detail(addr, &d)`: the serial number string, what the
+  configuration declares it draws (`bMaxPower`) and whether it says it has
+  a supply of its own; and the hub it hangs from: its address, name and
+  IDs, its downstream ports and whether it runs on its own supply. That part
+  does ask the hub (a `GET_STATUS`, whose bit 0 is the supply in use, and
+  its hub descriptor), on the calling app's thread; the hub's configuration
+  answers first (bus-powered, self-powered, or either). The current a port
+  actually gives cannot be measured on this board: there is no sensor on
+  VBUS.
+- From the HID driver (`aos_usb_hid_p4.c`): `aos_hal_usb_hid_watch(addr)`
+  copies every input report it receives from that device into a queue of
+  128 in PSRAM, which `aos_hal_usb_hid_watch_read()` empties (with the time,
+  the interface, the bytes as they came, cut at 64), counting what did not
+  fit; one device at a time. A keyboard or mouse the system holds is then
+  seen live without `GET_REPORT`, which many refuse and the driver does not
+  use. `aos_hal_usb_hid_report_desc(addr, intf, ...)` gives the report
+  descriptor the driver read, to decode them.
+
+In the simulator `P4_SIM_USB=fake` answers all four for its seven made-up
+devices (the keyboard's and the knob's reports made up as they would come;
+one hub on the bus, one with a supply); with the Mac's libusb they answer
+nothing for the Mac's devices.
 
 In the simulator the same functions run on the Mac's libusb
 (`sim/usb_raw_sim.c`) with `P4_SIM_USB=1`: an app then drives the real

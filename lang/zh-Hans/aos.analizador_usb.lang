@@ -1,0 +1,744 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Borrar	删除
+Listo	完成
+Los bytes en hexa, separados por espacios: 01 02 FF	请输入用空格分隔的十六进制字节，例如 01 02 FF
+No hay memoria para el analizador	内存不足，无法启动分析仪
+Según cada interfaz	按接口区分
+Audio	音频
+Comunicaciones (CDC)	通信（CDC）
+HID (teclados, mouse, joysticks)	人机接口设备（HID，键盘、鼠标和摇杆）
+Física	物理接口
+Imagen (cámaras de fotos, PTP)	图像（数码相机、PTP）
+Impresora	打印机
+Almacenamiento masivo	大容量存储
+Hub	集线器
+Datos de CDC	CDC 数据
+Tarjeta inteligente	智能卡
+Seguridad de contenido	内容安全
+Video	视频
+Salud personal	个人健康设备
+Audio y video	音频和视频
+Billboard (USB-C)	USB-C 公告牌设备
+Puente USB-C	USB-C 网桥
+Diagnóstico	诊断
+Inalámbrico (Bluetooth)	无线（蓝牙）
+Varios (con IAD)	其他设备（含 IAD）
+De aplicación (DFU, IrDA, medición)	应用专用（DFU、IrDA、测试与测量）
+Del fabricante	厂商自定义
+Desconocida	未知
+control de audio	音频控制
+audio en streaming	音频流
+MIDI	MIDI 音乐
+puerto serie (ACM)	串口（ACM）
+red Ethernet (ECM)	以太网（ECM）
+red (NCM)	网络（NCM）
+módem (MBIM)	调制解调器（MBIM）
+red (EEM)	网络（EEM）
+teclado de arranque	启动协议键盘
+mouse de arranque	启动协议鼠标
+de arranque	启动协议接口
+PTP	图片传输协议（PTP）
+unidireccional	单向
+bidireccional	双向
+SCSI por bulk-only	仅批量传输的 SCSI
+SCSI por UAS	通过 UAS 传输的 SCSI
+disquetera (UFI)	软盘驱动器（UFI）
+CD/DVD (MMC-5)	光驱（CD/DVD，MMC-5）
+SCSI	SCSI 接口
+Full Speed	全速
+High Speed, un TT	高速，共用一个事务转换器
+High Speed, un TT por puerto	高速，每个端口独立使用事务转换器
+control de video	视频控制
+video en streaming	视频流
+colección de interfaces	接口集合
+Bluetooth	蓝牙
+compuesto, con IAD	复合设备，含 IAD
+actualización de firmware (DFU)	固件更新（DFU）
+IrDA	红外通信（IrDA）
+medición (USBTMC)	测试与测量（USBTMC）
+El que eligió el host	主机选中的配置
+Inglés (EE. UU.)	英语（美国）
+Inglés (Reino Unido)	英语（英国）
+Castellano (España, tradicional)	西班牙语（西班牙，传统排序）
+Castellano (España)	西班牙语（西班牙）
+Castellano (Argentina)	西班牙语（阿根廷）
+Castellano (México)	西班牙语（墨西哥）
+Alemán	德语
+Francés	法语
+Italiano	意大利语
+Portugués (Brasil)	葡萄牙语（巴西）
+Portugués (Portugal)	葡萄牙语（葡萄牙）
+Japonés	日语
+Coreano	韩语
+Chino simplificado	简体中文
+Chino tradicional	繁体中文
+Ruso	俄语
+Neerlandés	荷兰语
+Sueco	瑞典语
+Polaco	波兰语
+Otro idioma	其他语言
+High Speed, 480 Mbit/s	高速，480 Mbit/s
+Full Speed, 12 Mbit/s	全速，12 Mbit/s
+Low Speed, 1,5 Mbit/s	低速，1.5 Mbit/s
+pines 21/23	引脚 21/23
+pines 25/27	引脚 25/27
+teclado	键盘
+mouse	鼠标
+joystick	摇杆
+teclas multimedia	多媒体键
+teclas de sistema	系统按键
+hub	集线器
+disco	磁盘
+sin montar	未挂载
+puerto serie	串口
+cámara	摄像头
+parlante	扬声器
+micrófono	麦克风
+Consumo: no se pudo leer	无法读取供电信息
+Tiene fuente propia: no le pide corriente al puerto	自供电，不从端口取电
+Pide %u mA de los 500 mA que da el puerto%s	取电 %u mA，端口可提供 500 mA%s
+ (y tiene fuente propia)	（同时使用自供电）
+Pide %u mA de los 500 mA que da el hub, que tiene fuente propia%s	取电 %u mA，独立供电的集线器可提供 500 mA%s
+Pide %u mA de los 100 mA que da el hub, que se alimenta del USB%s	取电 %u mA，USB 供电的集线器可提供 100 mA%s
+Pide %u mA; el hub da 500 mA si tiene fuente, 100 mA si no%s	取电 %u mA，集线器独立供电时可提供 500 mA，否则为 100 mA%s
+control	控制传输
+isócrono	等时传输
+bulk	批量传输
+interrupción	中断传输
+CDC: cabecera	CDC：头部
+CDC: manejo de llamadas	CDC：呼叫管理
+CDC: control abstracto (ACM)	CDC：抽象控制模型（ACM）
+CDC: unión de interfaces	CDC：联合描述符
+CDC: red Ethernet	CDC：以太网
+CDC: NCM	CDC：网络控制模型（NCM）
+CDC: MBIM	CDC：移动宽带接口模型（MBIM）
+CDC: descriptor funcional	CDC：功能描述符
+Audio: cabecera	音频：头部
+Audio: terminal de entrada	音频：输入终端
+Audio: terminal de salida	音频：输出终端
+Audio: mezclador	音频：混音单元
+Audio: selector	音频：选择单元
+Audio: unidad de controles	音频：功能单元
+Audio: efecto	音频：效果单元
+Audio: procesamiento	音频：处理单元
+Audio: extensión	音频：扩展单元
+Audio: fuente de reloj	音频：时钟源
+Audio: selector de reloj	音频：时钟选择器
+Audio: multiplicador de reloj	音频：时钟倍频器
+Audio: descriptor de control	音频：控制描述符
+Audio: streaming general	音频：通用流描述符
+Audio: formato	音频：格式
+Audio: descriptor de streaming	音频：流描述符
+MIDI: cabecera	MIDI：头部
+MIDI: jack de entrada	MIDI：输入插孔
+MIDI: jack de salida	MIDI：输出插孔
+MIDI: elemento	MIDI：元素
+MIDI: descriptor	MIDI：描述符
+Video: cabecera de control	视频：控制头
+Video: terminal de entrada (cámara)	视频：输入终端（摄像头）
+Video: terminal de entrada	视频：输入终端
+Video: terminal de salida	视频：输出终端
+Video: selector	视频：选择单元
+Video: unidad de procesamiento	视频：处理单元
+Video: extensión del fabricante	视频：厂商扩展单元
+Video: codificador	视频：编码单元
+Video: descriptor de control	视频：控制描述符
+Video: cabecera de entrada	视频：输入头
+Video: cabecera de salida	视频：输出头
+Video: foto fija	视频：静态图像帧
+Video: formato sin comprimir	视频：未压缩格式
+Video: cuadro sin comprimir	视频：未压缩帧
+Video: formato MJPEG	视频：MJPEG 格式
+Video: cuadro MJPEG	视频：MJPEG 帧
+Video: color	视频：颜色匹配
+Video: formato por cuadros (H.264...)	视频：基于帧的格式（H.264 等）
+Video: cuadro por cuadros	视频：基于帧的帧描述符
+Video: formato H.264	视频：H.264 格式
+Video: descriptor de streaming	视频：流描述符
+Descriptor de la clase	类描述符
+Dispositivo · USB %x.%x · %04x:%04x	设备 · USB %x.%x · %04x:%04x
+Calificador: cómo sería a la otra velocidad	设备限定符：另一种速率下的特性
+BOS: %d capacidades del dispositivo	BOS：%d 项设备能力
+USB 2.0 extendido (LPM)	USB 2.0 扩展（LPM）
+SuperSpeed	超高速
+identificador del contenedor	容器 ID
+plataforma (WebUSB, Microsoft OS 2.0)	平台（WebUSB、Microsoft OS 2.0）
+SuperSpeed Plus	增强型超高速
+Billboard	公告牌设备
+otra	其他
+Capacidad: %s	设备能力：%s
+Configuración %d%s%s	配置 %d%s%s
+ · en uso	 · 使用中
+Función: %s (interfaces %d a %d)	功能：%s（接口 %d 到 %d）
+Interfaz %d · alternativa %d · %s	接口 %d · 备用设置 %d · %s
+Endpoint (corto)	端点（描述符过短）
+Endpoint 0x%02X · %s · %s · %d bytes	端点 0x%02X · %s · %s · %d 字节
+entrada	输入
+salida	输出
+HID %x.%02x · descriptor de reporte de %d bytes	HID %x.%02x · 报告描述符长 %d 字节
+MIDI: endpoint	MIDI：端点
+Audio: endpoint	音频：端点
+Video: endpoint de interrupción	视频：中断端点
+Endpoint de la clase	类专用端点
+Descriptor 0x%02X (%d bytes)	描述符 0x%02X（%d 字节）
+%s: no tiene	%s：无
+%s: el texto %u, que no se pudo leer	%s：无法读取字符串 %u
+bit %d	第 %d 位
+ninguno	无
+el descriptor mide %u bytes	此描述符长 %u 字节
+dispositivo	设备
+configuración	配置
+interfaz	接口
+endpoint	端点
+calificador del dispositivo	设备限定符
+asociación de interfaces (IAD)	接口关联（IAD）
+capacidad del dispositivo	设备能力
+de la clase	类专用
+de la clase, para la interfaz (CS_INTERFACE)	接口类专用（CS_INTERFACE）
+de la clase, para el endpoint (CS_ENDPOINT)	端点类专用（CS_ENDPOINT）
+otro	其他
+ (con BOS: LPM y capacidades)	（含 BOS：LPM 与设备能力）
+ (SuperSpeed)	（超高速）
+cada interfaz dice su clase	每个接口单独声明所属类别
+sin un significado propio	单独使用时没有含义
+ninguno en particular	无特定类型
+junto con la subclase, lo de arriba	与子类结合解读，见上文
+el endpoint 0 (el de control) lleva paquetes de %u bytes	端点 0 为控制端点，数据包大小为 %u 字节
+las configuraciones que tendría a la otra velocidad	在另一种速率下可用的配置
+el fabricante, como lo registró en el USB-IF	在 USB-IF 注册的厂商
+el producto, como lo numera el fabricante	厂商分配的产品编号
+la versión del aparato:	设备版本：
+el fabricante	制造商
+el producto	产品名称
+el número de serie	序列号
+tiene %u configuraciones; el host elige una	共 %u 个配置，由主机选择一个
+tiene una sola configuración	只有一个配置
+la configuración entera, con todo lo que cuelga, mide %u bytes	整个配置及其下属描述符共 %u 字节
+cuántas interfaces tiene	接口数量
+el número que manda SET_CONFIGURATION para elegirla%s	选择此配置时 SET_CONFIGURATION 发送的编号%s
+; es la que está en uso	，当前正在使用
+el nombre de la configuración	配置名称
+con fuente propia	自供电
+se alimenta del USB	由 USB 供电
+; puede despertar al host (remote wakeup)	，可远程唤醒主机
+pide hasta %u mA del bus (en unidades de 2 mA)	总线最大取电电流为 %u mA（单位为 2 mA）
+la primera interfaz de la función	此功能的第一个接口
+cuántas interfaces seguidas forman la función	此功能包含的连续接口数
+el nombre de la función	功能名称
+el número de la interfaz	接口编号
+una alternativa: otros endpoints u otro ancho de banda, que se elige con SET_INTERFACE	备用设置，可通过 SET_INTERFACE 选择其他端点或带宽
+la alternativa de siempre, la que rige al configurar	默认备用设置，配置完成后生效
+los endpoints, sin contar el 0	端点数量，不含端点 0
+el nombre de la interfaz	接口名称
+el endpoint %u, %s	端点 %u，%s
+de entrada (del aparato al host)	输入（IN，设备到主机）
+de salida (del host al aparato)	输出（OUT，主机到设备）
+sin sincronizar	无同步
+asincrónico	异步
+adaptativo	自适应
+sincrónico	同步
+de datos	数据
+de realimentación	反馈
+de datos con realimentación implícita	含隐式反馈的数据
+reservado	已保留
+isócrono, %s, %s	等时传输，%s，%s
+paquetes de %d bytes, %d por microcuadro: hasta %d bytes cada 125 µs	每包 %d 字节，每微帧 %d 包，每 125 µs 最多 %d 字节
+paquetes de hasta %d bytes	每包最多 %d 字节
+el host lo atiende cada %u ms	主机每 %u ms 轮询一次
+cada %u microcuadros: cada %u µs	每 %u 个微帧一次，即每 %u µs 一次
+cada %u microcuadros: cada %u ms	每 %u 个微帧一次，即每 %u ms 一次
+cada %u cuadros: cada %u ms	每 %u 帧一次，即每 %u ms 一次
+fuera de rango	超出范围
+a lo sumo un NAK cada %u microcuadros	每 %u 个微帧最多一次 NAK
+no se usa para este tipo	此类型不使用此字段
+de Audio 1: cada cuánto informa la realimentación	音频 1.0：反馈上报间隔
+el endpoint de sincronización	同步端点
+no tiene	无
+la versión de HID:	HID 版本：
+no dice	未指定
+árabe	阿拉伯语
+belga	比利时
+canadiense bilingüe	加拿大双语
+canadiense francés	加拿大法语
+checo	捷克语
+danés	丹麦语
+finlandés	芬兰语
+francés	法语
+alemán	德语
+griego	希腊语
+hebreo	希伯来语
+húngaro	匈牙利语
+internacional (ISO)	国际标准（ISO）
+italiano	意大利语
+japonés (Katakana)	日语（片假名）
+coreano	韩语
+latinoamericano	拉丁美洲
+neerlandés	荷兰语
+noruego	挪威语
+persa	波斯语
+polaco	波兰语
+portugués	葡萄牙语
+ruso	俄语
+eslovaco	斯洛伐克语
+español	西班牙语
+sueco	瑞典语
+suizo francés	瑞士法语
+suizo alemán	瑞士德语
+suizo	瑞士
+taiwanés	台湾
+turco Q	土耳其语 Q 键盘
+británico	英国
+estadounidense	美国
+yugoslavo	南斯拉夫
+turco F	土耳其语 F 键盘
+el país del teclado: %s	键盘所属国家或地区：%s
+los descriptores de la clase que siguen	后续的类描述符
+de reporte: qué datos manda y recibe	报告：收发的数据格式
+físico	物理描述符
+mide %u bytes	长度为 %u 字节
+la versión de CDC:	CDC 版本：
+maneja las llamadas él mismo	设备自行管理呼叫
+no maneja llamadas	不支持呼叫管理
+, por la interfaz de datos	，通过数据接口传输
+la interfaz de datos	数据接口
+Set/Get/Clear_Comm_Feature	设置、获取或清除通信特性
+velocidad y formato (Set/Get_Line_Coding), DTR/RTS y estado	速率和格式（Set/Get_Line_Coding）、DTR/RTS 及状态
+Send_Break	发送中断信号（Send_Break）
+Network_Connection	网络连接（Network_Connection）
+la interfaz que manda	控制接口
+una interfaz que le obedece	从属接口
+la dirección MAC	MAC 地址
+las estadísticas que lleva	设备记录的统计信息
+tramas de hasta %u bytes	每帧最多 %u 字节
+filtros de multicast	组播过滤器
+filtros para despertar	唤醒过滤器
+USB sin especificar	USB，未定义
+streaming por USB	USB 流传输
+USB del fabricante	USB，厂商自定义
+entrada sin especificar	输入，未定义
+micrófono de escritorio	桌面麦克风
+micrófono personal	个人麦克风
+micrófono omnidireccional	全向麦克风
+arreglo de micrófonos	麦克风阵列
+salida sin especificar	输出，未定义
+auriculares	耳机
+parlante de escritorio	桌面扬声器
+auricular con micrófono	耳麦
+entrada de línea	线路输入
+S/PDIF	S/PDIF 接口
+la versión de USB Audio:	USB 音频版本：
+qué clase de aparato de audio es	音频设备类型
+todos los descriptores de control juntos	所有控制描述符的总长度
+si se puede pedir la latencia	是否支持读取延迟
+las interfaces de streaming que maneja	此设备管理的流接口
+una interfaz de streaming	流接口
+el número del terminal, para conectarlo	用于连接的终端编号
+el terminal que va con este	与之配对的终端
+el reloj que usa	使用的时钟
+los canales	声道
+el nombre del primer canal	第一个声道的名称
+los controles del terminal	终端控制项
+el nombre del terminal	终端名称
+%u canal	%u 声道
+%u canales	%u 个通道
+izquierdo	左
+derecho	右
+centro	中置
+graves (LFE)	低频效果（LFE）
+izquierdo de atrás	左环绕
+derecho de atrás	右环绕
+izquierdo del centro	中置偏左
+derecho del centro	中置偏右
+atrás	环绕
+izquierdo del costado	左侧
+derecho del costado	右侧
+arriba	顶部
+recibe del terminal o unidad %u	来自终端或单元 %u
+el número de la unidad	单元编号
+silencio	静音
+volumen	音量
+graves	低音
+medios	中音
+agudos	高音
+ecualizador	均衡器
+control automático de ganancia	自动增益控制
+retardo	延迟
+refuerzo de graves	低音增强
+loudness	响度
+canal %d: %s	声道 %d：%s
+todos los canales: %s	所有声道：%s
+bytes de controles por canal	每个声道的控制字节数
+el nombre de la unidad	单元名称
+el número del reloj	时钟编号
+externo	外部
+interno fijo	内部，固定频率
+interno variable	内部，可变频率
+interno programable	内部，可编程
+, sincronizado con los SOF	，与帧起始信号（SOF）同步
+si se puede pedir o cambiar la frecuencia	是否支持读取或设置频率
+el nombre del reloj	时钟名称
+está conectada al terminal %u	关联终端 %u
+si se pueden pedir los formatos activos	是否支持读取当前格式
+tipo I: muestras PCM, una tras otra	I 型：依次排列的 PCM 采样
+otro tipo	其他类型
+PCM	脉冲编码调制（PCM）
+PCM8	8 位脉冲编码调制（PCM8）
+IEEE float	IEEE 浮点
+A-law	A 律
+mu-law	μ 律
+se demora %u cuadros	延迟 %u 帧
+PCM de 8 bits	8 位 PCM
+AC-3	AC-3 音频
+cada muestra ocupa %u bytes	每个采样占 %u 字节
+de esos, %u bits son de sonido	其中 %u 位是音频数据
+frecuencias fijas, en la lista	列表中的固定采样率
+un rango continuo	连续范围
+%u muestras por segundo	每秒 %u 个采样
+la versión de USB MIDI:	USB MIDI 版本：
+todos los descriptores de MIDI juntos	所有 MIDI 描述符的总长度
+embebido: el lado del USB	内置：USB 端
+externo: un conector del aparato	外部：设备上的连接器
+el número del jack	插孔编号
+el nombre del jack	插孔名称
+de cuántos lados recibe	输入源数量
+recibe del jack %u, pin %u	来自插孔 %u 的引脚 %u
+la versión de USB Video:	USB 视频版本：
+su reloj: %u Hz (para las marcas de tiempo)	时钟频率：%u Hz（用于时间戳）
+las interfaces de streaming	流接口
+un sensor de cámara	摄像头传感器
+otra entrada	其他输入
+para el zoom óptico; 0 si no tiene	用于光学变焦，若不支持则为 0
+bytes de controles	控制字节数
+barrido	扫描模式
+modo de exposición automática	自动曝光模式
+prioridad de exposición	曝光优先级
+exposición	曝光
+exposición relativa	相对曝光
+foco	对焦
+foco relativo	相对对焦
+iris	光圈
+iris relativo	相对光圈
+zoom	变焦
+zoom relativo	相对变焦
+paneo e inclinación	水平和垂直转动
+paneo e inclinación relativos	相对水平和垂直转动
+giro	滚转
+giro relativo	相对滚转
+foco automático	自动对焦
+privacidad	隐私保护
+foco simple	简单对焦
+ventana	窗口
+región de interés	感兴趣区域
+streaming por USB: el video sale por acá	USB 流传输：视频从此处输出
+otra salida	其他输出
+el zoom digital máximo, por 100; 0 si no tiene	最大数码变焦倍数乘以 100，若不支持则为 0
+brillo	亮度
+contraste	对比度
+tono	色调
+saturación	饱和度
+nitidez	锐度
+gamma	伽马值
+temperatura del blanco	白平衡色温
+componentes del blanco	白平衡分量
+compensación de contraluz	逆光补偿
+ganancia	增益
+frecuencia de la red eléctrica	电源频率
+tono automático	自动色调
+temperatura del blanco automática	自动白平衡色温
+componentes del blanco automáticos	自动白平衡分量
+zoom digital	数码变焦
+límite del zoom digital	数码变焦上限
+video analógico	模拟视频制式
+bloqueo analógico	模拟视频锁定
+contraste automático	自动对比度
+las normas de video analógico que conoce	支持的模拟视频制式
+identifica los controles propios del fabricante	标识厂商自定义的控制项
+cuántos controles propios tiene	厂商自定义控制项数量
+%.1f cuadros por segundo	每秒 %.1f 帧
+cuántos formatos ofrece	可用格式数量
+todos los descriptores de streaming juntos	所有流描述符的总长度
+el endpoint por el que llega el video	接收视频的端点
+cambia de formato solo	支持动态切换格式
+sin cambios dinámicos de formato	不支持动态切换格式
+no saca fotos fijas	不支持静态图像
+fotos del mismo video	从视频流中截取静态图像
+fotos parando el video	暂停视频后拍照
+fotos por un endpoint aparte	通过独立端点传输静态图像
+tiene un botón de disparo	有触发按钮
+no tiene botón de disparo	没有触发按钮
+el botón avisa al host	按下按钮时通知主机
+el botón saca una foto	按下按钮时拍照
+bytes de controles por formato	每种格式的控制字节数
+el número del formato	格式编号
+tiene %u tamaños de cuadro	支持 %u 种帧尺寸
+cuadros de tamaño fijo	帧大小固定
+cuadros de tamaño variable	帧大小可变
+el tamaño que usa si no se le pide otro	默认尺寸
+la proporción; 0 si no la dice	宽高比，未指定时为 0
+entrelazado	隔行扫描
+progresivo	逐行扫描
+pide que no se copie	请求禁止复制
+sin restricciones	无限制
+el formato %s	%s 格式
+%u bits por pixel	每像素 %u 位
+el número del tamaño	尺寸编号
+también fotos fijas	也支持静态图像
+sólo video	仅视频
+el tamaño del cuadro, en pixeles	帧尺寸（像素）
+%u kbit/s	码率 %u kbit/s
+un cuadro ocupa hasta %u KB	每帧最多占用 %u KB
+intervalos fijos, en la lista	列表中的固定间隔
+el paso, en unidades de 100 ns	步长（单位为 100 ns）
+BT.709, sRGB	BT.709、sRGB
+no lo dice	未指定
+BT.709	BT.709 标准
+SMPTE 170M (BT.601)	SMPTE 170M（BT.601）
+general	通用
+los jacks embebidos de este endpoint	此端点的内置插孔
+lleva el jack %u	承载插孔 %u 的数据
+sólo paquetes enteros	仅传输完整的数据包
+los controles del endpoint	端点控制项
+se le puede cambiar la frecuencia	可设置采样率
+frecuencia fija	固定采样率
+; tiene control de tono	，支持音调控制
+en qué mide el tiempo de enganche	锁定延迟的单位
+cuánto tarda en engancharse	锁定所需时间
+de interrupción	中断传输
+cada aviso mide hasta %u bytes	每条通知最多 %u 字节
+propio de la clase	类专用
+BOS entero, con sus capacidades	整个 BOS 及其设备能力描述符的总长度
+cuántas capacidades siguen	后续设备能力数
+qué capacidad describe	所描述的设备能力
+maneja LPM: se duerme entre transferencias	支持 LPM，传输间隙可休眠
+sin LPM	不支持 LPM
+WebUSB: tiene una página web propia	WebUSB：设备有自己的网页
+Microsoft OS 2.0: le dice a Windows qué driver usar	Microsoft OS 2.0：向 Windows 指定应使用的驱动程序
+otra plataforma	其他平台
+Árbol	树状图
+Textos	字符串
+HID	人机接口设备（HID）
+Control	控制
+Prueba	测试
+No hay tarjeta	未插入存储卡
+Guardado en %s	保存到 %s
+No se pudo escribir en la tarjeta	无法写入存储卡
+Todavía se está leyendo	仍在读取
+Guardar un informe	保存报告
+Va a la tarjeta, carpeta %s. La página del portal \"Analizador USB\" los muestra.	报告将保存到存储卡的 %s 文件夹中，可在管理网页的“USB 分析仪”页面查看。
+Texto (.txt)	文本（.txt）
+JSON (.json)	JSON 文件（.json）
+Los dos	两种格式
+Este dispositivo no tiene interfaces HID	此设备没有 HID 接口
+Fabricante: %s\nProducto: %s\nN.º de serie: %s\nVID:PID %04X:%04X · %s	制造商：%s\n产品：%s\n序列号：%s\nVID:PID %04X:%04X · %s
+\nPuerto %d del hub en los %s · dirección %d	\n集线器端口 %d，连接到 %s · 地址 %d
+alimentado por el USB	由 USB 供电
+no se sabe de dónde se alimenta	供电方式未知
+\nEl hub: «%s», %04X:%04X, %d puertos, %s	\n集线器：“%s”，%04X:%04X，%d 个端口，%s
+\nEl hub: «%s», %04X:%04X, %s	\n集线器：“%s”，%04X:%04X，%s
+\nDirecto en los %s · dirección %d	\n直接连接到 %s · 地址 %d
+\nTambién anda a Full Speed (tiene calificador)	\n也支持全速模式（有设备限定符）
+\nTambién anda a High Speed, con un puerto que lo dé	\n连接到支持高速模式的端口时也能以高速运行
+con fuente propia: da 500 mA por puerto	独立供电，每个端口 500 mA
+alimentado por el USB: da 100 mA por puerto	USB 供电，每个端口 100 mA
+todavía no se sabe de dónde se alimenta	供电方式尚不明确
+Hub de %d puertos, %s	%d 端口集线器，%s
+Hub, %s	集线器，%s
+Lo usa el sistema (%s): se muestra lo que leyó el host al conectarlo, sin pedirle nada. Releer (arriba) se lo pregunta a él, sólo para leer; nada se reclama ni se escribe.	系统正在使用此设备（%s）。当前显示主机在插入时读取的信息，尚未向设备发送请求。点按上方的“重新读取”会直接向设备查询，只读取信息，不占用接口或写入数据。
+Lo usa el sistema (%s): se lee, no se toca. Nada se reclama ni se escribe, y los pedidos a mano son sólo de lectura.	系统正在使用此设备（%s）。仅允许读取，不占用接口或写入数据，手动请求也仅限读取。
+Libre: se puede reclamar, mandarle pedidos y probarlo.	设备空闲，可以申请占用接口、发送请求并进行测试。
+Abrir todo	全部展开
+Cerrar todo	全部折叠
+Leyendo los descriptores...	正在读取描述符…
+Los textos que leyó el host al conectarlo, en el idioma que eligió. Releer (arriba) le pide al dispositivo todos sus idiomas.	当前显示主机在插入设备时按所选语言读取的字符串。点按上方的“重新读取”可向设备查询所有语言。
+El host no guardó textos de él. Releer (arriba) se los pide.	主机未保留此设备的字符串。请点按上方的“重新读取”。
+No tiene textos: sólo números.	设备只有数字信息，没有字符串。
+Sus textos vienen en %d idioma:	字符串支持 %d 种语言：
+Sus textos vienen en %d idiomas:	字符串支持 %d 种语言：
+El texto 0 es la lista de idiomas; cada descriptor nombra los suyos por número, y el host los pide en el idioma que quiere.	字符串 0 列出支持的语言。各描述符使用编号引用字符串，主机按所需语言请求相应内容。
+Texto %u	字符串 %u
+%d textos que nombran los descriptores no se pudieron leer.	有 %d 个描述符引用的字符串无法读取。
+Abriendo...	正在打开…
+No se pudo abrir: otra app lo tiene abierto, o se desenchufó. Tocá releer.	无法打开设备，可能已被其他应用打开或已拔出。请点按“重新读取”。
+Se desenchufó. Queda lo que se leyó.	设备已拔出，已读取的信息仍会保留。
+Se desenchufó.	设备已拔出。
+No hay memoria	内存不足
+Lo usa el sistema (%s): visto sin abrirlo	系统正在使用此设备（%s），当前仅查看已有信息
+Sólo lectura: lo usa el sistema (%s)	只读：系统正在使用此设备（%s）
+Otra app lo tiene abierto: se ve lo que leyó el host	其他应用已打开此设备，当前显示主机读取的信息
+Libre: abierto para la app	设备空闲，本应用已打开设备
+\n(se corta en el byte %d de %d)	\n（在第 %d 字节处中断，共 %d 字节）
+se corta en el byte %d de %d	在第 %d 字节处中断，共 %d 字节
+relleno	填充
+sin uso	未使用
+Entrada	输入
+Salida	输出
+Característica	特性
+%s%s, reporte %d: %d bytes (más el del número)	%s%s，报告 %d：%d 字节（另加 1 字节 ID）
+%s%s: %d bytes	%s%s：%d 字节
+\n  bits %d-%d: %d × %d bits, %s	\n  第 %d–%d 位：%d × %d 位，%s
+\n  bits %d-%d: %d × %d bits · %s · %d..%d%s · %s	\n  第 %d–%d 位：%d × %d 位 · %s · %d..%d%s · %s
+No describe ningún reporte.	未描述任何报告。
+Reporte %d	报告 %d
+nada	无
+Analizador USB	USB 分析仪
+Clase: %s	类别：%s
+\nN.º de serie: %s	\n序列号：%s
+\nPuerto %d del hub «%s» en los %s · dirección %d	\n端口 %d（集线器“%s”），位于 %s · 地址 %d
+Otra app lo tiene abierto: no se pudo leer más	其他应用已打开此设备，无法读取更多信息
+No se pudo leer más	无法读取更多信息
+Leyendo...	正在读取...
+Lo usa el sistema: %s. Se ve en sólo lectura.	系统正在使用此设备（%s），仅可查看。
+Lo abrió una app: %s	应用已打开此设备：%s
+Libre: nada del sistema lo usa	空闲，系统未使用
+No anda acá: puerto %d del hub	此处无法使用：集线器端口 %d
+Un dispositivo %s en el puerto %d del hub «%s» (%s), que la placa rechaza.	%s 设备接在端口 %d（集线器“%s”，%s），开发板无法接入。
+Un dispositivo %s en el puerto %d de un hub (%s), que la placa rechaza.	%s 设备接在集线器端口 %d（%s），开发板无法接入。
+Detrás de un hub de alta velocidad, un dispositivo lento necesita un traductor (TT) que la placa no tiene. Pasá el hub a los pines 21/23 o enchufalo directo.	低速设备通过高速集线器连接时需要事务转换器（TT），本开发板不支持。请将集线器接到引脚 21/23，或直接连接设备。
+Vacío: no tiene nada enchufado	空闲，未连接设备
+%d de %d puertos con algo enchufado (%d rechazado)	已连接 %d 个端口，共 %d 个（%d 个被拒绝）
+%d de %d puertos con algo enchufado	已连接 %d 个端口，共 %d 个
+%d puertos con algo enchufado	已连接 %d 个端口
+Puerto %d de otro hub en los %s · dirección %d	另一集线器的端口 %d，位于 %s · 地址 %d
+Directo en los %s · dirección %d	直接连接到 %s · 地址 %d
+El host USB está apagado. Se prende en Ajustes, USB, \"Host USB\".	USB 主机已关闭。请前往“设置”中的 USB，打开“USB 主机”。
+%d dispositivo en el host, %d en uso por el sistema.	主机连接了 %d 台设备，系统正在使用 %d 台。
+%d dispositivos en el host, %d en uso por el sistema.	主机连接了 %d 台设备，系统正在使用 %d 台。
+ %d hub.	 %d 个集线器。
+ %d hubs.	 %d 个集线器。
+ %d rechazado detrás de un hub.	 %d 台通过集线器连接的设备被拒绝。
+ %d rechazados detrás de un hub.	 %d 台通过集线器连接的设备被拒绝。
+ Tocá uno para ver todo.	 点按设备查看详情。
+No hay nada enchufado	未连接设备
+Los dispositivos van al conector de 40 pines: 5 V en el pin 1 o 3, GND en el 5, y D- y D+ en los pines 21 y 23 (Full Speed) o 25 y 27 (High Speed). Con un hub entran varios.	设备接在 40 针排针上。引脚 1 或 3 接 5 V，5 接 GND，D- 和 D+ 分别接 21 和 23（全速）或 25 和 27（高速）。可通过集线器连接多台设备。
+controlador Full Speed	全速控制器
+controlador High Speed	高速控制器
+detrás de un hub	通过集线器连接
+Fabricante	制造商
+Producto	产品
+N.º de serie	序列号
+Velocidad	速度
+Puerto	端口
+puerto %d del hub en los %s	集线器端口 %d，位于 %s
+directo en los %s	直接连接到 %s
+Dirección	地址
+Clase	类别
+Consumo	功率
+Uso	使用情况
+lo usa el sistema: %s	系统正在使用：%s
+libre	可用
+Analizador USB de P4OS	P4OS USB 分析仪
+Lo que leyó el host al conectarlo, sin pedirle nada al dispositivo: la configuración en uso y los textos que guardó.	显示接入时主机读取的当前配置及保存的字符串，无需再次请求设备。
+Descriptores	描述符
+El dispositivo no está abierto	尚未打开设备
+Este dispositivo no tiene interfaces HID.	此设备没有 HID 接口。
+Interfaz %d · %s	接口 %d · %s
+El driver del sistema no leyó el descriptor de reporte de la interfaz %d. Releer (arriba) se lo pide al dispositivo.	系统驱动未读取接口 %d 的报告描述符。点按上方的“重新读取”即可向设备请求。
+No se pudo leer el descriptor de reporte de la interfaz %d (%s).	无法读取接口 %d 的报告描述符（%s）。
+Reportes en vivo	实时报告
+Leer	读取
+Campos · %s	字段 · %s
+Interfaz %d · endpoint 0x%02X de %d bytes, cada %u ms	接口 %d · 端点 0x%02X，%d 字节，间隔 %u 毫秒
+Interfaz %d · sin endpoint de entrada: sólo por el control	接口 %d · 无 IN 端点，仅有控制管道
+Descriptor de reporte · %d bytes	报告描述符 · %d 字节
+Parar	停止
+Del endpoint 0x%02X, con la interfaz %d reclamada.	从端点 0x%02X 读取，已占用接口 %d。
+Por GET_REPORT en el control: el sistema tiene la interfaz y no se le quita.	通过控制管道发送 GET_REPORT，系统继续占用该接口。
+Por GET_REPORT en el control.	通过控制管道发送 GET_REPORT。
+No se pudo reclamar la interfaz: se lee por GET_REPORT en el control.	无法占用接口，改用控制管道发送 GET_REPORT 读取。
+Una copia de lo que recibe el driver del sistema: al dispositivo no se le pide nada.	从系统驱动复制收到的报告，无需向设备发送请求。
+El dispositivo no está abierto.	尚未打开设备。
+Tocá Leer. El sistema usa esta interfaz: se copian los reportes que recibe su driver, sin pedirle nada al dispositivo.	点按“读取”。系统正在使用此接口，将复制驱动收到的报告，无需向设备发送请求。
+Tocá Leer: se reclama la interfaz y se lee su endpoint.	点按“读取”即可占用该接口并读取端点。
+\n%u reportes · %u errores · %.1f por segundo	\n%u 份报告 · %u 次错误 · 每秒 %.1f 份
+ · %u perdidos	 · 丢失 %u 份
+Esperando un reporte... (un teclado manda sólo cuando cambia algo)	正在等待报告...（键盘仅在按键状态变化时发送）
+desconocido	未知
+del fabricante: lo define cada aparato	厂商自定义，因设备而异
+SET_ADDRESS es del host: cambiar la dirección deja al dispositivo afuera.	SET_ADDRESS 由主机管理。更改地址会断开设备连接。
+SET_CONFIGURATION es del host: lo hizo al enumerarlo.	SET_CONFIGURATION 由主机管理，已在枚举时设置。
+Lo usa el sistema: sólo pedidos de entrada, que leen.	系统正在使用此设备，仅允许 IN 请求（读取）。
+Lo usa el sistema: nada de pedidos del fabricante.	系统正在使用此设备，不允许厂商请求。
+wLength: hasta 4096 bytes.	wLength：最多 4096 字节。
+Datos que salen	发送的数据
+estándar	标准
+del fabricante	厂商
+al dispositivo	发送到设备
+a una interfaz	发送到接口
+a un endpoint	发送到端点
+a otro	发送到其他目标
+de entrada (lee)	IN（读取）
+de salida (escribe)	OUT（写入）
+texto	字符串
+calificador	限定符
+configuración a la otra velocidad	其他速度配置
+reporte HID	HID 报告
+descriptor de %s, número %u	%s 描述符，编号 %u
+reporte de %s, número %u	%s 报告，编号 %u
+característica	功能
+el idioma: %s	语言：%s
+la interfaz %u (%s)	接口 %u（%s）
+el endpoint 0x%02X	端点 0x%02X
+cuántos bytes se esperan, como mucho	最多接收的字节数
+cuántos bytes salen	发送的字节数
+Datos	数据
+ninguno: tocá para escribirlos	无，点按输入
+Pedido de control	控制请求
+Entrada (IN)	输入
+Salida (OUT)	输出
+Estándar	标准
+Dispositivo	设备
+Interfaz	接口
+Endpoint	端点
+Otro	其他
+Mandar	发送
+Ojo: un pedido del fabricante que el aparato no conoce puede colgarlo hasta desenchufarlo.	注意：设备无法识别的厂商请求可能会导致设备无响应，需拔下设备才能恢复。
+El sistema usa este dispositivo: sólo se mandan pedidos que leen.	系统正在使用此设备，仅发送读取请求。
+Atajos	快捷操作
+Configuración	配置
+Idiomas	语言
+Reporte HID	HID 报告
+Respuesta	响应
+Historial	历史记录
+STALL: el dispositivo no lo acepta	STALL：设备拒绝了请求
+no contestó a tiempo	响应超时
+se desenchufó, o no está abierto	设备已拔下或尚未打开
+error del host	主机错误
+Mandando...	正在发送...
+Todavía nada. Elegí un pedido y tocá Mandar.	暂无记录。请选择请求并点按“发送”。
+%d bytes en %u µs	%d 字节，耗时 %u 微秒
+\nAceptado.	\n已接受。
+Vacío	空
+%d bytes	%d 字节
+error	错误
+Primero marcá que es un dispositivo de prueba	请先标记为测试设备
+Velocidad de un endpoint bulk	批量传输端点速度
+No tiene una interfaz con endpoints bulk de entrada y de salida: no hay prueba de velocidad para él.	此设备没有同时具备批量 IN 和 OUT 端点的接口，无法测速。
+Lo usa el sistema: no se le mandan datos de prueba. La prueba es para un dispositivo libre que devuelve lo que recibe (loopback), como Gadget Zero o un FX2 con bulkloop.	系统正在使用此设备，不会向其发送测试数据。请使用空闲的回环设备（原样返回接收的数据），如 Gadget Zero 或运行 bulkloop 的 FX2。
+Interfaz %d/%d: 0x%02X y 0x%02X	接口 %d/%d：0x%02X 和 0x%02X
+Escribe en 0x%02X y lee de 0x%02X (interfaz %d, alternativa %d), paquetes de %d bytes, durante %d s.	写入 0x%02X，从 0x%02X 读取（接口 %d，备用设置 %d），每包 %d 字节，持续 %d 秒。
+Es un dispositivo de prueba conocido: devuelve lo que recibe.	已识别为测试设备，会原样返回收到的数据。
+No es un dispositivo de prueba conocido. Mandarle datos al azar a un aparato de verdad puede confundirlo: hacelo sólo si sabés que es un loopback.	无法确认是测试设备。向普通设备发送随机数据可能导致异常，请仅在确定是回环设备时继续。
+Sí, es de prueba	是，这是测试设备
+Es de prueba (tocá para confirmar)	这是测试设备（点按确认）
+Ida y vuelta	往返
+Sólo escribir	仅写入
+Sólo leer	仅读取
+Medir	测速
+Resultado	结果
+%.2f MB/s	%.2f MB/s
+%.0f KB/s	%.0f KB/s
+Empezando...	正在启动...
+Elegí cómo y tocá Medir.	请选择测试方式并点按“测速”。
+No se pudo reclamar la interfaz.	无法占用此接口。
+Midiendo	正在测速
+Se desenchufó	设备已拔下
+Parada	已停止
+Terminada	已完成
+%u.%01u s	%u.%01u 秒
+\nEscritura: %s (%u KB)	\n写入：%s（%u KB）
+\nLectura: %s (%u KB)	\n读取：%s（%u KB）
+\n%u bloques volvieron distintos	\n%u 个数据块返回的内容不一致
+\nTodo volvió igual	\n所有返回的数据均一致
+\n%u errores, %u sin respuesta	\n%u 次错误，%u 次无响应
+\nNo mandó nada: un loopback sólo devuelve lo que se le escribe.	\n未收到数据。回环设备只会返回写入的数据。

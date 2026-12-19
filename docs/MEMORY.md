@@ -7,12 +7,18 @@ file lists what cannot, and why, so that new code follows it.
 
 ## What must stay in internal RAM
 
-- **The stack of any task that touches the internal flash.** Every flash
-  operation, NVS included (reads too), suspends the cache that PSRAM sits
-  behind. The flash driver asserts when the calling task's stack is in PSRAM
-  (`spi_flash/cache_utils.c`, `esp_task_stack_is_sane_cache_disabled`).
-  `CONFIG_SPIRAM_XIP_FROM_PSRAM` does not change this: the code keeps running
-  from PSRAM, but the cache is still suspended around the operation.
+- **The stack of any task that touches the internal flash, were the
+  firmware run from flash.** Corrected on 2026-12-08: with the firmware's
+  code and constants in PSRAM (`CONFIG_SPIRAM_XIP_FROM_PSRAM`, which sets
+  `SPIRAM_FETCH_INSTRUCTIONS` and `SPIRAM_RODATA`), ESP-IDF does **not**
+  suspend the cache around a flash operation: a mutex is enough
+  (`SPI_FLASH_CACHE_NO_DISABLE`, `spi_flash/spi_flash_os_func_app.c`), so
+  PSRAM stays readable and a task with its stack in PSRAM may read and write
+  the flash. Without XIP every flash operation (NVS reads too) stops both
+  cores' caches and the driver asserts on a PSRAM stack
+  (`esp_task_stack_is_sane_cache_disabled`, `spi_flash/cache_utils.c`): the
+  AmoledOS watch met it (2026-09-12), and P4OS without XIP did at once, in
+  NimBLE writing its bonds at boot. This text said otherwise until then.
   - The preferences are safe from any task. `aos_hal_pref_*` hand the NVS
     call to a helper task with an internal stack when the caller's stack is
     in PSRAM (`aos_flash_call`, `components/aos_hal/aos_flashop_p4.c`).
@@ -46,6 +52,92 @@ file lists what cannot, and why, so that new code follows it.
   are part of it; the frame buffers of the driver's SPI layer are in
   PSRAM. What the rest is, and whether it can move, is not looked at yet.
   Off, it costs nothing.
+
+## Where the 32 MB of PSRAM go (2026-12-08)
+
+Measured on the board (`v0.38.0-34`, the firmware's ELF and the PSRAM left
+at each boot stage, which `aos_hal_boot_stage()` logs since this day), with
+the user's hub, webcam and pendrive plugged in:
+
+| | MB | What |
+|---|---|---|
+| The firmware's code | 3.87 | `.flash.text`, copied to PSRAM at boot and run from there (`CONFIG_SPIRAM_XIP_FROM_PSRAM`) |
+| The firmware's constants | 2.84 | `.flash.rodata`, copied too: 1.6 MB of it are fonts (`glyph_bitmap`); then esp-serial-flasher's stubs (113 KB), the portal's files (109 KB), the built-in English (91 KB), esp_hosted (70 KB), the apps' symbol table (30 KB) |
+| Statics in PSRAM | 1.60 | `.ext_ram.bss` (1.39: the menu 170 KB, Photos 168, the portal 159, the home screen 89, Zigbee ~130 in pieces, USB device mode 57...) and `.ext_ram_noinit` (0.26, what survives a restart) |
+| **The heap** | **24.2** | `/api/sysmon`, `memory.spiram.total` |
+
+What the boot takes from the heap, stage by stage:
+
+| Stage | Free after (KB) | Taken |
+|---|---|---|
+| (start) | 24146 | |
+| panel | 18635 | **5.4 MB**: the panel's three frame buffers (below) |
+| lvgl | 18267 | 0.37 MB: LVGL's two draw buffers (2 x 180 KB) |
+| touch, network, audio | 18246 | ~20 KB |
+| apps | 13698 | **4.5 MB**, split on 2026-12-08 (`aos_hal_mem_mark`): the wallpaper photo's slot **1824 KB** (one photo; two with a different lock screen photo), the language catalogue **932 KB** (English, 8067 strings), the home screen **926 KB** (its objects and the first page's HD icons), the built-in apps registered 592 KB (MQTT's tables 365 KB among them), the theme 249 KB (fonts, the emoji pack's index), the boot screen 23 KB |
+| portal | 13680 | small |
+| card's apps | 11707 | **1.9 MB**: the HD icons decoded for the home screen (1.8 MB "new") and the apps' scan |
+| usb, up | 11681 | small |
+
+So an app that opens with the board idle has ~11 MB, and the largest block
+is ~10.5 MB. The levers, largest first:
+
+1. **The firmware from flash, not PSRAM** (`CONFIG_SPIRAM_XIP_FROM_PSRAM`
+   off): 6.7 MB more. Looked for on 2026-12-08: it came in with the very
+   first firmware skeleton (`f67af5e9`, "the shell on the P4 board"), as
+   Espressif's P4 examples have it, with no reason written and nothing
+   measured against running from flash; since then it was only mentioned
+   in passing (`0541e481`, which assumed the cache was suspended either way;
+   the PSRAM copy checked byte for byte against the flash, `951abe7c`).
+   **Tried the same evening** (profile `rev1_3_noxip`,
+   `sdkconfig.defaults.rev1_3_noxip`, its own build directory): it boots
+   and leaves **18.6 MB free at "up"** (11.7 with XIP; the heap is 31 MB),
+   but the C6's link failed on every boot (`docs/C6.md`, which this led to
+   curing), and with the Wi-Fi up it **panicked at boot**: NimBLE writing
+   its bonds to NVS from a task with its stack in PSRAM, which only XIP
+   makes legal (the first point of this file). Every task that touches the
+   flash (NimBLE, Zigbee's storage, the core dump, OTA's checks...) would
+   need its stack in internal RAM, which the board does not have to spare,
+   and every preference read would stop both cores. **So XIP from PSRAM
+   stays: it is what lets P4OS keep its stacks in PSRAM and the flash
+   usable at any time.** The profile is kept as the way to reproduce the
+   C6's failure.
+2. **Two frame buffers instead of three** (pref `fbs` = 2, 2026-12-08): 1.8
+   MB more for everyone. Only for the apps that need the third is not
+   possible: esp_lcd builds a DMA link list per buffer when the panel is
+   made, and 24 apps flip (most games, Video, Maps, Cameras). With two,
+   `back()` waits until the refresh took the last flip. Measured on the
+   board: Doom (capped at 35) the same, 35.0 fps, with 7.8 MB free instead
+   of 6.3; **Monster Hop, uncapped, 20.8 -> 18.2 fps** (47 -> 54 ms a frame,
+   the wait included). The default stays 3: a choice for the user.
+3. **The wallpaper's photos for the apps that ask** (2026-12-08):
+   `aos_ui_wall_photo_spare(true)` works from the app's `create()` on and
+   lets the lock screen's own photo go too; Vision asks for it (its models
+   want PSRAM in big pieces), Cameras in HD and Bastion's battles did
+   already. 1.8 MB a photo, back on the way home. Not enough for Vision's
+   text detector: it wants 12.4 MB in one piece, and with the photo gone
+   the largest piece under Vision's engine and models is 8 MB.
+3. **The HD icons let go while an app is in front**: done on 2026-12-08 for
+   the apps known to take 3 MB or more (`need_learn`, the "app_need"
+   preference), as it was for games: the home screen's objects and the icon
+   pack's pictures go when one opens and come back when it leaves
+   (`s_home_let_go`, `aos_ui.c`). Games went from ~10 to ~14 MB free with
+   this and the background apps closed.
+4. The 4.5 MB of the apps stage, once split.
+
+Vision's text detector (PP-OCRv6 det at 736 x 736) wants 12.4 MB in one
+block for its activations: it fits only with the first lever, or a detector
+exported for a smaller picture. **Done on 2026-12-08:** the pack carries
+the detector exported at 640 x 480 (`apps/vision/tools/export_ocr_det.py`).
+What was weighed: the camera gives 640 x 480: at 736 x 736
+the frame is enlarged 1.15 times and a quarter of the input is padding
+(the letterbox). Exported at 640 x 480 it would lose nothing the camera
+has and want about 7 MB (the activations go with the pixels: 57 %), and
+run in about 1.2 s instead of Espressif's 2.0; at 512 x 384, about 4.5 MB,
+with letters 20 % smaller than the camera's (small text far away goes
+first). Espressif publishes the .espdl, not how it was exported: we would
+quantize it ourselves (PaddleOCR to ONNX, esp-ppq with our own pictures)
+and compare it with theirs in the simulator (`ve_check.sh`).
 
 ## The panel's three frame buffers (2026-09-29)
 
@@ -241,6 +333,23 @@ moved all of mDNS, whose task's `StaticTask_t` is a static in
 `mdns_service.c`: the board panicked at mDNS's start and went back to the
 previous image by itself (the OTA trial). Before mapping a library's `.bss`
 to PSRAM, grep it for `Static`.
+
+**On the board, any time:** Monitor, Memory (since 2026-12-08). The PSRAM
+by use, from the linker's sections (XIP code, rodata, `.ext_ram.bss` and
+noinit), the HAL (frame buffers, LVGL's draw buffers, the card apps' `.so`
+segments, counted by the loader) and the UI (`aos_ui_mem_wallpaper`,
+`_icons`, `_lang`); what the open apps and the services hold is the rest
+of the heap's used part. The internal RAM from its sections and a walk of
+its heap: task stacks (the block holding `pxStackBase`), the DMA reserve,
+blocks under 1 KB, other blocks. `aos_hal_mem_book()`, every other second.
+On the board, 2026-12-08, Monitor open, nothing else, webcam plugged in:
+PSRAM frame buffers 5.3 MB, code 3.9, constants 2.8, variables 1.6, LVGL's
+drawing 0.36, wallpaper photo 1.8, HD icons 2.5, language 0.9, the rest
+2.2, free 10.7. Internal: IRAM code 88 KB, variables 85, **task stacks 110**
+(46 tasks; lvgl 12, flashop 8, zigbee 8, aos_aout 6, USB-UVC 6,
+nimble_host 5), the DMA reserve 32, blocks under 1 KB 90, other blocks 16,
+free 118. The stacks were ~58 KB in the audit above: Zigbee, NimBLE and
+the USB camera's tasks came since.
 
 **Who holds the internal RAM now** (`GET /api/heap`, home screen):
 

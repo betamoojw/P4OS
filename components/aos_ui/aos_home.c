@@ -569,8 +569,6 @@ static lv_obj_t *cell_create(lv_obj_t *parent, int32_t w, int32_t h, bool label_
 /* Widgets                                                                     */
 /* -------------------------------------------------------------------------- */
 
-typedef struct { lv_obj_t *time, *date; } w_clock_t;
-
 static lv_obj_t *widget_card(lv_obj_t *parent, int32_t w, int32_t h)
 {
     lv_obj_t *c = lv_obj_create(parent);
@@ -585,18 +583,6 @@ static lv_obj_t *widget_card(lv_obj_t *parent, int32_t w, int32_t h)
     return c;
 }
 
-static void clock_refresh(lv_obj_t *card)
-{
-    w_clock_t *w = lv_obj_get_user_data(card);
-    if (!w) return;
-    struct tm t;
-    aos_hal_time_now(&t);
-    if (aos_hal_time_is_valid()) lv_label_set_text_fmt(w->time, "%d:%02d", t.tm_hour, t.tm_min);
-    else lv_label_set_text(w->time, "--:--");
-    if (aos_hal_time_is_valid())
-        lv_label_set_text_fmt(w->date, "%s %d %s", aos_day_name(t.tm_wday), t.tm_mday, aos_month_name(t.tm_mon));
-    else lv_label_set_text(w->date, "--");
-}
 
 static void widget_deleted(lv_event_t *e) { free(lv_obj_get_user_data(lv_event_get_current_target(e))); }
 
@@ -640,18 +626,8 @@ static lv_obj_t *widget_create(lv_obj_t *parent, const aos_menu_item_t *it, int3
             return c;
         }
     if (!strcmp(it->widget, "clock")) {
-        w_clock_t *wc = calloc(1, sizeof *wc);
-        lv_obj_set_user_data(c, wc);
         lv_obj_add_event_cb(c, widget_deleted, LV_EVENT_DELETE, NULL);
-        wc->time = lv_label_create(c);
-        lv_obj_set_style_text_font(wc->time, aos_font_huge, 0);
-        lv_obj_set_style_text_color(wc->time, lv_color_white(), 0);
-        lv_obj_align(wc->time, LV_ALIGN_TOP_LEFT, 0, 0);
-        wc->date = lv_label_create(c);
-        lv_obj_set_style_text_font(wc->date, aos_font_body, 0);
-        lv_obj_set_style_text_color(wc->date, lv_color_hex(0xDDE6F0), 0);
-        lv_obj_align(wc->date, LV_ALIGN_BOTTOM_LEFT, 0, 0);
-        clock_refresh(c);
+        aos_clock_widget_create(c, w, h, it->arg);    /* aos_widget_clock.c */
         lv_obj_add_flag(c, LV_OBJ_FLAG_USER_1);        /* ticks once a second */
     } else {
         /* a widget type the firmware does not know (yet): say so */
@@ -1497,6 +1473,10 @@ bool aos_home_back(void)
     if (s_folder_ov) { folder_close(true); return true; }
     if (aos_library_sheet_open()) { aos_library_sheet_close(); return true; }
     if (s_editing) { aos_home_edit(false); return true; }
+    /* not made again yet: a big app let the home screen go, and closing it
+     * comes here before build_later has run (s_pages NULL: 0.40.0's panic
+     * in lv_obj_get_scroll_x, closing DOS opened from the second page) */
+    if (!s_pages) return false;
     if (s_page != 0) { lv_obj_scroll_to_x(s_pages, 0, LV_ANIM_ON); return true; }
     return false;
 }
@@ -1534,6 +1514,6 @@ void aos_home_tick(void)
 {
     for (int i = 0; i < s_nitems; i++) {
         placed_t *p = &s_items[i];
-        if (p->it.kind == AOS_MENU_ITEM_WIDGET && p->cell && lv_obj_has_flag(p->cell, LV_OBJ_FLAG_USER_1)) clock_refresh(p->cell);
+        if (p->it.kind == AOS_MENU_ITEM_WIDGET && p->cell && lv_obj_has_flag(p->cell, LV_OBJ_FLAG_USER_1)) aos_clock_widget_tick(p->cell);
     }
 }

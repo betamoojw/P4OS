@@ -11,7 +11,8 @@
   "juegos-2",
   "juegos-3",
   "pruebas",
-  "nuevas"
+  "nuevas",
+  "emuladores"
  ],
  "apps": [
   {
@@ -1642,6 +1643,175 @@
    ],
    "juguete": {
     "a": "un green de minigolf con su molino, la pelota y el hoyo"
+   }
+  },
+  {
+   "id": "aos.adb",
+   "name": "ADB",
+   "group": "nuevas",
+   "colors": [
+    "#4B5BD6",
+    "#1E2466"
+   ],
+   "juguete": {
+    "a": "un teléfono con consola y su cable",
+    "b": "una tablet y un teléfono, con un cable a la placa"
+   }
+  },
+  {
+   "id": "aos.analizador_usb",
+   "name": "Analizador USB",
+   "group": "nuevas",
+   "colors": [
+    "#3A6FD8",
+    "#162E66"
+   ],
+   "juguete": {
+    "a": "una ficha USB bajo una lupa",
+    "b": "la ficha USB y su señal en una pantalla"
+   }
+  },
+  {
+   "id": "aos.mqttx",
+   "name": "Central MQTT",
+   "group": "nuevas",
+   "colors": [
+    "#A78BFA",
+    "#5B21B6"
+   ],
+   "juguete": {
+    "a": "un centro con los aparatos de la casa enlazados",
+    "b": "un broker con mensajes que entran y salen"
+   }
+  },
+  {
+   "id": "demo.rover",
+   "name": "Explorador",
+   "group": "nuevas",
+   "colors": [
+    "#3A2A6E",
+    "#E87A40"
+   ],
+   "juguete": {
+    "a": "el todoterreno con su torreta y un planeta con anillo",
+    "b": "el todoterreno disparándole a un platillo"
+   }
+  },
+  {
+   "id": "aos.charla",
+   "name": "Charla",
+   "group": "nuevas",
+   "colors": [
+    "#7D5BF6",
+    "#3A1F9E"
+   ],
+   "juguete": {
+    "a": "un globo de diálogo con destellos",
+    "b": "un globo y un micrófono adelante"
+   }
+  },
+  {
+   "id": "demo.arduboy",
+   "name": "Arduboy",
+   "group": "emuladores",
+   "colors": [
+    "#2BB5A0",
+    "#1A4C7A"
+   ],
+   "juguete": {
+    "a": "la consolita con su pantalla, la cruz y los botones",
+    "b": "la consolita con un bichito de píxeles"
+   }
+  },
+  {
+   "id": "demo.spectrum",
+   "name": "ZX Spectrum",
+   "group": "emuladores",
+   "colors": [
+    "#3A3A44",
+    "#101014"
+   ],
+   "juguete": {
+    "a": "la computadora negra de teclas de goma, con franjas de colores",
+    "b": "un casete"
+   }
+  },
+  {
+   "id": "demo.c64",
+   "name": "Commodore 64",
+   "group": "emuladores",
+   "colors": [
+    "#7C70DA",
+    "#352879"
+   ],
+   "juguete": {
+    "a": "la computadora marrón clarita con sus teclas",
+    "b": "la pantalla azul con el cursor"
+   }
+  },
+  {
+   "id": "demo.scummvm",
+   "name": "ScummVM",
+   "group": "emuladores",
+   "colors": [
+    "#5E5CE6",
+    "#FF8A3D"
+   ],
+   "juguete": {
+    "a": "un mapa del tesoro y el cursor en cruz",
+    "b": "una lupa sobre una llave"
+   }
+  },
+  {
+   "id": "demo.dos",
+   "name": "DOS",
+   "group": "emuladores",
+   "colors": [
+    "#2A4A78",
+    "#0E1A2C"
+   ],
+   "juguete": {
+    "a": "la PC con su monitor y el C:\\>",
+    "b": "un disquete de 5¼"
+   }
+  },
+  {
+   "id": "demo.ti99",
+   "name": "TI-99/4A",
+   "group": "emuladores",
+   "colors": [
+    "#9A9AA2",
+    "#2A2A30"
+   ],
+   "juguete": {
+    "a": "la computadora plateada con su cartucho",
+    "b": "un cartucho"
+   }
+  },
+  {
+   "id": "demo.amiga",
+   "name": "Amiga",
+   "group": "emuladores",
+   "colors": [
+    "#FF8A00",
+    "#0055AA"
+   ],
+   "juguete": {
+    "a": "la computadora blanca con su disquetera",
+    "b": "un disquete de 3½"
+   }
+  },
+  {
+   "id": "demo.linux",
+   "name": "Linux",
+   "group": "emuladores",
+   "colors": [
+    "#4A5A78",
+    "#161B26"
+   ],
+   "juguete": {
+    "a": "un pingüino gordito",
+    "b": "una terminal con $_"
    }
   }
  ]

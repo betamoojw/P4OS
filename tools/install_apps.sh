@@ -25,6 +25,11 @@
 # pages goes up the board is not restarted.
 # And the modules an app loads itself, apps/<x>/build/<profile>/modules/*.so, to the
 # card's apps/<x>/ (aos_hal_module_open: an emulator's cores).
+# And the catalogues, lang/<code>/<app-id>.lang and web.<page>.lang, to the
+# card's /lang/<code>/, for each language the card has (its _sistema.lang):
+# the card's catalogue beats the one the .so carries, so an older one there
+# left the app's new texts in Spanish (2026-12-07, the USB analyser). The
+# Store brings them with the app; this did not.
 #
 # It speaks the P4 portal: PUT /api/fs/put?path= (the body is the file,
 # streamed, any size), POST /api/fs/delete?path=, POST /api/restart. The
@@ -47,11 +52,16 @@ files=()
 paks=()
 webs=()
 mods=()
+app_mains=()
+langs=()
 for d in $ROOT/apps/*(/); do
     name=${d:t}
     (( ${#WANT[@]} )) && [[ ${WANT[(Ie)$name]} -eq 0 ]] && continue
     so=($d/build/$PROFILE/*.so(.N))
-    (( ${#so[@]} )) && files+=($so[1])
+    if (( ${#so[@]} )); then
+        files+=($so[1])
+        app_mains+=("$d/main")
+    fi
     for pak in $d/build/*_p4.pak(.N); do
         paks+=(${pak:t})
         files+=($pak $pak.<1-99>(.N))
@@ -61,6 +71,21 @@ for d in $ROOT/apps/*(/); do
     for m in $d/build/$PROFILE/modules/*.so(.N); do mods+=("$name/${m:t}:$m"); done
 done
 (( ${#files[@]} + ${#webs[@]} + ${#mods[@]} )) || { echo "nothing built - run ./tools/build_apps.sh first"; exit 1; }
+
+# Match gen_lang.py even when a folder and its app or page have different
+# names (e.g. camaras has aos.cameras.lang and web.camaras.lang).
+if (( ${#app_mains[@]} )); then
+    ids=$(PYTHONPATH="$ROOT/tools" python3 -c '
+import sys
+from gen_lang import app_identity
+for main in sys.argv[1:]:
+    app_id, _ = app_identity(main)
+    if app_id:
+        print(app_id)
+' "${app_mains[@]}")
+    for id in ${(f)ids}; do langs+=($ROOT/lang/*/$id.lang(.N)); done
+fi
+for page in $webs; do langs+=($ROOT/lang/*/web.${page:t:r}.lang(.N)); done
 
 if (( ${#mods[@]} )); then
     echo "== ${#mods[@]} modules -> $HOST/apps/<app>/ =="
@@ -85,8 +110,28 @@ if (( ${#webs[@]} )); then
         [[ $code == 2* ]] || { printf "   %-24s FAILED (HTTP %s)\n" ${f:t} $code; exit 1; }
         printf "   %-24s %9s B  ok\n" ${f:t} $(wc -c < $f | tr -d ' ')
     done
-    (( ${#files[@]} )) || { echo "only pages: no restart, reload the portal in the browser"; exit 0; }
 fi
+
+if (( ${#langs[@]} )); then
+    echo "== the apps' catalogues -> $HOST/lang, for the languages on the card =="
+    typeset -A have
+    for f in $langs; do
+        code=${f:h:t}
+        if [[ -z ${have[$code]} ]]; then
+            have[$code]=no
+            got=$(curl -4 -s -o /dev/null -w '%{http_code}' --max-time 10 -r 0-0 \
+                "$B/api/fs/get?path=/lang/$code/_sistema.lang") || got=000
+            [[ $got == 2* ]] && have[$code]=yes
+        fi
+        [[ ${have[$code]} == yes ]] || continue
+        got=$(curl -4 -sS -o /dev/null -w '%{http_code}' --max-time 60 \
+            -X PUT "$B/api/fs/put?path=/lang/$code/${f:t}" --data-binary "@$f") || got=000
+        [[ $got == 2* ]] || { printf "   %-32s FAILED (HTTP %s)\n" $code/${f:t} $got; exit 1; }
+        printf "   %-32s ok\n" $code/${f:t}
+    done
+fi
+
+(( ${#files[@]} )) || { echo "only pages: no restart, reload the portal in the browser"; exit 0; }
 
 # stale parts of the packs being replaced
 for p in $paks; do

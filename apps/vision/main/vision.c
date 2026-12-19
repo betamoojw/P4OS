@@ -17,6 +17,7 @@
 #include "aos_i18n.h"
 #include "aos_icon_ops.h"
 #include "aos_sys_glyphs.h"
+#include "aos_text_safe.h"
 #include "aos_theme.h"
 #include "aos_ui.h"
 
@@ -70,6 +71,10 @@ typedef struct {
     /* the codes read lately, newest first */
     vi_code_t codes[CODE_KEEP];
     int ncodes;
+    /* text: the lines of the last frame that had any, for copy, read, translate */
+    char lines[VI_MAX_BOXES][VI_LINE_LEN];
+    int nlines;
+    lv_obj_t *txt_row;
     float thr_shown;
     bool no_draw;
 } vi_ui_t;
@@ -140,6 +145,9 @@ static void box_text(const vi_frame_t *f, const ve_box_t *b, char *out, size_t n
     case VI_M_HAND:
         snprintf(out, n, "%s", vi_gesture_name(b->cls));
         break;
+    case VI_M_TEXT:
+        out[0] = 0;                                     /* the line itself is in the list */
+        break;
     default:
         snprintf(out, n, "%d%%", pct);
         break;
@@ -195,6 +203,17 @@ static void fill_list(const vi_frame_t *f)
     if (f->mode == VI_M_CODES) {
         for (int i = 0; i < U->ncodes && n < LIST_MAX; i++, n++)
             set_row(n, U->codes[i].text, code_kind(U->codes[i].kind), vi_class_color(VI_M_CODES, 0));
+    } else if (f->mode == VI_M_TEXT) {
+        /* the lines read; the last frame that had some stays, to act on */
+        if (f->nbox > 0) {
+            U->nlines = f->nbox;
+            for (int i = 0; i < f->nbox; i++) snprintf(U->lines[i], VI_LINE_LEN, "%s", f->line[i]);
+        }
+        for (int i = 0; i < U->nlines && n < LIST_MAX; i++, n++) {
+            char safe[VI_LINE_LEN * 2];
+            aos_text_safe(safe, sizeof safe, U->lines[i]);
+            set_row(n, safe, i < f->nbox ? "" : "·", vi_class_color(VI_M_TEXT, 0));
+        }
     } else if (f->mode == VI_M_COCO) {
         /* one row per class, with how many */
         int seen[80] = {0};
@@ -223,6 +242,11 @@ static void fill_list(const vi_frame_t *f)
 static void row_clicked(lv_event_t *e)
 {
     int i = (int)(intptr_t)lv_event_get_user_data(e);
+    if (vi.mode == VI_M_TEXT && i < U->nlines) {
+        aos_ui_clip_set(U->lines[i]);
+        aos_ui_toast(_("Copiado"), 1200);
+        return;
+    }
     if (vi.mode != VI_M_CODES || i >= U->ncodes) return;
     aos_ui_clip_set(U->codes[i].text);
     aos_ui_toast(_("Copiado"), 1200);
@@ -297,6 +321,9 @@ static void update_status(const vi_frame_t *f)
     case VI_ST_MODEL_FAILED:
         show_msg(_("El modelo no cargó"), err);
         break;
+    case VI_ST_NO_MEMORY:
+        show_msg(_("No hay memoria para este modelo"), _("Cerrá otras apps abiertas y volvé a elegir el modo."));
+        break;
     default:
         show_msg(NULL, NULL);
         break;
@@ -323,9 +350,11 @@ static void update_status(const vi_frame_t *f)
         snprintf(a, sizeof a, "%d%%", (int)(thr * 100.f + 0.5f));
         lv_label_set_text(U->slider_val, a);
     }
-    /* the codes have no threshold */
-    if (m != VI_M_CODES) lv_obj_remove_flag(U->thr_row, LV_OBJ_FLAG_HIDDEN);
+    /* the codes have no threshold; the text has its buttons there */
+    if (m != VI_M_CODES && m != VI_M_TEXT) lv_obj_remove_flag(U->thr_row, LV_OBJ_FLAG_HIDDEN);
     else lv_obj_add_flag(U->thr_row, LV_OBJ_FLAG_HIDDEN);
+    if (m == VI_M_TEXT) lv_obj_remove_flag(U->txt_row, LV_OBJ_FLAG_HIDDEN);
+    else lv_obj_add_flag(U->txt_row, LV_OBJ_FLAG_HIDDEN);
 }
 
 /* something appeared after a while of nothing: a sound and a note */
@@ -347,6 +376,26 @@ static void check_alert(const vi_frame_t *f)
     U->prev_count = n;
 }
 
+/* Into text from another mode with the app open: the run starts again
+ * (vi_run_restart). The other mode's room (COCO's 2.9 MB), frames and
+ * camera buffers had cut the block text's detector wants (4.5 MB). */
+static void set_want(vi_mode_t m)
+{
+    if (m == VI_M_TEXT && vi.want != VI_M_TEXT && vi.running) {
+        if (U->timer) lv_timer_pause(U->timer);
+        lv_obj_add_flag(U->canvas, LV_OBJ_FLAG_HIDDEN);
+        for (int i = 0; i < VI_MAX_BOXES; i++) lv_obj_add_flag(U->box[i], LV_OBJ_FLAG_HIDDEN);
+        vi.want = m;
+        if (!vi_run_restart()) aos_ui_toast(_("Sin memoria para la cámara"), 2000);
+        vi.shown = vi.ready = -1;
+        U->seq_shown = 0;
+        U->img_w = U->img_h = 0;
+        if (U->timer) lv_timer_resume(U->timer);
+        return;
+    }
+    vi.want = m;
+}
+
 static void apply_portal(void)
 {
     char msg[AOS_LIVE_MSG_MAX];
@@ -356,7 +405,7 @@ static void apply_portal(void)
         if (strncmp(msg, "mode=", 5) == 0) {
             int m = atoi(msg + 5);
             if (m >= 0 && m < VI_M_COUNT) {
-                vi.want = (vi_mode_t)m;
+                set_want((vi_mode_t)m);
                 pref_set_int("vi_mode", m);
                 for (int i = 0; i < VI_M_COUNT; i++)
                     if (i == m) lv_obj_add_state(U->mode_btn[i], LV_STATE_CHECKED);
@@ -430,7 +479,7 @@ static void mode_clicked(lv_event_t *e)
         U->prev_count = 0;
         U->empty_since = (uint32_t)aos_hal_uptime_ms();
     }
-    vi.want = (vi_mode_t)m;
+    set_want((vi_mode_t)m);
     pref_set_int("vi_mode", m);
 }
 
@@ -480,6 +529,107 @@ static lv_obj_t *box_obj(lv_obj_t *parent)
 }
 
 static bool s_narrow;   /* lying down: the panel's buttons are narrower */
+
+/* ---- text: read, translate, copy ------------------------------------------------- */
+
+/* the lines kept, one under the other; NULL with none */
+static char *text_all(void)
+{
+    if (!U->nlines) {
+        aos_ui_toast(_("Todavía no hay texto leído"), 1500);
+        return NULL;
+    }
+    char *t = malloc(VI_MAX_BOXES * VI_LINE_LEN);
+    if (!t) return NULL;
+    t[0] = 0;
+    for (int i = 0; i < U->nlines; i++) {
+        if (i) strcat(t, "\n");
+        strcat(t, U->lines[i]);
+    }
+    return t;
+}
+
+/* the language of a sign, by its commonest words, among the voices on the card */
+static const char *guess_lang(const char *text)
+{
+    static const struct {
+        const char *lang;
+        const char *w[6];
+    } W[] = {
+        { "es", { " de ", " la ", " el ", " no ", " y ", " con " } },
+        { "en", { " the ", " and ", " of ", " to ", " no ", " for " } },
+        { "de", { " der ", " die ", " und ", " nicht ", " das ", " mit " } },
+        { "fr", { " le ", " la ", " et ", " des ", " ne ", " pour " } },
+        { "it", { " il ", " di ", " che ", " non ", " per ", " con " } },
+    };
+    char buf[VI_MAX_BOXES * 24 + 4];
+    int n = 1;
+    buf[0] = ' ';
+    for (const char *p = text; *p && n < (int)sizeof buf - 2; p++) {
+        char c = *p >= 'A' && *p <= 'Z' ? (char)(*p + 32) : *p;
+        buf[n++] = (c == '\n' || c == '.' || c == ',' || c == ':') ? ' ' : c;
+    }
+    buf[n++] = ' ';
+    buf[n] = 0;
+    int best = -1, score = 0;
+    for (int i = 0; i < (int)(sizeof W / sizeof W[0]); i++) {
+        if (!aos_hal_say_has(W[i].lang)) continue;
+        int sc = 0;
+        for (int k = 0; k < 6; k++)
+            for (const char *p = buf; (p = strstr(p, W[i].w[k])); p++) sc++;
+        if (i == 0 && (strstr(text, "ñ") || strstr(text, "¿") || strstr(text, "á") || strstr(text, "ó"))) sc += 2;
+        if (sc > score) score = sc, best = i;
+    }
+    return best >= 0 ? W[best].lang : NULL;
+}
+
+static void say_clicked(lv_event_t *e)
+{
+    (void)e;
+    if (aos_hal_say_busy()) {
+        aos_hal_say_stop();
+        return;
+    }
+    char *t = text_all();
+    if (!t) return;
+    if (!aos_hal_say_lang(t, guess_lang(t))) aos_ui_toast(_("No hay voces en la tarjeta (carpeta tts)"), 2000);
+    free(t);
+}
+
+static void translate_clicked(lv_event_t *e)
+{
+    (void)e;
+    char *t = text_all();
+    if (!t) return;
+    if (!aos_ui_open_app_with("aos.traductor", t)) aos_ui_toast(_("Falta el Traductor: está en la Tienda"), 2000);
+    free(t);
+}
+
+static void copy_all_clicked(lv_event_t *e)
+{
+    (void)e;
+    char *t = text_all();
+    if (!t) return;
+    aos_ui_clip_set(t);
+    aos_ui_toast(_("Copiado"), 1200);
+    free(t);
+}
+
+static lv_obj_t *text_button(lv_obj_t *parent, const char *text, lv_event_cb_t cb)
+{
+    lv_obj_t *b = lv_button_create(parent);
+    lv_obj_set_height(b, 56);
+    lv_obj_set_flex_grow(b, 1);
+    lv_obj_set_style_radius(b, 28, 0);
+    lv_obj_set_style_shadow_width(b, 0, 0);
+    lv_obj_set_style_bg_color(b, AOS_C_CARD2, 0);
+    lv_obj_t *l = lv_label_create(b);
+    lv_obj_set_style_text_font(l, aos_font_small, 0);
+    lv_label_set_text(l, text);
+    lv_obj_center(l);
+    lv_obj_add_event_cb(b, cb, LV_EVENT_CLICKED, NULL);
+    return b;
+}
 
 static lv_obj_t *icon_button(lv_obj_t *parent, const char *sym, const char *text, lv_event_cb_t cb, lv_obj_t **sym_out)
 {
@@ -687,6 +837,17 @@ static void build(lv_obj_t *root)
     lv_obj_align(U->slider_val, LV_ALIGN_RIGHT_MID, 0, 0);
     U->thr_shown = 0;
 
+    /* text: read it out loud, translate it, copy it all */
+    lv_obj_t *tr = box_obj(p);
+    U->txt_row = tr;
+    lv_obj_set_size(tr, LV_PCT(100), LV_SIZE_CONTENT);
+    lv_obj_set_flex_flow(tr, LV_FLEX_FLOW_ROW);
+    lv_obj_set_style_pad_column(tr, 10, 0);
+    text_button(tr, _("Leer"), say_clicked);
+    text_button(tr, _("Traducir"), translate_clicked);
+    text_button(tr, _("Copiar"), copy_all_clicked);
+    lv_obj_add_flag(tr, LV_OBJ_FLAG_HIDDEN);
+
     /* photo, alert, test pictures */
     lv_obj_t *acts = box_obj(p);
     lv_obj_set_size(acts, LV_PCT(100), LV_SIZE_CONTENT);
@@ -728,6 +889,9 @@ static void *vision_create(aos_app_t *self, lv_obj_t *root)
     vi.photo_seq = 0;
     U->photo_seq = 0;
     build(root);
+    /* the models want PSRAM in big pieces: the wallpaper's photos (1.8 MB
+     * each) go while Vision is in front */
+    aos_ui_wall_photo_spare(true);
     if (!vi_run_start()) aos_ui_toast(_("Sin memoria para la cámara"), 2000);
     U->timer = lv_timer_create(tick_cb, TICK_MS, NULL);
     return U;
@@ -740,6 +904,7 @@ static void vision_destroy(aos_app_t *self, void *inst)
     if (!U) return;
     if (U->timer) lv_timer_delete(U->timer);
     vi_run_stop();
+    aos_ui_wall_photo_spare(false);
     lv_free(U);
     U = NULL;
 }
@@ -753,6 +918,7 @@ static void vision_hide(aos_app_t *self, void *inst)
     if (U->timer) lv_timer_pause(U->timer);
     lv_obj_add_flag(U->canvas, LV_OBJ_FLAG_HIDDEN);
     vi_run_stop();
+    aos_ui_wall_photo_spare(false);
 }
 
 static void vision_show(aos_app_t *self, void *inst)
@@ -767,6 +933,7 @@ static void vision_show(aos_app_t *self, void *inst)
      * until the first new one */
     lv_obj_add_flag(U->canvas, LV_OBJ_FLAG_HIDDEN);
     for (int i = 0; i < VI_MAX_BOXES; i++) lv_obj_add_flag(U->box[i], LV_OBJ_FLAG_HIDDEN);
+    aos_ui_wall_photo_spare(true);
     if (!vi_run_start()) aos_ui_toast(_("Sin memoria para la cámara"), 2000);
     if (U->timer) lv_timer_resume(U->timer);
 }
@@ -790,7 +957,7 @@ static bool vision_init(aos_app_t *app)
     app->desc.color_a = 0x30D158;
     app->desc.color_b = 0x0A6E3A;
     app->desc.order = 200;
-    app->desc.flags = AOS_APP_FLAG_KEEP_AWAKE;
+    app->desc.flags = AOS_APP_FLAG_KEEP_AWAKE | AOS_APP_FLAG_BIG;   /* the engine and its models */
     aos_icon_set_ops(app, VISION_ICON, sizeof VISION_ICON);
 
     app->create = vision_create;

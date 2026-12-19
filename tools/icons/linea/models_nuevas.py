@@ -322,3 +322,109 @@ VARIANTS["demo.golfito"] = {"a": golfito_a, "b": golfito_b}
 
 ART["demo.golfito"] = golfito_b          # the user's choice: like the app's own icon
 PAIRS["demo.golfito"] = ("#9EF0FF", "#2FD58C")
+
+
+def adb_a(m):
+    """A phone with a console, its cable."""
+    lines = R(32, 14, 44, 80, 9) + P("M40,36 L48,42 L40,48") + L(52, 50, 62, 50) + P("M54,94 V104 Q54,110 62,110 H90")
+    return lines, "" if m.mini else C(54, 86, 3)
+
+
+def adb_b(m):
+    """A tablet and a phone side by side."""
+    lines = R(14, 28, 62, 46, 7) + R(80, 34, 26, 48, 6) + P("M44,74 V92 H92 V82")
+    return lines, "" if m.mini else C(93, 76, 2.5)
+
+
+def analizador_a(m):
+    """A USB plug under a magnifying glass."""
+    lines = R(26, 50, 26, 34, 5) + R(29, 30, 20, 20, 2) + L(39, 84, 39, 104)
+    lines += C(76, 44, 18, KO) + L(89, 57, 102, 70)
+    return lines, "" if m.mini else R(32, 36, 5, 5, 1) + R(41, 36, 5, 5, 1)
+
+
+def analizador_b(m):
+    """A screen with the signal, the plug below."""
+    lines = R(14, 18, 92, 50, 8) + P("M22,52 H34 V34 H50 V52 H66 V34 H82 V52 H98")
+    lines += R(48, 78, 24, 22, 4) + L(60, 68, 60, 78)
+    return lines, ""
+
+
+def mqttx_a(m):
+    """A central hub, the things around it."""
+    sats = [(90, 30), (28, 30), (90, 90), (30, 90)] if not m.mini else [(90, 30), (28, 30), (60, 98)]
+    lines = "".join(L(60, 60, x, y) for x, y in sats) + C(60, 60, 14, KO)
+    return lines, "".join(C(x, y, 8) for x, y in sats) + C(60, 60, 5)
+
+
+def mqttx_b(m):
+    """A broker box, arrows in and out."""
+    lines = R(42, 30, 36, 60, 8) + P("M14,46 H34 M28,40 L34,46 L28,52") + P("M86,74 H106 M100,68 L106,74 L100,80")
+    return lines, C(54, 42, 3.5) + C(66, 42, 3.5)
+
+
+VARIANTS["aos.adb"] = {"a": adb_a, "b": adb_b}
+VARIANTS["aos.analizador_usb"] = {"a": analizador_a, "b": analizador_b}
+VARIANTS["aos.mqttx"] = {"a": mqttx_a, "b": mqttx_b}
+PAIRS.update({"aos.adb": ("#B6FFB0", "#5A6CFF"), "aos.analizador_usb": ("#9ED8FF", "#3A6FD8"),
+              "aos.mqttx": ("#E0D0FF", "#8B5CF6")})
+
+ART.update({"aos.adb": adb_a, "aos.analizador_usb": analizador_a, "aos.mqttx": mqttx_a})
+
+
+def _jeep_line(m, dx=0, dy=0):
+    body = P(f"M{14 + dx},{82 + dy} V{70 + dy} L{24 + dx},{66 + dy} L{34 + dx},{52 + dy} H{62 + dx} L{70 + dx},{66 + dy} "
+             f"H{102 + dx} V{82 + dy} Z")
+    turret = P(f"M{70 + dx},{60 + dy} L{96 + dx},{48 + dy}")
+    wheels = C(32 + dx, 84 + dy, 9, KO) + C(84 + dx, 84 + dy, 9, KO)
+    return body + turret + wheels
+
+
+def rover_a(m):
+    """The off-roader with its turret, a ringed planet."""
+    lines = C(84, 30, 11) + '<ellipse cx="84" cy="30" rx="22" ry="6" transform="rotate(-14 84 30)"/>'
+    return lines + _jeep_line(m, 0, 6), "" if m.mini else C(97, 54, 3)
+
+
+def rover_b(m):
+    """The off-roader firing at a saucer."""
+    lines = '<ellipse cx="78" cy="30" rx="24" ry="8"/>' + P("M66,26 A12,10 0 0 1 90,26") + _jeep_line(m, -6, 10)
+    lines += L(92, 56, 80, 40)
+    return lines, ""
+
+
+VARIANTS["demo.rover"] = {"a": rover_a, "b": rover_b}
+PAIRS["demo.rover"] = ("#FFC870", "#9B6BFF")
+
+ART["demo.rover"] = rover_a
+
+
+def _spark(x, y, r):
+    pts = []
+    for i in range(8):
+        rr = r if i % 2 == 0 else r * 0.3
+        a = math.radians(-90 + i * 45)
+        pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    return poly(pts)
+
+
+def charla_a(m):
+    """A speech bubble with sparkles."""
+    lines = _bubble(14, 22, 106, 86)
+    fills = _spark(56, 54, 18 if not m.mini else 21)
+    if not m.mini:
+        fills += _spark(80, 40, 8)
+    return lines, fills
+
+
+def charla_b(m):
+    """A bubble, a microphone in front."""
+    lines = _bubble(40, 14, 108, 66, tail_left=False) + R(14, 48, 22, 34, 11, KO) + P("M10,70 Q10,92 25,92 Q40,92 40,70")
+    lines += L(25, 92, 25, 104) + L(16, 104, 34, 104)
+    return lines, _spark(74, 40, 12 if not m.mini else 15)
+
+
+VARIANTS["aos.charla"] = {"a": charla_a, "b": charla_b}
+PAIRS["aos.charla"] = ("#D8C8FF", "#7D5BF6")
+
+ART["aos.charla"] = charla_a

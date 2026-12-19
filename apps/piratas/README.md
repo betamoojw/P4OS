@@ -60,10 +60,16 @@ sea added.
   smoke, spray, splinters, fire, the muzzle flashes, the cannonballs, the
   lanterns' and the lighthouses' glow at night, the rain.
 - **Both cores**: Planeo's split (`aos_hal_worker_split`): the world and the
-  sky take half of the columns each, the ships, the effects and the
-  instruments half of the rows each. The small frame (426 x 240 at the
+  sky are cut by columns, the ships, the effects and the instruments by
+  rows, each core drawing its part. The worker is on core 0; the other
+  part runs on LVGL's core below LVGL's priority, so it waits while LVGL
+  works (presenting a frame is 11 ms there). The cut moves every frame so
+  both parts end together (the log says the first core's share).
+- **On the panel**: three frames in turn. The small frame (426 x 240 at the
   normal quality) is scaled by the PPA into the panel's free buffer and
-  flipped to, while the worker draws the next.
+  flipped to from LVGL's timer, while the worker already draws the next
+  one into another slot: the presentation is beside the drawing, not after
+  it (the log says how long the worker ever waited for a free slot).
 
 ## How it sails
 
@@ -122,18 +128,57 @@ menu sells them too.
 
 ## Measured
 
-Not on the board yet. Timed on the Mac with `tools/bench.c` and Planeo's
-calibration against Visor 3D, 426 x 240 should run at about 22-29 fps on the
-board: the fog world is the lightest (it ends near), the storm the heaviest
-(its swell raises the waves near the eye, so more lines are needed). The
-waves are about half of the world's pass, and that is arithmetic, which the
-calibration likely overrates; the "Fast" quality (320 x 180) has about 1.8
-times fewer pixels. A world is made in about 2 s, and ~9 MB of PSRAM are
-held while sailing. The log has a line every 5 s:
+**On the board, 2026-12-04** (the user, the ice world, 426 x 240, through
+the PPA): **17-20 fps**, below the 22-29 the Mac's bench had guessed. A
+frame took 46-57 ms on the worker: the world and the sky 23-28, the ships
+and the effects 1-9 (more in a battle), the instruments ~6 and about 20 ms
+the log did not name; the PPA's 11.2 ms ran beside it. A world was made in
+2.8-3 s; 6.6 MB of PSRAM free (2.1 at the least); the panel never late.
+
+What followed (2026-12-04), aimed at what the Mac does for free and the
+board does not:
+
+- The triangles of each ship, of the wakes and the foam, and the discs of
+  the smoke were put in order with insertion sorts that moved whole
+  32-byte entries in PSRAM, growing with n^2 (two ships with their wakes:
+  ~800 entries). Now a radix sort of their indices (`prr_order_far`).
+- No more sines from libm in the frame: the sea's tables and every
+  `prs_height` (the wakes, the foam, the floating) read a table of 1024;
+  the sun's glitter keeps its columns' bearings; the sails' belly by rows.
+- The instruments are drawn by both cores, each in its band of rows
+  (they were last, on one core). The words keep their dark edge made once
+  (it was nine blends a covered pixel each frame), discs take a square
+  root only on their soft edge, the chart steps its texels along a row.
+- The split between the cores is balanced each frame (above).
+- The log names the rest: the ships' preparation, the effects, the sea's
+  tables, the world and sky, ships + effects + instruments, the step, the
+  wait for a free frame, the first core's share.
+
+**Measured on the board, 2026-12-05** (33 samples in 4 minutes, the ice
+world): **22-28 fps, 24.9 the median**, where it was 17-20. A frame 39.3 ms
+(34.8-44): the world and the sky 23.6, ships + effects + instruments 5.9,
+the presentation 11.4 beside it, and the worker never waiting for a free
+frame.
+
+Then (2026-12-05), for the world's pass, which is nearly all of the 23 ms
+(the sky is a few per cent): a column already covered above where the
+world's highest thing could reach at a line's depth takes no sample there
+(no map read, no waves), and water under a column covered above the
+highest crest computes no waves. The picture is the same to the bit (the
+bench compares them); the samples computed fall by 15-25 % (in the ice
+world from 106 to 80 thousand), behind the islands mostly. The Mac's
+bench hardly notices (a skipped sample is cheap there too); on the board
+each sample pays its map read: expected 3-4 ms less, not measured. The
+log is two lines now (one line went past the log's 255 characters):
 
 ```
-piratas: 60.3 fps 426x240 (drawn 302), frame 2.0 ms (world+sky 1.5, ships+fx 0.1, hud 0.1), present 0.4 ms, 84 k samples, 199 lines, caribe, mission 0, 1 ships
+piratas: 59.9 fps 426x240 (drawn 300), frame 2.9 ms: ships 0.0, effects 0.0, sea 0.0, world+sky 2.0, over+hud 0.7, hud state 0.0, step 0.0
+piratas:   present 0.5 ms beside it, waited 0.0, share 50/50 %, 88 k samples, 207 lines, hielo, mission -1, 2 ships
 ```
+
+The first Mac estimate, for comparison: 22-29 fps (the fog world the
+lightest, the storm the heaviest); the "Fast" quality (320 x 180) has
+about 1.8 times fewer pixels.
 
 ## Development
 

@@ -1,0 +1,85 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Normal	标准
+Viva	鲜艳
+Televisor	老式电视
+Grises	灰度
+Fósforo verde	绿色荧光屏
+Ámbar	琥珀色
+Sin cinta	未装入磁带
+Menú	菜单
+Teclado	键盘
+Joystick	摇杆
+FUEGO	开火
+Tocá para volver	点按返回
+Cargando...	正在加载…
+Buscando programas...	正在查找程序…
+BASIC	BASIC
+%d programa	%d 个程序
+%d programas	%d 个程序
+No hay programas en la tarjeta	存储卡上没有程序
+Poné cintas (.tap, .tzx), snapshots (.z80, .sna) o discos del +3 (.dsk) en la carpeta %s de la tarjeta, sueltos, en un .zip o una carpeta por juego. Mientras tanto, prendé una máquina de arriba y escribí en BASIC.	请将磁带（.tap、.tzx）、快照（.z80、.sna）或 +3 磁盘（.dsk）放入存储卡的 %s 文件夹。可以直接存放、打包为 .zip，或每款游戏单独建一个文件夹。也可以先启动上方的一台机器，试着编写 BASIC 程序。
+No	关
+Sí	开
+Seguir	继续
+Reiniciar	重置
+Salir	退出
+Cinta	磁带
+Parar	停止
+Reproducir	播放
+Rebobinar	倒带
+Carga rápida	快速加载
+Escuchar la cinta	播放磁带声音
+Mudo	静音
+Volumen	音量
+Todos los programas	所有程序
+Sólo este	仅当前程序
+Estos ajustes valen para	设置适用范围
+Joystick: A elige, B vuelve, START sigue jugando.	手柄操作：按 A 选择，B 返回，START 继续游戏。
+Colores	颜色
+Suaves	柔和
+Marcadas	强烈
+Líneas de barrido	扫描线
+Suave	柔和
+Marcada	强烈
+Máscara de televisor	电视荫罩
+Brillo	亮度
+Entero	整数缩放
+Fino	窄
+Sin borde	无边框
+Borde	边框
+Entera (nítida)	全分辨率（清晰）
+Llenar	填充
+Escala	缩放
+Automático	自动
+Modelo	机型
+Un snapshot corre siempre en la máquina donde se sacó.	快照始终使用创建快照时的机型运行。
+Un disco corre siempre en el +3.	磁盘始终使用 +3 机型运行。
+Automático: un 128K para las cintas. El cambio vale al cargar de nuevo.	自动模式下使用 128K 机型加载磁带。更改将在重新加载后生效。
+Cargar de nuevo	重新加载
+Cursor	光标
+Interfaz del joystick	摇杆接口
+Sinclair 1: 6 7 8 9 0. Sinclair 2: 1 2 3 4 5. Cursor: 5 6 7 8 0. QAOP: Q A O P y espacio.	Sinclair 1 使用 6 7 8 9 0，Sinclair 2 使用 1 2 3 4 5，光标模式使用 5 6 7 8 0，QAOP 使用 Q A O P 和空格键。
+Siempre	始终显示
+Nunca	从不
+Sin teclado físico	未连接实体键盘时
+Teclado en pantalla	屏幕键盘
+Con \"Sin teclado físico\", se oculta solo cuando hay un teclado enchufado en la placa. La tecla Teclado de la barra lo muestra y lo oculta igual.	选择「未连接实体键盘时」后，接入键盘会自动隐藏屏幕键盘。仍可用工具栏的「键盘」按钮将其显示或隐藏。
+Joystick en pantalla	屏幕摇杆
+Botón B	B 键
+Botón L	L 键
+Botón R	R 键
+Teclas en los botones del joystick	手柄按键映射
+Fuego	开火
+A es el fuego del joystick; START abre este menú.	按 A 开火，按 START 打开此菜单。
+Juego	游戏
+Imagen	画面
+Máquina	主机
+Controles	操控
+No se pudo leer el programa	无法读取程序
+Este snapshot es de una máquina que la app no tiene	应用不支持此快照对应的机型
+Falta memoria	内存不足
+El disco está dañado o no es de +3	磁盘已损坏或不属于 +3 机型
+La cinta está dañada	磁带已损坏
+El snapshot está dañado	快照已损坏
+Otra app está usando el procesador	其他应用正在使用处理器

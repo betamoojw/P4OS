@@ -1,0 +1,63 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+OLED	OLED 螢幕
+Blanco y negro	黑白
+Ámbar	琥珀色
+Verde de monitor	顯示器綠
+Game Boy	Game Boy
+LCD azul	藍色液晶屏
+Papel	紙張
+A medida	自定義
+Tocá para volver	點一下返回
+Cargando...	正在載入…
+Buscando juegos...	正在查詢遊戲…
+%d juego	%d 個遊戲
+%d juegos	%d 個遊戲
+No hay juegos en la tarjeta	記憶卡上沒有遊戲
+Poné los juegos (.hex o .arduboy) en la carpeta %s de la tarjeta, sueltos o una carpeta por juego. Hay muchos libres en la comunidad de Arduboy.	請將遊戲檔案（.hex 或 .arduboy）放入記憶卡的 %s 資料夾，也可以為每個遊戲單獨建一個子資料夾。Arduboy 社群提供許多免費遊戲。
+Seguir	繼續
+Reiniciar	重啟
+Salir	退出
+Mudo	靜音
+Volumen	音量
+Todos los juegos	所有遊戲
+Sólo este juego	僅當前遊戲
+Estos ajustes valen para	設定適用範圍
+Joystick: A elige, B vuelve, START sigue jugando.	手柄操作：按 A 選擇，按 B 返回，按 START 繼續遊戲。
+Paleta	調色盤
+Tinta (lo encendido)	前景色（亮畫素）
+Fondo (lo apagado)	背景色（暗畫素）
+No	關
+Suave	柔和
+Marcada	強烈
+Grilla de LCD	液晶屏網格
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Poco	弱
+Medio	中
+Mucho	強
+Fantasma (estela de LCD)	液晶屏拖影
+Brillo	亮度
+Entera (nítida)	全解析度（清晰）
+Llenar	填充
+Escala	縮放
+Cuerpo	機身
+Botones A y B	A、B 鍵
+Cruz	十字鍵
+Chicos	小
+Medianos	中
+Grandes	大
+Tamaño de los controles	按鍵大小
+Altura de los controles (acostada)	橫屏按鍵高度
+Altura de los controles (de pie)	豎屏按鍵高度
+Cruz a la izquierda	十字鍵在左側
+Cruz a la derecha	十字鍵在右側
+Lados	按鍵佈局
+Juego	遊戲
+Imagen	畫面
+Consola	控制檯
+Falta memoria	記憶體不足
+No se pudo leer el juego	無法讀取遊戲
+El archivo .hex está dañado	.hex 檔案已損壞
+Otra app está usando el procesador	其他應用正在使用處理器

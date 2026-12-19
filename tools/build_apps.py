@@ -105,10 +105,10 @@ def validate_so(path, hosts, module=False):
     if dyn is None:
         raise ValueError(f'{path}: missing dynamic symbol table')
     undefined = {s.name for s in dyn.iter_symbols() if s.name and s['st_shndx'] == 'SHN_UNDEF'}
-    if module == 'vision':
-        # The app checks VE_ABI in the table returned by the factory.
-        # Calling it also runs the engine's target-side C++ constructors.
-        abi_getter, init, expected = None, 've_module_api', None
+    if module in ('vision', 'scummvm'):
+        # The app checks VE_ABI or SVM_ABI in the factory's table on the target.
+        init = 've_module_api' if module == 'vision' else 'svm_module_api'
+        abi_getter, expected = None, None
     elif module:
         abi_getter, init = 'emu_module_abi', 'emu_module_core'
         expected = int(re.search(r'#define EMU_CORE_ABI\s+(\d+)',
@@ -183,8 +183,9 @@ def build_app(app, profile, hosts, output, check_only=False):
             raise ValueError(f'{app}/{profile}: instruction-set flags differ from firmware')
     so = build / (app + '.so')
     files = [validate_so(so, hosts)]
-    if app == 'vision' and not (build / 'modules/engine.so').is_file():
-        raise ValueError(f'{app}/{profile}: missing modules/engine.so')
+    required = {'vision': 'engine.so', 'scummvm': 'detect.so'}.get(app)
+    if required and not (build / 'modules' / required).is_file():
+        raise ValueError(f'{app}/{profile}: missing modules/{required}')
     for mod in sorted((build / 'modules').glob('*.so')):
         if (ROOT / 'apps' / mod.stem).is_dir():
             raise ValueError(f'{mod}: module name collides with an app')

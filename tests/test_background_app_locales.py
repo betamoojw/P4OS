@@ -22,6 +22,7 @@ class BackgroundAppLocales(unittest.TestCase):
             (tmp / 'aos_hal.h').write_text('''
 #include <stdbool.h>
 #include <stddef.h>
+#define aos_fmt_cut snprintf
 const char *aos_hal_path_lang(void);
 void aos_hal_log(const char *, const char *, ...);
 bool aos_hal_pref_get_str(const char *, char *, size_t);
@@ -69,6 +70,14 @@ static int check(const char *lang, const char *camera, const char *meter, const 
     return bad;
 }
 int main(void) {
+    aos_lang_t langs[AOS_LANG_MAX];
+    int count = aos_i18n_scan(langs, AOS_LANG_MAX), found = 0;
+    for (int i = 0; i < count; i++) {
+        if (langs[i].origin != AOS_LANG_EMBEDDED) continue;
+        if (!strcmp(langs[i].code, "zh-Hans") && !strcmp(langs[i].name, "简体中文")) found |= 1;
+        if (!strcmp(langs[i].code, "zh-Hant") && !strcmp(langs[i].name, "繁體中文")) found |= 2;
+    }
+    if (found != 3) return 5;
     if(check("zh-Hans","摄像头","万用表","读数")) return 1;
     if(check("zh-Hant","攝影機","三用電表","讀數")) return 2;
     card="card";

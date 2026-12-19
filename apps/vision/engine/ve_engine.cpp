@@ -8,6 +8,11 @@
  * and scales, letterbox, anchors and thresholds. The models' feature maps go
  * to PSRAM (no internal RAM is asked for: internal_size 0).
  *
+ * Text (VE_K_TEXT) is esp-dl's PP-OCRv6 (models/pp_ocr_v6, MIT): its own
+ * letterbox, detection post-processing, rotated crops and CTC decoding
+ * (engine/ocr/), with the two models set up here as pp_ocr_v6.cpp's Det and
+ * Rec do. Those helpers take RGB888, so the frame is converted first.
+ *
  * The image comes as the app decoded it, RGB565 in LVGL's byte order; esp-dl
  * wants it without padding at the end of the rows, so a padded frame is
  * packed into a buffer of the engine's first.
@@ -24,6 +29,13 @@
 #include "dl_model_base.hpp"
 #include "fbs_model.hpp"
 #include "hand_gesture_cls_postprocessor.hpp"
+#include "pp_ocr_v6_det_postprocessor.hpp"
+#include "pp_ocr_v6_image_preprocessor.hpp"
+#include "pp_ocr_v6_rec_postprocessor.hpp"
+
+#include <algorithm>
+#include <string>
+#include <vector>
 
 #include <limits>
 #include <stdio.h>
@@ -110,11 +122,19 @@ struct ve_net {
     float thr;
     uint16_t *packed = nullptr;   /* the frame without row padding */
     size_t packed_len = 0;
+    /* text */
+    pp_ocr_v6::DetPostprocessor *det_post = nullptr;
+    pp_ocr_v6::RecCTCPostprocessor *rec_post = nullptr;
+    dl::image::img_t letterbox = {};   /* det's input, RGB888, when a frame is not the model's shape */
+    std::vector<std::string> texts;    /* the last run's, in its boxes' order */
 };
 
 static void net_close(ve_net_t *net)
 {
     if (!net) return;
+    delete net->det_post;
+    delete net->rec_post;
+    heap_caps_free(net->letterbox.data);
     net->s[0].free_all();
     net->s[1].free_all();
     heap_caps_free(net->packed);
@@ -129,7 +149,7 @@ static ve_net_t *net_open(ve_kind_t kind, const uint8_t *const *blobs, const uin
         err = dummy;
         errlen = sizeof dummy;
     }
-    int need = kind == VE_K_FACE ? 2 : 1;
+    int need = kind == VE_K_FACE || kind == VE_K_TEXT ? 2 : 1;
     if (kind < 0 || kind >= VE_K_COUNT || nblobs < need) {
         snprintf(err, errlen, "kind %d wants %d models, got %d", (int)kind, need, nblobs);
         return nullptr;
@@ -137,7 +157,7 @@ static ve_net_t *net_open(ve_kind_t kind, const uint8_t *const *blobs, const uin
     ve_net_t *net = new ve_net_t();
     net->kind = kind;
     bool ok = open_stage(net->s[0], blobs[0], lens[0], err, errlen);
-    if (ok && (kind == VE_K_FACE || (kind == VE_K_HAND && nblobs > 1)))
+    if (ok && (kind == VE_K_FACE || kind == VE_K_TEXT || (kind == VE_K_HAND && nblobs > 1)))
         ok = open_stage(net->s[1], blobs[1], lens[1], err, errlen);
     if (!ok) {
         net_close(net);
@@ -175,10 +195,140 @@ static ve_net_t *net_open(ve_kind_t kind, const uint8_t *const *blobs, const uin
             b.cls = new dl::cls::HandGestureClsPostprocessor(b.model, 1, std::numeric_limits<float>::lowest(), true);
         }
         break;
+    case VE_K_TEXT: {
+        /* pp_ocr_v6.cpp's Det and Rec: ImageNet's means for det, [-1, 1] for rec */
+        net->thr = 0.5f;
+        a.pre = new dl::image::ImagePreprocessor(a.model, {123.675f, 116.28f, 103.53f}, {58.395f, 57.12f, 57.375f},
+                                                 true);
+        net->det_post = new pp_ocr_v6::DetPostprocessor(a.model);
+        auto *in = a.pre->get_model_input();
+        int mh = in->shape[1], mw = in->shape[2];
+        /* the letterbox's buffer only when a frame's shape is not the
+         * model's (run_text): 590 KB the board did not have next to the
+         * activations, 2026-12-09 */
+        net->letterbox = {nullptr, (uint16_t)mw, (uint16_t)mh, dl::image::DL_IMAGE_PIX_TYPE_RGB888};
+        b.pre = new dl::image::ImagePreprocessor(b.model, {127.5f, 127.5f, 127.5f}, {127.5f, 127.5f, 127.5f}, true);
+        net->rec_post = new pp_ocr_v6::RecCTCPostprocessor(b.model);
+        break;
+    }
     default:
         break;
     }
     return net;
+}
+
+/* VE_K_TEXT: det on the whole frame, then rec on each line it found */
+static int run_text(ve_net_t *net, const uint16_t *px, int w, int h, ve_box_t *out, int max, ve_times_t *times)
+{
+    ve_times_t t = {};
+    uint32_t t0 = now_us();
+    /* The frame as it comes, RGB565: the crops read it in place (no 0.9 MB
+     * copy to RGB888; pp_ocr_v6_image_preprocessor.cpp). */
+    dl::image::img_t img = {(void *)px, (uint16_t)w, (uint16_t)h, dl::image::DL_IMAGE_PIX_TYPE_RGB565LE};
+    Stage &a = net->s[0], &b = net->s[1];
+    int mw = net->letterbox.width, mh = net->letterbox.height;
+    float scale = std::min((float)mw / w, (float)mh / h);
+    if ((long)w * mh == (long)h * mw) {
+        /* the model's shape (the camera's 4:3 at 512 x 384): esp-dl scales
+         * the frame straight into the model's input, as the other modes do;
+         * the top-left letterbox would pad nothing */
+        a.pre->preprocess(img);
+    } else {
+        if (!net->letterbox.data) {
+            net->letterbox.data = heap_caps_aligned_alloc(16, (size_t)mw * mh * 3, MALLOC_CAP_SPIRAM);
+            if (!net->letterbox.data) return -1;
+        }
+        int rw = std::min(mw, std::max(1, (int)std::round(w * scale)));
+        int rh = std::min(mh, std::max(1, (int)std::round(h * scale)));
+        pp_ocr_v6::bilinear_letterbox_top_left(img, net->letterbox, rw, rh);
+        a.pre->preprocess(net->letterbox);
+    }
+    uint32_t t1 = now_us();
+    a.model->run();
+    uint32_t t2 = now_us();
+#if defined(AOS_SIM) && !defined(AOS_SIM_BUILTIN)
+    if (getenv("VE_DEBUG")) {                         /* the probability map, for ve_check.sh */
+        dl::TensorBase *o = a.model->get_outputs().begin()->second;
+        const int8_t *pr = (const int8_t *)o->data;
+        int n = o->get_size(), hi = 0, mx = -128, mn = 127;
+        for (int i = 0; i < n; i++) mx = std::max(mx, (int)pr[i]), mn = std::min(mn, (int)pr[i]), hi += pr[i] > 0;
+        printf("det out %s exp %d: min %d max %d, %d of %d above 0\n", dl::vector_to_string(o->shape).c_str(), (int)
+               o->exponent, mn, mx, hi, n);
+    }
+#endif
+    std::vector<pp_ocr_v6::TextBox> boxes = net->det_post->postprocess(img, scale, mw, mh);
+    uint32_t t3 = now_us();
+    t.pre_us += t1 - t0;
+    t.model_us += t2 - t1;
+    t.post_us += t3 - t2;
+#if defined(AOS_SIM) && !defined(AOS_SIM_BUILTIN)
+    if (getenv("VE_DEBUG")) printf("det: %d boxes\n", (int)boxes.size());
+#endif
+
+    struct Line {
+        ve_box_t box;
+        std::string text;
+    };
+    std::vector<Line> lines;
+    for (auto &tb : boxes) {
+        uint32_t u0 = now_us();
+        dl::image::img_t crop = pp_ocr_v6::get_rotate_crop_image(img, tb);
+        if (!crop.data) continue;
+        bool ready = pp_ocr_v6::resize_norm_img(crop, b.pre->get_model_input());
+        heap_caps_free(crop.data);
+        if (!ready) continue;
+        uint32_t u1 = now_us();
+        b.model->run();
+        uint32_t u2 = now_us();
+        float score = 0;
+        std::string text = net->rec_post->postprocess(&score);
+        uint32_t u3 = now_us();
+        t.pre_us += u1 - u0;
+        t.model_us += u2 - u1;
+        t.post_us += u3 - u2;
+#if defined(AOS_SIM) && !defined(AOS_SIM_BUILTIN)
+        if (getenv("VE_DEBUG")) printf("rec %.2f \"%s\"\n", score, text.c_str());
+#endif
+        if (score < net->thr || text.empty()) continue;
+        Line l = {};
+        int x0 = w, y0 = h, x1 = 0, y1 = 0;
+        for (int k = 0; k < 4; k++) {
+            int x = tb.points[2 * k], y = tb.points[2 * k + 1];
+            x0 = std::min(x0, x), x1 = std::max(x1, x), y0 = std::min(y0, y), y1 = std::max(y1, y);
+        }
+        l.box.x0 = (int16_t)std::max(0, x0);
+        l.box.y0 = (int16_t)std::max(0, y0);
+        l.box.x1 = (int16_t)std::min(w - 1, x1);
+        l.box.y1 = (int16_t)std::min(h - 1, y1);
+        l.box.score = score;
+        l.text = std::move(text);
+        lines.push_back(std::move(l));
+    }
+    /* reading order: by line (tops within half a line's height), then left to right */
+    std::sort(lines.begin(), lines.end(), [](const Line &p, const Line &q) {
+        int hp = p.box.y1 - p.box.y0, hq = q.box.y1 - q.box.y0;
+        int tol = std::max(4, std::min(hp, hq) / 2);
+        if (std::abs(p.box.y0 - q.box.y0) > tol) return p.box.y0 < q.box.y0;
+        return p.box.x0 < q.box.x0;
+    });
+    net->texts.clear();
+    int n = 0;
+    for (auto &l : lines) {
+        if (n >= max) break;
+        out[n++] = l.box;
+        net->texts.push_back(std::move(l.text));
+    }
+    if (times) *times = t;
+    return n;
+}
+
+static int net_text(ve_net_t *net, int i, char *out, int n)
+{
+    if (!net || i < 0 || i >= (int)net->texts.size() || !out || n <= 0) return -1;
+    int l = (int)std::min((size_t)n - 1, net->texts[i].size());
+    memcpy(out, net->texts[i].data(), l);
+    out[l] = 0;
+    return l;
 }
 
 static int gesture_index(const char *name)
@@ -206,6 +356,7 @@ static int net_run(ve_net_t *net, const uint16_t *px, int w, int h, int stride_p
         for (int y = 0; y < h; y++) memcpy(net->packed + (size_t)y * w, px + (size_t)y * stride_px, (size_t)w * 2);
         px = net->packed;
     }
+    if (net->kind == VE_K_TEXT) return run_text(net, px, w, h, out, max, times);
     dl::image::img_t img = {(void *)px, (uint16_t)w, (uint16_t)h, dl::image::DL_IMAGE_PIX_TYPE_RGB565LE};
 
     Stage &a = net->s[0], &b = net->s[1];
@@ -289,6 +440,7 @@ static void net_set_threshold(ve_net_t *net, float score)
 {
     if (!net || score <= 0 || score >= 1) return;
     net->thr = score;
+    if (net->kind == VE_K_TEXT) return;                /* text: rec's score, kept in thr */
     /* faces: the threshold is MNP's, the one that decides; MSR keeps its own */
     Stage &s = net->kind == VE_K_FACE ? net->s[1] : net->s[0];
     if (s.post) s.post->set_score_thr(score);
@@ -300,7 +452,7 @@ static float net_threshold(ve_net_t *net)
 }
 
 static const ve_api_t API = {
-    VE_ABI, net_open, net_close, net_run, net_set_threshold, net_threshold,
+    VE_ABI, net_open, net_close, net_run, net_set_threshold, net_threshold, net_text,
 };
 
 #ifndef AOS_SIM

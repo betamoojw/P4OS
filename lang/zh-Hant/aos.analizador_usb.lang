@@ -1,0 +1,744 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Borrar	刪除
+Listo	完成
+Los bytes en hexa, separados por espacios: 01 02 FF	請輸入用空格分隔的十六進位制位元組，例如 01 02 FF
+No hay memoria para el analizador	記憶體不足，無法啟動分析儀
+Según cada interfaz	按介面區分
+Audio	音訊
+Comunicaciones (CDC)	通訊（CDC）
+HID (teclados, mouse, joysticks)	人機介面裝置（HID，鍵盤、滑鼠和搖桿）
+Física	物理介面
+Imagen (cámaras de fotos, PTP)	影象（數碼相機、PTP）
+Impresora	印表機
+Almacenamiento masivo	大容量儲存
+Hub	集線器
+Datos de CDC	CDC 資料
+Tarjeta inteligente	智慧卡
+Seguridad de contenido	內容安全
+Video	影片
+Salud personal	個人健康裝置
+Audio y video	音訊與視訊
+Billboard (USB-C)	USB-C 公告牌裝置
+Puente USB-C	USB-C 網橋
+Diagnóstico	診斷
+Inalámbrico (Bluetooth)	無線（藍芽）
+Varios (con IAD)	其他裝置（含 IAD）
+De aplicación (DFU, IrDA, medición)	應用專用（DFU、IrDA、測試與測量）
+Del fabricante	廠商自定義
+Desconocida	未知
+control de audio	音訊控制
+audio en streaming	音訊流
+MIDI	MIDI 音樂
+puerto serie (ACM)	串列埠（ACM）
+red Ethernet (ECM)	乙太網（ECM）
+red (NCM)	網路（NCM）
+módem (MBIM)	調變解調器（MBIM）
+red (EEM)	網路（EEM）
+teclado de arranque	啟動協議鍵盤
+mouse de arranque	啟動協議滑鼠
+de arranque	啟動協議介面
+PTP	圖片傳輸協議（PTP）
+unidireccional	單向
+bidireccional	雙向
+SCSI por bulk-only	僅批次傳輸的 SCSI
+SCSI por UAS	透過 UAS 傳輸的 SCSI
+disquetera (UFI)	軟盤驅動器（UFI）
+CD/DVD (MMC-5)	光碟機（CD/DVD，MMC-5）
+SCSI	SCSI 介面
+Full Speed	全速
+High Speed, un TT	高速，共用一個事務轉換器
+High Speed, un TT por puerto	高速，每個埠獨立使用事務轉換器
+control de video	影片控制
+video en streaming	影片流
+colección de interfaces	介面集合
+Bluetooth	藍芽
+compuesto, con IAD	複合裝置，含 IAD
+actualización de firmware (DFU)	韌體更新（DFU）
+IrDA	紅外通訊（IrDA）
+medición (USBTMC)	測試與測量（USBTMC）
+El que eligió el host	主機選中的配置
+Inglés (EE. UU.)	英語（美國）
+Inglés (Reino Unido)	英語（英國）
+Castellano (España, tradicional)	西班牙語（西班牙，傳統排序）
+Castellano (España)	西班牙語（西班牙）
+Castellano (Argentina)	西班牙語（阿根廷）
+Castellano (México)	西班牙語（墨西哥）
+Alemán	德語
+Francés	法語
+Italiano	義大利語
+Portugués (Brasil)	葡萄牙語（巴西）
+Portugués (Portugal)	葡萄牙語（葡萄牙）
+Japonés	日語
+Coreano	韓語
+Chino simplificado	簡體中文
+Chino tradicional	繁體中文
+Ruso	俄語
+Neerlandés	荷蘭語
+Sueco	瑞典語
+Polaco	波蘭語
+Otro idioma	其他語言
+High Speed, 480 Mbit/s	高速，480 Mbit/s
+Full Speed, 12 Mbit/s	全速，12 Mbit/s
+Low Speed, 1,5 Mbit/s	低速，1.5 Mbit/s
+pines 21/23	引腳 21/23
+pines 25/27	引腳 25/27
+teclado	鍵盤
+mouse	滑鼠
+joystick	搖桿
+teclas multimedia	多媒體鍵
+teclas de sistema	系統按鍵
+hub	集線器
+disco	磁碟
+sin montar	未掛載
+puerto serie	序列埠
+cámara	攝像頭
+parlante	揚聲器
+micrófono	麥克風
+Consumo: no se pudo leer	無法讀取供電資訊
+Tiene fuente propia: no le pide corriente al puerto	自供電，不從埠取電
+Pide %u mA de los 500 mA que da el puerto%s	取電 %u mA，埠可提供 500 mA%s
+ (y tiene fuente propia)	（同時使用自供電）
+Pide %u mA de los 500 mA que da el hub, que tiene fuente propia%s	取電 %u mA，獨立供電的集線器可提供 500 mA%s
+Pide %u mA de los 100 mA que da el hub, que se alimenta del USB%s	取電 %u mA，USB 供電的集線器可提供 100 mA%s
+Pide %u mA; el hub da 500 mA si tiene fuente, 100 mA si no%s	取電 %u mA，集線器獨立供電時可提供 500 mA，否則為 100 mA%s
+control	控制傳輸
+isócrono	等時傳輸
+bulk	批次傳輸
+interrupción	中斷傳輸
+CDC: cabecera	CDC：頭部
+CDC: manejo de llamadas	CDC：呼叫管理
+CDC: control abstracto (ACM)	CDC：抽象控制模型（ACM）
+CDC: unión de interfaces	CDC：聯合描述符
+CDC: red Ethernet	CDC：乙太網
+CDC: NCM	CDC：網路控制模型（NCM）
+CDC: MBIM	CDC：移動寬頻介面模型（MBIM）
+CDC: descriptor funcional	CDC：功能描述符
+Audio: cabecera	音訊：頭部
+Audio: terminal de entrada	音訊：輸入終端
+Audio: terminal de salida	音訊：輸出終端
+Audio: mezclador	音訊：混音單元
+Audio: selector	音訊：選擇單元
+Audio: unidad de controles	音訊：功能單元
+Audio: efecto	音訊：效果單元
+Audio: procesamiento	音訊：處理單元
+Audio: extensión	音訊：擴充套件單元
+Audio: fuente de reloj	音訊：時鐘源
+Audio: selector de reloj	音訊：時鐘選擇器
+Audio: multiplicador de reloj	音訊：時鐘倍頻器
+Audio: descriptor de control	音訊：控制描述符
+Audio: streaming general	音訊：通用流描述符
+Audio: formato	音訊：格式
+Audio: descriptor de streaming	音訊：流描述符
+MIDI: cabecera	MIDI：頭部
+MIDI: jack de entrada	MIDI：輸入插孔
+MIDI: jack de salida	MIDI：輸出插孔
+MIDI: elemento	MIDI：元素
+MIDI: descriptor	MIDI：描述符
+Video: cabecera de control	影片：控制頭
+Video: terminal de entrada (cámara)	影片：輸入終端（攝影機）
+Video: terminal de entrada	影片：輸入終端
+Video: terminal de salida	影片：輸出終端
+Video: selector	影片：選擇單元
+Video: unidad de procesamiento	影片：處理單元
+Video: extensión del fabricante	影片：廠商擴充套件單元
+Video: codificador	影片：編碼單元
+Video: descriptor de control	影片：控制描述符
+Video: cabecera de entrada	影片：輸入頭
+Video: cabecera de salida	影片：輸出頭
+Video: foto fija	影片：靜態影象幀
+Video: formato sin comprimir	影片：未壓縮格式
+Video: cuadro sin comprimir	影片：未壓縮幀
+Video: formato MJPEG	影片：MJPEG 格式
+Video: cuadro MJPEG	影片：MJPEG 幀
+Video: color	影片：顏色匹配
+Video: formato por cuadros (H.264...)	影片：基於幀的格式（H.264 等）
+Video: cuadro por cuadros	影片：基於幀的幀描述符
+Video: formato H.264	影片：H.264 格式
+Video: descriptor de streaming	影片：流描述符
+Descriptor de la clase	類描述符
+Dispositivo · USB %x.%x · %04x:%04x	裝置 · USB %x.%x · %04x:%04x
+Calificador: cómo sería a la otra velocidad	裝置限定符：另一種速率下的特性
+BOS: %d capacidades del dispositivo	BOS：%d 項裝置能力
+USB 2.0 extendido (LPM)	USB 2.0 擴充套件（LPM）
+SuperSpeed	超高速
+identificador del contenedor	容器 ID
+plataforma (WebUSB, Microsoft OS 2.0)	平臺（WebUSB、Microsoft OS 2.0）
+SuperSpeed Plus	增強型超高速
+Billboard	公告牌裝置
+otra	其他
+Capacidad: %s	裝置能力：%s
+Configuración %d%s%s	配置 %d%s%s
+ · en uso	 · 使用中
+Función: %s (interfaces %d a %d)	功能：%s（介面 %d 到 %d）
+Interfaz %d · alternativa %d · %s	介面 %d · 備用設定 %d · %s
+Endpoint (corto)	端點（描述符過短）
+Endpoint 0x%02X · %s · %s · %d bytes	端點 0x%02X · %s · %s · %d 位元組
+entrada	輸入
+salida	輸出
+HID %x.%02x · descriptor de reporte de %d bytes	HID %x.%02x · 報告描述符長 %d 位元組
+MIDI: endpoint	MIDI：端點
+Audio: endpoint	音訊：端點
+Video: endpoint de interrupción	影片：中斷端點
+Endpoint de la clase	類專用端點
+Descriptor 0x%02X (%d bytes)	描述符 0x%02X（%d 位元組）
+%s: no tiene	%s：無
+%s: el texto %u, que no se pudo leer	%s：無法讀取字串 %u
+bit %d	第 %d 位
+ninguno	無
+el descriptor mide %u bytes	此描述符長 %u 位元組
+dispositivo	裝置
+configuración	配置
+interfaz	介面
+endpoint	端點
+calificador del dispositivo	裝置限定符
+asociación de interfaces (IAD)	介面關聯（IAD）
+capacidad del dispositivo	裝置能力
+de la clase	類專用
+de la clase, para la interfaz (CS_INTERFACE)	介面類專用（CS_INTERFACE）
+de la clase, para el endpoint (CS_ENDPOINT)	端點類專用（CS_ENDPOINT）
+otro	其他
+ (con BOS: LPM y capacidades)	（含 BOS：LPM 與裝置能力）
+ (SuperSpeed)	（超高速）
+cada interfaz dice su clase	每個介面單獨宣告所屬類別
+sin un significado propio	單獨使用時沒有含義
+ninguno en particular	無特定型別
+junto con la subclase, lo de arriba	與子類結合解讀，見上文
+el endpoint 0 (el de control) lleva paquetes de %u bytes	端點 0 為控制端點，封包大小為 %u 位元組
+las configuraciones que tendría a la otra velocidad	在另一種速率下可用的配置
+el fabricante, como lo registró en el USB-IF	在 USB-IF 註冊的廠商
+el producto, como lo numera el fabricante	廠商分配的產品編號
+la versión del aparato:	裝置版本：
+el fabricante	製造商
+el producto	產品名稱
+el número de serie	序號
+tiene %u configuraciones; el host elige una	共 %u 個配置，由主機選擇一個
+tiene una sola configuración	只有一個配置
+la configuración entera, con todo lo que cuelga, mide %u bytes	整個配置及其下屬描述符共 %u 位元組
+cuántas interfaces tiene	介面數量
+el número que manda SET_CONFIGURATION para elegirla%s	選擇此配置時 SET_CONFIGURATION 傳送的編號%s
+; es la que está en uso	，當前正在使用
+el nombre de la configuración	配置名稱
+con fuente propia	自供電
+se alimenta del USB	由 USB 供電
+; puede despertar al host (remote wakeup)	，可遠端喚醒主機
+pide hasta %u mA del bus (en unidades de 2 mA)	匯流排最大取電電流為 %u mA（單位為 2 mA）
+la primera interfaz de la función	此功能的第一個介面
+cuántas interfaces seguidas forman la función	此功能包含的連續介面數
+el nombre de la función	功能名稱
+el número de la interfaz	介面編號
+una alternativa: otros endpoints u otro ancho de banda, que se elige con SET_INTERFACE	備用設定，可透過 SET_INTERFACE 選擇其他端點或頻寬
+la alternativa de siempre, la que rige al configurar	預設備用設定，配置完成後生效
+los endpoints, sin contar el 0	端點數量，不含端點 0
+el nombre de la interfaz	介面名稱
+el endpoint %u, %s	端點 %u，%s
+de entrada (del aparato al host)	輸入（IN，裝置到主機）
+de salida (del host al aparato)	輸出（OUT，主機到裝置）
+sin sincronizar	無同步
+asincrónico	非同步
+adaptativo	自適應
+sincrónico	同步
+de datos	資料
+de realimentación	反饋
+de datos con realimentación implícita	含隱式反饋的資料
+reservado	已保留
+isócrono, %s, %s	等時傳輸，%s，%s
+paquetes de %d bytes, %d por microcuadro: hasta %d bytes cada 125 µs	每包 %d 位元組，每微幀 %d 包，每 125 µs 最多 %d 位元組
+paquetes de hasta %d bytes	每包最多 %d 位元組
+el host lo atiende cada %u ms	主機每 %u ms 輪詢一次
+cada %u microcuadros: cada %u µs	每 %u 個微幀一次，即每 %u µs 一次
+cada %u microcuadros: cada %u ms	每 %u 個微幀一次，即每 %u ms 一次
+cada %u cuadros: cada %u ms	每 %u 幀一次，即每 %u ms 一次
+fuera de rango	超出範圍
+a lo sumo un NAK cada %u microcuadros	每 %u 個微幀最多一次 NAK
+no se usa para este tipo	此型別不使用此欄位
+de Audio 1: cada cuánto informa la realimentación	音訊 1.0：反饋上報間隔
+el endpoint de sincronización	同步端點
+no tiene	無
+la versión de HID:	HID 版本：
+no dice	未指定
+árabe	阿拉伯語
+belga	比利時
+canadiense bilingüe	加拿大雙語
+canadiense francés	加拿大法語
+checo	捷克語
+danés	丹麥語
+finlandés	芬蘭語
+francés	法語
+alemán	德語
+griego	希臘語
+hebreo	希伯來語
+húngaro	匈牙利語
+internacional (ISO)	國際標準（ISO）
+italiano	義大利語
+japonés (Katakana)	日語（片假名）
+coreano	韓語
+latinoamericano	拉丁美洲
+neerlandés	荷蘭語
+noruego	挪威語
+persa	波斯語
+polaco	波蘭語
+portugués	葡萄牙語
+ruso	俄語
+eslovaco	斯洛伐克語
+español	西班牙語
+sueco	瑞典語
+suizo francés	瑞士法語
+suizo alemán	瑞士德語
+suizo	瑞士
+taiwanés	臺灣
+turco Q	土耳其語 Q 鍵盤
+británico	英國
+estadounidense	美國
+yugoslavo	南斯拉夫
+turco F	土耳其語 F 鍵盤
+el país del teclado: %s	鍵盤所屬國家或地區：%s
+los descriptores de la clase que siguen	後續的類描述符
+de reporte: qué datos manda y recibe	報告：收發的資料格式
+físico	物理描述符
+mide %u bytes	長度為 %u 位元組
+la versión de CDC:	CDC 版本：
+maneja las llamadas él mismo	裝置自行管理呼叫
+no maneja llamadas	不支援呼叫管理
+, por la interfaz de datos	，透過資料介面傳輸
+la interfaz de datos	資料介面
+Set/Get/Clear_Comm_Feature	設定、獲取或清除通訊特性
+velocidad y formato (Set/Get_Line_Coding), DTR/RTS y estado	速率和格式（Set/Get_Line_Coding）、DTR/RTS 及狀態
+Send_Break	傳送中斷訊號（Send_Break）
+Network_Connection	網路連線（Network_Connection）
+la interfaz que manda	控制介面
+una interfaz que le obedece	從屬介面
+la dirección MAC	MAC 地址
+las estadísticas que lleva	裝置記錄的統計資訊
+tramas de hasta %u bytes	每幀最多 %u 位元組
+filtros de multicast	組播過濾器
+filtros para despertar	喚醒過濾器
+USB sin especificar	USB，未定義
+streaming por USB	USB 流傳輸
+USB del fabricante	USB，廠商自定義
+entrada sin especificar	輸入，未定義
+micrófono de escritorio	桌面麥克風
+micrófono personal	個人麥克風
+micrófono omnidireccional	全向麥克風
+arreglo de micrófonos	麥克風陣列
+salida sin especificar	輸出，未定義
+auriculares	耳機
+parlante de escritorio	桌面揚聲器
+auricular con micrófono	耳麥
+entrada de línea	線路輸入
+S/PDIF	S/PDIF 介面
+la versión de USB Audio:	USB 音訊版本：
+qué clase de aparato de audio es	音訊裝置型別
+todos los descriptores de control juntos	所有控制描述符的總長度
+si se puede pedir la latencia	是否支援讀取延遲
+las interfaces de streaming que maneja	此裝置管理的流介面
+una interfaz de streaming	流介面
+el número del terminal, para conectarlo	用於連線的終端編號
+el terminal que va con este	與之配對的終端
+el reloj que usa	使用的時鐘
+los canales	聲道
+el nombre del primer canal	第一個聲道的名稱
+los controles del terminal	終端控制項
+el nombre del terminal	終端名稱
+%u canal	%u 聲道
+%u canales	%u 個通道
+izquierdo	左
+derecho	右
+centro	中置
+graves (LFE)	低頻效果（LFE）
+izquierdo de atrás	左環繞
+derecho de atrás	右環繞
+izquierdo del centro	中置偏左
+derecho del centro	中置偏右
+atrás	環繞
+izquierdo del costado	左側
+derecho del costado	右側
+arriba	頂部
+recibe del terminal o unidad %u	來自終端或單元 %u
+el número de la unidad	單元編號
+silencio	靜音
+volumen	音量
+graves	低音
+medios	中音
+agudos	高音
+ecualizador	均衡器
+control automático de ganancia	自動增益控制
+retardo	延遲
+refuerzo de graves	低音增強
+loudness	響度
+canal %d: %s	聲道 %d：%s
+todos los canales: %s	所有聲道：%s
+bytes de controles por canal	每個聲道的控制位元組數
+el nombre de la unidad	單元名稱
+el número del reloj	時鐘編號
+externo	外部
+interno fijo	內部，固定頻率
+interno variable	內部，可變頻率
+interno programable	內部，可程式設計
+, sincronizado con los SOF	，與幀起始訊號（SOF）同步
+si se puede pedir o cambiar la frecuencia	是否支援讀取或設定頻率
+el nombre del reloj	時鐘名稱
+está conectada al terminal %u	關聯終端 %u
+si se pueden pedir los formatos activos	是否支援讀取當前格式
+tipo I: muestras PCM, una tras otra	I 型：依次排列的 PCM 取樣
+otro tipo	其他型別
+PCM	脈衝編碼調製（PCM）
+PCM8	8 位脈衝編碼調製（PCM8）
+IEEE float	IEEE 浮點
+A-law	A 律
+mu-law	μ 律
+se demora %u cuadros	延遲 %u 幀
+PCM de 8 bits	8 位 PCM
+AC-3	AC-3 音訊
+cada muestra ocupa %u bytes	每個取樣佔 %u 位元組
+de esos, %u bits son de sonido	其中 %u 位是音訊資料
+frecuencias fijas, en la lista	列表中的固定取樣率
+un rango continuo	連續範圍
+%u muestras por segundo	每秒 %u 個取樣
+la versión de USB MIDI:	USB MIDI 版本：
+todos los descriptores de MIDI juntos	所有 MIDI 描述符的總長度
+embebido: el lado del USB	內建：USB 端
+externo: un conector del aparato	外部：裝置上的聯結器
+el número del jack	插孔編號
+el nombre del jack	插孔名稱
+de cuántos lados recibe	輸入源數量
+recibe del jack %u, pin %u	來自插孔 %u 的引腳 %u
+la versión de USB Video:	USB 影片版本：
+su reloj: %u Hz (para las marcas de tiempo)	時脈頻率：%u Hz（用於時間戳）
+las interfaces de streaming	流介面
+un sensor de cámara	攝影機感測器
+otra entrada	其他輸入
+para el zoom óptico; 0 si no tiene	用於光學變焦，若不支援則為 0
+bytes de controles	控制位元組數
+barrido	掃描模式
+modo de exposición automática	自動曝光模式
+prioridad de exposición	曝光優先順序
+exposición	曝光
+exposición relativa	相對曝光
+foco	對焦
+foco relativo	相對對焦
+iris	光圈
+iris relativo	相對光圈
+zoom	變焦
+zoom relativo	相對變焦
+paneo e inclinación	水平和垂直轉動
+paneo e inclinación relativos	相對水平和垂直轉動
+giro	滾轉
+giro relativo	相對滾轉
+foco automático	自動對焦
+privacidad	隱私保護
+foco simple	簡單對焦
+ventana	視窗
+región de interés	感興趣區域
+streaming por USB: el video sale por acá	USB 流傳輸：影片從此處輸出
+otra salida	其他輸出
+el zoom digital máximo, por 100; 0 si no tiene	最大數碼變焦倍數乘以 100，若不支援則為 0
+brillo	亮度
+contraste	對比度
+tono	色調
+saturación	飽和度
+nitidez	銳度
+gamma	伽馬值
+temperatura del blanco	白平衡色溫
+componentes del blanco	白平衡分量
+compensación de contraluz	逆光補償
+ganancia	增益
+frecuencia de la red eléctrica	電源頻率
+tono automático	自動色調
+temperatura del blanco automática	自動白平衡色溫
+componentes del blanco automáticos	自動白平衡分量
+zoom digital	數碼變焦
+límite del zoom digital	數碼變焦上限
+video analógico	模擬影片制式
+bloqueo analógico	模擬影片鎖定
+contraste automático	自動對比度
+las normas de video analógico que conoce	支援的模擬影片制式
+identifica los controles propios del fabricante	標識廠商自定義的控制項
+cuántos controles propios tiene	廠商自定義控制項數量
+%.1f cuadros por segundo	每秒 %.1f 幀
+cuántos formatos ofrece	可用格式數量
+todos los descriptores de streaming juntos	所有流描述符的總長度
+el endpoint por el que llega el video	接收影片的端點
+cambia de formato solo	支援動態切換格式
+sin cambios dinámicos de formato	不支援動態切換格式
+no saca fotos fijas	不支援靜態影象
+fotos del mismo video	從影片流中擷取靜態影象
+fotos parando el video	暫停影片後拍照
+fotos por un endpoint aparte	透過獨立端點傳輸靜態影象
+tiene un botón de disparo	有觸發按鈕
+no tiene botón de disparo	沒有觸發按鈕
+el botón avisa al host	按下按鈕時通知主機
+el botón saca una foto	按下按鈕時拍照
+bytes de controles por formato	每種格式的控制位元組數
+el número del formato	格式編號
+tiene %u tamaños de cuadro	支援 %u 種幀尺寸
+cuadros de tamaño fijo	幀大小固定
+cuadros de tamaño variable	幀大小可變
+el tamaño que usa si no se le pide otro	預設尺寸
+la proporción; 0 si no la dice	寬高比，未指定時為 0
+entrelazado	隔行掃描
+progresivo	逐行掃描
+pide que no se copie	請求禁止複製
+sin restricciones	無限制
+el formato %s	%s 格式
+%u bits por pixel	每畫素 %u 位
+el número del tamaño	尺寸編號
+también fotos fijas	也支援靜態影象
+sólo video	僅影片
+el tamaño del cuadro, en pixeles	幀尺寸（畫素）
+%u kbit/s	位元速率 %u kbit/s
+un cuadro ocupa hasta %u KB	每幀最多佔用 %u KB
+intervalos fijos, en la lista	列表中的固定間隔
+el paso, en unidades de 100 ns	步長（單位為 100 ns）
+BT.709, sRGB	BT.709、sRGB
+no lo dice	未指定
+BT.709	BT.709 標準
+SMPTE 170M (BT.601)	SMPTE 170M（BT.601）
+general	通用
+los jacks embebidos de este endpoint	此端點的內建插孔
+lleva el jack %u	承載插孔 %u 的資料
+sólo paquetes enteros	僅傳輸完整的封包
+los controles del endpoint	端點控制項
+se le puede cambiar la frecuencia	可設定取樣率
+frecuencia fija	固定取樣率
+; tiene control de tono	，支援音調控制
+en qué mide el tiempo de enganche	鎖定延遲的單位
+cuánto tarda en engancharse	鎖定所需時間
+de interrupción	中斷傳輸
+cada aviso mide hasta %u bytes	每條通知最多 %u 位元組
+propio de la clase	類專用
+BOS entero, con sus capacidades	整個 BOS 及其裝置能力描述符的總長度
+cuántas capacidades siguen	後續裝置能力數
+qué capacidad describe	所描述的裝置能力
+maneja LPM: se duerme entre transferencias	支援 LPM，傳輸間隙可休眠
+sin LPM	不支援 LPM
+WebUSB: tiene una página web propia	WebUSB：裝置有自己的網頁
+Microsoft OS 2.0: le dice a Windows qué driver usar	Microsoft OS 2.0：向 Windows 指定應使用的驅動程式
+otra plataforma	其他平臺
+Árbol	樹狀圖
+Textos	字串
+HID	人機介面裝置（HID）
+Control	控制
+Prueba	測試
+No hay tarjeta	未插入記憶卡
+Guardado en %s	儲存到 %s
+No se pudo escribir en la tarjeta	無法寫入記憶卡
+Todavía se está leyendo	仍在讀取
+Guardar un informe	儲存報告
+Va a la tarjeta, carpeta %s. La página del portal \"Analizador USB\" los muestra.	報告將儲存到記憶卡的 %s 資料夾中，可在管理網頁的“USB 分析儀”頁面檢視。
+Texto (.txt)	文字（.txt）
+JSON (.json)	JSON 檔案（.json）
+Los dos	兩種格式
+Este dispositivo no tiene interfaces HID	此裝置沒有 HID 介面
+Fabricante: %s\nProducto: %s\nN.º de serie: %s\nVID:PID %04X:%04X · %s	製造商：%s\n產品：%s\n序列號：%s\nVID:PID %04X:%04X · %s
+\nPuerto %d del hub en los %s · dirección %d	\n集線器埠 %d，連線到 %s · 地址 %d
+alimentado por el USB	由 USB 供電
+no se sabe de dónde se alimenta	供電方式未知
+\nEl hub: «%s», %04X:%04X, %d puertos, %s	\n集線器：“%s”，%04X:%04X，%d 個埠，%s
+\nEl hub: «%s», %04X:%04X, %s	\n集線器：“%s”，%04X:%04X，%s
+\nDirecto en los %s · dirección %d	\n直接連線到 %s · 地址 %d
+\nTambién anda a Full Speed (tiene calificador)	\n也支援全速模式（有裝置限定符）
+\nTambién anda a High Speed, con un puerto que lo dé	\n連線到支援高速模式的埠時也能以高速執行
+con fuente propia: da 500 mA por puerto	獨立供電，每個埠 500 mA
+alimentado por el USB: da 100 mA por puerto	USB 供電，每個埠 100 mA
+todavía no se sabe de dónde se alimenta	供電方式尚不明確
+Hub de %d puertos, %s	%d 埠集線器，%s
+Hub, %s	集線器，%s
+Lo usa el sistema (%s): se muestra lo que leyó el host al conectarlo, sin pedirle nada. Releer (arriba) se lo pregunta a él, sólo para leer; nada se reclama ni se escribe.	系統正在使用此裝置（%s）。當前顯示主機在插入時讀取的資訊，尚未向裝置傳送請求。點按上方的“重新讀取”會直接向裝置查詢，只讀取資訊，不佔用介面或寫入資料。
+Lo usa el sistema (%s): se lee, no se toca. Nada se reclama ni se escribe, y los pedidos a mano son sólo de lectura.	系統正在使用此裝置（%s）。僅允許讀取，不佔用介面或寫入資料，手動請求也僅限讀取。
+Libre: se puede reclamar, mandarle pedidos y probarlo.	裝置空閒，可以申請佔用介面、傳送請求並進行測試。
+Abrir todo	全部展開
+Cerrar todo	全部折疊
+Leyendo los descriptores...	正在讀取描述符…
+Los textos que leyó el host al conectarlo, en el idioma que eligió. Releer (arriba) le pide al dispositivo todos sus idiomas.	當前顯示主機在插入裝置時按所選語言讀取的字串。點按上方的“重新讀取”可向裝置查詢所有語言。
+El host no guardó textos de él. Releer (arriba) se los pide.	主機未保留此裝置的字串。請點按上方的“重新讀取”。
+No tiene textos: sólo números.	裝置只有數字資訊，沒有字串。
+Sus textos vienen en %d idioma:	字串支援 %d 種語言：
+Sus textos vienen en %d idiomas:	字串支援 %d 種語言：
+El texto 0 es la lista de idiomas; cada descriptor nombra los suyos por número, y el host los pide en el idioma que quiere.	字串 0 列出支援的語言。各描述符使用編號引用字串，主機按所需語言請求相應內容。
+Texto %u	字串 %u
+%d textos que nombran los descriptores no se pudieron leer.	有 %d 個描述符引用的字串無法讀取。
+Abriendo...	正在開啟…
+No se pudo abrir: otra app lo tiene abierto, o se desenchufó. Tocá releer.	無法開啟裝置，可能已被其他應用開啟或已拔出。請點按“重新讀取”。
+Se desenchufó. Queda lo que se leyó.	裝置已拔出，已讀取的資訊仍會保留。
+Se desenchufó.	裝置已拔出。
+No hay memoria	記憶體不足
+Lo usa el sistema (%s): visto sin abrirlo	系統正在使用此裝置（%s），當前僅檢視已有資訊
+Sólo lectura: lo usa el sistema (%s)	只讀：系統正在使用此裝置（%s）
+Otra app lo tiene abierto: se ve lo que leyó el host	其他應用已開啟此裝置，當前顯示主機讀取的資訊
+Libre: abierto para la app	裝置空閒，本應用已開啟裝置
+\n(se corta en el byte %d de %d)	\n（在第 %d 位元組處中斷，共 %d 位元組）
+se corta en el byte %d de %d	在第 %d 位元組處中斷，共 %d 位元組
+relleno	填充
+sin uso	未使用
+Entrada	輸入
+Salida	輸出
+Característica	特性
+%s%s, reporte %d: %d bytes (más el del número)	%s%s，報告 %d：%d 位元組（另加 1 位元組 ID）
+%s%s: %d bytes	%s%s：%d 位元組
+\n  bits %d-%d: %d × %d bits, %s	\n  第 %d–%d 位：%d × %d 位，%s
+\n  bits %d-%d: %d × %d bits · %s · %d..%d%s · %s	\n  第 %d–%d 位：%d × %d 位 · %s · %d..%d%s · %s
+No describe ningún reporte.	未描述任何報告。
+Reporte %d	報告 %d
+nada	無
+Analizador USB	USB 分析儀
+Clase: %s	類別：%s
+\nN.º de serie: %s	\n序列號：%s
+\nPuerto %d del hub «%s» en los %s · dirección %d	\n埠 %d（集線器“%s”），位於 %s · 地址 %d
+Otra app lo tiene abierto: no se pudo leer más	其他應用已開啟此裝置，無法讀取更多資訊
+No se pudo leer más	無法讀取更多資訊
+Leyendo...	正在讀取...
+Lo usa el sistema: %s. Se ve en sólo lectura.	系統正在使用此裝置（%s），僅可檢視。
+Lo abrió una app: %s	應用已開啟此裝置：%s
+Libre: nada del sistema lo usa	空閒，系統未使用
+No anda acá: puerto %d del hub	此處無法使用：集線器埠 %d
+Un dispositivo %s en el puerto %d del hub «%s» (%s), que la placa rechaza.	%s 裝置接在埠 %d（集線器“%s”，%s），開發板無法接入。
+Un dispositivo %s en el puerto %d de un hub (%s), que la placa rechaza.	%s 裝置接在集線器埠 %d（%s），開發板無法接入。
+Detrás de un hub de alta velocidad, un dispositivo lento necesita un traductor (TT) que la placa no tiene. Pasá el hub a los pines 21/23 o enchufalo directo.	低速裝置透過高速集線器連線時需要事務轉換器（TT），本開發板不支援。請將集線器接到引腳 21/23，或直接連線裝置。
+Vacío: no tiene nada enchufado	空閒，未連線裝置
+%d de %d puertos con algo enchufado (%d rechazado)	已連線 %d 個埠，共 %d 個（%d 個被拒絕）
+%d de %d puertos con algo enchufado	已連線 %d 個埠，共 %d 個
+%d puertos con algo enchufado	已連線 %d 個埠
+Puerto %d de otro hub en los %s · dirección %d	另一集線器的埠 %d，位於 %s · 地址 %d
+Directo en los %s · dirección %d	直接連線到 %s · 地址 %d
+El host USB está apagado. Se prende en Ajustes, USB, \"Host USB\".	USB 主機已關閉。請前往“設定”中的 USB，開啟“USB 主機”。
+%d dispositivo en el host, %d en uso por el sistema.	主機連線了 %d 臺裝置，系統正在使用 %d 臺。
+%d dispositivos en el host, %d en uso por el sistema.	主機連線了 %d 臺裝置，系統正在使用 %d 臺。
+ %d hub.	 %d 個集線器。
+ %d hubs.	 %d 個集線器。
+ %d rechazado detrás de un hub.	 %d 臺透過集線器連線的裝置被拒絕。
+ %d rechazados detrás de un hub.	 %d 臺透過集線器連線的裝置被拒絕。
+ Tocá uno para ver todo.	 點按裝置檢視詳情。
+No hay nada enchufado	未連線裝置
+Los dispositivos van al conector de 40 pines: 5 V en el pin 1 o 3, GND en el 5, y D- y D+ en los pines 21 y 23 (Full Speed) o 25 y 27 (High Speed). Con un hub entran varios.	裝置接在 40 針排針上。引腳 1 或 3 接 5 V，5 接 GND，D- 和 D+ 分別接 21 和 23（全速）或 25 和 27（高速）。可透過集線器連線多臺裝置。
+controlador Full Speed	全速控制器
+controlador High Speed	高速控制器
+detrás de un hub	透過集線器連線
+Fabricante	製造商
+Producto	產品
+N.º de serie	序列號
+Velocidad	速度
+Puerto	埠
+puerto %d del hub en los %s	集線器埠 %d，位於 %s
+directo en los %s	直接連線到 %s
+Dirección	地址
+Clase	類別
+Consumo	功率
+Uso	使用情況
+lo usa el sistema: %s	系統正在使用：%s
+libre	可用
+Analizador USB de P4OS	P4OS USB 分析儀
+Lo que leyó el host al conectarlo, sin pedirle nada al dispositivo: la configuración en uso y los textos que guardó.	顯示接入時主機讀取的當前配置及儲存的字串，無需再次請求裝置。
+Descriptores	描述符
+El dispositivo no está abierto	尚未開啟裝置
+Este dispositivo no tiene interfaces HID.	此裝置沒有 HID 介面。
+Interfaz %d · %s	介面 %d · %s
+El driver del sistema no leyó el descriptor de reporte de la interfaz %d. Releer (arriba) se lo pide al dispositivo.	系統驅動未讀取介面 %d 的報告描述符。點按上方的“重新讀取”即可向裝置請求。
+No se pudo leer el descriptor de reporte de la interfaz %d (%s).	無法讀取介面 %d 的報告描述符（%s）。
+Reportes en vivo	實時報告
+Leer	讀取
+Campos · %s	欄位 · %s
+Interfaz %d · endpoint 0x%02X de %d bytes, cada %u ms	介面 %d · 端點 0x%02X，%d 位元組，間隔 %u 毫秒
+Interfaz %d · sin endpoint de entrada: sólo por el control	介面 %d · 無 IN 端點，僅有控制管道
+Descriptor de reporte · %d bytes	報告描述符 · %d 位元組
+Parar	停止
+Del endpoint 0x%02X, con la interfaz %d reclamada.	從端點 0x%02X 讀取，已佔用介面 %d。
+Por GET_REPORT en el control: el sistema tiene la interfaz y no se le quita.	透過控制管道傳送 GET_REPORT，系統繼續佔用該介面。
+Por GET_REPORT en el control.	透過控制管道傳送 GET_REPORT。
+No se pudo reclamar la interfaz: se lee por GET_REPORT en el control.	無法佔用介面，改用控制管道傳送 GET_REPORT 讀取。
+Una copia de lo que recibe el driver del sistema: al dispositivo no se le pide nada.	從系統驅動複製收到的報告，無需向裝置傳送請求。
+El dispositivo no está abierto.	尚未開啟裝置。
+Tocá Leer. El sistema usa esta interfaz: se copian los reportes que recibe su driver, sin pedirle nada al dispositivo.	點按“讀取”。系統正在使用此介面，將複製驅動收到的報告，無需向裝置傳送請求。
+Tocá Leer: se reclama la interfaz y se lee su endpoint.	點按“讀取”即可佔用該介面並讀取端點。
+\n%u reportes · %u errores · %.1f por segundo	\n%u 份報告 · %u 次錯誤 · 每秒 %.1f 份
+ · %u perdidos	 · 丟失 %u 份
+Esperando un reporte... (un teclado manda sólo cuando cambia algo)	正在等待報告...（鍵盤僅在按鍵狀態變化時傳送）
+desconocido	未知
+del fabricante: lo define cada aparato	廠商自定義，因裝置而異
+SET_ADDRESS es del host: cambiar la dirección deja al dispositivo afuera.	SET_ADDRESS 由主機管理。更改地址會斷開裝置連線。
+SET_CONFIGURATION es del host: lo hizo al enumerarlo.	SET_CONFIGURATION 由主機管理，已在列舉時設定。
+Lo usa el sistema: sólo pedidos de entrada, que leen.	系統正在使用此裝置，僅允許 IN 請求（讀取）。
+Lo usa el sistema: nada de pedidos del fabricante.	系統正在使用此裝置，不允許廠商請求。
+wLength: hasta 4096 bytes.	wLength：最多 4096 位元組。
+Datos que salen	傳送的資料
+estándar	標準
+del fabricante	廠商
+al dispositivo	傳送到裝置
+a una interfaz	傳送到介面
+a un endpoint	傳送到端點
+a otro	傳送到其他目標
+de entrada (lee)	IN（讀取）
+de salida (escribe)	OUT（寫入）
+texto	字串
+calificador	限定符
+configuración a la otra velocidad	其他速度配置
+reporte HID	HID 報告
+descriptor de %s, número %u	%s 描述符，編號 %u
+reporte de %s, número %u	%s 報告，編號 %u
+característica	功能
+el idioma: %s	語言：%s
+la interfaz %u (%s)	介面 %u（%s）
+el endpoint 0x%02X	端點 0x%02X
+cuántos bytes se esperan, como mucho	最多接收的位元組數
+cuántos bytes salen	傳送的位元組數
+Datos	資料
+ninguno: tocá para escribirlos	無，點按輸入
+Pedido de control	控制請求
+Entrada (IN)	輸入
+Salida (OUT)	輸出
+Estándar	標準
+Dispositivo	裝置
+Interfaz	介面
+Endpoint	端點
+Otro	其他
+Mandar	傳送
+Ojo: un pedido del fabricante que el aparato no conoce puede colgarlo hasta desenchufarlo.	注意：裝置無法識別的廠商請求可能會導致裝置無響應，需拔下裝置才能恢復。
+El sistema usa este dispositivo: sólo se mandan pedidos que leen.	系統正在使用此裝置，僅傳送讀取請求。
+Atajos	快捷操作
+Configuración	配置
+Idiomas	語言
+Reporte HID	HID 報告
+Respuesta	響應
+Historial	歷史記錄
+STALL: el dispositivo no lo acepta	STALL：裝置拒絕了請求
+no contestó a tiempo	響應超時
+se desenchufó, o no está abierto	裝置已拔下或尚未開啟
+error del host	主機錯誤
+Mandando...	正在傳送...
+Todavía nada. Elegí un pedido y tocá Mandar.	暫無記錄。請選擇請求並點按“傳送”。
+%d bytes en %u µs	%d 位元組，耗時 %u 微秒
+\nAceptado.	\n已接受。
+Vacío	空
+%d bytes	%d 位元組
+error	錯誤
+Primero marcá que es un dispositivo de prueba	請先標記為測試裝置
+Velocidad de un endpoint bulk	批次傳輸端點速度
+No tiene una interfaz con endpoints bulk de entrada y de salida: no hay prueba de velocidad para él.	此裝置沒有同時具備批次 IN 和 OUT 端點的介面，無法測速。
+Lo usa el sistema: no se le mandan datos de prueba. La prueba es para un dispositivo libre que devuelve lo que recibe (loopback), como Gadget Zero o un FX2 con bulkloop.	系統正在使用此裝置，不會向其傳送測試資料。請使用空閒的迴環裝置（原樣返回接收的資料），如 Gadget Zero 或執行 bulkloop 的 FX2。
+Interfaz %d/%d: 0x%02X y 0x%02X	介面 %d/%d：0x%02X 和 0x%02X
+Escribe en 0x%02X y lee de 0x%02X (interfaz %d, alternativa %d), paquetes de %d bytes, durante %d s.	寫入 0x%02X，從 0x%02X 讀取（介面 %d，備用設定 %d），每包 %d 位元組，持續 %d 秒。
+Es un dispositivo de prueba conocido: devuelve lo que recibe.	已識別為測試裝置，會原樣返回收到的資料。
+No es un dispositivo de prueba conocido. Mandarle datos al azar a un aparato de verdad puede confundirlo: hacelo sólo si sabés que es un loopback.	無法確認是測試裝置。向普通裝置傳送隨機資料可能導致異常，請僅在確定是迴環裝置時繼續。
+Sí, es de prueba	是，這是測試裝置
+Es de prueba (tocá para confirmar)	這是測試裝置（點按確認）
+Ida y vuelta	往返
+Sólo escribir	僅寫入
+Sólo leer	僅讀取
+Medir	測速
+Resultado	結果
+%.2f MB/s	%.2f MB/s
+%.0f KB/s	%.0f KB/s
+Empezando...	正在啟動...
+Elegí cómo y tocá Medir.	請選擇測試方式並點按“測速”。
+No se pudo reclamar la interfaz.	無法佔用此介面。
+Midiendo	正在測速
+Se desenchufó	裝置已拔下
+Parada	已停止
+Terminada	已完成
+%u.%01u s	%u.%01u 秒
+\nEscritura: %s (%u KB)	\n寫入：%s（%u KB）
+\nLectura: %s (%u KB)	\n讀取：%s（%u KB）
+\n%u bloques volvieron distintos	\n%u 個資料塊返回的內容不一致
+\nTodo volvió igual	\n所有返回的資料均一致
+\n%u errores, %u sin respuesta	\n%u 次錯誤，%u 次無響應
+\nNo mandó nada: un loopback sólo devuelve lo que se le escribe.	\n未收到資料。迴環裝置只會返回寫入的資料。

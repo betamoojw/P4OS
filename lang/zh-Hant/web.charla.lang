@@ -1,0 +1,42 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Charla	AI 聊天
+Cargando…	正在載入…
+Por ejemplo: contestá corto y en castellano rioplatense.	例如：請用簡明易懂的中文回答。
+Todavía no hay servicios: agregá uno abajo.	暫無服務，請在下方新增。
+· en uso	· 使用中
+sin modelo	未設定模型
+Listo: la placa lo usa desde ahora	設定成功，開發板已開始使用此服務
+Usar	使用
+Cambiar	更改
+OpenAI y compatibles	OpenAI 及相容服務
+vacío: no la cambia	留空則保持不變
+La dirección empieza con http:// o https://	地址須以 http:// 或 https:// 開頭
+Servicio	服務
+La placa guardó la clave	開發板已儲存金鑰
+La clave queda esperando a que se abra Charla en la placa	在開發板上開啟「AI 聊天」後才會儲存金鑰
+Guardado	已儲存
+Nombre	名稱
+Protocolo	協議
+Dirección	地址
+Modelo	模型
+Clave	金鑰
+Guardar	儲存
+Cancelar	取消
+¿Borrar "%s" y su clave?	要刪除「%s」及其金鑰嗎？
+Borrar	刪除
+La clave viaja a la placa y se guarda en sus preferencias, no en la tarjeta; esta página no la puede volver a leer. Ollama y LM Studio, en una computadora de tu red, no piden clave.	金鑰會傳送到開發板並儲存在本機設定中，不會寫入記憶卡。此網頁無法讀取已儲存的金鑰。區域網內電腦上的 Ollama 和 LM Studio 無需金鑰。
+Seguir	繼續
+Todavía no hay conversaciones guardadas.	暫無已儲存的對話。
+(sin título)	（無標題）
+Ver	顯示
+Vos	你
+Bajar	下載
+¿Borrar esta conversación?	要刪除此對話嗎？
+Charla habla con modelos de lenguaje por la red: servicios como Anthropic, OpenAI, OpenRouter, Groq o Gemini, o uno que corra en una computadora de tu red.	「AI 聊天」透過網路與語言模型對話。可使用 Anthropic、OpenAI、OpenRouter、Groq 或 Gemini 等服務，也可以連線區域網內電腦上執行的模型。
+Servicios	服務
+Agregar servicio	新增服務
+Abierta en la placa	已在開發板上開啟
+Abrir Charla en la placa	在開發板上開啟「AI 聊天」
+Instrucciones para el modelo	模型指令
+Conversaciones	對話列表

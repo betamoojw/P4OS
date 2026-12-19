@@ -1,0 +1,109 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Sin disco	未插入軟盤
+No es un disco de Amiga (.adf)	不是 Amiga 軟盤映象（.adf）
+No se pudo leer el disco	無法讀取軟盤
+512 KB chip + 512 KB slow (A500)	512 KB 晶片記憶體 + 512 KB 慢速記憶體（A500）
+1 MB chip (A500 Plus)	1 MB 晶片記憶體（A500 Plus）
+1 MB chip + 512 KB slow	1 MB 晶片記憶體 + 512 KB 慢速記憶體
+512 KB + 512 KB + 2 MB fast	512 KB + 512 KB + 2 MB 快速記憶體
+Deslizá para mover el mouse. Un toque es un clic; tocá y volvé a apoyar para arrastrar; el dedo quieto (o dos dedos) es el botón derecho	滑動可移動滑鼠，輕點即單擊。輕點後再次按住可拖動。單指長按或雙指輕點相當於單擊右鍵
+Botón izquierdo	左鍵
+Botón derecho	右鍵
+Tocá para volver	點一下返回
+Este disco busca una pista protegida (sincronismo $%04X) que la imagen no tiene: pasa con los discos sacados de WHDLoad o copiados sin la protección. Hace falta una copia fiel del original, como un ADF extendido.	映象中缺少受保護的磁軌（同步字 $%04X）。從 WHDLoad 提取或複製時未保留保護資訊的軟盤可能出現此問題。請使用完整保留原盤資訊的映象，如擴充套件 ADF。
+Cargando...	正在載入…
+Clic	單擊
+Clic der.	單擊右鍵
+Discos	軟盤
+Disco	磁碟
+La disquetera vacía: el Kickstart pide un disco (AROS arranca solo)	軟碟機為空時，Kickstart 會提示插入軟盤，AROS 會自行啟動
+Buscando en la tarjeta...	正在搜尋記憶卡…
+%d disco	%d 張軟盤
+%d discos	%d 張軟盤
+Falta el Kickstart	缺少 Kickstart
+El Kickstart del Amiga tiene dueño (Cloanto) y no viene con la app: copiá el de tu Amiga a la carpeta amiga/bios de la tarjeta (el 1.3 de un A500 es el que más juegos arranca; también sirven 2.04, 2.05 y el 3.1 del A500/A600; cualquier nombre). La alternativa libre es AROS: sus dos mitades, aros-rom.bin y aros-ext.bin, de aros.sourceforge.io (licencia APL). Con AROS anda el Workbench libre y bastantes juegos, no todos.	Amiga 的 Kickstart 版權歸 Cloanto 所有，應用未附帶。請將自己 Amiga 的 ROM 複製到記憶卡的 amiga/bios 資料夾，檔名不限。A500 的 1.3 版相容遊戲最多，也支援 2.04、2.05 和 A500/A600 的 3.1 版。也可在 aros.sourceforge.io 下載免費的 AROS（APL 許可），需同時下載 aros-rom.bin 和 aros-ext.bin。AROS 可執行其免費的 Workbench 和許多遊戲，但部分遊戲不相容。
+Poné discos de Amiga (.adf, .adz), sueltos o en .zip, en la carpeta %s de la tarjeta, o una carpeta por juego con sus discos. Hay demos, juegos y el Workbench libre de AROS para bajar.	請將 Amiga 軟盤映象（.adf、.adz）或其 ZIP 壓縮包放入記憶卡的 %s 資料夾。也可為每個遊戲單獨建一個資料夾，存放該遊戲的所有軟盤。可下載演示程式、遊戲和 AROS 的免費 Workbench。
+No hay discos en la tarjeta	記憶卡上沒有軟盤映象
+Seguir	繼續
+Reiniciar	重置
+Salir	退出
+Guardar aquí	在此存檔
+Volver a lo guardado	讀取存檔
+Mudo	靜音
+Volumen	音量
+Automático	自動
+ninguno	無
+ (del A1200: no sirve)	 （不支援 A1200 版）
+ (falta aros-ext)	 （缺少 aros-ext）
+Kickstart (cambiarlo reinicia la máquina)	Kickstart（更改後重啟模擬器）
+Memoria (cambiarla reinicia la máquina)	記憶體（更改後重啟模擬器）
+Video (cambiarlo reinicia la máquina)	影片（更改後重啟模擬器）
+Como la real	原機速度
+Rápida	快速
+Disquetera	軟碟機
+La rápida gira ocho veces más ligero con los discos de AmigaDOS; los que tienen cargador propio van siempre a la velocidad real. Vale desde el próximo disco que se pone.	快速模式下 AmigaDOS 軟盤以 8 倍速執行。使用自帶載入程式的軟盤始終以原速執行。下次插入軟盤時生效。
+Todos los discos	所有軟盤
+Sólo este	僅當前軟盤
+Estos ajustes valen para	設定適用範圍
+Joystick: A elige, B vuelve, L y R cambian de pestaña. Ctrl y las dos teclas Amiga juntas reinician el Amiga, como el de verdad.	手柄操作：A 選擇，B 返回，L 和 R 切換標籤頁。與原機一樣，同時按下 Ctrl 和兩個 Amiga 鍵即可重置 Amiga。
+Un disco	軟盤
+Sacarlo	彈出
+Vacía.	空。
+Los discos de este juego	此遊戲的軟盤
+Poner otro de la tarjeta	從記憶卡換一張軟盤
+No hay otros discos en la carpeta amiga de la tarjeta.	記憶卡的 amiga 資料夾中沒有其他軟盤映象。
+Ver más	檢視更多
+El disco como vino	還原原始軟盤
+El Amiga escribe en una copia del disco (los puntajes, lo que se guarda): el de la tarjeta queda como estaba. Esto tira la copia y lo guardado y arranca de cero.	Amiga 會將最高分和遊戲進度等寫入軟盤副本，記憶卡上的原始映象保持不變。此操作會丟棄副本和存檔，從頭開始。
+Empezar de cero con el disco original	使用原始軟盤重新開始
+Touchpad	觸控板
+Joystick	搖桿
+Nada	無
+Debajo de la imagen, sin teclado	畫面下方，鍵盤隱藏時顯示
+La imagen misma es un touchpad siempre: deslizá para mover el mouse y tocá para hacer clic (dos toques, doble clic). Para arrastrar, tocá y volvé a apoyar el dedo. El dedo quieto medio segundo, o dos dedos, aprietan el botón derecho: los menús del Workbench se abren así, se desliza hasta la opción y se suelta. Un mouse USB también anda. El joystick va en el puerto 2.	遊戲畫面可直接當作觸控板使用。滑動可移動滑鼠，輕點即單擊，連點兩次即雙擊。輕點後再次按住可拖動。單指按住半秒或雙指輕點相當於按下右鍵，可開啟 Workbench 選單，滑到選單項後鬆開即可選擇。也可使用 USB 滑鼠。搖桿連線在 2 號埠。
+Sin teclado USB	未連線 USB 鍵盤時
+Siempre	始終顯示
+Nunca	從不
+El teclado en la pantalla	螢幕鍵盤
+Lento	慢速
+Normal	正常
+Rápido	快速
+Muy rápido	很快
+Velocidad del touchpad	觸控板速度
+Botón B (y la primera tecla junto a FIRE)	B 鍵（以及 FIRE 旁的第一個鍵）
+Botón L (la segunda)	L 鍵（第二個）
+Botón R (la tercera)	R 鍵（第三個）
+Chico	小
+Mediano	中
+Grande	大
+Tamaño del joystick en la pantalla	螢幕搖桿大小
+Todo	全部
+Justo	窄邊框
+Overscan (el borde alrededor)	過掃描（畫面邊框）
+No	否
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Sí	是
+Máscara de monitor CRT	CRT 顯示器蔭罩
+Colores de un monitor PAL	PAL 顯示器色彩
+Llenar	填充
+Entera (nítida)	全解析度（清晰）
+Escala	縮放
+Todos	全部
+La mitad	一半
+Cuadros que se dibujan	畫面繪製幀數
+Dibujar la imagen le quita tiempo al Amiga. En automático, cuando un juego no llega a su velocidad se dibuja uno de cada dos cuadros y el juego corre a su velocidad.	繪製畫面會佔用模擬器的執行時間。自動模式下，若遊戲無法保持原速，模擬器會隔幀繪製，讓遊戲恢復正常速度。
+Guardado	已儲存
+Máquina	主機
+Controles	操控
+Imagen	畫面
+La disquetera no pudo leer el disco	軟碟機無法讀取軟盤
+Este disco es de AROS y arranca sólo con AROS: poné sus dos mitades, aros-rom.bin y aros-ext.bin, en la carpeta amiga/bios de la tarjeta.	此軟盤只能用 AROS 啟動。請將 aros-rom.bin 和 aros-ext.bin 一起放入記憶卡的 amiga/bios 資料夾。
+Falta la otra mitad de AROS: aros-ext.bin, al lado de aros-rom.bin en amiga/bios.	缺少 AROS 的另一個檔案 aros-ext.bin，請將它與 aros-rom.bin 一起放在 amiga/bios 資料夾中。
+Los Kickstart de amiga/bios son de un A1200 o un A4000, que tienen un 68020: hace falta el de un A500 (1.3, 2.04 o 3.1 del A500/A600) o AROS.	amiga/bios 中的 Kickstart 適用於配備 68020 的 A1200 或 A4000。請使用 A500 的 Kickstart（1.3、2.04 或 A500/A600 的 3.1 版）或 AROS。
+Falta el Kickstart. Copiá el de tu Amiga (kick13.rom, por ejemplo) o las dos mitades libres de AROS a la carpeta amiga/bios de la tarjeta.	未找到 Kickstart。請將自己 Amiga 的 ROM（如 kick13.rom）或免費的 AROS 兩個檔案複製到記憶卡的 amiga/bios 資料夾。
+Falta memoria	記憶體不足
+%s no arranca en este Amiga.	%s 無法在此 Amiga 上啟動。
+Otra app está usando el procesador	其他應用正在使用處理器

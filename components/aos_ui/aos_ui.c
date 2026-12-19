@@ -206,7 +206,7 @@ void aos_ui_hold_home(bool hold)
 #define BG_LOW_KB       (8 * 1024)  /* below this much free PSRAM, hidden apps go */
 
 static uint32_t s_psram_at_create_kb[AOS_MAX_APPS];
-static uint32_t s_lent_kb[AOS_MAX_APPS];         /* what the wallpaper let go for it when it opened */
+static uint32_t s_lent_kb[AOS_MAX_APPS];         /* what the wallpaper and the home screen let go for it */
 static uint32_t s_held_kb[AOS_MAX_APPS];
 static uint32_t s_min_free_kb[AOS_MAX_APPS];      /* the least free PSRAM seen while it was in front */
 static bool s_busy[AOS_MAX_APPS];
@@ -296,6 +296,9 @@ int aos_ui_app_count(void) { return s_count; }
 const aos_app_t *aos_ui_app_at(int index) { return (index >= 0 && index < s_count) ? &s_apps[s_order[index]] : NULL; }
 aos_app_t *aos_ui_app_find(const char *id) { int s = id ? slot_of(id) : -1; return s >= 0 ? &s_apps[s] : NULL; }
 const char *aos_ui_current_app(void) { return s_cur ? s_cur->desc.id : NULL; }
+/* an app is in front, or being made (its create() runs before it is s_cur) */
+static aos_app_t *s_creating;
+const char *aos_ui_in_app(void) { return s_cur ? s_cur->desc.id : s_creating ? s_creating->desc.id : NULL; }
 lv_obj_t *aos_ui_app_root(aos_app_t *app) { return app ? app->root : NULL; }
 
 int aos_ui_alive(aos_app_t **out, int max)
@@ -849,6 +852,10 @@ void aos_ui_boot_start_run(void)
 
 /* A game: full screen, the screen kept on, not kept in the background. It
  * gets the wallpaper photos' memory while it runs (aos_wallpaper.c). */
+/* the home screen and the icon pack's pictures were let go for the app in
+ * front (a game, or an app known to take much): made again when it leaves */
+static bool s_home_let_go;
+
 static bool is_game(const aos_app_t *app)
 {
     uint32_t f = app->desc.flags;
@@ -865,8 +872,9 @@ static void leave_current(bool destroy_now)
     if (app->running) need_learn(app);      /* also when it stays in the background */
     if (destroy_now || !keepable(app) || !keep_on_leaving(app)) destroy_app(app);
     else if (app->root) lv_obj_add_flag(app->root, LV_OBJ_FLAG_HIDDEN);
-    if (is_game(app) && !app->running) {
-        aos_wall_photo_for_game(false);
+    if (is_game(app) && !app->running) aos_wall_photo_for_game(false);
+    if (s_home_let_go) {
+        s_home_let_go = false;
         aos_home_suspend(false);
     }
     aos_hal_app_context_set(NULL);
@@ -904,10 +912,16 @@ bool aos_ui_open(const char *id)
                     app->desc.id, (unsigned)need, (unsigned)home_kb);
         trim_for_game(app);
     }
-    if (game_starts) {
+    /* A big app too (one seen taking 3 MB or more, need_learn): the home
+     * screen's objects and its HD icons (~2 MB with a pack: measured on the
+     * board, 2026-12-08) are no use behind it. Vision's text needs every
+     * MB. Going home makes them again (leave_current), as after a game. */
+    bool big = !game_starts && (need_of(app->desc.id) >= NEED_MIN_KB || (app->desc.flags & AOS_APP_FLAG_BIG));
+    if (game_starts || big) {
         aos_home_suspend(true);
         aos_icon_pack_let_go();
-        trim_for_game(app);
+        if (game_starts) trim_for_game(app);
+        s_home_let_go = true;
         aos_hal_log("ui", "home screen let go for %s: %u KB of PSRAM free (%u before)", app->desc.id,
                     (unsigned)psram_free_kb(), (unsigned)home_kb);
     }
@@ -944,7 +958,10 @@ bool aos_ui_open(const char *id)
          * "kept" the 1.9 MB of the photos (Air Hockey, Vuelos and Juegos de
          * mesa on the board, 2026-11-22), and a real leak of that size
          * would have looked the same. */
-        uint32_t before_kb = game_starts ? home_kb : psram_free_kb();
+        /* a big app had the home screen and its HD icons let go too (above):
+         * they come back on the way home, and the check counted them as the
+         * app's (Vision "kept" 4.8 MB on the board, 2026-12-09) */
+        uint32_t before_kb = (game_starts || big) ? home_kb : psram_free_kb();
         if (is_game(app)) aos_wall_photo_for_game(true);
         uint32_t after_kb = psram_free_kb();
         s_lent_kb[slot_of_app(app)] = after_kb > before_kb ? after_kb - before_kb : 0;
@@ -954,7 +971,9 @@ bool aos_ui_open(const char *id)
         s_creates++;
         app->running = true;
         app->created_rot = aos_hal_display_get_rotation();
+        s_creating = app;
         app->inst = app->create ? app->create(app, app->root) : NULL;
+        s_creating = NULL;
     }
     s_cur = app;
     app->last_used_ms = (uint32_t)aos_hal_uptime_ms();
@@ -1867,15 +1886,20 @@ void aos_ui_init(void)
 {
     aos_eth_on_pause(eth_pause_notice);
     aos_wall_photo_reserve();       /* before anything else of the shell's (aos_wallpaper.c) */
+    aos_hal_mem_mark("the wallpaper photos' slots");
     aos_hal_set_button_cb(ui_button_cb);
     aos_theme_init();
+    aos_hal_mem_mark("the theme (fonts, emoji)");
     aos_i18n_init();
+    aos_hal_mem_mark("the language catalogue");
 #ifdef AOS_I18N_SELFTEST
     extern void aos_i18n_device_selftest(void);
     aos_i18n_device_selftest();
 #endif
     aos_icon_scan_files();
+    aos_hal_mem_mark("the icon packs' index");
     aos_menu_load();
+    aos_hal_mem_mark("the menu");
 
     int32_t land = 0;
     aos_hal_pref_get_i32("landscape", &land);
@@ -1908,6 +1932,7 @@ void aos_ui_init(void)
     lv_obj_remove_flag(s_curtain, LV_OBJ_FLAG_CLICKABLE);
 
     aos_home_create(s_home);
+    aos_hal_mem_mark("the home screen");
     aos_statusbar_create(lv_layer_top());
 
     s_indicator = plain(lv_layer_top());

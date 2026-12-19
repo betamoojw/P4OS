@@ -1,0 +1,54 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+No se pudo abrir el disco	無法開啟磁碟
+No está el kernel (Image)	缺少核心檔案（Image）
+Falta memoria	記憶體不足
+El kernel no entra en la memoria	記憶體不足，無法載入核心
+No se pudo leer el kernel	無法讀取核心
+No se pudo armar el árbol de dispositivos	無法建立裝置樹
+Otra app está usando el procesador	其他應用正在使用處理器
+Automática	自動
+Automático	自動
+Siempre	始終顯示
+Nunca	從不
+Normal	正常
+Grande	大
+No	否
+Sí	開
+No se pudo cambiar el disco	無法更換磁碟
+El paquete trae un disco nuevo para %s. Si lo usás, el tuyo queda guardado como rootfs.ext4.old en la tarjeta.	安裝包為 %s 提供了新磁碟。若選用新磁碟，原磁碟會以 rootfs.ext4.old 的檔名儲存在記憶卡上。
+Usar el nuevo	使用新磁碟
+Seguir con el mío	繼續使用原磁碟
+Memoria	記憶體
+Teclado en pantalla	螢幕鍵盤
+Letra	字號
+Seguir donde quedó	從上次中斷處繼續
+Una computadora RISC-V emulada que arranca un Linux de verdad, con su consola.	模擬一臺 RISC-V 電腦，可啟動真正的 Linux 系統並使用其控制檯。
+Poniendo el disco nuevo en la tarjeta…	正在將新磁碟寫入記憶卡…
+Poniendo Linux en la tarjeta: el kernel y su disco, una sola vez.	正在將 Linux 核心和磁碟寫入記憶卡，僅需執行一次。
+No hay ningún sistema en la carpeta linux de la tarjeta.	記憶卡的 linux 資料夾中沒有系統。
+Bajá el paquete de Linux desde la Tienda, o copiá una carpeta con el kernel (Image) y su disco (rootfs.ext4) en linux/ de la tarjeta.	請從商店下載 Linux 安裝包，或將包含核心（Image）和磁碟（rootfs.ext4）的資料夾複製到記憶卡的 linux/ 目錄。
+Kernel de %u KB, disco de %u MB	核心 %u KB，磁碟 %u MB
+Kernel de %u KB, sin disco	核心 %u KB，無磁碟
+Sigue donde quedó	將從上次中斷處繼續
+%u MB de memoria; siguió donde había quedado.	記憶體 %u MB，已恢復上次執行狀態。
+%u MB de memoria; arrancó en %s s.	記憶體 %u MB，啟動耗時 %s 秒。
+%u MB de memoria; arrancando.	記憶體 %u MB，正在啟動。
+Guardar y salir	儲存並退出
+Reiniciar	重啟
+Apagar sin guardar	關機且不儲存狀態
+Seguir	繼續
+Volver	返回
+No hay memoria para la terminal	記憶體不足，無法開啟終端
+Volviendo donde quedó… %u %%	正在恢復上次執行狀態… %u %%
+Cargando el kernel… %u %%	正在載入核心… %u %%
+Arrancando los programas… %s s	正在啟動程式… %s 秒
+Arrancando el kernel… %s s	正在啟動核心… %s 秒
+Siguió donde había quedado	已恢復上次執行狀態
+%s M instrucciones/s, %u MB	%s 百萬條指令/秒，%u MB
+Guardando dónde quedó… %u %%	正在儲存執行狀態… %u %%
+No arrancó	啟動失敗
+Linux se apagó.	Linux 已關機。
+Apagado	關
+Guardando dónde quedó…	正在儲存執行狀態…
+No se pudo poner Linux en la tarjeta	無法將 Linux 寫入記憶卡

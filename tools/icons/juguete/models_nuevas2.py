@@ -765,3 +765,206 @@ def golfito_a(mini):
 
 
 MODELS["demo.golfito"] = {"a": golfito_a}
+
+
+# -- ADB, Analizador USB, Central MQTT -------------------------------------
+# No Android robot and no USB trident: both are marks.
+
+def _phone(x, y, z, s, screen, mini, rz=0):
+    parts = [rbox((0, 0, 0), (0.34 * s, 0.62 * s, 0.06), 0.06 * s, glossy("#2C2F36")),
+             rbox((0, 0.01 * s, 0.032), (0.29 * s, 0.5 * s, 0.01), 0.04 * s, glossy(screen))]
+    if not mini:
+        parts.append(cyl((0, 0.28 * s, 0.035), 0.012 * s, 0.01, plastic("#5A5E66")))
+    return group(parts, loc=(x, y, z), rot=(0, 0, rz), name="phone")
+
+
+def adb_a(mini):
+    """A phone with a console on its screen, its USB cable plugged in."""
+    tile("#6A7AF0", "#1E2466")
+    ph = _phone(-0.06, 0.06, 0.06, 1.0, "#0E1A14", mini, rz=-8)
+    parts = [ph,
+             text(">_", glow("#5CFF9A", 1.6), size=0.14 if not mini else 0.18, depth=0.012, bevel=0.003, c=(-0.08, 0.12, 0.1)),
+             tube([(-0.02, -0.26, 0.06), (0.04, -0.36, 0.05), (0.2, -0.36, 0.04), (0.3, -0.22, 0.04)], 0.025,
+                  plastic("#F4F5F8")),
+             rbox((0.3, -0.16, 0.05), (0.08, 0.12, 0.06), 0.02, metal("#D7DBE2"))]
+    if not mini:
+        for i, w in enumerate((0.16, 0.2, 0.12)):
+            parts.append(rbox((-0.14 + w / 2, -0.02 - i * 0.06, 0.1), (w, 0.02, 0.01), 0.008, glow("#5CFF9A", 0.8)))
+    group(parts, loc=(0, 0.02, 0.02), rot=(-16, 10, 0), scale=1.0)
+
+
+def adb_b(mini):
+    """A tablet and a phone, a cable down to a little board."""
+    tile("#6A7AF0", "#1E2466")
+    tab = group([rbox((0, 0, 0), (0.5, 0.38, 0.05), 0.05, glossy("#2C2F36")),
+                 rbox((0, 0, 0.027), (0.44, 0.32, 0.01), 0.035, glossy("#4F86FF"))], loc=(-0.1, 0.14, 0.04), name="tab")
+    ph = _phone(0.22, 0.02, 0.1, 0.6, "#5CFF9A", mini)
+    board = [rbox((0, -0.3, 0.03), (0.3, 0.14, 0.04), 0.02, plastic("#1F9D55", 0.4)),
+             rbox((0.0, -0.3, 0.06), (0.1, 0.08, 0.03), 0.015, plastic("#1C1C1E"))]
+    parts = [tab, ph] + board + [tube([(0.22, -0.16, 0.06), (0.2, -0.22, 0.05), (0.1, -0.24, 0.05)], 0.02, plastic("#F4F5F8"))]
+    group(parts, loc=(0, 0.02, 0.02), rot=(-16, 10, 0), scale=1.0)
+
+
+def _usb_plug(s=1.0):
+    return [rbox((0, -0.1 * s, 0), (0.22 * s, 0.3 * s, 0.12 * s), 0.05 * s, glossy("#F4F5F8")),
+            rbox((0, 0.12 * s, 0), (0.18 * s, 0.18 * s, 0.07 * s), 0.01, metal("#D7DBE2", 0.25)),
+            rbox((-0.04 * s, 0.16 * s, 0.036 * s), (0.04 * s, 0.04 * s, 0.01), 0.005, plastic("#2C2F36")),
+            rbox((0.04 * s, 0.16 * s, 0.036 * s), (0.04 * s, 0.04 * s, 0.01), 0.005, plastic("#2C2F36"))]
+
+
+def analizador_a(mini):
+    """A USB plug under a magnifying glass."""
+    tile("#5A8BF0", "#162E66")
+    plug = group(_usb_plug(1.2) + [tube([(0, -0.28, 0), (0.02, -0.4, -0.02)], 0.035, plastic("#2C2F36"))],
+                 loc=(-0.1, 0.0, 0.1), rot=(0, 0, 20), name="plug")
+    lens = [slab([circle(0, 0, 0.16), circle(0, 0, 0.12)], 0.06, 0.02, glossy("#FFD60A")),
+            cyl((0, 0, 0.02), 0.12, 0.01, glass("#CFE6FF"), verts=64),
+            capsule((0.12, -0.12, 0.03), (0.26, -0.26, 0.03), 0.035, glossy("#FFD60A"))]
+    parts = [plug, group(lens, loc=(0.1, 0.1, 0.2), name="lens")]
+    group(parts, loc=(0, 0, 0.02), rot=(-16, 10, 0), scale=1.0)
+
+
+def analizador_b(mini):
+    """A USB plug and the signal it carries, on a little screen."""
+    tile("#5A8BF0", "#162E66")
+    scr = [rbox((0, 0.14, 0.06), (0.7, 0.36, 0.08), 0.05, plastic("#1C2A44", 0.35))]
+    pts = [(-0.28, 0.08), (-0.18, 0.08), (-0.18, 0.2), (-0.06, 0.2), (-0.06, 0.08), (0.06, 0.08), (0.06, 0.2), (0.16, 0.2),
+           (0.16, 0.08), (0.28, 0.08)]
+    scr.append(tube([(x, y, 0.11) for x, y in pts], 0.014 if not mini else 0.022, glow("#5CFF9A", 1.8), order=2))
+    plug = group(_usb_plug(0.9), loc=(0, -0.26, 0.08), rot=(0, 0, 0), name="plug")
+    group(scr + [plug, tube([(0, -0.12, 0.1), (0, 0.0, 0.08)], 0.025, plastic("#2C2F36"))], loc=(0, 0, 0.02),
+          rot=(-16, 10, 0), scale=1.0)
+
+
+def mqttx_a(mini):
+    """A central hub and the house's things around it, all linked."""
+    tile("#B89EFF", "#5B21B6")
+    hub = [cyl((0, 0, 0.08), 0.16, 0.14, glossy("#FFFFFF"), bevel=0.05, verts=64),
+           cyl((0, 0, 0.15), 0.06, 0.02, glow("#C9A2FF", 1.8))]
+    sats = [(0.3, 0.22, "#FFD60A"), (-0.3, 0.2, "#5EE7FF"), (0.28, -0.24, "#FF6BC2"), (-0.26, -0.26, "#34C759")]
+    if mini:
+        sats = sats[:3]
+    parts = hub[:]
+    for x, y, c in sats:
+        parts.append(tube([(0, 0, 0.06), (x, y, 0.06)], 0.018, plastic("#F0E8FF", 0.4), order=2))
+        parts.append(ball((x, y, 0.08), 0.08, glossy(c)))
+    group(parts, loc=(0, 0, 0.04), rot=(-16, 10, 0), scale=1.0)
+
+
+def mqttx_b(mini):
+    """A broker box, messages coming in and going out through a bridge."""
+    tile("#B89EFF", "#5B21B6")
+    parts = [rbox((0, 0.02, 0.1), (0.36, 0.44, 0.2), 0.06, glossy("#FFFFFF")),
+             ball((-0.08, 0.14, 0.21), 0.025, glow("#34C759", 2.5)),
+             ball((0.0, 0.14, 0.21), 0.025, glow("#C9A2FF", 2.5))]
+    for k, y in enumerate((0.12, -0.08)):
+        for s in (-1, 1):
+            parts.append(rbox((s * 0.33, y, 0.08), (0.16, 0.08, 0.08), 0.03, glossy("#FFD60A" if s < 0 else "#5EE7FF")))
+            if not mini:
+                parts.append(slab([[(s * 0.23, y + 0.04), (s * 0.23 + s * 0.06 * (1 if k == 0 else -1), y), (s * 0.23, y - 0.04)]],
+                                  0.03, 0.008, plastic("#FFFFFF"), z=0.08))
+    group(parts, loc=(0, 0, 0.02), rot=(-16, 10, 0), scale=1.0)
+
+
+MODELS["aos.adb"] = {"a": adb_a, "b": adb_b}
+MODELS["aos.analizador_usb"] = {"a": analizador_a, "b": analizador_b}
+MODELS["aos.mqttx"] = {"a": mqttx_a, "b": mqttx_b}
+
+
+# -- Explorador (an armed off-roader on unknown planets) -------------------
+
+RV_TOP, RV_BOT = "#5A3E9E", "#E87A40"
+
+
+def _jeep(mini, s=1.0):
+    """The off-roader seen from the side: orange body, blue stripe, the cab,
+    the turret and its cyan gun, fat black wheels (faces to the camera)."""
+    orange = glossy("#F2A030")
+    body = slab([rounded_poly([(-0.34, -0.06), (0.34, -0.06), (0.36, 0.06), (0.14, 0.08), (0.06, 0.2), (-0.22, 0.2),
+                               (-0.28, 0.08), (-0.36, 0.06)], 0.04)], 0.16, 0.04, orange)
+    parts = [body,
+             rbox((0, -0.005, 0.17), (0.66, 0.035, 0.01), 0.01, glossy("#2D5BD8")),
+             slab([rounded_poly([(-0.2, 0.1), (0.04, 0.1), (-0.02, 0.18), (-0.18, 0.18)], 0.015)], 0.02, 0.006,
+                  glossy("#5EC8FF"), z=0.16),
+             rbox((0.18, 0.13, 0.12), (0.12, 0.06, 0.08), 0.02, plastic("#5C5E66")),
+             capsule((0.18, 0.15, 0.15), (0.4, 0.24, 0.15), 0.022, glossy("#26282C"))]
+    for x in (-0.22, 0.22):
+        parts += [cyl((x, -0.1, 0.08), 0.11, 0.12, plastic("#1C1C20", 0.6), bevel=0.03, verts=48),
+                  cyl((x, -0.1, 0.15), 0.05, 0.02, metal("#B0B6C0"), verts=32)]
+    if not mini:
+        parts.append(ball((0.42, 0.25, 0.16), 0.03, glow("#5EE7FF", 3.0)))
+    return group(parts, scale=s, name="jeep")
+
+
+def rover_a(mini):
+    """The off-roader with its turret, a ringed planet in the sky."""
+    tile(RV_TOP, RV_BOT)
+    jeep = _jeep(mini, 1.0)
+    jeep.location = (-0.04, -0.12, 0.04)
+    planet = [ball((0.22, 0.28, 0.06), 0.11, glossy("#E8C090"))]
+    ring = slab([circle(0, 0, 0.2), circle(0, 0, 0.15)], 0.012, 0.004, plastic("#F4E4D0", 0.4))
+    ring.location = (0.22, 0.28, 0.06)
+    ring.rotation_euler = (math.radians(72), math.radians(-18), 0)
+    group([jeep] + planet + [ring], loc=(0, 0, 0.02), rot=(-14, 8, 0), scale=1.0)
+
+
+def rover_b(mini):
+    """The off-roader firing at a flying saucer."""
+    tile(RV_TOP, RV_BOT)
+    jeep = _jeep(mini, 0.85)
+    jeep.location = (-0.08, -0.2, 0.04)
+    ufo = [cyl((0, 0, 0), 0.18, 0.05, metal("#C9CED6", 0.25), bevel=0.02, verts=64),
+           ball((0, 0, 0.03), 0.08, glow("#9CFF5A", 0.8), scale=(1, 1, 0.7))]
+    if not mini:
+        for i in range(5):
+            a = 2 * math.pi * i / 5
+            ufo.append(ball((0.15 * math.cos(a), 0.15 * math.sin(a), 0.0), 0.02, glow("#FFD60A", 2.0)))
+    parts = [jeep, group(ufo, loc=(0.16, 0.26, 0.24), rot=(-58, 0, -8), scale=1.2, name="ufo"),
+             capsule((0.3, 0.03, 0.16), (0.16, 0.18, 0.18), 0.018, glow("#5EE7FF", 2.5))]
+    group(parts, loc=(0, 0, 0.02), rot=(-14, 8, 0), scale=1.0)
+
+
+MODELS["demo.rover"] = {"a": rover_a, "b": rover_b}
+
+
+# -- AI Chat (aos.charla): chat with language models, by voice too ---------
+# Not Mensajes' two bubbles nor Bot's robot; no provider's mark.
+
+CH_TOP, CH_BOT = "#9A7DFF", "#3A1F9E"
+
+
+def _sparkle(x, y, z, r, m):
+    pts = []
+    for i in range(8):
+        rr = r if i % 2 == 0 else r * 0.28
+        a = math.radians(90 + i * 45)
+        pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    return slab([rounded_poly(pts, [r * 0.05 if i % 2 == 0 else r * 0.12 for i in range(8)])], 0.05, 0.015, m, z=z)
+
+
+def charla_a(mini):
+    """A speech bubble with sparkles: a chat with an AI."""
+    tile(CH_TOP, CH_BOT)
+    parts = [_bubble(-0.04, -0.04, 0.66, 0.48, glossy("#FFFFFF"), z=0.04, tail=-1, depth=0.12),
+             _sparkle(-0.06, -0.02, 0.16, 0.16 if not mini else 0.19, glossy("#7D5BF6"))]
+    if not mini:
+        parts += [_sparkle(0.12, 0.09, 0.16, 0.07, glossy("#B89EFF")), _sparkle(0.27, 0.3, 0.06, 0.08, glow("#FFE07A", 1.5))]
+    group(parts, loc=(0, 0.02, 0.04), rot=(-16, 10, 0), scale=1.0)
+
+
+def charla_b(mini):
+    """A speech bubble and a microphone in front of it: talk to the AI."""
+    tile(CH_TOP, CH_BOT)
+    parts = [_bubble(0.08, 0.12, 0.6, 0.44, glossy("#FFFFFF"), z=0.04, tail=1, depth=0.1),
+             _sparkle(0.08, 0.14, 0.15, 0.13 if not mini else 0.16, glossy("#7D5BF6"))]
+    mic = [capsule((0, 0.08, 0.0), (0, -0.04, 0.0), 0.1, glossy("#2C2F36")),
+           tube([(-0.13, 0.0, 0.0), (-0.13, -0.15, 0.0), (0.13, -0.15, 0.0), (0.13, 0.0, 0.0)], 0.018, metal(), order=2),
+           capsule((0, -0.14, 0.0), (0, -0.24, 0.0), 0.018, metal()),
+           rbox((0, -0.25, 0.0), (0.16, 0.03, 0.03), 0.012, metal())]
+    if not mini:
+        mic.append(ball((0, 0.1, 0.08), 0.02, glow("#FF6BC2", 2.0)))
+    parts.append(group(mic, loc=(-0.2, -0.12, 0.18), name="mic"))
+    group(parts, loc=(0, 0, 0.04), rot=(-16, 10, 0), scale=1.0)
+
+
+MODELS["aos.charla"] = {"a": charla_a, "b": charla_b}

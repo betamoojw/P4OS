@@ -2,7 +2,7 @@
  * P4OS - Vision: runs one of the engine's detectors on a picture, on the
  * Mac, and draws what it found (tools/ve_check.sh --detect).
  *
- *   ve_check.sh --detect face|person|coco|hand in.ppm out.ppm model.espdl [model2.espdl]
+ *   ve_check.sh --detect face|person|coco|hand|text in.ppm out.ppm model.espdl [model2.espdl]
  *
  * The picture is a binary PPM (ffmpeg -i x.jpg x.ppm); it goes to the
  * engine as RGB565, as the camera's frames do.
@@ -10,6 +10,7 @@
 #include "../main/ve_api.h"
 
 #include <initializer_list>
+#include <malloc/malloc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,9 +38,9 @@ int main(int argc, char **argv)
         fprintf(stderr, "usage: ve_detect face|person|coco|hand in.ppm out.ppm model [model2]\n");
         return 2;
     }
-    const char *kinds[] = {"face", "person", "coco", "hand"};
+    const char *kinds[] = {"face", "person", "coco", "hand", "text"};
     int kind = -1;
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 5; i++)
         if (!strcmp(argv[1], kinds[i])) kind = i;
     FILE *f = fopen(argv[2], "rb");
     int w, h, mx;
@@ -58,6 +59,19 @@ int main(int argc, char **argv)
     for (int i = 0; i < nb; i++) blobs[i] = read_all(argv[4 + i], &lens[i]);
     const ve_api_t *api = ve_module_api();
     char err[128];
+    if (getenv("VE_CYCLE")) {
+        /* open, run and close a few times: what stays allocated after each close */
+        for (int i = 0; i < 4; i++) {
+            ve_net_t *n = api->open((ve_kind_t)kind, blobs, lens, nb, err, sizeof err);
+            ve_box_t bx[32];
+            if (n) api->run(n, px, w, h, w, bx, 32, nullptr);
+            api->close(n);
+            malloc_statistics_t st;
+            malloc_zone_statistics(nullptr, &st);
+            printf("after close %d: %zu KB in use\n", i, st.size_in_use / 1024);
+        }
+        return 0;
+    }
     ve_net_t *net = api->open((ve_kind_t)kind, blobs, lens, nb, err, sizeof err);
     if (!net) {
         fprintf(stderr, "open: %s\n", err);
@@ -70,6 +84,8 @@ int main(int argc, char **argv)
     for (int i = 0; i < n; i++) {
         ve_box_t &b = boxes[i];
         printf("  %3d,%3d - %3d,%3d  score %.2f  cls %d (%.2f)\n", b.x0, b.y0, b.x1, b.y1, b.score, b.cls, b.cls_score);
+        char txt[256];
+        if (kind == VE_K_TEXT && api->text(net, i, txt, sizeof txt) >= 0) printf("       \"%s\"\n", txt);
         for (int x = b.x0; x <= b.x1; x++)
             for (int y : {(int)b.y0, (int)b.y1}) memcpy(rgb + 3 * ((size_t)y * w + x), "\x00\xff\x00", 3);
         for (int y = b.y0; y <= b.y1; y++)

@@ -362,7 +362,11 @@ static void script_step(void)
     } else if (!strncmp(c, "type ", 5)) script_type(c + 5, false);
     else if (!strcmp(c, "enter")) script_type(NULL, true);
     else if (sscanf(c, "key %1s", a) == 1) do_key(a[0]);
-    else if (sscanf(c, "open %199s", a) == 1) aos_ui_open(a);
+    else if (!strncmp(c, "openwith ", 9)) {
+        /* openwith <app id> <argument>: as aos_ui_open_app_with ("aos.settings usb") */
+        char id[64] = "", arg[160] = "";
+        if (sscanf(c + 9, "%63s %159s", id, arg) == 2) aos_ui_open_app_with(id, arg);
+    } else if (sscanf(c, "open %199s", a) == 1) aos_ui_open(a);
     else if (!strncmp(c, "rotate", 6)) { aos_ui_request_landscape(-1); s_script_wait_until = lv_tick_get() + 300; }
     else if (sscanf(c, "shot %199s", a) == 1) shot_request(a);
     else if (sscanf(c, "badge %199s %d", a, &x) == 2) aos_ui_set_badge(a, x);
@@ -375,6 +379,7 @@ static void script_step(void)
             aos_ui_notify(id, AOS_NOTIF_OTHER, NULL, c + 7 + off, "", strcmp(arg, "-") ? arg : NULL);
     }
     else if (!strcmp(c, "standby")) aos_standby_enter();     /* standby now, as Settings' "Try it" */
+    else if (!strcmp(c, "setup")) aos_setup_start();         /* the setup assistant, as Settings' row */
     else if (!strcmp(c, "boot")) aos_ui_boot_show();
     else if (!strcmp(c, "bootdone")) aos_ui_boot_done();
     else if (!strcmp(c, "pad off")) { s_pad_scripted = false; aos_hal_sim_pad(false, 0, 0, 0, -1); }

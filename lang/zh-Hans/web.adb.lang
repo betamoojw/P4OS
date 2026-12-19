@@ -1,0 +1,21 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+etiqueta	标签
+buscar en los mensajes	搜索消息
+Pausa	暂停
+%s líneas, %s a la vista	共 %s 行，显示 %s 行
+Seguir	继续
+un comando del dispositivo, y Enter	输入设备命令后按回车键
+Abierta en la placa	已在开发板上打开
+Abrir en la placa	在开发板上打开
+El dispositivo se conecta en la placa, por USB o por Wi-Fi, en la app ADB; acá se ven su logcat y su consola.	请在开发板的 ADB 应用中通过 USB 或 Wi-Fi 连接设备。连接后，这里会显示设备的 logcat 日志和控制台。
+Logcat	Logcat
+Borrar	清空
+Bajar .txt	下载 .txt
+Consola	控制台
+La app no está abierta en la placa	开发板尚未打开此应用
+Un dispositivo en el bootloader (fastboot)	设备处于引导加载模式（fastboot）
+Sin dispositivo	未连接设备
+Conectando…	正在连接…
+Esperando permiso en el dispositivo	等待在设备上授权
+Dispositivo	设备

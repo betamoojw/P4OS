@@ -24,6 +24,23 @@
 extern "C" {
 #endif
 
+/* snprintf for text meant to be cut to its box: a file's name or a path
+ * from a directory entry (d_name, up to 255) in a buffer of the size the
+ * screen or the file system needs. The firmware is built with -Os, and
+ * there GCC's -Wformat-truncation (an error here) flags every such call; it
+ * does not look into a va_list, so a call that cuts on purpose says so by
+ * going through this. The format is still checked against its arguments.
+ * Returns what snprintf returns. */
+#include <stdio.h>
+static inline int __attribute__((format(printf, 3, 4))) aos_fmt_cut(char *buf, size_t size, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(buf, size, fmt, ap);
+    va_end(ap);
+    return n;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Display                                                                     */
 /* -------------------------------------------------------------------------- */
@@ -350,6 +367,16 @@ typedef struct {
 } aos_touch_frame_n_t;
 bool     aos_hal_touch_frame_n(aos_touch_frame_n_t *out);
 uint32_t aos_hal_touch_frames_n(uint32_t after_seq, aos_touch_frame_n_t *out, uint32_t max);
+
+/* P4OS (2026-12-06): a correction of the touch, for a panel whose touches
+ * land a little off: x' = x * sx / 1024 + dx, the same for y, on the
+ * panel's own pixels (upright) before they are turned for the orientation.
+ * The setup assistant's screen test measures it (aos_setup.c); kept in the
+ * preferences (tc_sx, tc_sy, tc_dx, tc_dy) and applied from the next touch.
+ * Identity: sx = sy = 1024, dx = dy = 0; set NULL to go back to it. */
+typedef struct { int16_t sx, sy, dx, dy; } aos_touch_cal_t;
+void     aos_hal_touch_cal_get(aos_touch_cal_t *out);
+void     aos_hal_touch_cal_set(const aos_touch_cal_t *cal);
 
 /* The CST820's registers 0x00..0x0E as of the last read, for the raw view
  * (Settings -> Touch -> Raw view). Returns the sample counter, 0 = not a
@@ -869,6 +896,59 @@ int  aos_hal_spk_latency_ms(void);
 int  aos_hal_spk_dry(void);
 bool aos_hal_spk_is_open(void);
 void aos_hal_spk_close(void);
+
+/* --------------------------------------------------------------------------
+ * Speech (since 2026-12-08, aos_tts.c: PicoTTS)
+ *
+ * The board says a text out loud. The voices are files on the card, in
+ * /tts (two a language: es-ES, en-US or en-GB, de-DE, fr-FR, it-IT; there is
+ * no Portuguese one), loaded into PSRAM when it first speaks and let go
+ * after 30 s of quiet. aos_hal_say() speaks in the system's language;
+ * aos_hal_say_lang() in "es", "en"... or a full "es-ES". Both queue the text
+ * and return at once: false if there is no voice for that language on the
+ * card. Markdown's marks and emoji are left out. It takes the streaming
+ * speaker while it talks and only if nobody has it (an app that holds it
+ * keeps it: nothing is said); the music pauses and comes back.
+ * aos_hal_say_stop() drops what is queued and cuts what is being said.
+ * -------------------------------------------------------------------------- */
+/* Diagnostics: logs the PSRAM taken since the previous mark ("mem: what:
+ * N KB, free F KB, largest L KB"), for docs/MEMORY.md's breakdown of the
+ * boot. Cheap; the boot calls it between its pieces. */
+void aos_hal_mem_mark(const char *what);
+
+/* What the memory holds, for Monitor (docs/MEMORY.md). Bytes; 0 where not
+ * known. The firmware's own part comes from the linker, the heaps' from
+ * heap_caps; the internal heap is walked (its lock held a moment), and its
+ * blocks of 1 KB and more that are a task's stack are told apart. What the
+ * apps and the services hold in PSRAM is not: it is the PSRAM heap's used
+ * part less what the UI knows (aos_ui_mem_*). */
+#define AOS_MEM_BOOK_STACKS 6
+typedef struct {
+    uint32_t ps_total;                  /* the chip */
+    uint32_t ps_code, ps_rodata, ps_static; /* the firmware run from PSRAM (XIP), its constants, its variables */
+    uint32_t ps_heap, ps_free;          /* the heap in PSRAM and its free part */
+    uint32_t ps_frames;                 /* the panel's frame buffers */
+    uint32_t ps_apps;                   /* the card's apps and modules loaded: code and data */
+    uint8_t  frames;                    /* how many (pref "fbs") */
+    uint32_t ps_draw, in_draw;          /* LVGL's draw buffers, where they are */
+    uint32_t in_code, in_static;        /* IRAM code; internal .data, .bss and noinit */
+    uint32_t in_heap, in_free;          /* the internal heap and its free part */
+    uint32_t in_stacks;                 /* task stacks in internal RAM */
+    uint32_t in_reserve;                /* the DMA reserve (CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL) */
+    uint32_t in_small;                  /* blocks under 1 KB: drivers, queues, NVS, interrupts */
+    uint32_t in_other;                  /* other blocks of 1 KB and more: Wi-Fi, USB, audio, drivers */
+    struct { char name[16]; uint32_t bytes; } stack[AOS_MEM_BOOK_STACKS]; /* the biggest internal stacks */
+    int      nstack;
+} aos_mem_book_t;
+bool aos_hal_mem_book(aos_mem_book_t *b);
+/* The loader tells the book what its .so files take (+ loaded, - freed). */
+void aos_hal_mem_book_apps(int32_t delta);
+
+bool aos_hal_say(const char *text);
+bool aos_hal_say_lang(const char *text, const char *lang);
+void aos_hal_say_stop(void);
+bool aos_hal_say_busy(void);
+bool aos_hal_say_has(const char *lang);
 
 /* --------------------------------------------------------------------------
  * An app's sound, pulled by the system (aos_snd.c; firmware 0.37)
@@ -1942,6 +2022,36 @@ int         aos_hal_http_len(int id);
  * After this the body pointer is no longer valid. */
 void aos_hal_http_release(int id);
 
+/* --------------------------------------------------------------------------
+ * The same request, read while it arrives (since 2026-12-08).
+ *
+ * For an answer that comes over many seconds and is worth showing as it
+ * does: an LLM writing its reply as server-sent events, a log that keeps
+ * coming. aos_hal_http_request_stream() is aos_hal_http_request() plus
+ * 'wait_s', the seconds without a byte before it gives up (0 the usual 10,
+ * at most 300: a model on a computer of the LAN may take a minute to load
+ * before its first word), and it asks with "Accept: text/event-stream".
+ *
+ * aos_hal_http_read() copies up to 'n' bytes of the body, from byte 'from'
+ * on, into 'dst' (no NUL added) and returns how many: 0 if nothing new has
+ * arrived yet, -1 if the id is not known. A chunked answer comes dechunked.
+ * The HTTP status is in aos_hal_http_status() as soon as the headers are
+ * in (0 before), and aos_hal_http_state() says when it is all there; the
+ * whole body is then in aos_hal_http_body() as with any request (also when
+ * FAILED with an HTTP status: an API's error comes in the body). It works
+ * for a request made with aos_hal_http_request() too, but only once DONE.
+ * Same three slots, same release.
+ * -------------------------------------------------------------------------- */
+int aos_hal_http_request_stream(const char *method, const char *url,
+                                const char *headers, const char *body,
+                                const char *content_type, int max_bytes, int wait_s);
+int aos_hal_http_read(int id, int from, char *dst, int n);
+/* A body that is not text (a WAV for a speech-to-text service, an image):
+ * 'body_len' bytes, NULs and all, and 'wait_s' as above. The rest as
+ * aos_hal_http_request(). Since 2026-12-08. */
+int aos_hal_http_request_bin(const char *method, const char *url, const char *headers, const void *body,
+                             int body_len, const char *content_type, int max_bytes, int wait_s);
+
 /* -------------------------------------------------------------------------- */
 /* Firmware update (OTA)                                                       */
 /*                                                                             */
@@ -2044,6 +2154,11 @@ bool   aos_hal_coredump_erase(void);
  * set. */
 bool   aos_hal_coredump_boot_check(void);
 void   aos_hal_coredump_mark_read(void);
+/* Where on the card (a path from its root) the log of the boot that made
+ * this dump goes: the boot check copies it there when the dump is new, with
+ * the panic's reason and registers at its end. The file may not exist (a
+ * power cut lost that log, or an older firmware made the dump). */
+bool   aos_hal_coredump_log_path(const aos_coredump_info_t *o, char *out, size_t n);
 /* Development: a panic on purpose after delay_ms, to try the dump. */
 void   aos_hal_coredump_test_panic(uint32_t delay_ms);
 
@@ -2169,7 +2284,8 @@ bool aos_hal_usb_host_info(aos_usb_host_info_t *out);   /* the first one ("devic
 const char *aos_hal_path_usb(void);                     /* "/usb" */
 
 /* P4OS: every device on the host (aos_usb_devs_p4.c), whether a driver
- * takes it or not. */
+ * takes it or not, and the hubs (since 2026-12-07: class 0x09, uses "hub",
+ * found a second or so after they come). */
 typedef struct {
     uint8_t  addr;
     uint8_t  port;              /* AOS_HAL_USB_HOST_OTG (25/27) or _HEADER (21/23) */
@@ -2181,6 +2297,55 @@ typedef struct {
     char     uses[40];          /* what the board does with it ("" nothing): "/usb", "keyboard, mouse"... */
 } aos_usb_dev_t;
 int aos_hal_usb_devices(aos_usb_dev_t *out, int max);
+
+/* What the host read from a device when it came, without opening it: no
+ * request reaches the device, so it works as well for one the board's
+ * drivers hold (a keyboard, a pendrive). The device descriptor (18 bytes)
+ * and, after it, its active configuration's whole descriptor (interfaces,
+ * endpoints, class descriptors); answers the bytes written, cut to max,
+ * 0 if there is no such device. */
+int aos_hal_usb_descriptors(uint8_t addr, void *out, int max);
+
+/* ...and the rest the host knows of it, and of the hub it hangs from. What
+ * a hub says of itself (its ports, its supply now: GET_STATUS and its hub
+ * descriptor) is asked by the host's task, without waiting, and kept: this
+ * call only reads, from any thread. The current a port gives cannot be
+ * measured on this board: max_power_ma is what the device declares. */
+typedef struct {
+    char     serial[40];        /* its serial number string, "" none */
+    uint16_t max_power_ma;      /* what its configuration says it draws from the bus */
+    bool     self_powered;      /* its configuration says it has a supply of its own */
+    uint8_t  hub_addr;          /* the hub it hangs from; 0 on a root port (and the rest is 0) */
+    uint8_t  hub_ports;         /* that hub's downstream ports, 0 not known */
+    int8_t   hub_power;         /* 1 the hub runs on its own supply, 0 on the bus, -1 not known */
+    uint16_t hub_vid, hub_pid;
+    char     hub_product[48];
+    /* when the device is a hub itself (aos_hal_usb_devices lists the hubs
+     * too, cls 0x09, uses "hub"): its downstream ports (0 not known yet) and
+     * its supply (1 its own, 0 the bus, -1 not known); asked by the host's
+     * own task a moment after it comes, the supply again every 5 s */
+    uint8_t  ports;
+    int8_t   power;
+} aos_usb_dev_detail_t;
+bool aos_hal_usb_device_detail(uint8_t addr, aos_usb_dev_detail_t *out);   /* false: no such device */
+
+/* Devices plugged into a hub that the host could not take, so not in
+ * aos_hal_usb_devices(): until now only a low- or full-speed one (a
+ * keyboard, a mouse, a pad) behind a high-speed hub on 25/27, which needs a
+ * transaction translator this host does not have (docs/USB.md, "Hubs";
+ * docs/plan/USB-TT.md). It works on 21/23, or plugged straight in. Each
+ * stays listed while its hub port has something plugged in (the hub is
+ * asked once a second), and goes when a device comes up on that port. */
+enum { AOS_USB_REFUSED_TT = 1 };
+typedef struct {
+    uint8_t  port;              /* the root: AOS_HAL_USB_HOST_OTG (25/27) or _HEADER (21/23) */
+    uint8_t  hub_addr;          /* the hub it is plugged into */
+    uint8_t  hub_port;
+    uint8_t  speed;             /* 0 low, 1 full */
+    uint8_t  reason;            /* AOS_USB_REFUSED_TT */
+    uint32_t since_ms;          /* aos_hal_uptime_ms() when it was first refused, cut to 32 bits */
+} aos_usb_refused_t;
+int aos_hal_usb_refused(aos_usb_refused_t *out, int max);
 
 /* P4OS: HID on the host (aos_usb_hid_p4.c): keyboards, mice, gamepads and
  * media keys, any number of each on one or several interfaces (a wireless
@@ -2260,6 +2425,26 @@ uint8_t aos_hal_hid_gamepad_dpad(const aos_gamepad_t *pad);
 int  aos_hal_pad_virtual_open(const char *name);
 void aos_hal_pad_virtual_set(int slot, uint32_t buttons, int8_t hat, int16_t x, int16_t y);
 void aos_hal_pad_virtual_close(int slot);
+
+/* A copy of the input reports the HID driver receives from one device, to
+ * watch a keyboard, mouse or gamepad the board holds without asking it
+ * anything (GET_REPORT, which many refuse). One device at a time; a new
+ * watch replaces the last one and empties the queue (128 reports). Only
+ * the interfaces the driver reads (those with a report descriptor, or a
+ * boot keyboard or mouse). */
+typedef struct {
+    uint32_t ms;                /* aos_hal_uptime_ms() when it came, cut to 32 bits */
+    uint8_t  intf;              /* the interface it came on */
+    uint8_t  len;               /* the bytes in data: with its report ID first, if the device uses them */
+    uint16_t full;              /* its length as it came; more than len when cut */
+    uint8_t  data[64];
+} aos_usb_hid_report_t;
+bool     aos_hal_usb_hid_watch(uint8_t addr);       /* 0 stops; false: the driver reads nothing at addr */
+int      aos_hal_usb_hid_watch_read(aos_usb_hid_report_t *out, int max);   /* oldest first; 0 none */
+uint32_t aos_hal_usb_hid_watch_dropped(void);       /* lost since the watch began: the queue was full */
+/* the report descriptor the driver read from one of the device's interfaces:
+ * the bytes written (cut to max, and at 1024), 0 none */
+int      aos_hal_usb_hid_report_desc(uint8_t addr, uint8_t intf, void *out, int max);
 
 /* P4OS: USB MIDI devices on the host (aos_usb_midi_p4.c): keyboards, pads,
  * controllers. Messages in a queue (the oldest dropped when nobody reads
@@ -2609,8 +2794,11 @@ bool aos_hal_display_blit_native(int x, int y, int w, int h, const void *rgb565)
  * RGB565 little-endian, in the PANEL's orientation (see blit_native for
  * the mapping when the screen is turned), with whatever it held last. The
  * app draws a whole frame into it and aos_hal_display_flip() makes it the
- * one shown from the next refresh on: no copy, no tearing, and the caller
- * never waits for the refresh. The next back() is another buffer. From the
+ * one shown from the next refresh on: no copy, no tearing, and with three
+ * buffers (pref "fbs" 3, the default) the caller never waits for the
+ * refresh; with two ("fbs" 2, since 2026-12-08: 1.8 MB less) back() waits
+ * until the refresh took the last flipped one, a refresh at most, and
+ * NULL after 50 ms. The next back() is another buffer. From the
  * worker or the LVGL thread. As with the blits, nothing flips while
  * LVGL's panels are over the app: LVGL draws into the buffer last flipped
  * to, and the next flip would hide what it drew. NULL / false: not
@@ -2696,8 +2884,8 @@ uint64_t aos_hal_uptime_us(void);
  * connection open for as long as it runs, which aos_hal_http_* (one request,
  * one body) cannot do. Every call has a timeout so a worker can keep polling
  * aos_hal_worker_should_stop(); none of them may be called from LVGL's task.
- * No TLS. Four handles in the whole system: close what you open, also when
- * the worker is told to stop.
+ * No TLS. Sixteen handles in the whole system, the UDP ones too (aos_tcp.c):
+ * close what you open, also when the worker is told to stop.
  *
  *   connect  handle > 0, or one of AOS_TCP_ERR_*. host is a name or an IP.
  *   send     sends everything or fails: len, or AOS_TCP_ERR_*.
@@ -2743,6 +2931,76 @@ int  aos_hal_ping(const char *host, int timeout_ms);
 int  aos_hal_udp_open(int port, const char *group);
 int  aos_hal_udp_recv(int handle, void *buf, int max, int timeout_ms, char *from, int from_len);
 int  aos_hal_udp_send(int handle, const char *host, int port, const void *data, int len);
+
+/* --------------------------------------------------------------------------
+ * Network speakers (aos_netout*.c, both HALs; P4OS 2026-12-06)
+ *
+ * The board's sound on a speaker of the network instead of its own: the
+ * whole mix (the player, the radio, an app's stream, the system's sounds),
+ * as the iPhone's AirPlay picker does. Three kinds, found on their own:
+ *
+ *   DLNA     a UPnP MediaRenderer (Sonos, Denon/HEOS, Yamaha, many TVs and
+ *            network amplifiers), found by SSDP. It is told the address of a
+ *            live WAV stream the board serves, and fetches it.
+ *   CAST     a Google Cast device (Nest, Chromecast audio, many TVs and
+ *            soundbars), found by mDNS; the same live stream, loaded into
+ *            its default media receiver over CASTV2.
+ *   AIRPLAY  an AirPlay (RAOP, "AirPlay 1") receiver, found by mDNS; the
+ *            board sends it the audio itself, as uncompressed ALAC over RTP.
+ *            Only the ones that accept it unencrypted (et=0 in their TXT):
+ *            most AirPlay 2 speakers do; a HomePod or an old AirPort Express
+ *            does not.
+ *
+ * All three buffer: the sound arrives a second or two late, fine for music
+ * and the radio, not for a game. While one is chosen the board's own speaker
+ * is silent, the volume slider scales what is sent, and if the session fails
+ * the sound comes back to the speaker. Nothing is remembered: a restart is
+ * back on the board's speaker.
+ *
+ *   scan      starts a search (about 3 s) in the background; scanning says
+ *             whether it is still on. devices lists what the last searches
+ *             found (the chosen one first), with an id to choose it by.
+ *   select    chooses a device by its id, or the board's speaker with NULL
+ *             or "". Returns at once: the status says how it goes.
+ * -------------------------------------------------------------------------- */
+typedef enum {
+    AOS_NETOUT_SPEAKER = 0,     /* the board's own */
+    AOS_NETOUT_DLNA,
+    AOS_NETOUT_CAST,
+    AOS_NETOUT_AIRPLAY,
+} aos_netout_kind_t;
+
+typedef struct {
+    char     id[72];            /* "dlna:<udn>", "cast:<id>", "airplay:<mac>" */
+    char     name[64];          /* as the device calls itself */
+    uint8_t  kind;              /* aos_netout_kind_t */
+    char     host[48];
+    uint16_t port;
+    bool     usable;            /* false: found, but not one this board can play on */
+    char     why[24];           /* then why, as a code for the screen to say: "encrypted"
+                                 * (AirPlay that asks for encryption), "no-udp", "no-alac",
+                                 * "no-avtransport" (a DLNA one that cannot be told a URL) */
+} aos_netout_dev_t;
+
+typedef enum {
+    AOS_NETOUT_IDLE = 0,        /* the board's speaker */
+    AOS_NETOUT_CONNECTING,
+    AOS_NETOUT_PLAYING,
+    AOS_NETOUT_FAILED,          /* why says; the sound went back to the speaker */
+} aos_netout_state_t;
+
+typedef struct {
+    aos_netout_state_t state;
+    aos_netout_dev_t   dev;     /* the one chosen (or last tried) */
+    char               why[96];
+    uint32_t           seconds; /* sent so far in this session */
+} aos_netout_status_t;
+
+void aos_hal_netout_scan(void);
+bool aos_hal_netout_scanning(void);
+int  aos_hal_netout_devices(aos_netout_dev_t *out, int max);
+bool aos_hal_netout_select(const char *id);
+void aos_hal_netout_status(aos_netout_status_t *out);
 
 /* --------------------------------------------------------------------------
  * WebSocket client (aos_ws.c, both HALs; P4OS, for Home Assistant)

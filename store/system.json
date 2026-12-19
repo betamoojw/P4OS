@@ -339,8 +339,8 @@
    "en": "A 3D icon for every app, like a toy, instead of the circle with a symbol."
   },
   "desc": {
-   "es": "121 íconos hechos en Blender para las apps del sistema y las de la Tienda, en el inicio, el dock, las carpetas, la Tienda y el portal. Se elige en Ajustes, Fondo de pantalla, Íconos; \"Los de siempre\" vuelve a los de antes. Si hay un pack en la tarjeta y no se eligió ninguno, se usa ese.\n\nMientras un juego está abierto el inicio suelta sus íconos, así que no le quitan memoria.",
-   "en": "121 icons made in Blender for the system's apps and the Store's, on the home screen, the dock, the folders, the Store and the portal. It is chosen in Settings, Wallpaper, Icons; \"The usual ones\" goes back to the old ones. If a pack is on the card and none was chosen, that one is used.\n\nWhile a game is open the home screen lets go of its icons, so they take no memory from it."
+   "es": "125 íconos hechos en Blender para las apps del sistema y las de la Tienda, en el inicio, el dock, las carpetas, la Tienda y el portal. Se elige en Ajustes, Fondo de pantalla, Íconos; \"Los de siempre\" vuelve a los de antes. Si hay un pack en la tarjeta y no se eligió ninguno, se usa ese.\n\nMientras un juego está abierto el inicio suelta sus íconos, así que no le quitan memoria.",
+   "en": "125 icons made in Blender for the system's apps and the Store's, on the home screen, the dock, the folders, the Store and the portal. It is chosen in Settings, Wallpaper, Icons; \"The usual ones\" goes back to the old ones. If a pack is on the card and none was chosen, that one is used.\n\nWhile a game is open the home screen lets go of its icons, so they take no memory from it."
   },
   "glyph": "AOS_SYM_APPS",
   "colors": [
@@ -365,8 +365,8 @@
    "en": "A two-colour line icon on a dark tile for every app."
   },
   "desc": {
-   "es": "Los mismos 121 íconos, en otro estilo: una línea en dos colores con un brillo suave, sobre una ficha casi negra. Se elige en Ajustes, Fondo de pantalla, Íconos; \"Los de siempre\" vuelve a los de antes.\n\nMientras un juego está abierto el inicio suelta sus íconos, así que no le quitan memoria.",
-   "en": "The same 121 icons in another style: a two-colour line with a soft glow on an almost black tile. It is chosen in Settings, Wallpaper, Icons; \"The usual ones\" goes back to the old ones.\n\nWhile a game is open the home screen lets go of its icons, so they take no memory from it."
+   "es": "Los mismos 125 íconos, en otro estilo: una línea en dos colores con un brillo suave, sobre una ficha casi negra. Se elige en Ajustes, Fondo de pantalla, Íconos; \"Los de siempre\" vuelve a los de antes.\n\nMientras un juego está abierto el inicio suelta sus íconos, así que no le quitan memoria.",
+   "en": "The same 125 icons in another style: a two-colour line with a soft glow on an almost black tile. It is chosen in Settings, Wallpaper, Icons; \"The usual ones\" goes back to the old ones.\n\nWhile a game is open the home screen lets go of its icons, so they take no memory from it."
   },
   "glyph": "AOS_SYM_APPS",
   "colors": [
@@ -377,6 +377,161 @@
    {
     "path": "icons/linea.pak",
     "asset": "linea.pak"
+   }
+  ]
+ },
+ {
+  "file": "sys-voice-es",
+  "name": {
+   "es": "Voz en castellano",
+   "en": "Spanish voice"
+  },
+  "about": {
+   "es": "Para que la placa hable en castellano: lee en voz alta las respuestas de AI Chat y el texto de Visión.",
+   "en": "So the board speaks Spanish: it reads AI Chat's answers and Vision's text out loud."
+  },
+  "desc": {
+   "es": "La voz de PicoTTS en castellano, la que traía Android: se carga en PSRAM la primera vez que la placa habla y se suelta a los 30 segundos de silencio. 0,86 MB.\n\nSin este paquete las apps andan igual, sin leer en voz alta en ese idioma.",
+   "en": "PicoTTS's Spanish voice, the one Android used to bring: loaded into PSRAM the first time the board speaks and let go after 30 seconds of silence. 0.86 MB.\n\nWithout this pack the apps work the same, without reading out loud in that language."
+  },
+  "glyph": "AOS_SYM_SPEAKER",
+  "colors": [
+   "FF9F0A",
+   "B25000"
+  ],
+  "license": "Apache-2.0 (PicoTTS, SVOX)",
+  "files": [
+   {
+    "path": "tts/es-ES_ta.bin",
+    "asset": "voz_es_es_ta.bin"
+   },
+   {
+    "path": "tts/es-ES_zl0_sg.bin",
+    "asset": "voz_es_es_zl0_sg.bin"
+   }
+  ]
+ },
+ {
+  "file": "sys-voice-en",
+  "name": {
+   "es": "Voz en inglés",
+   "en": "English voice"
+  },
+  "about": {
+   "es": "Para que la placa hable en inglés: lee en voz alta las respuestas de AI Chat y el texto de Visión.",
+   "en": "So the board speaks English: it reads AI Chat's answers and Vision's text out loud."
+  },
+  "desc": {
+   "es": "La voz de PicoTTS en inglés, la que traía Android: se carga en PSRAM la primera vez que la placa habla y se suelta a los 30 segundos de silencio. 1,4 MB.\n\nSin este paquete las apps andan igual, sin leer en voz alta en ese idioma.",
+   "en": "PicoTTS's English voice, the one Android used to bring: loaded into PSRAM the first time the board speaks and let go after 30 seconds of silence. 1.4 MB.\n\nWithout this pack the apps work the same, without reading out loud in that language."
+  },
+  "glyph": "AOS_SYM_SPEAKER",
+  "colors": [
+   "34C759",
+   "0B6B2B"
+  ],
+  "license": "Apache-2.0 (PicoTTS, SVOX)",
+  "files": [
+   {
+    "path": "tts/en-US_ta.bin",
+    "asset": "voz_en_us_ta.bin"
+   },
+   {
+    "path": "tts/en-US_lh0_sg.bin",
+    "asset": "voz_en_us_lh0_sg.bin"
+   }
+  ]
+ },
+ {
+  "file": "sys-voice-de",
+  "name": {
+   "es": "Voz en alemán",
+   "en": "German voice"
+  },
+  "about": {
+   "es": "Para que la placa hable en alemán: lee en voz alta las respuestas de AI Chat y el texto de Visión.",
+   "en": "So the board speaks German: it reads AI Chat's answers and Vision's text out loud."
+  },
+  "desc": {
+   "es": "La voz de PicoTTS en alemán, la que traía Android: se carga en PSRAM la primera vez que la placa habla y se suelta a los 30 segundos de silencio. 1,1 MB.\n\nSin este paquete las apps andan igual, sin leer en voz alta en ese idioma.",
+   "en": "PicoTTS's German voice, the one Android used to bring: loaded into PSRAM the first time the board speaks and let go after 30 seconds of silence. 1.1 MB.\n\nWithout this pack the apps work the same, without reading out loud in that language."
+  },
+  "glyph": "AOS_SYM_SPEAKER",
+  "colors": [
+   "5E5CE6",
+   "2C2A8C"
+  ],
+  "license": "Apache-2.0 (PicoTTS, SVOX)",
+  "files": [
+   {
+    "path": "tts/de-DE_ta.bin",
+    "asset": "voz_de_de_ta.bin"
+   },
+   {
+    "path": "tts/de-DE_gl0_sg.bin",
+    "asset": "voz_de_de_gl0_sg.bin"
+   }
+  ]
+ },
+ {
+  "file": "sys-voice-fr",
+  "name": {
+   "es": "Voz en francés",
+   "en": "French voice"
+  },
+  "about": {
+   "es": "Para que la placa hable en francés: lee en voz alta las respuestas de AI Chat y el texto de Visión.",
+   "en": "So the board speaks French: it reads AI Chat's answers and Vision's text out loud."
+  },
+  "desc": {
+   "es": "La voz de PicoTTS en francés, la que traía Android: se carga en PSRAM la primera vez que la placa habla y se suelta a los 30 segundos de silencio. 1,2 MB.\n\nSin este paquete las apps andan igual, sin leer en voz alta en ese idioma.",
+   "en": "PicoTTS's French voice, the one Android used to bring: loaded into PSRAM the first time the board speaks and let go after 30 seconds of silence. 1.2 MB.\n\nWithout this pack the apps work the same, without reading out loud in that language."
+  },
+  "glyph": "AOS_SYM_SPEAKER",
+  "colors": [
+   "0A84FF",
+   "0050A0"
+  ],
+  "license": "Apache-2.0 (PicoTTS, SVOX)",
+  "files": [
+   {
+    "path": "tts/fr-FR_ta.bin",
+    "asset": "voz_fr_fr_ta.bin"
+   },
+   {
+    "path": "tts/fr-FR_nk0_sg.bin",
+    "asset": "voz_fr_fr_nk0_sg.bin"
+   }
+  ]
+ },
+ {
+  "file": "sys-voice-it",
+  "name": {
+   "es": "Voz en italiano",
+   "en": "Italian voice"
+  },
+  "about": {
+   "es": "Para que la placa hable en italiano: lee en voz alta las respuestas de AI Chat y el texto de Visión.",
+   "en": "So the board speaks Italian: it reads AI Chat's answers and Vision's text out loud."
+  },
+  "desc": {
+   "es": "La voz de PicoTTS en italiano, la que traía Android: se carga en PSRAM la primera vez que la placa habla y se suelta a los 30 segundos de silencio. 0,88 MB.\n\nSin este paquete las apps andan igual, sin leer en voz alta en ese idioma.",
+   "en": "PicoTTS's Italian voice, the one Android used to bring: loaded into PSRAM the first time the board speaks and let go after 30 seconds of silence. 0.88 MB.\n\nWithout this pack the apps work the same, without reading out loud in that language."
+  },
+  "glyph": "AOS_SYM_SPEAKER",
+  "colors": [
+   "FF375F",
+   "9E0A2B"
+  ],
+  "license": "Apache-2.0 (PicoTTS, SVOX)",
+  "files": [
+   {
+    "path": "tts/it-IT_ta.bin",
+    "asset": "voz_it_it_ta.bin"
+   },
+   {
+    "path": "tts/it-IT_cm0_sg.bin",
+    "asset": "voz_it_it_cm0_sg.bin"
    }
   ]
  }

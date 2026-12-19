@@ -1,0 +1,109 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Sin disco	未插入软盘
+No es un disco de Amiga (.adf)	不是 Amiga 软盘镜像（.adf）
+No se pudo leer el disco	无法读取软盘
+512 KB chip + 512 KB slow (A500)	512 KB 芯片内存 + 512 KB 慢速内存（A500）
+1 MB chip (A500 Plus)	1 MB 芯片内存（A500 Plus）
+1 MB chip + 512 KB slow	1 MB 芯片内存 + 512 KB 慢速内存
+512 KB + 512 KB + 2 MB fast	512 KB + 512 KB + 2 MB 快速内存
+Deslizá para mover el mouse. Un toque es un clic; tocá y volvé a apoyar para arrastrar; el dedo quieto (o dos dedos) es el botón derecho	滑动可移动鼠标，轻点即单击。轻点后再次按住可拖动。单指长按或双指轻点相当于单击右键
+Botón izquierdo	左键
+Botón derecho	右键
+Tocá para volver	点按返回
+Este disco busca una pista protegida (sincronismo $%04X) que la imagen no tiene: pasa con los discos sacados de WHDLoad o copiados sin la protección. Hace falta una copia fiel del original, como un ADF extendido.	镜像中缺少受保护的磁道（同步字 $%04X）。从 WHDLoad 提取或复制时未保留保护信息的软盘可能出现此问题。请使用完整保留原盘信息的镜像，如扩展 ADF。
+Cargando...	正在加载…
+Clic	单击
+Clic der.	单击右键
+Discos	软盘
+Disco	磁盘
+La disquetera vacía: el Kickstart pide un disco (AROS arranca solo)	软驱为空时，Kickstart 会提示插入软盘，AROS 会自行启动
+Buscando en la tarjeta...	正在搜索存储卡…
+%d disco	%d 张软盘
+%d discos	%d 张软盘
+Falta el Kickstart	缺少 Kickstart
+El Kickstart del Amiga tiene dueño (Cloanto) y no viene con la app: copiá el de tu Amiga a la carpeta amiga/bios de la tarjeta (el 1.3 de un A500 es el que más juegos arranca; también sirven 2.04, 2.05 y el 3.1 del A500/A600; cualquier nombre). La alternativa libre es AROS: sus dos mitades, aros-rom.bin y aros-ext.bin, de aros.sourceforge.io (licencia APL). Con AROS anda el Workbench libre y bastantes juegos, no todos.	Amiga 的 Kickstart 版权归 Cloanto 所有，应用未附带。请将自己 Amiga 的 ROM 复制到存储卡的 amiga/bios 文件夹，文件名不限。A500 的 1.3 版兼容游戏最多，也支持 2.04、2.05 和 A500/A600 的 3.1 版。也可在 aros.sourceforge.io 下载免费的 AROS（APL 许可），需同时下载 aros-rom.bin 和 aros-ext.bin。AROS 可运行其免费的 Workbench 和许多游戏，但部分游戏不兼容。
+Poné discos de Amiga (.adf, .adz), sueltos o en .zip, en la carpeta %s de la tarjeta, o una carpeta por juego con sus discos. Hay demos, juegos y el Workbench libre de AROS para bajar.	请将 Amiga 软盘镜像（.adf、.adz）或其 ZIP 压缩包放入存储卡的 %s 文件夹。也可为每个游戏单独建一个文件夹，存放该游戏的所有软盘。可下载演示程序、游戏和 AROS 的免费 Workbench。
+No hay discos en la tarjeta	存储卡上没有软盘镜像
+Seguir	继续
+Reiniciar	重置
+Salir	退出
+Guardar aquí	在此存档
+Volver a lo guardado	读取存档
+Mudo	静音
+Volumen	音量
+Automático	自动
+ninguno	无
+ (del A1200: no sirve)	 （不支持 A1200 版）
+ (falta aros-ext)	 （缺少 aros-ext）
+Kickstart (cambiarlo reinicia la máquina)	Kickstart（更改后重启模拟器）
+Memoria (cambiarla reinicia la máquina)	内存（更改后重启模拟器）
+Video (cambiarlo reinicia la máquina)	视频（更改后重启模拟器）
+Como la real	原机速度
+Rápida	快速
+Disquetera	软驱
+La rápida gira ocho veces más ligero con los discos de AmigaDOS; los que tienen cargador propio van siempre a la velocidad real. Vale desde el próximo disco que se pone.	快速模式下 AmigaDOS 软盘以 8 倍速运行。使用自带加载程序的软盘始终以原速运行。下次插入软盘时生效。
+Todos los discos	所有软盘
+Sólo este	仅当前软盘
+Estos ajustes valen para	设置适用范围
+Joystick: A elige, B vuelve, L y R cambian de pestaña. Ctrl y las dos teclas Amiga juntas reinician el Amiga, como el de verdad.	手柄操作：A 选择，B 返回，L 和 R 切换标签页。与原机一样，同时按下 Ctrl 和两个 Amiga 键即可重置 Amiga。
+Un disco	软盘
+Sacarlo	弹出
+Vacía.	空。
+Los discos de este juego	此游戏的软盘
+Poner otro de la tarjeta	从存储卡换一张软盘
+No hay otros discos en la carpeta amiga de la tarjeta.	存储卡的 amiga 文件夹中没有其他软盘镜像。
+Ver más	查看更多
+El disco como vino	还原原始软盘
+El Amiga escribe en una copia del disco (los puntajes, lo que se guarda): el de la tarjeta queda como estaba. Esto tira la copia y lo guardado y arranca de cero.	Amiga 会将最高分和游戏进度等写入软盘副本，存储卡上的原始镜像保持不变。此操作会丢弃副本和存档，从头开始。
+Empezar de cero con el disco original	使用原始软盘重新开始
+Touchpad	触摸板
+Joystick	摇杆
+Nada	无
+Debajo de la imagen, sin teclado	画面下方，键盘隐藏时显示
+La imagen misma es un touchpad siempre: deslizá para mover el mouse y tocá para hacer clic (dos toques, doble clic). Para arrastrar, tocá y volvé a apoyar el dedo. El dedo quieto medio segundo, o dos dedos, aprietan el botón derecho: los menús del Workbench se abren así, se desliza hasta la opción y se suelta. Un mouse USB también anda. El joystick va en el puerto 2.	游戏画面可直接当作触控板使用。滑动可移动鼠标，轻点即单击，连点两次即双击。轻点后再次按住可拖动。单指按住半秒或双指轻点相当于按下右键，可打开 Workbench 菜单，滑到菜单项后松开即可选择。也可使用 USB 鼠标。摇杆连接在 2 号端口。
+Sin teclado USB	未连接 USB 键盘时
+Siempre	始终显示
+Nunca	从不
+El teclado en la pantalla	屏幕键盘
+Lento	慢速
+Normal	正常
+Rápido	快速
+Muy rápido	很快
+Velocidad del touchpad	触控板速度
+Botón B (y la primera tecla junto a FIRE)	B 键（以及 FIRE 旁的第一个键）
+Botón L (la segunda)	L 键（第二个）
+Botón R (la tercera)	R 键（第三个）
+Chico	小
+Mediano	中
+Grande	大
+Tamaño del joystick en la pantalla	屏幕摇杆大小
+Todo	全部
+Justo	窄边框
+Overscan (el borde alrededor)	过扫描（画面边框）
+No	否
+Suaves	柔和
+Marcadas	强烈
+Líneas de barrido	扫描线
+Sí	是
+Máscara de monitor CRT	CRT 显示器荫罩
+Colores de un monitor PAL	PAL 显示器色彩
+Llenar	填充
+Entera (nítida)	全分辨率（清晰）
+Escala	缩放
+Todos	全部
+La mitad	一半
+Cuadros que se dibujan	画面绘制帧数
+Dibujar la imagen le quita tiempo al Amiga. En automático, cuando un juego no llega a su velocidad se dibuja uno de cada dos cuadros y el juego corre a su velocidad.	绘制画面会占用模拟器的运行时间。自动模式下，若游戏无法保持原速，模拟器会隔帧绘制，让游戏恢复正常速度。
+Guardado	已保存
+Máquina	主机
+Controles	操控
+Imagen	画面
+La disquetera no pudo leer el disco	软驱无法读取软盘
+Este disco es de AROS y arranca sólo con AROS: poné sus dos mitades, aros-rom.bin y aros-ext.bin, en la carpeta amiga/bios de la tarjeta.	此软盘只能用 AROS 启动。请将 aros-rom.bin 和 aros-ext.bin 一起放入存储卡的 amiga/bios 文件夹。
+Falta la otra mitad de AROS: aros-ext.bin, al lado de aros-rom.bin en amiga/bios.	缺少 AROS 的另一个文件 aros-ext.bin，请将它与 aros-rom.bin 一起放在 amiga/bios 文件夹中。
+Los Kickstart de amiga/bios son de un A1200 o un A4000, que tienen un 68020: hace falta el de un A500 (1.3, 2.04 o 3.1 del A500/A600) o AROS.	amiga/bios 中的 Kickstart 适用于配备 68020 的 A1200 或 A4000。请使用 A500 的 Kickstart（1.3、2.04 或 A500/A600 的 3.1 版）或 AROS。
+Falta el Kickstart. Copiá el de tu Amiga (kick13.rom, por ejemplo) o las dos mitades libres de AROS a la carpeta amiga/bios de la tarjeta.	未找到 Kickstart。请将自己 Amiga 的 ROM（如 kick13.rom）或免费的 AROS 两个文件复制到存储卡的 amiga/bios 文件夹。
+Falta memoria	内存不足
+%s no arranca en este Amiga.	%s 无法在此 Amiga 上启动。
+Otra app está usando el procesador	其他应用正在使用处理器

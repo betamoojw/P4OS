@@ -1465,6 +1465,84 @@ proyecto).
   sistema. Los packs nuevos (`gecko_p4.pak` y los dos de íconos con 121
   apps) fueron a `v0.36.0`; `c6.bin` quedó en `v0.33.0`. Las 545
   referencias del catálogo, sin un error (`docs/internal/RELEASE-0.37.0.md`).
+- **La 0.38.0 salió el 2026-12-07** (tag `v0.38.0` en `d2e23003`), con
+  ADB, el Analizador USB, Central MQTT y Explorador, los parlantes de red, el
+  asistente de inicio, `-Os` y los hubs USB. Los packs nuevos (los dos de
+  íconos con 125 apps) fueron a `v0.37.0`; `c6.bin` quedó en `v0.33.0`.
+  Antes del tag, `gen_store.py` pasó a buscar el nombre de una app también
+  en `_sistema.lang` (28 apps salían en castellano en todos los idiomas).
+  Las 565 referencias del catálogo, sin un error
+  (`docs/internal/RELEASE-0.38.0.md`). Publicada, `releases/latest` sirve
+  su catálogo.
+
+- **Para la 0.39.0 (2026-12-09), los packs nuevos:** `juguete.pak` y
+  `linea.pak` con 126 apps (AI Chat), `vision_texto_p4.pak` (el detector de
+  texto exportado acá a 512 × 384) y **las voces de PicoTTS**, diez
+  archivos `voz_<idioma>_<nombre>.bin`, subidos a `v0.38.0` (la última
+  publicada), bajados de nuevo y comparados por SHA-256, y anotados con
+  `gen_store.py packs --tag v0.38.0`; `c6.bin` quedó en `v0.33.0` (otra
+  vez lo quiso mover). Las voces son cinco partes del sistema nuevas
+  (`sys-voice-es`, `-en`, `-de`, `-fr`, `-it`) que van a `tts/`: una ruta
+  que la Tienda acepta desde el firmware 0.39 (`sys_allowed()`; uno más
+  viejo las saltea sin romperse). Todos entraron a `CARRIED_PACKS`.
+
+- **La 0.39.0 salió el 2026-12-09** (tag `v0.39.0` en `29728305`), con AI
+  Chat, la voz de la placa (PicoTTS, y las voces como partes del sistema),
+  el modo Texto de Visión, el Wi-Fi que arranca después del arranque (la
+  falla del C6) y el desglose de memoria de Monitor. Borrador con 103
+  archivos; las 582 referencias del catálogo, sin un error
+  (`docs/internal/RELEASE-0.39.0.md`). Publicada, `releases/latest` sirve
+  su catálogo; el instalador web graba esta versión.
+
+- **La 0.39.1 salió el 2026-12-09** (tag `v0.39.1` en `6515a765`): CAS
+  vuelve a cargar (el lugar del cargador para la imagen, con su tamaño y
+  una clase de tamaño arriba), `AOS_APP_FLAG_BIG` (el Traductor y Visión)
+  y el Traductor que lee en voz alta. Sin packs nuevos; los 582 archivos
+  del catálogo, sin un error; las dos imágenes dicen `v0.39.1`.
+
+- **Para la 0.40.0 (2026-12-10), los packs nuevos:** `juguete.pak` y
+  `linea.pak` con 133 apps (los siete emuladores), subidos a `v0.39.1` (la
+  última publicada: las copias que había ahí no las nombraba el catálogo,
+  que apuntaba a `v0.38.0`); y **los seis de ScummVM** (los cuatro juegos
+  que ScummVM regala, Lure en castellano y los datos de los motores; 34
+  archivos, 242 MB, `apps/scummvm/tools/make_packs.py`) subidos a
+  `v0.31.0`, como los de idioma del Traductor: no entran en
+  `CARRIED_PACKS` y quedan ahí. Comparados después por tamaño y SHA-256
+  con los de GitHub; `gen_store.py packs` para los dos tags y `c6.bin`
+  otra vez a `v0.33.0`.
+- **La 0.40.0 salió el 2026-12-10** (tag `v0.40.0` en `89126836`), la
+  release retro: Amiga, Commodore 64 y 128, ZX Spectrum, DOS, ScummVM,
+  TI-99/4A y Arduboy, con sus idiomas y sus íconos. Borrador con 123
+  archivos; las 651 referencias del catálogo, sin un error
+  (`docs/internal/RELEASE-0.40.0.md`); "Nuevas", las siete. Notas con una
+  imagen de las siete (`docs/img/release-0.40-retro.jpg`) y capturas de
+  cada una. Publicada, `releases/latest` sirve su catálogo.
+- **La 0.40.1 salió el 2026-12-11** (tag `v0.40.1` en `86ac4554`): la app
+  DOS con el modo protegido del 286 y Windows 3.x en modo estándar, el
+  intérprete cuatro veces más rápido y el arreglo del disco de la tarjeta
+  que devolvía en ceros lo no tocado de un archivo. Sin firmware ni packs
+  nuevos; borrador con 84 archivos, las 651 referencias sin un error. Las
+  notas, con la captura de Windows en la placa y el aviso de que no viene
+  ninguna parte de Windows. Publicada, `releases/latest` sirve su catálogo.
+- **Para la próxima release:** el firmware con `fe5aacaa` (el inicio ya no
+  se cae al cerrar una app grande abierta desde otra página; la 0.40.0
+  publicada lo tiene). El usuario prefirió esperar más cambios antes de
+  sacarla (2026-12-12).
+- **La 0.41.0 salió el 2026-12-13** (tag `v0.41.0` en `540f45e9`): la app
+  Linux (un RISC-V emulado que arranca Linux 6.12, el prompt en 7 s en la
+  placa), el arreglo del inicio al cerrar una app grande (`fe5aacaa`) y los
+  íconos con 134 apps. `linux_p4.pak` (7 MB) subido a `v0.40.1` y en
+  `CARRIED_PACKS`; los íconos también a `v0.40.1`. Borrador con 95
+  archivos, las 659 referencias sin un error; "Nuevas": Linux. Publicada,
+  `releases/latest` sirve su catálogo.
+- **Para la próxima release (2026-12-16):** el firmware con ESP-IDF v5.5.7
+  fijado y mbedtls 3.6.7 (`tools/idf-patches`, la CI y la Mac iguales), el
+  parche del bus SPI también en las releases, y los búferes de DMA del USB
+  host en PSRAM (unos 12 KB más de RAM interna; CHANGELOG, "Unreleased"). Probado en la placa:
+  Zigbee con sus 5 equipos, Windows 3.11 y Linux. Sin apps ni packs
+  nuevos. Cuando esp-zigbee-lib salga para v5.5.7
+  (espressif/esp-zigbee-sdk#957), volver a mbedtls 3.6.8. Su rodeo (AES por
+  software) anda pero hace el HTTPS más lento: no lo usamos.
 
 ## Preguntas abiertas
 

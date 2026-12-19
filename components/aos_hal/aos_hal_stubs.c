@@ -120,6 +120,9 @@ __attribute__((weak)) int aos_hal_brightness_get(void)
 __attribute__((weak)) void aos_hal_brightness_set(int percent)
 { }
 
+__attribute__((weak)) void aos_hal_brightness_hold(int percent)
+{ }
+
 __attribute__((weak)) aos_touch_gesture_t aos_hal_touch_gesture(void)
 { aos_touch_gesture_t v; memset(&v, 0, sizeof v); return v; }
 
@@ -140,6 +143,12 @@ __attribute__((weak)) bool aos_hal_touch_frame_n(aos_touch_frame_n_t *out)
 
 __attribute__((weak)) uint32_t aos_hal_touch_frames_n(uint32_t after_seq, aos_touch_frame_n_t *out, uint32_t max)
 { uint32_t v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_touch_cal_get(aos_touch_cal_t *out)
+{ }
+
+__attribute__((weak)) void aos_hal_touch_cal_set(const aos_touch_cal_t *cal)
+{ }
 
 __attribute__((weak)) uint32_t aos_hal_touch_regs(uint8_t regs[AOS_TOUCH_REGS])
 { uint32_t v; memset(&v, 0, sizeof v); return v; }
@@ -451,6 +460,42 @@ __attribute__((weak)) bool aos_hal_spk_is_open(void)
 { bool v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) void aos_hal_spk_close(void)
+{ }
+
+__attribute__((weak)) void aos_hal_mem_mark(const char *what)
+{ }
+
+__attribute__((weak)) bool aos_hal_mem_book(aos_mem_book_t *b)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_mem_book_apps(int32_t delta)
+{ }
+
+__attribute__((weak)) bool aos_hal_say(const char *text)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_say_lang(const char *text, const char *lang)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_say_stop(void)
+{ }
+
+__attribute__((weak)) bool aos_hal_say_busy(void)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_say_has(const char *lang)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_snd_open(uint32_t rate, int queue_ms, aos_hal_snd_fill_t fill, void *arg)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_snd_close(void)
+{ }
+
+__attribute__((weak)) bool aos_hal_snd_is_open(void)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_snd_forget_code(uintptr_t lo, uintptr_t hi)
 { }
 
 __attribute__((weak)) bool aos_hal_mic_open(uint32_t sample_rate)
@@ -915,6 +960,15 @@ __attribute__((weak)) int aos_hal_http_len(int id)
 __attribute__((weak)) void aos_hal_http_release(int id)
 { }
 
+__attribute__((weak)) int aos_hal_http_request_stream(const char *method, const char *url, const char *headers, const char *body, const char *content_type, int max_bytes, int wait_s)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_http_read(int id, int from, char *dst, int n)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_http_request_bin(const char *method, const char *url, const char *headers, const void *body, int body_len, const char *content_type, int max_bytes, int wait_s)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
 __attribute__((weak)) bool aos_hal_ota_begin(size_t total_bytes)
 { bool v; memset(&v, 0, sizeof v); return v; }
 
@@ -962,6 +1016,9 @@ __attribute__((weak)) bool aos_hal_coredump_boot_check(void)
 
 __attribute__((weak)) void aos_hal_coredump_mark_read(void)
 { }
+
+__attribute__((weak)) bool aos_hal_coredump_log_path(const aos_coredump_info_t *o, char *out, size_t n)
+{ bool v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) void aos_hal_coredump_test_panic(uint32_t delay_ms)
 { }
@@ -1059,6 +1116,15 @@ __attribute__((weak)) const char * aos_hal_path_usb(void)
 __attribute__((weak)) int aos_hal_usb_devices(aos_usb_dev_t *out, int max)
 { int v; memset(&v, 0, sizeof v); return v; }
 
+__attribute__((weak)) int aos_hal_usb_descriptors(uint8_t addr, void *out, int max)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_usb_device_detail(uint8_t addr, aos_usb_dev_detail_t *out)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_usb_refused(aos_usb_refused_t *out, int max)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
 __attribute__((weak)) bool aos_hal_usb_kbd_read(aos_kbd_event_t *ev)
 { bool v; memset(&v, 0, sizeof v); return v; }
 
@@ -1097,6 +1163,18 @@ __attribute__((weak)) void aos_hal_pad_virtual_set(int slot, uint32_t buttons, i
 
 __attribute__((weak)) void aos_hal_pad_virtual_close(int slot)
 { }
+
+__attribute__((weak)) bool aos_hal_usb_hid_watch(uint8_t addr)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_usb_hid_watch_read(aos_usb_hid_report_t *out, int max)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) uint32_t aos_hal_usb_hid_watch_dropped(void)
+{ uint32_t v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_usb_hid_report_desc(uint8_t addr, uint8_t intf, void *out, int max)
+{ int v; memset(&v, 0, sizeof v); return v; }
 
 __attribute__((weak)) bool aos_hal_midi_read(aos_midi_msg_t *m)
 { bool v; memset(&v, 0, sizeof v); return v; }
@@ -1398,6 +1476,9 @@ __attribute__((weak)) int aos_hal_tcp_listen(int port)
 __attribute__((weak)) int aos_hal_tcp_accept(int listener, int timeout_ms, char *peer, int peer_len)
 { int v; memset(&v, 0, sizeof v); return v; }
 
+__attribute__((weak)) int aos_hal_ping(const char *host, int timeout_ms)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
 __attribute__((weak)) int aos_hal_udp_open(int port, const char *group)
 { int v; memset(&v, 0, sizeof v); return v; }
 
@@ -1406,6 +1487,21 @@ __attribute__((weak)) int aos_hal_udp_recv(int handle, void *buf, int max, int t
 
 __attribute__((weak)) int aos_hal_udp_send(int handle, const char *host, int port, const void *data, int len)
 { int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_netout_scan(void)
+{ }
+
+__attribute__((weak)) bool aos_hal_netout_scanning(void)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) int aos_hal_netout_devices(aos_netout_dev_t *out, int max)
+{ int v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) bool aos_hal_netout_select(const char *id)
+{ bool v; memset(&v, 0, sizeof v); return v; }
+
+__attribute__((weak)) void aos_hal_netout_status(aos_netout_status_t *out)
+{ }
 
 __attribute__((weak)) aos_ws_t * aos_hal_ws_open(const char *url, const char *extra_headers, int timeout_ms)
 { return NULL; }

@@ -75,7 +75,9 @@ Los que el inglés deja sin traducir (nombres propios, marcas, siglas)
 quedan iguales: Cartero, Chatarra, Claudito, Claude, Claude Jump, Mila,
 Pato goma, Truco, ARKANOS, 2043, Doom, Duke Nukem 3D, Flappy, Monster Hop,
 Neon Snakes, Pinball 3D, Pixel Art, Pomodoro, Blackjack, Golf, Sudoku,
-Simon, Turbo, Datalog, Macro pad, Blit test, tap, Home Assistant y las
+Simon, Turbo, Datalog, Macro pad, Blit test, tap, Home Assistant, los
+emuladores con el nombre de su computadora (Amiga, Arduboy, Commodore 64,
+DOS, ScummVM, ZX Spectrum, TI-99/4A) y las
 siglas (BLE, CAN, CAS, DMX, EEPROM, MQTT, PWM, RF, SSH, VNC, Modbus, Python,
 Bus).
 
@@ -142,6 +144,10 @@ Bus).
 | Video | Video | Video |
 | Visor 3D | 3D Viewer | Visore 3D |
 | Vuelos | Flights | Voli |
+| Explorador | Explorer | Esploratore |
+| ADB | ADB | ADB |
+| Analizador USB | USB Analyzer | Analizzatore USB |
+| Central MQTT | MQTT Hub | Centrale MQTT |
 | Parejas | Pairs | Coppie |
 | Lumbre | Lumbre | Lumbre |
 | Billar | Billiards | Biliardo |
@@ -150,6 +156,7 @@ Bus).
 | Correo | Mail | Mail |
 | Malla | Mesh | Mesh |
 | Mensajes | Messages | Messaggi |
+| Charla | AI Chat | Chat IA |
 
 Grabador (la cámara de seguridad) no puede llamarse como Grabadora, la
 grabadora de audio, aunque en inglés las dos sean "Recorder": por eso
@@ -157,6 +164,25 @@ lleva el nombre de lo que hace.
 
 Metegol se traduce porque el inglés también lo traduce (Table Football):
 la regla es la del inglés.
+
+
+## Juegos de acción (Explorador, Corsario)
+
+Los nombres de planetas de Explorador (Óxido, Escarcha, Espora, Brasa,
+Prisma) quedan como nombres propios, como en inglés y alemán.
+
+| castellano | inglés | **italiano** |
+|---|---|---|
+| Jefe | Boss | Boss |
+| Escolta | Escort | Scorta |
+| Rescate | Rescue | Soccorso |
+| Supervivencia | Survival | Sopravvivenza |
+| Blindaje | Armour | Corazza |
+| Taller (de mejoras) | Garage | Officina |
+| Modo libre | Free mode | Gioco libero |
+| Cacería | Hunt | Caccia |
+| Defensa | Defence | Difesa |
+| Patrulla | Patrol | Pattuglia |
 
 ## Caracteres
 

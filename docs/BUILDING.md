@@ -11,8 +11,28 @@ Three things build from this repository, independently:
 
 ## Requirements
 
-- ESP-IDF **v5.5.x** in `~/esp/esp-idf` (IDF 6 is not supported yet: the
-  ESP32-C6 link runs esp_hosted 3.x on 5.5; docs/C6.md).
+- ESP-IDF **v5.5.7** (the commit in `tools/idf-patches/IDF_COMMIT`) in
+  `~/esp/esp-idf`, with `components/mbedtls` as it was at the commit in
+  `tools/idf-patches/MBEDTLS_FROM` (release/v5.5 a45de8cc, mbedtls 3.6.7)
+  and the patches of `tools/idf-patches/` applied:
+  `tools/idf-patches/pin.sh` does all three (then `./install.sh
+  esp32p4,esp32c6` in `~/esp/esp-idf` if the toolchain changed). IDF 6 is
+  not supported yet: the ESP32-C6 link runs esp_hosted 3.x on 5.5
+  (docs/C6.md). **The CI builds with the same IDF**: the
+  `espressif/idf:v5.5.7` image, which the same script patches. Until
+  2026-12-16 the CI took the rolling `release-v5.5` image and the Mac an
+  older checkout, so the releases and the board's own builds came from
+  different IDFs (the firmware's app descriptor says which). **Why the
+  older mbedtls**: v5.5.7's mbedtls 3.6.8 breaks esp-zigbee-lib 2.1.x, a
+  binary built on v5.5.6 (a fault in `crypto_secure_msg` as soon as the
+  board's Zigbee network runs; the firmware rolled back on the board); with
+  3.6.7 and the rest v5.5.7, Zigbee runs. Espressif confirmed it (an ABI
+  change in mbedtls's GCM) and gave a workaround, `MBEDTLS_HARDWARE_AES`
+  off: tried on the board, Zigbee runs with 3.6.8 that way, but HTTPS
+  downloads went from 0.33-0.40 MB/s to 0.25-0.27 (software AES), so the
+  pin stays. Drop `MBEDTLS_FROM` when
+  esp-zigbee-lib ships a build for the newer IDF, and check that Zigbee
+  forms its network.
 - Simulator: `brew install sdl2 cmake mbedtls ffmpeg`, and LVGL **9.5.0** in
   `sim/lvgl` - either a link to AmoledOS's checkout or
   `git clone --depth 1 -b v9.5.0 https://github.com/lvgl/lvgl sim/lvgl`.
@@ -35,6 +55,14 @@ and regenerate it from the board and revision defaults. The P4 starts the C6
 link after microSD initialization. Zigbee uses ESP-Hosted peer data and
 OpenThread's Spinel transport. The firmware uses size optimization to fit
 the radio stack and offline language packs in each OTA slot.
+
+For the four-board build with ESP-IDF 5.5.7, start with a fresh build
+directory. Both OTA slots remain 0x7F0000 bytes. The firmware uses `-Os`
+except for the ESP-Hosted and Wi-Fi Remote components on the C6 link.
+`CONFIG_COMPILER_SAVE_RESTORE_LIBCALLS=y` shares register save/restore
+code. With `CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y`, failed
+assertions still abort. Keep the matching ELF to decode the backtrace
+because the assertion text is omitted. The app ABI remains 101.
 
 The wired-network tools also require `CONFIG_ETH_USE_SPI_ETHERNET=y` and
 `CONFIG_ETH_SPI_ETHERNET_W5500=y`; connection sharing requires
@@ -149,6 +177,18 @@ Two things survive a restart, and both are readable with no serial cable
   `riscv32-esp-elf-gdb` (`python ~/esp/esp-idf/tools/idf_tools.py install
   riscv32-esp-elf-gdb`). Without it, `tools/coredump_min.py` gives each
   task's PC and RA as functions and lines, with `addr2line`.
+- **The panic's own lines.** The panic handler prints its reason and the
+  registers to the UART only, so `aos_panic_p4.c` wraps it and writes them
+  to the log ring first: `E (panic) panic: <reason>, core N, task <name>`,
+  the frame's `mepc`, `ra`, `sp`, `mcause` and `mtval`, and the words above
+  `sp` that are addresses of the firmware's code. They matter most when the
+  dump has none: a crashed task whose stack pointer espcoredump does not
+  trust gets a fake stack and fake registers (`pc 0x20000000`), as the
+  "stats" task's crash of 2026-12-02 did. When a boot finds a new dump, it
+  copies the previous boot's log to the card, `/crash/<sha>-<size>.log`
+  (`GET /api/coredump` says it as `"log"`), so a second restart does not
+  lose it; `tools/coredump.sh` prints its last lines and names each address
+  in the panic's lines.
 
 And two things that restart the board on purpose:
 

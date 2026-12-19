@@ -20,6 +20,7 @@
 #include "freertos/FreeRTOS.h"
 #include "esp_timer.h"
 #include "esp_heap_caps.h"
+#include "esp_memory_utils.h"
 #include "esp_dlfcn.h"
 #include "esp_app_desc.h"
 #include "esp_attr.h"
@@ -312,9 +313,101 @@ static void *elf_malloc(uint32_t n, bool exec);
 static void    *s_last_code;
 static uint32_t s_last_code_n;
 
+/* The image's place, kept before the file is read (big modules, the code
+ * in PSRAM). esp_elf_open() reads the .so whole into a buffer and the
+ * image is made after it; freed, the buffer left a hole of the module's
+ * size in front of the image, in the middle of what was one block: Vision's
+ * 2.5 MB engine.so took 5 MB of the largest block at once and left it in
+ * pieces (2.6 MB the largest with 9.9 MB free, 2026-12-08). Now the place
+ * for the image is taken first and the buffer after it; the image goes into
+ * that place, and the buffer, freed, joins what is free behind it. Wherever
+ * the image goes, the place and the buffer are side by side: freed, they
+ * are one block again. */
+#define PLACE_MIN_BYTES   (256u * 1024)   /* smaller modules: not worth it */
+#define PLACE_SLACK_BYTES (4u * 1024)     /* a margin over the size class (place_begin) */
+static uint32_t s_place_file;             /* the size of the file being opened; 0 none */
+static uint32_t s_place_bytes;            /* and of the place for its image */
+static void    *s_place;
+
+/* The image's size before the file is read: the end of its last PT_LOAD
+ * segment, as esp_elf_load_segment() allocates it. Not the file's size: a
+ * module with a big .bss has an image bigger than its file (CAS: 5.4 MB of
+ * file, 5.55 MB of image), and a place of the file's size was too small
+ * for it, while the place and the buffer had taken the block it fitted in
+ * before (CAS left out on the board with 0.39.0). 0 when it cannot say. */
+static uint32_t elf_image_bytes(FILE *f)
+{
+    uint8_t eh[52];
+    if (fread(eh, 1, sizeof eh, f) != sizeof eh || memcmp(eh, "\177ELF", 4) || eh[4] != 1) return 0;
+    uint32_t phoff = (uint32_t)eh[28] | (uint32_t)eh[29] << 8 | (uint32_t)eh[30] << 16 | (uint32_t)eh[31] << 24;
+    uint16_t phentsize = (uint16_t)(eh[42] | eh[43] << 8), phnum = (uint16_t)(eh[44] | eh[45] << 8);
+    if (phentsize < 32 || !phnum || phnum > 64 || fseek(f, (long)phoff, SEEK_SET)) return 0;
+    uint32_t end = 0;
+    for (uint16_t i = 0; i < phnum; i++) {
+        uint8_t ph[64];
+        if (fread(ph, 1, phentsize, f) != phentsize) return 0;
+        uint32_t type = (uint32_t)ph[0] | (uint32_t)ph[1] << 8 | (uint32_t)ph[2] << 16 | (uint32_t)ph[3] << 24;
+        uint32_t vaddr = (uint32_t)ph[8] | (uint32_t)ph[9] << 8 | (uint32_t)ph[10] << 16 | (uint32_t)ph[11] << 24;
+        uint32_t memsz = (uint32_t)ph[20] | (uint32_t)ph[21] << 8 | (uint32_t)ph[22] << 16 | (uint32_t)ph[23] << 24;
+        if (type == 1 /* PT_LOAD */ && vaddr + memsz > end) end = vaddr + memsz;
+    }
+    return end;
+}
+
+static void place_begin(const char *full)
+{
+    s_place_file = 0;
+    s_place_bytes = 0;
+#if AOS_CODE_IN_PSRAM
+    struct stat st;
+    if (!full || stat(full, &st) || st.st_size < (off_t)PLACE_MIN_BYTES) return;
+    uint32_t image = 0;
+    FILE *f = fopen(full, "rb");
+    if (f) {
+        image = elf_image_bytes(f);
+        fclose(f);
+    }
+    s_place_file = (uint32_t)st.st_size;
+    uint32_t want = (image > s_place_file ? image : s_place_file) + 128;   /* the image's 128-byte alignment */
+    /* TLSF is a good fit: it looks for a request in the size class above
+     * the request's own (one step: a 32nd of the power of two below it,
+     * 128 KB between 4 and 8 MB), so a place only a little bigger than the
+     * image is never chosen for it. CAS's 5.55 MB image missed its place
+     * of 5.57 MB that way on the board; Vision's engine (2.5 MB, steps of
+     * 64 KB) had fitted by chance. A sixteenth: two steps, whatever the
+     * heap's second-level count. */
+    uint32_t top = 1u << (31 - __builtin_clz(want));
+    s_place_bytes = want + top / 16 + PLACE_SLACK_BYTES;
+#else
+    (void)full;
+#endif
+}
+
+static void place_end(void)
+{
+    heap_caps_free(s_place);
+    s_place = NULL;
+    s_place_file = 0;
+}
+
 void *__wrap_esp_elf_malloc(uint32_t n, bool exec)
 {
+    if (!exec && s_place_file && n == s_place_file && !s_place) {
+        /* the file's buffer is asked for: the image's place first */
+        s_place = heap_caps_aligned_alloc(128, s_place_bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        s_place_file = 0;
+    }
+    void *place = NULL;
+    if (exec && s_place) {
+        place = s_place;
+        heap_caps_free(s_place);
+        s_place = NULL;
+    }
     void *p = elf_malloc(n, exec);
+    if (place)
+        ESP_LOGI(TAG, "%u B of code %s (PSRAM largest block %u KB)", (unsigned)n,
+                 p == place ? "in the place kept for it" : "elsewhere",
+                 (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) / 1024));
     if (!p) s_oom = true;
     if (p && exec) { s_last_code = p; s_last_code_n = n; }
     return p;
@@ -381,7 +474,17 @@ static bool code_owner(const void *pc, const char *front, char *id, size_t len)
     return true;
 }
 
+static void *elf_malloc_(uint32_t n, bool exec);
+
+/* What the .so files take in PSRAM, for Monitor (aos_hal_mem_book) */
 static void *elf_malloc(uint32_t n, bool exec)
+{
+    void *p = elf_malloc_(n, exec);
+    if (p && esp_ptr_external_ram(p)) aos_hal_mem_book_apps((int32_t)heap_caps_get_allocated_size(p));
+    return p;
+}
+
+static void *elf_malloc_(uint32_t n, bool exec)
 {
 #if CONFIG_ELF_LOADER_TEXT_PSRAM_MMU
     /* RAM audit prototype: the code goes to PSRAM, 64 KB-aligned so that the
@@ -434,6 +537,7 @@ void __wrap_esp_elf_free(void *ptr)
     if (!ptr || pool_free(ptr)) {
         return;
     }
+    if (esp_ptr_external_ram(ptr)) aos_hal_mem_book_apps(-(int32_t)heap_caps_get_allocated_size(ptr));
     heap_caps_free(ptr);
 }
 
@@ -676,7 +780,13 @@ static bool module_open_raw(const char *filename, uint32_t index,
 
     s_oom = false;
     s_last_code = NULL;
+    {
+        char full[192];
+        snprintf(full, sizeof(full), "%s%s", CONFIG_BSP_SD_MOUNT_POINT, relative);
+        place_begin(full);
+    }
     void *handle = dlopen(relative, RTLD_NOW);
+    place_end();
     if (handle && s_last_code) code_add(handle, s_last_code, s_last_code_n);
     if (!handle) {
         ESP_LOGE(TAG, "dlopen(%s) failed: %s%s", relative, dlerror(), s_oom ? " (out of memory)" : "");
@@ -1278,7 +1388,13 @@ aos_module_t *aos_hal_module_open(const char *path, char *err, size_t errlen)
     snprintf(m->name, sizeof m->name, "%.*s", (int)(blen - 3), base);
     char full[160];
     snprintf(full, sizeof full, "%s%s", rel[0] == '/' ? "" : "/", rel);
+    {
+        char sd[192];
+        snprintf(sd, sizeof sd, "%s%s", CONFIG_BSP_SD_MOUNT_POINT, full);
+        place_begin(sd);
+    }
     m->handle = dlopen(full, RTLD_NOW);
+    place_end();
     if (!m->handle) {
         if (err) snprintf(err, errlen, _("no se pudo cargar %s: %s"), base, dlerror());
         free(m);
@@ -1578,7 +1694,7 @@ static bool ends_with_so(const char *name)
  * after an update every .so is opened once again.
  * -------------------------------------------------------------------------- */
 #define CACHE_MAGIC     0x43505041u         /* "APPC" */
-#define CACHE_VERSION   1
+#define CACHE_VERSION   2                   /* 2: fw_also (2026-12-07) */
 #define CACHE_AIC_MAX   512                 /* the apps' icons are 50-110 bytes */
 
 typedef struct {
@@ -1596,6 +1712,10 @@ typedef struct {
     uint32_t magic, version;
     char     fw[24];                        /* the firmware's ELF sha */
     uint32_t count;
+    /* another firmware it is good for: the one that installed fw
+     * (aos_p4_ota_installed), so a new firmware that is rolled back does
+     * not leave the old one a cache it does not take */
+    char     fw_also[24];
 } cache_head_t;
 
 static cache_rec_t *s_cache_old, *s_cache_new;
@@ -1612,6 +1732,19 @@ static void cache_fw(char *out, size_t n)
 {
     memset(out, 0, n);
     esp_app_get_elf_sha256(out, n);
+}
+
+/* The header, version 2 or the 1 before it (no fw_also: 24 bytes shorter);
+ * the file is left at the first record. A firmware with version 1 installs
+ * one that reads 2 and adopts its cache in 1 (aos_p4_ota_installed). */
+#define CACHE_HEAD_V1 offsetof(cache_head_t, fw_also)
+
+static bool cache_head_read(FILE *f, cache_head_t *h)
+{
+    memset(h, 0, sizeof *h);
+    if (fread(h, CACHE_HEAD_V1, 1, f) != 1 || h->magic != CACHE_MAGIC) return false;
+    if (h->version == 1) return true;
+    return h->version == CACHE_VERSION && fread(h->fw_also, sizeof h->fw_also, 1, f) == 1;
 }
 
 static void cache_load(void)
@@ -1632,10 +1765,10 @@ static void cache_load(void)
     cache_head_t h;
     char fw[24];
     cache_fw(fw, sizeof fw);
-    if (fread(&h, sizeof h, 1, f) == 1 && h.magic == CACHE_MAGIC && h.version == CACHE_VERSION &&
-        h.count <= MAX_DYNAPPS && fread(s_cache_old, sizeof(cache_rec_t), h.count, f) == h.count) {
+    if (cache_head_read(f, &h) && h.count <= MAX_DYNAPPS &&
+        fread(s_cache_old, sizeof(cache_rec_t), h.count, f) == h.count) {
         s_cache_old_n = (int)h.count;
-        s_cache_stale = memcmp(h.fw, fw, sizeof fw) != 0;
+        s_cache_stale = memcmp(h.fw, fw, sizeof fw) != 0 && memcmp(h.fw_also, fw, sizeof fw) != 0;
     }
     if (!s_cache_old_n || s_cache_stale) {
         /* another firmware's records are only a last resort, for a .so the
@@ -1647,6 +1780,46 @@ static void cache_load(void)
 }
 
 static const cache_rec_t *cache_find_any(const char *file, uint32_t size, uint32_t mtime);
+
+/* A firmware installed over the network (aos_ota_p4.c), before the restart
+ * into it: this firmware's cache is made the new one's, so its first boot
+ * lists the card's apps from it like any other boot. What the cache keeps
+ * (an app's id, name, icon, colours) comes from the .so, not from the
+ * firmware.
+ *
+ * Why: that first boot, with the cache another firmware's, lost the C6's
+ * link every time - its first Wi-Fi RPC (WifiStart) unanswered, the radio
+ * never up, the link's watchdog restarting the board at 38 s, after the
+ * image was confirmed, so it went unnoticed. Found on 2026-12-07 with the
+ * board: a new firmware with its cache made valid by hand booted well, the
+ * same firmware installed again with its cache made stale failed, a stale
+ * cache after a plain restart booted well, and reading nothing from the card
+ * until the radio was up did not help. Why the two together stall the C6
+ * is not known (docs/C6.md); this keeps them apart. */
+void aos_p4_ota_installed(const uint8_t elf[8])
+{
+    char path[96], mine[24], next[24] = { 0 };
+    cache_path(path, sizeof path);
+    cache_fw(mine, sizeof mine);
+    for (int i = 0; i < 8; i++) snprintf(next + 2 * i, 3, "%02x", elf[i]);
+    FILE *f = fopen(path, "r+b");
+    if (!f) return;
+    cache_head_t h;
+    bool ok = cache_head_read(f, &h) &&
+              (!memcmp(h.fw, mine, sizeof h.fw) || !memcmp(h.fw_also, mine, sizeof h.fw_also));  /* current */
+    if (ok) {
+        /* good for both: the new one, and this one if the new one is rolled back */
+        memset(h.fw_also, 0, sizeof h.fw_also);
+        memcpy(h.fw_also, mine, sizeof h.fw_also);
+        memset(h.fw, 0, sizeof h.fw);
+        memcpy(h.fw, next, strlen(next));
+        /* a version 1 file keeps its layout: only fw, which the new one takes */
+        ok = fseek(f, 0, SEEK_SET) == 0 &&
+             fwrite(&h, h.version == 1 ? CACHE_HEAD_V1 : sizeof h, 1, f) == 1;
+    }
+    ok = fclose(f) == 0 && ok;
+    ESP_LOGI(TAG, "apps cache: %s for the firmware installed (%s)", ok ? "adopted" : "left as it was", next);
+}
 
 static const cache_rec_t *cache_find(const char *file, uint32_t size, uint32_t mtime)
 {
@@ -1704,7 +1877,7 @@ static void cache_save(void)
         snprintf(tmp, sizeof tmp, "%s.part", path);
         FILE *f = fopen(tmp, "wb");
         if (f) {
-            cache_head_t h = { CACHE_MAGIC, CACHE_VERSION, { 0 }, (uint32_t)s_cache_new_n };
+            cache_head_t h = { CACHE_MAGIC, CACHE_VERSION, { 0 }, (uint32_t)s_cache_new_n, { 0 } };
             cache_fw(h.fw, sizeof h.fw);
             bool ok = fwrite(&h, sizeof h, 1, f) == 1 &&
                       fwrite(s_cache_new, sizeof(cache_rec_t), (size_t)s_cache_new_n, f) == (size_t)s_cache_new_n;
@@ -1820,7 +1993,7 @@ int aos_dynapp_scan(void)
         size_t filename_len = strlen(item->d_name);
         if (filename_len >= sizeof deferred[0]) continue;
         char full[192];
-        snprintf(full, sizeof full, "%s/%.*s", AOS_DYNAPP_DIR, (int)sizeof deferred[0] - 1, item->d_name);
+        aos_fmt_cut(full, sizeof full, "%s/%s", AOS_DYNAPP_DIR, item->d_name);
         struct stat st;
         uint32_t size = 0, mtime = 0;
         if (stat(full, &st) == 0) {

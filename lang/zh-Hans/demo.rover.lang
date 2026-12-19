@@ -1,0 +1,170 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Armando el planeta: %s	正在生成星球 %s…
+Óxido	赤锈
+Escarcha	霜华
+Espora	孢子
+Brasa	余烬
+Prisma	棱镜
+Un desierto rojo de mesas y cañones. Lo invaden marcianitos.	赤红的沙漠里，平顶山和峡谷间满是火星小怪。
+Hielo y lagos de metano bajo un gigante con anillos. Robots.	带光环的巨行星下，机器人在冰原和甲烷湖间出没。
+Noche de hongos gigantes y charcos de ácido. Arañas.	夜幕下，巨菇与酸液池间潜伏着蜘蛛。
+Roca negra y ríos de lava. Robots de fundición.	熔岩在黑色岩石间流淌，铸造机器人四处游荡。
+Cristales bajo dos soles. Poca gravedad: el vehículo vuela.	两轮太阳照耀着水晶。引力很弱，探测车能飞起来。
+Cacería	猎杀
+Patrulla	巡逻
+Escolta	护送
+Supervivencia	生存
+Defensa	防守
+Rescate	救援
+Recolección	采集
+Jefe	首领
+Destruí a los invasores lo más rápido que puedas.	尽快消灭入侵者。
+Pasá por las balizas en orden antes de que se acabe el tiempo.	在倒计时结束前依次通过各个信标。
+Acompañá al camión hasta la base. Lo van a atacar.	护送卡车前往基地，途中小心敌袭。
+Aguantá las oleadas hasta que llegue la nave.	抵挡一波波进攻，坚持到飞船抵达。
+Que no destruyan la antena hasta que termine la transmisión.	保护天线，直到广播结束。
+Buscá a los astronautas varados y volvé con ellos a la nave.	找到被困的宇航员，带他们返回飞船。
+Juntá los cristales antes de que se acabe el tiempo.	在倒计时结束前收集水晶。
+Un gusano gigante viaja bajo la arena. Sólo se lo hiere cuando sale.	巨虫在沙下穿行，只有钻出沙面时才能击伤它。
+Un robot titán de ocho metros que tira misiles.	高达八米的泰坦机器人，会发射导弹。
+La reina de las arañas, con sus crías.	蜘蛛女王和她的幼蛛。
+Un gusano que nada en la lava. Sólo se lo hiere cuando sale.	巨虫在熔岩中游动，只有钻出熔岩时才能击伤它。
+La nave nodriza de los invasores, con sus drones.	入侵者的母舰和随行的无人机。
+Motor	引擎
+Suspensión	悬挂
+Cubiertas	轮胎
+Blindaje	装甲
+Cadencia	射速
+Refrigeración	散热
+Potencia	火力
+Cohetes	火箭弹
+Escudo	护盾
+Más velocidad y más aceleración.	提高最高车速和加速度。
+Trepa pendientes más empinadas.	能爬上更陡的坡。
+Dobla mejor.	转向更灵活。
+Cada golpe hace menos daño.	每次被击中时受到的伤害更低。
+Dispara más rápido.	射击更快。
+El cañón tarda más en recalentarse.	延长火炮过热前的持续射击时间。
+Más daño. Al máximo, plasma que salpica.	提高伤害。满级后可造成等离子溅射伤害。
+Cohetes que buscan solos al enemigo más cercano.	火箭弹会自动追踪最近的敌人。
+Un escudo que absorbe golpes y se recarga.	护盾能吸收伤害，还能自动充能。
+Pintura	涂装
+Franja	条纹
+Llantas	轮毂
+Disparos	弹道
+Banderín	小旗
+Rápida	快速
+Normal	正常
+Fina	精细
+Un todoterreno armado en planetas desconocidos, dibujados en vivo	驾驶武装探测车，探索实时绘制的未知星球
+Misiones	任务
+Modo libre	自由模式
+Taller	车库
+Ajustes	设置
+Palanca a la izquierda para manejar; cruceta a la derecha para apuntar y disparar.	左侧摇杆驾驶，右侧方向键瞄准并射击。
+Se abre con %d estrellas (tenés %d).	集齐 %d 颗星即可解锁，已有 %d 颗。
+Récord: %s	纪录：%s
+Cumplida	已完成
+Sin cumplir	未完成
+Sin reloj: andá a donde quieras. Los cristales dan créditos; los invasores no dejan de llegar. En la base se repara el vehículo y se compran mejoras.	不限时，自由探索。收集水晶能赚取点数，入侵者会不断来袭。回到基地即可修理和升级探测车。
+Salir a explorar	出发探索
+Al máximo	已满级
+Base	基地
+Rendimiento	性能
+Armamento	武器
+Estética	外观
+Blindaje: %d %%	装甲 %d %%
+Reparar	修理
+Salir	离开
+Los créditos se ganan en las misiones y juntando cristales.	完成任务或收集水晶即可赚取点数。
+Apagado	关
+Prendido	开
+Cerca	近景
+Alta	高视角
+Sonido	声音
+Calidad	画质
+Cámara	相机
+Cuadros por segundo	每秒帧数
+La calidad fina dibuja más puntos y va más lenta. La cámara también se cambia manejando, con el botón de arriba a la derecha.	精细画质会绘制更多细节，运行速度也会变慢。驾驶时可点按右上角的按钮切换视角。
+Pausa	暂停
+Seguir	继续
+Empezar de nuevo	重新开始
+Ayuda	帮助
+Salir al menú	返回菜单
+Palanca izquierda: manejar. Apoyá el pulgar donde quieras y movelo: arriba acelera, abajo frena y va marcha atrás, a los costados dobla.	用左侧摇杆驾驶。拇指按住左侧任意位置，上滑加速，下滑刹车或倒车，左右滑动转向。
+Cruceta derecha: apuntar la torreta hacia ese lado. Mientras la tocás, dispara. Si dispara mucho seguido se recalienta.	用右侧方向键转动炮塔，按住即可持续射击。连续射击过久会导致火炮过热。
+Cámara (arriba a la derecha): detrás del vehículo, cerca o alta.	点按右上角切换跟车、近景或俯视视角。
+La flecha amarilla marca adónde ir. El radar muestra a los invasores.	黄色箭头指引方向，雷达显示入侵者的位置。
+Con joystick: una palanca maneja, la otra apunta y dispara; A dispara, L y R giran la torreta, B la cámara, START la pausa.	使用手柄时，一个摇杆驾驶，另一个瞄准并射击。按 A 射击，L 和 R 转动炮塔，B 切换视角，START 暂停。
+¡Misión cumplida!	任务完成！
+Se acabó el tiempo	时间到！
+Perdiste el camión	卡车被摧毁了
+Perdiste la antena	天线被摧毁了
+Te destruyeron	探测车被摧毁了
+¡Récord nuevo!	新纪录！
+Próxima estrella: %s	下一颗星：%s
+Más estrellas recibiendo menos daño.	受到的伤害越少，获得的星星越多。
+Más estrellas con el camión más sano.	卡车受损越轻，获得的星星越多。
+Más estrellas con la antena más sana.	天线受损越轻，获得的星星越多。
+Otra vez	再来一次
+Siguiente	下一步
+Menú	菜单
+ÓXIDO	赤锈
+ESCARCHA	霜华
+ESPORA	孢子
+BRASA	余烬
+PRISMA	棱镜
+CACERÍA	猎杀
+PATRULLA	巡逻
+ESCOLTA	护送
+SUPERVIVENCIA	生存
+DEFENSA	防守
+RESCATE	救援
+RECOLECCIÓN	采集
+JEFE	首领
+MODO LIBRE	自由模式
+Eliminá a los invasores	消灭入侵者
+Pasá por los puntos en orden	依次通过各个信标
+Llevá el camión hasta la base	护送卡车前往基地
+Aguantá hasta que llegue la nave	坚持到飞船抵达
+Defendé la antena	保卫天线
+Rescatá a los astronautas	营救宇航员
+Juntá los cristales	收集水晶
+Derrotá al jefe	击败首领
+Explorá: la base repara y mejora	自由探索，回基地修理和升级
+invasores	入侵者
+puntos	信标
+astronautas	宇航员
+cristales	水晶
+CAMIÓN	卡车
+ANTENA	天线
+m	m
+créditos	点数
+faltan	剩余
+a bordo	已上车
+GUSANO DE ARENA	沙虫
+TITÁN	泰坦
+REINA ARAÑA	蜘蛛女王
+GUSANO DE LAVA	熔岩巨虫
+NAVE NODRIZA	母舰
+¡VAMOS!	出发！
+¡PUNTO!	通过信标！
+¡RESCATADO!	救援成功！
+¡A LA NAVE!	返回飞船！
+¡CRISTAL!	获得水晶！
+¡REPARADO!	修好了！
+¡OLEADA!	迎敌！
+¡CUIDADO!	小心！
+¡MISIÓN CUMPLIDA!	任务完成！
+¡TE DESTRUYERON!	探测车被摧毁了！
+SE ACABÓ EL TIEMPO	时间到
+¡PERDISTE EL CAMIÓN!	卡车被摧毁了！
+¡PERDISTE LA ANTENA!	天线被摧毁了！
+¡LLEGÓ LA NAVE!	飞船到了！
+¡RECALENTADO!	火炮过热！
+BASE	基地
+MOVER	移动
+APUNTAR Y DISPARAR	瞄准射击
+km/h	千米/时
+BLINDAJE	装甲

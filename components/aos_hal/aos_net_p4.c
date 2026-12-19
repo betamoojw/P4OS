@@ -345,6 +345,21 @@ static void net_task(void *arg)
      * starts on them (lwip's "Invalid mbox" otherwise, on the board) */
     extern bool aos_hal_c6_link_wait(uint32_t ms);
     if (!aos_hal_c6_link_wait(8000)) ESP_LOGW(TAG, "the C6's link is not up");
+    /* The Wi-Fi starts once the boot got to "up" (20 s at most). Its
+     * WifiStart, the first time the C6's radio is asked for anything, was
+     * left unanswered now and then while the P4 was busy booting (the most
+     * on the first boot after an update, which opens every app's .so), and
+     * the link stayed dead until the watchdog restarted the board at 38 s.
+     * The firmware run from flash made it happen on every boot, and this
+     * wait cured it there, 4 boots in 4 (docs/C6.md, 2026-12-08). It costs
+     * the network ~2.5 s more on a plain boot. */
+    {
+        extern bool aos_p4_boot_up(void);
+        int64_t w0 = esp_timer_get_time();
+        while (!aos_p4_boot_up() && esp_timer_get_time() - w0 < 20000000) vTaskDelay(pdMS_TO_TICKS(50));
+        vTaskDelay(pdMS_TO_TICKS(300));
+        ESP_LOGI(TAG, "wifi: started after the boot, %lld ms after the C6's link", (esp_timer_get_time() - w0) / 1000);
+    }
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     int64_t t = esp_timer_get_time();
     esp_err_t e = esp_wifi_init(&cfg);
@@ -361,7 +376,11 @@ static void net_task(void *arg)
     esp_event_handler_register(IP_EVENT, IP_EVENT_AP_STAIPASSIGNED, on_event, NULL);
     esp_wifi_set_storage(WIFI_STORAGE_RAM);     /* the network lives in our prefs, not in the C6 */
     esp_wifi_set_mode(WIFI_MODE_STA);
-    esp_wifi_start();
+    /* the RPC the C6 left unanswered on the first boot of a new firmware
+     * (2026-12-07): its time, to tell a slow start from a dead one */
+    int64_t ts = esp_timer_get_time();
+    esp_err_t se = esp_wifi_start();
+    ESP_LOGI(TAG, "wifi start: %s in %lld ms", esp_err_to_name(se), (esp_timer_get_time() - ts) / 1000);
     esp_err_t pe = esp_wifi_set_ps(idle_ps());
     wifi_ps_type_t ps = WIFI_PS_NONE;
     esp_wifi_get_ps(&ps);

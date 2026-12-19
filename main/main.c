@@ -20,6 +20,7 @@
 #endif
 
 #include "aos_zigbee.h"
+void aos_setup_check(void);     /* aos_apps/aos_setup.c */
 #include "aos_hal.h"
 #include "aos_ui.h"
 #include "aos_apps.h"
@@ -168,10 +169,13 @@ void app_main(void)
     aos_hal_init();
     xip_check_log();
     aos_hal_boot_stage("apps");
+    aos_hal_mem_mark(NULL);
     aos_apps_register_builtin();
+    aos_hal_mem_mark("the built-in apps registered");
     if (aos_hal_lock(0)) {
         aos_ui_init();
         aos_ui_boot_show();         /* until the card's apps are in (aos_boot.c) */
+        aos_hal_mem_mark("the boot screen");
         aos_hal_unlock();
     }
     aos_hal_boot_stage("portal");
@@ -218,6 +222,7 @@ void app_main(void)
     if (aos_hal_lock(2000)) {
         aos_ui_boot_done();
         aos_ui_boot_start_run();    /* the apps that start with the board, hidden (not in safe mode) */
+        aos_setup_check();          /* a new board: the setup assistant (aos_setup.c) */
         aos_hal_unlock();
     }
     aos_hal_boot_stage("usb");

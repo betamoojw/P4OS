@@ -1,0 +1,41 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+pines %s, puerto %d de otro hub	引腳 %s，另一臺集線器的埠 %d
+pines %s, directo	引腳 %s，直連
+Hub	集線器
+Hub USB	USB 集線器
+pines %s, puerto %d del hub	引腳 %s，集線器埠 %d
+Lo usa: %s	佔用方：%s
+Libre	空閒
+No anda acá: puerto %d del hub	此處無法使用：集線器埠 %d
+Un dispositivo %s en un hub de los pines %s, que la placa rechaza.	開發板拒絕接入這臺 %s 裝置。它透過集線器連線到引腳 %s。
+Detrás de un hub de alta velocidad, un dispositivo lento necesita un traductor (TT) que la placa no tiene. Pasá el hub a los pines 21/23 o enchufalo directo.	低速裝置透過高速集線器連線時需要事務轉換器（TT），本開發板不支援。請將集線器接到引腳 21/23，或直接連線裝置。
+Cargando…	正在載入…
+El archivo no está	檔案不存在
+¿Borrar el informe %s?	要刪除報告「%s」嗎？
+Borrado	已刪除
+Guardado el %s	儲存於 %s
+Bajar JSON	下載 JSON
+Bajar texto	下載文字
+Borrar	刪除
+Descriptores	描述符
+Abrir o cerrar todo	全部展開或摺疊
+Textos	字串
+HID, interfaz %d	HID，介面 %d
+Campos	欄位
+Descriptor de reporte	報告描述符
+No se pudo leer el informe: %s	無法讀取報告：%s
+Analizador USB	USB 分析儀
+El host USB está apagado: se prende en Ajustes, USB.	USB 主機已關閉，可在「設定」中的「USB」頁面開啟。
+%d dispositivo.	%d 臺裝置。
+%d dispositivos.	%d 臺裝置。
+%d rechazado detrás de un hub.	集線器下有 %d 臺裝置被拒絕接入。
+%d rechazados detrás de un hub.	集線器下有 %d 臺裝置被拒絕接入。
+%d hub.	%d 臺集線器。
+%d hubs.	%d 臺集線器。
+No hay nada enchufado.	未接入任何裝置。
+Todavía no hay informes. En la placa, en un dispositivo, tocá el botón de guardar.	暫無報告。請在開發板上開啟裝置詳情，點按儲存按鈕。
+En el host ahora	當前連線的裝置
+Abierta en la placa	已在開發板上開啟
+Abrir en la placa	在開發板上開啟
+Informes guardados	已儲存的報告

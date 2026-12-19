@@ -2986,10 +2986,15 @@ async function pageInicio() {
       m.pages.map((_, p) => h('option', { value: 'p' + p }, tr('Página %s', p + 1))), h('option', { value: 'p' + m.pages.length }, tr('Página nueva')));
     if (it.t === 'widget') {
       const known = Object.keys(IN_WIDGETS).includes(it.type) ? Object.keys(IN_WIDGETS) : [it.type, ...Object.keys(IN_WIDGETS)];
-      const sizes = IN_SIZES.includes(`${it.w}x${it.h}`) ? IN_SIZES : [`${it.w}x${it.h}`, ...IN_SIZES];
+      /* the clock also comes as a strip, and in faces (aos_widget_clock.c) */
+      const ownSizes = it.type === 'clock' ? ['4x1', ...IN_SIZES] : IN_SIZES;
+      const sizes = ownSizes.includes(`${it.w}x${it.h}`) ? ownSizes : [`${it.w}x${it.h}`, ...ownSizes];
+      const faces = [['', tr('Digital')], ['analog', tr('Analógico')], ['cards', tr('Tarjetas')], ['seconds', tr('Con segundos')], ['calendar', tr('Calendario')]];
       put(editor, h('h2', { style: 'margin-top:0' }, 'Widget'),
         field(tr('Tipo'), h('select', { onchange: e => { it.type = e.target.value; changed(); } }, known.map(k => h('option', { value: k, selected: k === it.type }, IN_WIDGETS[k] ? `${tr(IN_WIDGETS[k])} (${k})` : k)))),
         field(tr('Tamaño'), h('select', { onchange: e => { [it.w, it.h] = e.target.value.split('x').map(Number); changed(); } }, sizes.map(s => h('option', { value: s, selected: s === `${it.w}x${it.h}` }, tr('%s celdas', s.replace('x', ' × ')))))),
+        it.type === 'clock' ? field(tr('Estilo'), h('select', { onchange: e => { it.arg = e.target.value; changed(); } },
+          faces.map(([v, n]) => h('option', { value: v, selected: v === (it.arg || '') }, n)))) :
         field(tr('Dato (opcional)'), h('input', { type: 'text', value: it.arg || '', placeholder: it.type === 'sensors' ? 'max6675:temp,scd41:co2' : it.type === 'ha' ? 'light.living,sensor.patio_temperature' : tr('lo que el widget lea'), onchange: e => { it.arg = inCut(e.target.value.replace(/[\r\n]/g, ' ').trim(), IN.warg); changed(); } }),
           it.type === 'sensors' ? tr('Vacío: el widget elige solo (CO2, temperatura, humedad...). Si no, sensor:valor separados por comas, con el nombre del sensor como lo muestra Módulos. También se eligen en la placa: en el modo edición, tocá el widget.')
           : it.type === 'ha' ? tr('Vacío: los favoritos de la app (la estrella). Si no, las entidades de Home Assistant separadas por comas: controles que se tocan y sensores con su valor. 4 en un 4×2, 8 en un 4×4. También se eligen en la placa: en el modo edición, tocá el widget.')
@@ -3531,6 +3536,8 @@ function pageRed() {
  * this asks again until it is done. Sources are added on the board only. */
 function pageTienda() {
   let gone = false, timer = 0, st = null, cat = [], head = null, filter = '', from = '', text = '', jobs = -1;
+  // lower case, the accents off: "cancion" finds "canción" (the board's aos_text_fold)
+  const fold = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const L = o => (o && (o[LANG] || (LANG === 'es' ? o.es : o.en) || o.es)) || '';
   const top = h('div', { class: 'card pad' }), list = h('div', {});
   const bar = h('div', { class: 'prog' }, h('div')), msg = h('div', { class: 'note' });
@@ -3680,7 +3687,7 @@ function pageTienda() {
       ups ? h('option', { value: '!', selected: filter === '!' }, tr('Actualizaciones')) : null,
       fresh ? h('option', { value: '*', selected: filter === '*' }, tr('Nuevas')) : null,
       cats.map(c => h('option', { value: c.id, selected: filter === c.id }, L(c.name))));
-    const q = h('input', { type: 'search', placeholder: tr('Buscar'), value: text, oninput: e => { text = e.target.value.toLowerCase(); drawList(by); } });
+    const q = h('input', { type: 'search', placeholder: tr('Buscar apps y actualizaciones'), value: text, oninput: e => { text = fold(e.target.value); drawList(by); } });
     put(list, h('div', { class: 'btns', style: 'margin:14px 0 10px' }, sel, org, q), h('div', { id: 'tdl' }));
     drawList(by);
   }
@@ -3696,7 +3703,13 @@ function pageTienda() {
       if (filter === '!' && a.state !== 'update') return false;
       if (filter === '*' && !a.new) return false;
       if (filter && filter !== '+' && filter !== '!' && filter !== '*' && e.cat !== filter && !(e.cats || []).includes(filter)) return false;
-      return !text || (L(e.name) + ' ' + L(e.about) + ' ' + L(e.desc) + ' ' + e.file).toLowerCase().includes(text);
+      if (!text) return true;
+      // as the board's Store searches: every word typed somewhere in the name, what it is or its page, in any
+      // language the catalogue has (so "ajedrez" finds Chess in English), the file, the id or its categories
+      const all = o => (o && typeof o === 'object') ? Object.values(o).join(' ') : (o || '');
+      const catName = id => L((((head && head.cats) || []).find(c => c.id === id) || {}).name);
+      if (!e._hay) e._hay = fold([all(e.name), all(e.about), all(e.desc), e.file, e.id, catName(e.cat), ...(e.cats || []).map(catName)].join(' '));
+      return text.split(/\s+/).filter(Boolean).every(w => e._hay.includes(w));
     });
     put(box, rows.length ? rows.map(e => card(e, by.get(e.file))) : h('div', { class: 'card pad muted' }, cat.length ? tr('Nada por acá') : tr('Todavía no hay catálogo: "Buscar de nuevo" lo trae.')));
   }

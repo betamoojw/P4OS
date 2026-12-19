@@ -195,11 +195,19 @@ static uint8_t get_next_free_dev_addr(void)
     uint8_t new_dev_addr = p_enum_driver->single_thread.next_dev_addr;
 
     while (1) {
-        if (usbh_devs_open(new_dev_addr, &dev_hdl) == ESP_ERR_NOT_FOUND) {
+        esp_err_t err = usbh_devs_open(new_dev_addr, &dev_hdl);
+        if (err == ESP_ERR_NOT_FOUND) {
             break;
         }
         // We have a device with the same address on a bus, close device and request new addr, there should be no error with closing
-        ESP_ERROR_CHECK(usbh_dev_close(dev_hdl));
+        // P4OS: only one this opened. A device at the address that is being
+        // enumerated or going (usbh_devs_open answering NOT_ALLOWED or
+        // INVALID_STATE, and dev_hdl not set) takes it as well; closing what
+        // was not opened failed the ESP_ERROR_CHECK, a panic at boot with
+        // both root ports enumerating at once (2026-12-07).
+        if (err == ESP_OK) {
+            ESP_ERROR_CHECK(usbh_dev_close(dev_hdl));
+        }
         new_dev_addr = get_next_dev_addr();
     }
     // Sanity check
@@ -1135,8 +1143,18 @@ static void enum_control_transfer_complete(usb_transfer_t *ctrl_xfer)
 {
     // Sanity checks
     assert(ctrl_xfer);
-    assert(ctrl_xfer->context);
-    assert(p_enum_driver->single_thread.dev_hdl == ctrl_xfer->context);
+    // P4OS: the enumeration this transfer was for may be gone: canceled while
+    // it was in flight (stage_cancel clears the context and the device), so
+    // its completion comes with no context, or with another device's. The
+    // next enumeration could not even submit its own meanwhile (the one URB
+    // still in flight: "Control transfer submit error (0x103)"), and the late
+    // completion then failed the asserts here: a panic at boot with a hub, a
+    // pendrive and a webcam plugged in (2026-12-07). It belongs to no one now.
+    if (!ctrl_xfer->context || p_enum_driver->single_thread.dev_hdl != ctrl_xfer->context) {
+        ESP_LOGW(ENUM_TAG, "A control transfer completed for an enumeration that is gone (status %d): dropped",
+                 ctrl_xfer->status);
+        return;
+    }
 
     // Request processing
     p_enum_driver->constant.proc_req_cb(USB_PROC_REQ_SOURCE_ENUM, false, p_enum_driver->constant.proc_req_cb_arg);
@@ -1206,6 +1224,11 @@ esp_err_t enum_uninstall(void)
     urb_free(enum_drv->constant.urb);
     heap_caps_free(enum_drv);
     return ESP_OK;
+}
+
+bool enum_busy(void)
+{
+    return p_enum_driver != NULL && p_enum_driver->single_thread.stage != ENUM_STAGE_IDLE;
 }
 
 esp_err_t enum_start(unsigned int uid)
@@ -1322,6 +1345,17 @@ esp_err_t enum_process(void)
 
     esp_err_t res = ESP_FAIL;
     enum_stage_t stage = p_enum_driver->single_thread.stage;
+
+    // P4OS: a processing request left over from an enumeration that is over
+    // (canceled: a device behind a hub that answered its short device
+    // descriptor with 8 bytes, the hub then disabling its port) found no
+    // enumeration and fell to the default below, abort(): a panic at boot
+    // with a hub, a pendrive and a webcam plugged in (2026-12-07). Nothing to
+    // do with none under way.
+    if (stage == ENUM_STAGE_IDLE) {
+        ESP_LOGD(ENUM_TAG, "Processing requested with no enumeration under way");
+        return ESP_OK;
+    }
 
     switch (stage) {
     // Transfer submission stages

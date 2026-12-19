@@ -6,6 +6,29 @@ Centro de control	控制中心
 Notificaciones	通知
 Captura	截图
 Bloquear	锁定
+Pide cifrado (sólo AirPlay 2)	需要加密连接（仅支持 AirPlay 2）
+No acepta este formato	不支持此格式
+No acepta que le pasen audio	无法发送音频
+Sin red	没有网络
+No vino a buscar el audio	音箱未接收音频
+Lo detuvieron desde el parlante	音箱已停止播放
+Se cortó la conexión	连接已断开
+No abrió su reproductor	音箱未能启动播放器
+No pudo reproducir el audio	无法播放音频
+Ya no está en la red	音箱已离线
+Sin memoria	没有记忆
+Sin puertos libres	没有可用端口
+No contesta	无响应
+Lo rechazó (%s)	请求被拒绝（%s）
+Esta placa	本机
+Su parlante	内置扬声器
+Conectando con %s…	正在连接 %s…
+Sonando en %s (llega uno o dos segundos tarde)	正在通过 %s 播放（延迟一到两秒）
+%s: %s. Vuelve a sonar en la placa.	%s：%s。已切回本机扬声器。
+Buscando parlantes en la red…	正在搜索局域网中的音箱…
+Tocá uno para que el sonido salga por ahí.	轻点音箱即可切换音频输出。
+No encontré parlantes en la red.	局域网中未找到音箱。
+Salida de audio	音频输出
 Hay un respaldo en la tarjeta	存储卡上有一份备份
 Del %s, de «%.30s» con P4OS %.20s: %d ajustes y %d apps.	%s 的备份，来自“%.30s”（P4OS %.20s），含 %d 项设置和 %d 个应用。
 sin fecha	无日期
@@ -345,11 +368,23 @@ Captura guardada en	截图已保存到
 No se pudo guardar la captura (¿hay tarjeta?)	无法保存截图，请检查存储卡是否可用。
 Ethernet en pausa: %s lo usa %s	以太网已暂停：%s 正由 %s 使用
 Ethernet volvió	以太网已恢复
-Reloj	时钟
-La hora y la fecha, grandes.	以大号显示时间和日期。
+Analógico	指针时钟
+Con agujas	用指针显示时间
+Tarjetas	翻页时钟
+Cada número en su tarjeta	每个数字单独翻页
+Con segundos	显示秒数
+La hora y sus segundos	时、分、秒
+Calendario	日历
+La hoja del día y la hora	当日日历和时间
+Fino	简约
 Chico	小
 Mediano	中
 Grande	大
+Reloj	时钟
+La hora y la fecha, grandes.	以大号显示时间和日期。
+Digital	数字化
+La hora grande y la fecha	大号时间和日期
+Estilo	样式
 Agregar widget	添加小组件
 Después de agregarlo, tocalo para elegir el tamaño y qué muestra; mantenelo apretado un momento y arrastralo para moverlo.	添加后，点按它可选择大小和显示内容；长按片刻并拖动可移动。
 Hasta %d	最多 %d 个
@@ -1369,7 +1404,6 @@ Tu dibujo	你的绘画
 Dibujá con el dedo y tocá Seguir	用手指绘图,然后点击简历
 Paso	步骤
 Patrón	模式
-Sin memoria	没有记忆
 Edad de las celdas	细胞年龄
 recién nacida	新生儿
 vieja	年老
@@ -1605,7 +1639,6 @@ hace %u s	%u 在此之前
 hace %u min	%u 几分钟前
 hace %u h	%u 在此之前
 hace %u días	%u 几天前
-Sin red	没有网络
 Rechazado	拒绝
 binario · %u bytes	二进制 %u 字节
 %u tópico	%u 主题
@@ -2058,6 +2091,7 @@ micrófono	麦克风
 Apagado.	已关闭。
 Esperando dispositivos en el conector de 40 pines.	正在等待连接到 40 针接口的设备。
 sin uso todavía	未使用
+Puerto %d del hub (25/27): un dispositivo lento (teclado, mouse, joystick) que acá no anda. Detrás de un hub de alta velocidad necesita un traductor (TT) que la placa no tiene: pasá el hub a 21/23 o enchufalo directo.	集线器（25/27）的 %d 号端口接入了低速设备（键盘、鼠标或摇杆）。本机不支持高速集线器所需的事务转换器（TT）。请将集线器接到 21/23，或将设备直接接到本机。
 sin FAT32 que montar: exFAT y NTFS no se leen	没有 FAT32 将安装:exFAT和NTFS不读取
 El USB está cambiando de modo	USB 是切换模式
 Primero expulsá la tarjeta en la computadora	请先在计算机上安全弹出存储卡
@@ -2464,6 +2498,7 @@ sin hora (esperando la red)	时间未同步（正在等待网络）
 ZONA HORARIA	时间区
 La hora llega por la red (SNTP). La placa no tiene reloj con pila todavía.	时间来自网络 (SNTP).板上还没有电池支持的钟.
 Placa	开发板
+Asistente de inicio	设置向导
 MEMORIA	记忆
 microSD libre	免于微SD
 QUÉ HAY	在内面有什么?
@@ -2595,6 +2630,7 @@ Quedó apartada: hizo caer la placa	已隔离：曾导致开发板崩溃
 %d actualizaciones, hasta %s	%d 项更新，最多 %s
 %d necesitan un P4OS más nuevo: actualizá el sistema primero.	有 %d 项需要更高版本的 P4OS，请先更新系统。
 Actualizar todas	全部更新
+Buscar apps y actualizaciones	搜索应用和更新
 Actualizaciones	更新
 Nuevas	上新
 Instaladas	已安装
@@ -2722,11 +2758,30 @@ PRIO	首批
 PILA LIBRE	免费的股票
 NÚC.	核心
 Pila libre: lo mínimo que tuvo libre cada tarea desde que arrancó (la marca de agua); en rojo, menos de 512 bytes. CPU: el porcentaje de un núcleo desde el refresco anterior. Una flecha junto a la prioridad es una heredada de un mutex. Tocá una tarea para ver el resto.	免费堆栈: 每一个任务自开始( 高水标记) 以来最少是空的 ; 红色的, 低于 512 字节 。 CPU: 上次刷新后一个核心的百分比 。 优先级旁边的箭头意味着从一个哑巴继承下来的。 挂起一个任务来查看其余的 。
+Búferes de pantalla (%d)	帧缓冲区（%d）
+Las pilas más grandes:	占用空间最大的任务栈：
 libres de %s\nbloque mayor %s	免除 %s\n最大的区块 %s
 Interna %s	内部 %s
 2 × %s	2 × %s
 %s de %s, bloque %s	%s 的 %s区块 %s
 el malloc del sistema	系统商场
+Búferes de pantalla	帧缓冲区
+Código del sistema	系统代码
+Fuentes y datos fijos	字体和只读数据
+Variables del sistema	系统变量
+Dibujo de LVGL	LVGL 绘图
+Fotos de fondo	壁纸图片
+Íconos HD	高清图标
+Apps de la tarjeta (su código)	存储卡上的应用代码
+Apps abiertas, servicios y el resto	运行中的应用、服务及其他
+Código en IRAM	IRAM 中的代码
+Pilas de tareas	任务栈
+Reserva para DMA	DMA 预留空间
+Bloques chicos (drivers, colas, NVS)	小内存块（驱动、队列、NVS）
+Otros bloques (WiFi, USB, audio)	其他内存块（Wi-Fi、USB、音频）
+EN QUÉ SE USA LA PSRAM	PSRAM 占用详情
+EN QUÉ SE USA LA RAM INTERNA	内部 RAM 占用详情
+El código, las fuentes y las variables del sistema son fijos: los pone el firmware al arrancar. Lo de las apps abiertas y los servicios (red, audio, Bluetooth) no se puede separar: es lo que queda de lo usado.	固件在启动时为系统代码、字体和变量分配固定空间。其余已用内存由运行中的应用和服务（网络、音频、蓝牙等）共同占用，无法分别统计。
 POR CAPACIDAD (HEAP_CAPS)	通过能力 (HEAP_CAPS)
 Interna	内部
 Ejecutable	可执行
@@ -2955,7 +3010,6 @@ Sin osciloscopio	没有示波器
 media	平均值
 No hay memoria	内存不足
 No pude conectar con %.60s	无法连接到 %.60s
-Se cortó la conexión	连接已断开
 Telegram no contestó	Telegram 未响应
 La respuesta llegó cortada	响应不完整
 Telegram contestó algo que no entiendo	无法解析 Telegram 的响应
@@ -3228,6 +3282,67 @@ no se encuentra «%s»	«%s找不到“ ”
 no quedan conexiones libres	没有自由连接
 %s:%d no contesta	%s:%d 没有回答.
 %s:%d no respondió a *IDN?	%s:%d 没有回答身份证?
+asistente\x04Seguir	下一步
+Íconos dibujados	手绘图标
+Los íconos de las apps en 3D, de juguete	玩具风格的立体应用图标
+Una docena para empezar: Explorador, Corsario, Golfito, Lumbre, Puentes, billar, ajedrez…	先装十来款游戏，包含探险家、海盗、迷你高尔夫、火焰、连桥、台球、国际象棋等
+Sensores, el banco, el Programador de chips, CAN, RS485, la lógica, el terminal…	传感器、工作台、芯片烧录器、CAN、RS485、逻辑分析仪、终端等
+Casa y red	智能家居与网络
+Home Assistant, cámaras, MQTT, la red, impresoras 3D…	Home Assistant、摄像头、MQTT、网络、3D 打印机等
+Del día a día	日常生活
+Notas, mapas, radio, video, fotos, el clima, la bolsa…	笔记、地图、电台、视频、照片、天气、股票等
+Programar y crear	编程与创作
+Python, Lua, la tortuga, dibujo, el estudio de música…	Python、Lua、海龟绘图、绘画、音乐工作室等
+Elegí el idioma de la placa.	选择本机的显示语言。
+Este idioma lo baja la Tienda cuando haya red: hasta entonces, en inglés.	联网后，应用商店会下载该语言包。下载完成前暂时使用英语。
+La pantalla responde bien: el peor toque cayó a %d píxeles del punto.	触摸准确，最大偏差为 %d 像素。
+Los toques no siguen una regla: probá de nuevo, apuntando al centro de cada punto.	触摸偏差没有规律，请重新点按各圆点的中心。
+Los toques caían hasta %d píxeles corridos: quedó corregido (ahora, %d).	触摸偏差最大为 %d 像素，校准后为 %d 像素。
+Tocá el centro del punto (%d de %d)	请点按圆点中心（第 %d 个，共 %d 个）
+La pantalla	屏幕
+Tocá cinco puntos para ver si los toques caen donde deben, y poné dos dedos a la vez.	依次点按五个圆点以检查触摸位置，然后用两根手指同时触摸屏幕。
+Probar de nuevo	再试一次
+Probar los toques	测试触摸
+Cinco puntos: las cuatro esquinas y el centro	五个圆点分别位于四角和中央
+Dos dedos a la vez	双指触摸
+Los dos dedos se ven: anda.	已检测到两个触点，双指触摸正常。
+Poné dos dedos en cualquier parte de la pantalla	请用两根手指同时触摸屏幕任意位置
+Contraseña de \"%s\"	“%s”的密码
+Buscando redes…	正在搜索网络…
+No se pudo buscar: la radio no responde todavía.	无线模块尚未响应，暂时无法搜索。
+No encontré redes.	未找到网络。
+Para la hora, la Tienda y las actualizaciones. Sólo redes de 2,4 GHz.	联网后即可校时、使用应用商店和获取更新。仅支持 2.4 GHz 网络。
+Conectada a %s (%s)	已连接到 %s（%s）
+Conectando a %s…	连接到 %s…
+La hora y el nombre	时间和名称
+La hora llega por la red; elegí dónde estás. El nombre es como la encontrás en la red.	时间会通过网络自动同步。请选择所在地区，并设置本机在网络中的名称。
+Cómo se usa	使用指南
+Lo mismo que un teléfono, con alguna cosa más.	操作方式与手机相似，还有几个实用手势。
+Volver al inicio	返回主屏幕
+Deslizá hacia arriba desde el borde de abajo. Lento y sosteniendo: las apps abiertas.	从底部边缘向上滑动。缓慢上滑并停留可查看已打开的应用。
+Avisos y centro de control	通知和控制中心
+Desde arriba hacia abajo: a la izquierda los avisos, a la derecha el centro de control (Wi-Fi, brillo, volumen, la música y por dónde suena).	从屏幕左上方向下滑动查看通知，从右上方向下滑动打开控制中心，调整 Wi-Fi、亮度、音量、音乐和播放设备。
+En el inicio, deslizá hacia abajo desde el medio de la pantalla.	在主屏幕中间向下滑动。
+Ordenar el inicio	整理主屏幕
+Mantené apretado un ícono: se mueven, se arman carpetas y se agregan widgets con \"+ Widget\".	长按图标即可移动图标或创建文件夹。轻点“+ 小组件”添加小组件。
+Desde la computadora	从电脑访问
+El portal: abrí el nombre de la placa con .local en el navegador (por ejemplo p4os.local). Archivos, registro, actualizaciones y una página por app.	在浏览器中输入本机名称并加上 .local（如 p4os.local），即可打开管理网页，管理文件、查看日志、安装更新和访问各应用页面。
+Reposo	待机
+Si la dejás quieta, en vez de apagarse muestra un reloj grande (Ajustes, Pantalla).	闲置时屏幕会显示大时钟。可在“设置 → 显示”中调整。
+%d para instalar: siguen en segundo plano	待安装 %d 项，将在后台继续安装
+La placa trae lo básico; el resto se instala desde la Tienda, en la tarjeta.	本机已预装基本应用，其他应用可从应用商店安装到存储卡。
+Sin red no hay Tienda: cuando la tengas, abrí la Tienda desde el inicio.	联网后即可从主屏幕打开应用商店。
+Leyendo el catálogo…	正在读取应用目录…
+Y el idioma que elegiste, que se pone solo cuando llega.	所选语言包也会一并下载，完成后自动切换。
+Se bajan de a una mientras usás la placa; la Tienda muestra cómo van.	应用会在后台逐个下载，可在应用商店查看进度。
+Instalar	安装
+La placa es tuya. Todo esto se cambia después en Ajustes.	设置完成，随时可以在“设置”中修改。
+Idioma, Wi-Fi, pantalla, sonido, el portal y más	语言、Wi-Fi、显示、声音、管理网页等
+La Tienda	应用商店
+Juegos y herramientas para la tarjeta, y las actualizaciones	将游戏和工具装到存储卡，并获取更新
+Falta una app por bajar: sigue sola.	还有 1 个应用待下载，将在后台继续。
+Faltan %d apps por bajar: siguen solas.	还有 %d 个应用待下载，将在后台继续。
+No se pudo conectar: revisá la contraseña	无法连接，请检查密码
 Zigbee: emulando	Zigbee：正在模拟设备
 Zigbee: buscando una red	Zigbee：正在搜索网络
 Zigbee: abierta para unir	Zigbee：允许加入
@@ -3728,6 +3843,7 @@ se cortó al mandar la imagen	在发送图像时,链接断裂
 el C6 rechazó la imagen	C6 拒绝了图像
 el C6 no activó la imagen	C6 没有激活图像
 la imagen no entra en la ranura	镜像超出分区容量
+no hay una voz para ese idioma en la tarjeta (/tts)	存储卡的 /tts 目录中没有该语言的语音包
 la placa está ocupada	开发板正忙
 no se pudo guardar	不能保存
 falta id	没有ID
@@ -4063,7 +4179,6 @@ energía entregada	发电量
 salida %d	输出 %d
 Bot	机器人
 Calculadora	计算器
-Calendario	日历
 Claude	Claude
 Conversor	转换器
 Electrónica	电子工具
@@ -4074,7 +4189,11 @@ Zigbee	Zigbee
 Control PC	电脑控制
 Cronometro	秒表
 Reloj mundial	世界时钟
+ADB	ADB
 Afinador	通纳
+Amiga	Amiga
+Analizador USB	USB 分析仪
+Arduboy	Arduboy
 ARKANOS	阿卡诺斯
 Deriva	星际漂流
 Atasco	交通堵塞
@@ -4087,12 +4206,14 @@ Bolsa	股票
 Botonera	音效板
 Burbujas	泡沫
 Buscaminas	矿山扫描机
+Commodore 64	Commodore 64
 Cámaras	摄像头
 CAN	CAN
 Caños	管道拼图
 Cartero	邮差
 CAS	标准化法
 Cauce	水渠
+Charla	AI 聊天
 Chatarra	查塔拉
 Cielo	天空
 Claude Jump	克劳德跳跃
@@ -4105,6 +4226,7 @@ Dibujo	绘画
 DJ	DJ
 DMX	DMX
 Doom	毁灭
+DOS	DOS
 Duke Nukem 3D	杜克核3D
 EEPROM	EEPROM
 Emulador	模拟器
@@ -4119,6 +4241,7 @@ Golfito	迷你高尔夫
 Grabador	监控
 Hockey de mesa	气垫球
 Impresoras 3D	3D 打印机
+Linux	Linux
 Lógica	逻辑
 tap	打点
 Luces	灯光
@@ -4130,6 +4253,7 @@ Juegos de mesa	桌游
 Metegol	桌上足球
 Mila	迈拉
 Monster Hop	怪物跳
+Central MQTT	MQTT 中心
 Neon Snakes	尼奥蛇
 Oficina	办公套件
 Pato goma	帕托古马
@@ -4143,13 +4267,17 @@ Python	字符串
 Radio	无线电
 Grabadora	记录器
 RF	频率
+Explorador	探险家
 Ruedas	车轮
+ScummVM	ScummVM
 Simon	西蒙
 Solitario	纸牌接龙
+ZX Spectrum	ZX Spectrum
 SSH	SSH
 Sudoku	数独
 Fusión	数字融合
 Tanques	坦克
+TI-99/4A	TI-99/4A
 Topos	闪闪发光
 Tortuga	小海龟
 Traductor	翻译器

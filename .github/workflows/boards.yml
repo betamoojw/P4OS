@@ -7,7 +7,7 @@ on:
 jobs:
   lcd-x:
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.5
+    container: espressif/idf:v5.5.7
     strategy:
       fail-fast: false
       matrix:
@@ -17,6 +17,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Prepare ESP-IDF
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          apt-get update && apt-get install -y --no-install-recommends patch
+          tools/idf-patches/pin.sh
       - name: Geometry contract
         shell: bash
         run: |
@@ -25,7 +31,6 @@ jobs:
       - name: Firmware
         shell: bash
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           . $IDF_PATH/export.sh
           AOS_BOARD=${{ matrix.board }} tools/build_fw.sh ${{ matrix.revision }}
       - name: Hardware bench

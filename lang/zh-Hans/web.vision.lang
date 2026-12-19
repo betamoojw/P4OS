@@ -5,6 +5,7 @@ Personas	人们
 Objetos	物体
 Manos	双手
 Códigos	条码
+Texto	文本
 cara	人脸
 caras	人脸
 persona	人
@@ -15,6 +16,8 @@ mano	手掌
 manos	手部
 código	条码
 códigos	条码
+renglón	行
+renglones	行
 bicicleta	自行车
 auto	汽车
 moto	摩托车
@@ -109,6 +112,7 @@ Cargando el modelo…	正在加载模型…
 Falta el paquete de modelos de este modo: bajalo desde la Tienda.	缺少此模式的模型包，请从商店下载。
 Falta el motor de visión: instalá la app de nuevo.	缺少视觉引擎，请重新安装应用。
 El modelo no cargó.	模型加载失败。
+No hay memoria para este modelo en la placa: cerrá otras apps abiertas y volvé a elegir el modo.	开发板内存不足，无法运行此模型。请关闭其他应用后重新选择模式。
 Visión	视觉识别
 Conectando…	正在连接…
 Fotos de prueba	测试照片
@@ -118,8 +122,10 @@ Abrir Visión en la placa	在开发板上打开视觉识别
 Sacar una foto	拍照
 La placa manda la imagen y lo que encuentra mientras esta página está abierta. Las fotos quedan en la carpeta de Fotos de la tarjeta, con los recuadros.	打开此页面时，开发板会发送画面和识别结果。拍摄的照片会连同识别框一起保存到存储卡的照片文件夹中。
 Leídos hace poco	最近读取
+El texto en la imagen	图片中的文字
 Copiado	已复制
 No se pudo copiar	复制失败
 Copiar	复制
+Copiar todo	全部复制
 Nada por ahora.	暂无内容。
 Visión no está abierta en la placa.	开发板尚未打开视觉识别应用。

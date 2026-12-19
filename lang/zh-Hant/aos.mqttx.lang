@@ -1,0 +1,153 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+El broker de la placa está apagado	板載 MQTT 伺服器已關閉
+El puerto está ocupado	埠已被佔用
+Sin sockets libres	沒有可用的套接字
+Broker de la placa, puerto %d	板載 MQTT 伺服器，埠 %d
+La placa no tiene un broker MQTT configurado	開發板尚未配置 MQTT 伺服器
+Falta la dirección del servidor	未填寫伺服器地址
+Esperando la red	正在等待網路
+Conectando	正在連線
+Conectado	已連線
+Rechazado	已拒絕
+Sin conexión	未連線
+Apagado	關
+No se encontró el servidor	找不到伺服器
+El servidor no contesta en ese puerto	伺服器在該埠無響應
+Falló el TLS	TLS 連線失敗
+Sin hora todavía: el certificado no se puede revisar	尚未校時，無法驗證證書
+No se pudo leer el certificado	無法讀取憑證
+El servidor no habla MQTT	伺服器不支援 MQTT
+El servidor no contestó el CONNECT	伺服器未響應 CONNECT 請求
+El servidor cortó la conexión	伺服器關閉了連線
+Usuario o contraseña rechazados	使用者名稱或密碼被拒絕
+El servidor rechazó el ID de cliente	伺服器拒絕了客戶端 ID
+El servidor no acepta esa versión de MQTT	伺服器不支援該 MQTT 版本
+El servidor rechazó la conexión (%d)	伺服器拒絕了連線（%d）
+El servidor desconectó	伺服器已斷開連線
+El servidor desconectó (%d)	伺服器已斷開連線（%d）
+El servidor dejó de contestar	伺服器停止響應
+Explorar	瀏覽
+Publicar	釋出
+Broker	MQTT 伺服器
+Conexión	連線
+Ajustes del broker	MQTT 伺服器設定
+Puerto	埠
+Clientes a la vez	併發客戶端數
+Cada aparato conectado usa una de las 10 conexiones TCP que la placa comparte entre todas las apps; el broker usa otra para escuchar.	開發板上的所有應用共用 10 個 TCP 連線。每臺已連線的裝置佔用 1 個，MQTT 伺服器還需佔用 1 個用於監聽。
+Usuario	使用者名稱
+(cualquiera puede conectarse)	（任何人均可連線）
+Contraseña	密碼
+(ninguna)	（無）
+Guardar	儲存
+Puente: el otro broker	橋接到另一臺 MQTT 伺服器
+El MQTT del sistema	系統 MQTT
+Otro broker	其他 MQTT 伺服器
+%s, puerto %d, con el usuario de la app MQTT. Suele ser el de Home Assistant.	%s，埠 %d，使用 MQTT 應用中的賬號。通常連線到 Home Assistant。
+La placa no tiene un broker MQTT configurado: se pone en la app MQTT.	開發板尚未配置 MQTT 伺服器。請在 MQTT 應用中設定。
+Sale	出站
+Entra	入站
+Los dos	兩種格式
+Esa regla no sirve: el patrón es un filtro MQTT y los prefijos no llevan comodines	規則無效。模式必須是 MQTT 主題過濾器，字首不能包含萬用字元。
+Regla	規則
+Regla nueva	新建規則
+Tópicos (un filtro MQTT)	主題（MQTT 過濾器）
+Dirección	方向
+Prefijo acá	本地字首
+(ninguno)	（無）
+Prefijo en el otro broker	遠端字首
+Sale: lo que se publica acá en prefijo-acá + tópico va al otro broker como prefijo-allá + tópico. Entra: al revés. Como el puente de mosquitto.	出站時，本地釋出的“本地字首 + 主題”會以“遠端字首 + 主題”的形式轉發到遠端。入站時方向相反，與 Mosquitto 的橋接方式相同。
+Borrar	刪除
+Ya hay demasiadas reglas	規則數量已達上限
+Reglas del puente	橋接規則
+Sin reglas el puente no pasa nada.	未設定規則時，網橋不會轉發訊息。
+ · acá 	 · 本地 
+ · allá 	 · 遠端 
+Agregar una regla	新增規則
+Nadie conectado todavía.	暫無客戶端連線。
+El broker está apagado.	MQTT 伺服器已關閉。
+%s · hace %s · %u recibidos · %u enviados	%s · %s前 · 已收 %u 條 · 已發 %u 條
+con testamento (last will)	已設定遺囑訊息
+sesión persistente	持久會話
+No hay sockets libres para escuchar en el puerto %d	沒有可用於監聽埠 %d 的套接字
+El puerto %d está ocupado	埠 %d 已被佔用
+Escuchando en %s:%d	正在監聽 %s:%d
+%d de %d clientes · %d retenidos · %s msg/s entran · %s salen	客戶端 %d/%d · 已保留 %d 條 · 每秒接收 %s 條 · 傳送 %s 條
+ · %u rechazados	 · 已拒絕 %u 次
+Espera al broker	等待 MQTT 伺服器
+%u salieron · %u entraron · %u ecos descartados	出站 %u 條 · 入站 %u 條 · 已丟棄 %u 條回傳訊息
+Broker en la placa	板載 MQTT 伺服器
+Ajustes	設定
+Puente	橋接
+Reglas	一般棋子可向後吃子
+Destino	目標
+Clientes conectados	已連線的客戶端
+Servidor	伺服器
+ID de cliente	用戶端 ID
+(uno propio)	（獨立）
+Keepalive (s)	保活間隔（秒）
+Certificado propio (PEM en la tarjeta)	自定義證書（卡上的 PEM 檔案）
+Versión de MQTT	MQTT 版本
+Ese filtro no sirve: los comodines van solos entre barras	過濾器無效。萬用字元必須單獨佔用斜槓之間的一層。
+Conectando…	正在連線…
+Tabla vaciada	已清空表格
+%u recibidos · %u enviados	已收 %u 條 · 已發 %u 條
+ · %u conexiones	 · %u 個連線
+ · %u filtros rechazados	 · %u 個過濾器被拒絕
+%u mensajes vistos	已收到 %u 條訊息
+Ver los tópicos de	顯示主題來源
+El broker de la placa	板載 MQTT 伺服器
+Los aparatos que se conectan a la placa y lo que trae el puente. El broker se prende en la pestaña Broker.	顯示連線到開發板的裝置和網橋轉發的主題。可在“MQTT 伺服器”選項卡中啟用伺服器。
+%s, puerto %d, con su usuario. Se cambia en la app MQTT.	%s，埠 %d，使用其賬號。可在 MQTT 應用中更改。
+Una conexión aparte, con su propio ID: la del sistema sigue como está.	使用獨立的客戶端 ID 建立連線，不影響系統連線。
+Suscribirse a (filtros separados por comas)	訂閱主題（多個過濾器用逗號分隔）
+Guardar y conectar	儲存並連線
+Vaciar la tabla	清空表格
+Publica en: %s	釋出到：%s
+El tópico no puede estar vacío ni llevar + o #	主題不能為空，也不能包含 + 或 #
+No se pudo publicar: no hay conexión	無法釋出，尚未連線
+Publicado	已釋出
+Ya hay demasiadas guardadas	已儲存的條目數達上限
+Tópico	主題
+Mensaje	訊息
+Retener (retain)	保留訊息
+El broker de la placa entrega QoS 2 como 1.	板載 MQTT 伺服器按 QoS 1 投遞 QoS 2 訊息。
+Guardadas	已儲存
+Las publicaciones guardadas quedan acá para mandarlas de nuevo con un toque.	已儲存的訊息會顯示在這裡，點按即可再次釋出。
+(vacío)	（空）
+Número	數值
+Binario	二進位制
+Vacío	空
+Texto	文字
+Copiado	已複製
+Retenido borrado	已刪除保留訊息
+No se pudo publicar	無法釋出
+mín	最小值
+máx	最大值
+Ese tópico ya no está en la tabla.	表格中已沒有此主題。
+Retenido	已保留
+%u mensaje	%u 條訊息
+%u mensajes	%u 條訊息
+valor	值
+Se guarda el principio: el mensaje tiene %s.	僅保留開頭部分。訊息大小為 %s。
+Últimos valores	最近的值
+Publicar acá	在此釋出
+Copiar	複製
+Borrar retenido	刪除保留訊息
+%u tópico · %u mensajes	%u 個主題 · %u 條訊息
+%u tópicos · %u mensajes	%u 個主題 · %u 條訊息
+Hay más: buscá para achicar la lista	還有更多結果，請搜尋以縮小範圍
+Nada con este filtro.	沒有符合過濾條件的主題。
+Todavía no llegó ningún mensaje.	尚未收到訊息。
+%s · %d tópicos · %s msg/s	%s · %d 個主題 · 每秒 %s 條訊息
+Buscar un tópico	搜尋主題
+Retenidos	已保留
+Números	數值
+Sin $SYS	排除 $SYS
+Tocá un tópico para ver su valor, su historia y su gráfico.	點按主題可檢視當前值、歷史記錄和圖表。
+%d d %d h	%d 天 %d 小時
+%d h %d min	%d 小時 %d 分鐘
+%d min	%d 分鐘
+%d s	%d 秒
+recién	剛剛
+hace %s	%s前

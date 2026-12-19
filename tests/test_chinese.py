@@ -15,6 +15,9 @@ import gen_lang
 FORMAT = re.compile(r'%(?:\d+\$)?[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|ll|[hlzjtL])?[diuoxXfFeEgGaAcsp%](?=$|[^a-z]|x%|[dhm](?:\s|\\n|$))')
 
 INTENTIONALLY_IDENTICAL = {
+    'ADB', 'Amiga', 'Arduboy', 'Commodore 64', 'DOS', 'Linux', 'ScummVM',
+    'ZX Spectrum', 'TI-99/4A', 'Logcat', 'fastboot', '%.2f MB/s', '%.0f KB/s',
+    'Game Boy', 'Colodore', 'BASIC',
     'BPM', 'CUE', 'DJ', 'EMP', 'NAS', 'km/h', 'm',
     '808', 'CCL', 'FM', 'GET', 'MEP', 'MyMemory',
     '%.1f %%/h', '%d/%dE', '%dC', '%dC x%d', '%s  %s +%d%%', '%s %%',
@@ -29,6 +32,12 @@ INTENTIONALLY_IDENTICAL = {
 }
 
 class Chinese(unittest.TestCase):
+    def test_setup_offers_both_embedded_chinese_languages(self):
+        source = (ROOT / 'components/aos_apps/aos_setup.c').read_text(encoding='utf-8')
+        choices = source.split('LANGS[] = {', 1)[1].split('};', 1)[0]
+        for code, name in [('zh-Hans', '简体中文'), ('zh-Hant', '繁體中文')]:
+            self.assertRegex(choices, rf'\{{\s*"{code}",\s*"{name}",')
+
     def test_catalogue_coverage_and_format_arguments(self):
         catalogs = gen_lang.collect()
         for code in ('zh-Hans', 'zh-Hant'):

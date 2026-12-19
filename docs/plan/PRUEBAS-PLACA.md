@@ -5,6 +5,428 @@ simulador, contra servidores falsos en la Mac. Este archivo junta, en un solo
 lugar, lo que **sólo la placa puede confirmar**, para ir tachando a medida que
 se prueba.
 
+## ESP-IDF fijado (2026-12-16)
+
+- [x] **IDF v5.5.7**: el firmware cae en la placa y vuelve solo al
+      anterior (la vuelta atrás de la OTA funcionó). Volcado: la tarea
+      `zigbee` en `crypto_secure_msg` → `zmsg_write_bytes` (lectura en 0xe),
+      dentro de esp-zigbee-lib 2.1.x, un binario hecho sobre v5.5.6; la 5.5.7
+      trae mbedtls 3.6.8.
+- [x] **IDF en `a45de8cc`** (release/v5.5, v5.5.6-436, el de las releases
+      0.40-0.41) con el parche del bus SPI, por OTA: arranca y se confirma,
+      Zigbee forma su red con sus 5 equipos y miles de tramas con el C6,
+      la tarjeta y el Wi-Fi bien, Linux retoma donde estaba y DOS llega a
+      Windows 3.11. El USB host con los arreglos de v5.5.7 pasados a
+      `components/usb` (no hubo un equipo USB enchufado para probarlo).
+- [x] **IDF v5.5.7 con `components/mbedtls` de a45de8cc** (mbedtls 3.6.7,
+      el resto 5.5.7): arranca y se confirma, Zigbee forma su red con sus 5
+      equipos (6283 tramas al C6, 8851 del C6 en minuto y medio), sin
+      volcados. La caída de la 5.5.7 sola era mbedtls 3.6.8 con
+      esp-zigbee-lib 2.1.x. Queda así fijado (`tools/idf-patches`).
+- [x] **El rodeo que dio Espressif en #957** (2026-12-17: un cambio de ABI
+      en el GCM de mbedtls; apagar `MBEDTLS_GCM_C`, que usamos, o
+      `MBEDTLS_HARDWARE_AES`): la 5.5.7 con su mbedtls 3.6.8 y el AES por
+      software arranca y Zigbee forma su red con sus 5 equipos. Pero la
+      misma descarga HTTPS de 7 MB desde GitHub fue a 0,25-0,27 MB/s (4
+      veces) contra 0,33-0,40 con AES por hardware (2 veces). Queda el
+      mbedtls 3.6.7; se lo contamos en el issue.
+- [x] **USB host en la 5.5.7** (2026-12-16, un ESP32 con CP2102 en el
+      puerto 2.0 y un pendrive Kingston en el 1.1): con los arreglos de
+      v5.5.7 pasados a `components/usb`, el CP2102 leía 1,26 MB de un patrón
+      repetido en 3 s (basura, con el DMA en RAM interna); con la copia de
+      antes, limpio. La copia queda como estaba. **El DMA del USB en
+      PSRAM**, con la copia de antes: el CP2102 no lee nada hasta el
+      reinicio del ESP32 y después su registro (2964 bytes, sin caracteres
+      raros), el pendrive lee 960-970 KB/s (el tope de Full Speed), y la RAM
+      interna libre pasa de ~135 KB a ~147 KB. Queda prendido.
+
+## Después de la 0.40.1 (2026-12-12)
+
+- [x] **Linux** (`apps/linux`, rama `claude/app-linux-16a7eb`, 551bffdd):
+      el pack (7,2 MB) se descomprime en la tarjeta en 14 s la primera
+      vez. Con la RAM en un bloque de 8 MB no arrancaba (el más grande
+      libre, 6656 KB); con la RAM en pedazos de 1 MB arranca: Linux 6.12
+      en modo usuario a los 4,3 s y **el prompt a los 20,2 s**, con DHCP.
+      Quieto, 1 % de CPU; con `sl` corriendo, 5 M instrucciones por
+      segundo al 63-69 % (**7,5-7,9 M ocupado**, 45-48 ciclos por
+      instrucción).
+      0246a01b (un arranque de 91 M instrucciones en vez de 118 M; el pack
+      nuevo pone el kernel nuevo y deja el disco): **el prompt a los 18,9
+      s** (modo usuario a los 4,6 s; ext4 se recuperó solo de la vez que
+      la placa se reinició con Linux abierto), 7,4-7,7 M por segundo
+      arrancando. Salir con la flecha guarda la máquina y **volver la
+      retoma en 1,6 s**, con la pantalla como estaba.
+      e955d6e7 (las atómicas por la TLB, una TLB más grande): los fallos de
+      TLB arrancando bajan de 205-223 mil a 32-42 mil cada 5 s, pero el
+      prompt casi igual: **18,5 s**. 91 M instrucciones a ~7,5 M/s son 12 s;
+      el resto parecen esperas del arranque del guest (DHCP, init).
+      7f0d289d/e2b9de04 (el arranque de 91 M a 35 M instrucciones, sin
+      esperas; el disco nuevo, el viejo apartado como `rootfs.ext4.old`):
+      **el prompt a los 6,9 s** (modo usuario a los 3,2 s).
+      25dc8f11 (un disco nuevo en el pack se ofrece en lugar del del
+      usuario): con el disco viejo puesto, la lista dice "El paquete trae un
+      disco nuevo…" con "Usar el nuevo" y "Seguir con el mío"; "Usar el
+      nuevo" lo pone y guarda el del usuario como `rootfs.ext4.old`. El
+      prompt a los 7,3 s y `ping -c 2 10.0.2.2` responde (3,5-7,3 ms, 0 %
+      de pérdida), con DHCP en segundo plano. El aviso salió en castellano
+      porque en la tarjeta había un `lang/en/demo.linux.lang` viejo: la rama
+      tiene sus traducciones.
+
+## Después de la 0.39.1 (2026-12-09)
+
+- [x] **Arduboy** (`apps/arduboy`, mergeada a `main`): en la placa, CastleBoy
+      a velocidad real (60 pasos por segundo, la CPU emulada en el 79 % del
+      tiempo real de un núcleo, 55-60 cuadros mostrados), con los cinco
+      juegos de prueba en `/arduboy/`. Falta que el usuario juegue: los
+      botones en pantalla, el menú de imagen y consola, el joystick, el
+      sonido y que retome donde quedó.
+      **Jugado por el usuario:** en plena acción no llega a tiempo real (el
+      núcleo AVR al 100 % de un núcleo): Ardu-Racer 35-38 pasos por
+      segundo (~60 %), Hollow Seeker 36-42, CastleBoy 49-53; en menús, 60.
+      Pedida la optimización a la sesión de Arduboy. **Con el intérprete
+      rápido** (rama `claude/arduboy-rapido`, instalado a mano para medir):
+      Ardu-Racer en la misma pantalla, sin dormir, a 60 pasos por segundo
+      (antes 35-38), la CPU al 94-99 %: llega justo.
+- [x] **ZX Spectrum** (`apps/spectrum`, mergeada a `main`): en la placa,
+      GLAZX en el 128K a 50 cuadros por segundo con la CPU emulada al 55 %
+      de un núcleo; GLAZX y Znake en `/spectrum/`. Falta que el usuario
+      juegue: el teclado en pantalla y uno USB, el joystick, el sonido (el
+      AY), la carga de cinta a velocidad real, el +3.
+- [x] **Amiga** (`apps/amiga`, mergeada a `main`, en la 0.40.0; resuelto
+      lo de abajo): con AROS cualquier
+      disco da "Falta memoria" (el picture pide 7,3 MB y la ROM se lee dos
+      veces; en manos de la sesión de Amiga). Con el Kickstart 1.3 del
+      usuario (no va en git) arranca: `Stress test` (el peor caso) a 50
+      cuadros, **17,1-18,2 ms por cuadro (peor 33), CPU 86-91 %**; la
+      imagen en el otro núcleo, 9,2 ms. En la Mac se estimaban 6-11 ms:
+      va justo, hace falta optimizarla.
+      **El arreglo de memoria** (rama `claude/amiga-mem-7b1088`, instalada
+      a mano): el picture baja a 3,1 MB y las ROM se leen directo a su
+      lugar. Con el 1.3 quedan 5,9 MB de PSRAM libres; con AROS (ROM de
+      1 MB) arranca su disco hasta el shell, 5,1 MB libres, 9-14 ms por
+      cuadro. Stress test igual que antes: 17,4-17,6 ms, CPU 87 %.
+      **La rápida** (rama `claude/amiga-speed-7b1088`: sin GOT, el código
+      caliente junto, la imagen dibujada en su lugar): Stress test
+      16,3-16,7 ms (CPU 81-84 %), la imagen 7,7 ms (antes 9); dibujando la
+      mitad de los cuadros, 15,4 ms. Juegos del usuario (discos de
+      paquetes WHDLoad de 880 KB pasados a .adf, fuera de git), todos con
+      1.3: Altered Beast 9-10 ms, Speedball 2 7,5-9,5, Magic Pockets
+      7-8, F29 Retaliator 8,2-8,5, Wings of Fury y RoboCop 3 ~5 (este pide
+      la palabra del manual: es el disco original); al límite James Pond
+      (la intro, 18,7-20 ms, CPU 93-99 %) y Pinball Magic (18-21 ms, baja
+      a 47 cuadros). Rainbow Islands: Guru Meditation 0000000B (línea F)
+      en 00C01570; Xenon 2 en negro a los 45 s. Los dos son de las
+      imágenes, no del emulador: los Disk.N de WHDLoad son datos ya
+      decodificados, sin las pistas protegidas (Copylock en Rainbow
+      Islands) ni las propias de Xenon 2; ahora la app avisa.
+      Con el despacho empaquetado (f75b11d3) **la placa se reinició**: el
+      hang watchdog, a los 42 s de James Pond al 100 % de CPU, al salir.
+      Con 0874acb5 (el worker cede 1 ms cada 40) no cuelga, pero James
+      Pond baja a 46-48 cuadros (20,4-21,4 ms, imagen 14 ms) y Pinball
+      Magic a 49 (19,9 ms, se muestran 38-44). En la placa el 68000 se
+      lleva el 60 % del cuadro en los dos.
+      9b3ee600 (cede 1 ms cada 100, sprites más rápidos): sin cuelgues;
+      Pinball Magic 47,7-49,8 cuadros, James Pond 48-49 con la imagen en
+      13,2 ms + 7 ms de flip (pierde ~3 por segundo), Stress test 50 (16,8-
+      17,4 ms). El flip lleva 7-8 ms en los tres.
+      825316fb (el escalado y el flip en un hilo del núcleo 0): no se
+      pierden imágenes; James Pond 46-47 cuadros, Pinball Magic 49-50. Con
+      "la mitad" James Pond llega a 50 (19,4 ms): los núcleos se frenan
+      ~10 % entre sí. 00c4c93d, "Automático" por defecto (la mitad sólo
+      cuando no llega): James Pond 49-50 cuadros con 25 mostrados, Pinball
+      Magic 49-50 con 19-24, Stress test 50 con todos.
+      7e859f66 (el automático espera 3 s y dos segundos lentos seguidos):
+      Pinball Magic 49,3-50,5 cuadros, mostrados 36-48 según el momento;
+      James Pond 49-50 con 25; Stress test 50 con todos. Sin cuelgues.
+- [x] **TI-99/4A** (`apps/ti99`, mergeada a `main`): con las ROM del
+      usuario en `/ti99/bios/` (no van en git), el cartucho de prueba
+      `p4os` acostado a 60 cuadros, CPU 46-49 % (7,6-8,1 ms por cuadro),
+      mostrado a unos 44 por segundo (factor 2, 732x564). Joystick y
+      botones en pantalla bien. Una captura salió con el menú encimado
+      y desordenado: el usuario lo estaba abriendo en ese momento (una
+      captura a mitad de la animación, no una falla).
+- [x] **DOS** (`apps/dos`, mergeada a `main`): FreeDOS arranca hasta
+      `C:\>` acostada. La primera versión no llegaba: 286 a 12 MHz con la
+      CPU al 100 %, 1,27 M instrucciones por segundo, 40 cuadros de 70.
+      **La rápida** (rama `claude/dos-speed-5a5b38`, instalada a mano):
+      el prompt a 70 cuadros con la CPU al 3 % (duerme esperando una
+      tecla); Sudoku86 en VGA (modo 13h) a 70 cuadros, CPU 5-6 %.
+      **El techo** (2026-12-10): un bucle sin esperas (ADD, MOV a memoria,
+      MUL, SHL, LOOP; un .COM de 22 bytes desde AUTOEXEC.BAT), 286 "lo más
+      rápido que dé": **1,19 M instrucciones por segundo con el núcleo al
+      85 %**, el reloj se asienta en 8,7-9 MHz. Unos 300 ciclos de la placa
+      por instrucción; en la Mac el mismo bucle da 123 M. Lo optimizado
+      fue la espera, no el intérprete.
+      **El intérprete en una función** (rama `claude/dos-cpu-5a5b38`,
+      69ed254c): el mismo bucle a **2,47 M instrucciones por segundo**
+      (×2,08), núcleo al 86 %, el reloj en 19,3-20 MHz. Perfil: 73-75
+      ciclos por instrucción; decodificar 33-39 %, ejecutar 27-29 %,
+      flags 12-13 %, el bucle 19-25 %, memoria 1 %.
+      779a89f6 (despacho encadenado): **3,08 M por segundo**, el reloj en
+      24,5 MHz; 99-100 ciclos de la placa por instrucción (277 ns), el
+      bucle de la CPU el 98 % del cuadro. Perfil: ejecutar 49-50 %,
+      decodificar 31-32 %, el bucle 11 %, memoria 4 %, flags 4 %.
+      26fa76e6 (el despacho encadenado que GCC ya no junta, MUL y
+      corrimientos perezosos): **3,98 M por segundo**, el reloj en 32 MHz;
+      77 ciclos por instrucción (213 ns). Por opcode, con el perfil (~20
+      ciclos de marca incluidos): ADD r,[m] 109, MOV [m],r 106-115, MUL
+      93-101, SHL 64-71, INC 54, LOOP 47, ADD r,r 42-45.
+      7a537250 (un solo chequeo entre instrucciones, la palabra en memoria
+      con una comparación): **4,30 M por segundo**, el reloj en 33-34
+      MHz; 71 ciclos por instrucción (197 ns).
+      d00a7882 (los caminos raros junto a su caso, sin saltos en el
+      común): **4,94 M por segundo**, el reloj en 38-40 MHz; 62 ciclos
+      por instrucción (172 ns). ×4,15 desde el principio.
+      5a19c670 (cada forma de ModR/M por su lado): **4,75 M, un 4 % menos**
+      (64 ciclos por instrucción), aunque en la Mac mejoraba.
+      eb5374b8 (el comienzo de la instrucción otra vez en un registro, el
+      estado de la PC en RAM interna): 4,90-4,95 M, vuelve a lo de
+      d00a7882. Con el estado en PSRAM (`iram=0`) da lo mismo (4,95 M): la
+      caché alcanza para esos 8 KB.
+      1bd89544 (el estado otra vez en PSRAM, la versión de la rama): **5,0
+      M por segundo**, 61 ciclos por instrucción, el reloj en 39-40 MHz.
+      **El modo protegido del 286** (rama `claude/dos-pm-5a5b38`, para
+      Windows 3.1 en modo estándar), 2026-12-11: el modo real no pierde
+      nada (4,92-4,94 M con el mismo bucle) y `PMTEST.COM` con 1 MB de
+      memoria extendida da sus **40 pruebas bien** en la placa (A20, INT 15h,
+      excepciones con su código, anillos, compuertas, cambio de tarea, la
+      vuelta por el 8042, la triple falta, LOADALL).
+      **Windows 3.11 en la placa** (2026-12-11, 836f59b3, los discos del
+      usuario, fuera de git): `C:\WINDOWS` instalado en la Mac por la sesión
+      de DOS, HIMEM.SYS en FDCONFIG.SYS, el 286 "lo más rápido" con 4 MB
+      extendidos: `WIN /S` desde AUTOEXEC y **el Administrador de programas
+      a los ~20 s de abrir la app** (con el arranque de FreeDOS). En
+      Windows, quieto: 1,7-1,8 M instrucciones por segundo, el reloj en
+      6,8-7,2 MHz, la CPU al 86 % (no duerme: Windows sondea).
+      83248006 (Windows quieto duerme por INT 2Fh 1689h; las cargas de
+      segmento más rápidas): Windows quieto **2-3 % de CPU** (antes 86 %);
+      moviendo el mouse 18-19 %, 16 imágenes por segundo. El modo real,
+      4,78-4,86 M (un 2 % menos que 4,93).
+      **Un reinicio al cerrar DOS** (0.40.0, 2026-12-11): abierta desde la
+      tercera página del inicio, cerrada, abierta y cerrada a los 15 s;
+      panic en `lv_obj_get_scroll_x` desde `aos_home_back` (el inicio,
+      soltado para la app grande, todavía sin armar: `s_pages` NULL). Del
+      firmware, no de DOS. Arreglado en `fe5aacaa`; por OTA
+      (`v0.40.1-5-gfe5aacaa`), tres vueltas de abrir y cerrar DOS desde la
+      tercera página sin un reinicio.
+- [x] **Commodore 64 / 128** (`apps/c64`, la rama del C128 mergeada a
+      `main`): en la placa con las MEGA65 Open ROMs (libres, LGPL) en
+      `c64/bios/`, la demo a 50 cuadros por segundo, 15,5-16,8 ms por cuadro
+      de 20, la CPU emulada al 78-84 %. En vertical, el teclado en pantalla
+      tapa la cruz y el FIRE (pedido a la sesión del C64; **arreglado** en
+      `claude/c64-kbd-layout-713f78`: mostrar y ocultar el teclado en la
+      placa deja la pantalla limpia). Los 28 juegos del backup del usuario
+      en `/c64/`; Arkanoid carga con las Open ROMs, su intro a 50 cuadros
+      por segundo y hasta 18,5 ms por cuadro (93 %); jugando, 16,2-18,4 ms
+      (81-92 %). **Con la versión rápida** (rama `claude/c64-speed-713f78`,
+      instalada a mano): Arkanoid jugándose a 50 cuadros por segundo con
+      7,6-8,2 ms por cuadro (38-41 %), el sonido en el otro núcleo
+      (espera 0,03-0,10 ms). El C128 no se midió: faltan sus ROM. **Los
+      bordes** acostada (`7a62663b`, la imagen pedida al tamaño que da el
+      PPA y el margen pintado en cada cuadro): en ocho capturas, las cuatro
+      bandas alrededor de la imagen sin un píxel cambiado, sólo negro y el
+      fondo. **El joystick oculto** anda (lo probó el usuario). Falta: los
+      programas del usuario con las ROM originales, el C128 (sus ROM), la
+      1541 exacta, el SID.
+
+## Después de la 0.38.0 (2026-12-08)
+
+- [ ] **Charla** (`apps/charla`) con un servicio de verdad, la clave del
+      usuario cargada por él (en la placa o en la página `#charla`): una
+      respuesta larga que llegue de a poco, cortarla a la mitad, una clave
+      mala (tiene que decir 401 y "Revisá la clave"), "Ver los modelos", la
+      pantalla acostada. Probada sólo contra `tools/fake_llm.py` en el
+      simulador. Necesita el firmware de este día (`aos_hal_http_request_stream`).
+- [x] **La voz** (`aos_hal_say`, PicoTTS, 2026-12-08, con OK del usuario):
+      las voces es-ES y en-US en `/tts`; por `/api/say` habló en castellano
+      (la voz arriba en 148 ms, 841 KB de la tarjeta) y en inglés (240 ms,
+      1,4 MB), y el corte a la mitad fue inmediato. Hablando usa 2,0 MB de
+      PSRAM; a los 30 s de silencio los devuelve. Falta que el usuario diga
+      cómo suena.
+- [ ] **Charla por voz** (el micrófono y un servicio de voz a texto con la
+      clave del usuario: OpenAI o Groq), y que lea la respuesta.
+- [x] **Visión, modo Texto** (2026-12-09, con la webcam): el modelo se
+      arma y lee los renglones de lo que se le muestra, ~1,2 s por cuadro
+      (el detector exportado acá a 512 × 384, `docs/plan/IA-LOCAL.md`).
+      También pasando a Texto desde otro modo con la app abierta. Falta:
+      Leer, Traducir y Copiar en la placa, y el reconocedor de 16 bits. El
+      pack va en la 0.39.0.
+- [ ] **AirPlay cifrado** (`et=1`) con un receptor que lo pida (un AirPort
+      Express o uno de esa época), si el usuario tiene uno.
+- [ ] **El primer arranque después de actualizar desde GitHub** con un
+      firmware que ya tenga la espera en tramos del SDIO del C6: que no se
+      reinicie a los 38 s (arriba, en la 0.37.0).
+
+## Después de la 0.37.0 (2026-12-01)
+
+- [x] USB con hubs (2026-12-06/07): un hub en 25/27 reinició la placa
+      (assert de `ext_hub.c` al soltarlo dos veces, corregido, `e0648ac5`);
+      después se enchufó y desenchufó varias veces sin cuelgues. Un teclado
+      detrás del hub en 25/27 no anda (hace falta un TT,
+      `docs/plan/USB-TT.md`), en 21/23 sí; el aviso del rechazado se vio en
+      el Analizador, Ajustes y `/api/usb`. El hub del usuario (1a40:0101,
+      7 puertos con fuente) son dos chips encadenados: el Analizador los
+      mostró como dos hubs de 4 puertos con fuente propia, uno colgado del
+      otro, con "1 de 4 puertos con algo" y "Vacío". Una vez los dos chips
+      fallaron juntos (error en su transferencia de interrupción) y la
+      librería los dio por muertos hasta desenchufarlos: ahora se reintenta
+      hasta tres veces (falta probarlo en la placa).
+      Después (mismo día), el cableado recomendado: el hub de 7 puertos con
+      fuente en 25/27 con un pendrive (Kingston, 8 GB, montado en `/usb`, en
+      alta velocidad) y una webcam (046d:0825, cinco tamaños MJPEG y su
+      micrófono) a la vez, y el teclado en 21/23: todo anda. El TT propio
+      quedó de lado: el DMA por descriptores del host de Espressif no hace
+      splits (`docs/plan/USB-TT.md`).
+      Instalar el firmware de main con todo eso enchufado **volvió atrás
+      tres veces**: el arranque a prueba se caía en el host USB (un assert
+      en `enum.c`, después un `abort()`, después un `ESP_ERROR_CHECK`), con
+      el teclado en 21/23 y el hub en 25/27 enumerando a la vez. La causa:
+      un solo enumerador, y los puertos de un hub no esperaban su turno
+      (`bf1db3a0`, `components/usb/P4OS.md`). Con eso, el mismo arranque:
+      "Hub port 2: waits for the enumeration under way", y después el hub,
+      el teclado, la webcam, el segundo chip y el pendrive, uno por vez, sin
+      un error; confirmado a los 32 s.
+
+- [x] Asistente de inicio (2026-12-06, abierto desde Ajustes, Acerca de;
+      firmware con `81e874ab`), en inglés: las siete páginas, sin errores.
+      La prueba de los cinco puntos dos veces: los toques caían 15-25 px a
+      la izquierda del punto (más en los bordes; el peor, 22 y 26 px); el
+      ajuste `x*1,016+12,5, y*1,017-5,6` dejó 12 px, y quedó puesto. Los dos
+      dedos, vistos. La Tienda: 0 para instalar (las 112 ya estaban; antes
+      pedía Explorador, puesto a mano y fuera del catálogo: corregido).
+      Falta: que los toques con la corrección se sientan mejor en el uso, y
+      el asistente de verdad en una placa nueva (sin Wi-Fi guardado), con
+      la Tienda bajando los paquetes.
+- [x] Analizador USB (2026-12-03): detectó un teclado, un iPhone y un
+      joystick enchufados.
+- [x] Parlantes de red, AirPlay con un parlante real del usuario
+      (2026-12-06, firmware 28b486b5, `37614faa`): la búsqueda encontró 5
+      dispositivos; RTSP arriba en 130 ms y sonando enseguida; "suena bien,
+      controles de volumen responden" (el usuario). Panel sin cuadros tarde.
+      La tarea `netout` usa 24 % de un núcleo (el remuestreador y el ALAC
+      escrito bit a bit): a mejorar. Falta probar Google Cast y DLNA con
+      equipos reales.
+      En estéreo y con la música directo del decodificador (`bf8cff5d`,
+      firmware 651b8d73): "suena bien" (el usuario), MP3 de 320 kbps a 44,1
+      kHz, sin cortes ni errores; `netout` bajó sólo a 18 %. La causa: la
+      posición del remuestreador en `double`, que el P4 hace por software;
+      pasada a punto fijo, y el resto en silencio sin cuentas (siguiente
+      firmware). Con eso (`d5caebca`), una radio de 96 kbps por AirPlay:
+      `netout` 10 % de un núcleo (antes 24, después 18), `aos_player` 11 %,
+      el núcleo 0 al 34 %; sin cortes (el anillo de la radio nunca bajó de
+      3 s).
+      Después, 35 minutos seguidos de radio por AirPlay (dos emisoras, el
+      usuario cambió una): la sesión siguió sola, `netout` 11 %, panel sin
+      cuadros tarde, PSRAM libre mínima 5,2 MB; el reproductor contó 11
+      vacíos de la radio en ese rato (la emisora por internet, no la salida).
+- [ ] `-Os` por defecto (2026-12-05, firmware 2483e26b, `5f87c204` y lo de
+      `docs/plan/FLASH.md`): instalado, el Wi-Fi arriba en 299 ms. Mirar
+      que no vuelva a pasar el arranque en que el C6 no contestó por SDIO
+      (una vez con la B, con el vigilante reiniciando a los 38 s); ahora
+      el enlace va en `-O2`.
+      **Volvió a pasar el 2026-12-07**, en el primer arranque de la 0.38.0
+      bajada de GitHub desde Ajustes (con el enlace ya en `-O2`, así que
+      `-Os` no parece la causa): el C6 reseteado por GPIO54, el enlace
+      arriba a los 4 s, y desde los 9 s cada RPC sin respuesta y "SDIO aggr:
+      no slave credits"; la radio "arriba" a los 15 s pero sin conectar, y
+      el vigilante reinició la placa a los 38,6 s (la imagen ya estaba
+      confirmada a los 32 s). El arranque siguiente, normal. Las dos veces
+      fue justo después de instalar un firmware.
+      **Resuelto el mismo día** (`b390a7eb`, `docs/C6.md`, "The first boot
+      after an update"): pasaba en *cada* primer arranque de un firmware
+      instalado por red, también con `tools/ota.sh` (el reinicio llegaba
+      después de la confirmación y no se notaba). Siete arranques de prueba
+      con permiso del usuario: falla sólo justo después de una instalación
+      y con la caché de las apps de otro firmware, y no es la lectura de la
+      tarjeta (esperar a la radio antes de leer no sirvió, dos veces). La
+      instalación ahora se lleva la caché ("apps cache: adopted for the
+      firmware installed"): el primer arranque de `v0.38.0-7-g2103b867`,
+      instalado desde un firmware con el arreglo, arrancó la radio en 295
+      ms, se confirmó a los 32 s y siguió. Ojo: lo hace el firmware que
+      instala, así que pasar de la 0.38.0 a la siguiente va a fallar una
+      vez más; desde ahí, no. Y el reloj nuevo del inicio: 4×1 y sus cinco
+      estilos, desde el modo edición y desde el portal.
+      **No alcanzaba (2026-12-08):** con la caché adoptada volvió a pasar
+      tres veces. La causa: el P4 perdía la interrupción del C6 por SDIO
+      (la controladora es la de la tarjeta) y la esperaba para siempre; el
+      C6, sin créditos para recibir, no podía mandar otra. La espera ahora
+      va en tramos de 100 ms que vuelven a mirar DAT1
+      (`__wrap_sdmmc_io_wait_int`, `docs/C6.md`). Probado con permiso del
+      usuario, sin abrir la caja: tres OTA seguidas sin un corte; en dos el
+      log dice "the C6's SDIO: something waiting with no interrupt for it",
+      a los 7,35 s, y siguió. Un reset del C6 de 100 ms no cambió nada.
+      **Falta:** la próxima actualización desde GitHub (Ajustes → Actualizar)
+      desde un firmware con esto, y mirar que el primer arranque no se
+      reinicie a los 38 s.
+- [x] Explorador (`apps/rover`, rama `claude/juego-jeep-4c71e2` sin
+      mergear) en la placa (2026-12-05, firmware 2483e26b, `-Os`): jugado
+      por el usuario en Espora ("se ve bien"). **8,7-21,5 fps, mediana 17,8**
+      (14 muestras): cuadro de 55,7 ms de mediana, cosas 19,2, suelo y cielo
+      17,1, encima y HUD 15,9 (con picos de 72 ms), presentar 11,3 al
+      costado, hasta 3632 triángulos. Hacer Espora: 3,7 s. Panel sin cuadros
+      tarde. **PSRAM: mínimo 576 KB libres**, poco (Gecko se colgó con 39).
+      Después de `976f2d44` (discos por fila y con tope, props en caché con
+      tres niveles de detalle, menos memoria al armar el planeta; mismo
+      día): **26,1-30,3 fps, mediana 29,0** (19 muestras, Espora), cuadro
+      de 33,9 ms: cosas 8,7, suelo y cielo 17,6, encima y HUD 6,5 (máximo
+      7,7, sin picos), ~1430 triángulos. PSRAM: 2,1 MB libres en el peor
+      momento (al armar Óxido), 5,9 MB manejando. Panel sin cuadros tarde.
+- [x] Piratas en la placa (2026-12-04, firmware B de la prueba de `-Os`,
+      `docs/plan/FLASH.md`): jugado por el usuario en el mundo de hielo,
+      **17-20 fps** a 426×240, por debajo de los 22-29 que estimaba su README.
+      Cada cuadro: mundo y cielo 23-28 ms, barcos 1-9 ms, HUD 6 ms y
+      presentar 11,2 ms por la PPA, uno detrás del otro. Hacer los mundos:
+      2,8-3 s. El panel, sin cuadros tarde ni vacíos (hueco máximo 18 ms);
+      PSRAM libre 6,6 MB, el mínimo 2,1 MB. El dibujo es del `.so`, igual con
+      `-O2` y con `-Os`.
+      Después de `605b85f7` (orden radix, tabla de senos, el HUD en los dos
+      núcleos; 2026-12-05): **22-28 fps, mediana 24,9** en 33 muestras
+      (4 min, hielo), cuadro de 39 ms (antes 52): mundo y cielo 23,6 ms,
+      barcos, efectos y HUD 5,9 ms, presentar 11,4 ms al costado. La línea
+      de fps pasa de 255 caracteres y el registro la corta sin salto de
+      línea: la siguiente queda pegada.
+- [x] ADB (ex Celulares) con la tablet Android del usuario por USB
+      (2026-12-03): una Rockchip RK3566 en alta velocidad, la clave
+      aceptada y conservada al cambiar de nombre, "online". La ficha
+      completa (Android 11, batería, almacenamiento, pantalla, uptime, build)
+      y una captura de la tablet guardada en `/adb` (PNG de 1280×800, se ve
+      bien). Foto en `docs/img/photo-adb-tablet.jpg`, con la IP y el número
+      de serie borroneados. La consola y logcat también mostraron datos
+      (el usuario, 2026-12-04). Falta: archivos y apps. El
+      reinicio de después fue un corte de alimentación ("power-on"), no una
+      caída.
+- [ ] Una caída sin explicar: core dump del 2026-12-02 10:18 en la tarea
+      "stats" (firmware c857b34d, v0.37.0-13). El 2026-12-04 bajó bien: el
+      "could not be downloaded" del otro día era la red de la casa, lenta en
+      ese momento. El volcado no dice la causa: el puntero de pila de "stats"
+      no era de su pila, y espcoredump puso una pila y registros falsos (pc
+      0x20000000, ra 0). La notita del volcado dice que no fue en una
+      interrupción, ni un abort ni el watchdog de tareas. Tampoco un desborde
+      por profundidad: la guarda de pila del hardware lo hubiera atrapado con
+      el marco bueno (y "stats" tiene 1,3 KB libres de 3,9). Lo más probable
+      es que algo pisó su pila en PSRAM. El registro de ese arranque se
+      perdió con los reinicios de después.
+      Desde el firmware siguiente (`aos_panic_p4.c`) el pánico deja en el
+      registro su motivo, los registros verdaderos y las direcciones de
+      código de la pila, y el arranque siguiente lo copia a la tarjeta
+      (`/crash/`). Probado en la placa el 2026-12-04 con `POST
+      /api/coredump/test` (firmware 742e3d0c): el arranque siguiente copió
+      `/crash/742e3d0c16a01e4d-55940.log`, y `tools/coredump.sh` mostró el
+      motivo, mepc/ra/sp/mcause y la cadena panic_abort, __assert_func,
+      panic_later, thread_main, vPortTaskWrapper. Después se sumó el texto
+      de `abort()`/`assert`: instalado (58f80291) y probado igual, la línea
+      "abort() was called at PC 0x48048939" que coredump.sh nombra
+      panic_later, aos_coredump_p4.c:320. Queda esperar que "stats" se
+      repita.
+- [ ] Central MQTT: el explorador contra el broker de casa (lo usa el
+      usuario), el broker de la placa y el puente.
+
+- [x] La Tienda instala varias veces más rápido (2026-12-02, firmware
+      después de la 0.37.0): Gecko reinstalado, revisado en 1,2 s (antes
+      5,5 s Billar y unos 12 s Monitor serie, por los recibos leídos una vez
+      por archivo) y "done" 49 ms después de instalar (antes 2,7 s). Su pack
+      de 3,7 MB bajó en 35 s.
+
 ## Después de la 0.36.0 (2026-11-28)
 
 - [x] Gecko en la placa (2026-11-30). La primera versión cargaba los

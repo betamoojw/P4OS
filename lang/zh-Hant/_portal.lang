@@ -749,9 +749,15 @@ Mover a…	移動到...
 Ocultar	隱藏
 Sacar de la carpeta	從資料夾中刪除
 Oculta sigue instalada: se abre desde el portal o desde otra app, y no aparece en el inicio.	隱藏的應用程式仍然安裝:它從門戶或其他應用程式中開啟,
+Digital	數字化
+Analógico	指標時鐘
+Tarjetas	翻頁時鐘
+Con segundos	顯示秒數
+Calendario	日曆
 Tipo	型別
 Tamaño	大小
 %s celdas	%s 細胞
+Estilo	樣式
 Dato (opcional)	資料 (可選)
 lo que el widget lea	不管該小工具是什麼
 Vacío: el widget elige solo (CO2, temperatura, humedad...). Si no, sensor:valor separados por comas, con el nombre del sensor como lo muestra Módulos. También se eligen en la placa: en el modo edición, tocá el widget.	留空時，小工具會自動選擇（CO2、溫度、濕度等）。否則請用逗號分隔「感測器:數值」，感測器名稱應與「模組」中顯示的一致。也可在裝置的編輯模式中點按小工具來選擇。
@@ -908,7 +914,7 @@ Copiadas a mano	手動複製
 Todo	全部
 Instaladas	已安裝
 Nuevas	新上架
-Buscar	搜尋
+Buscar apps y actualizaciones	搜尋應用和更新
 Nada por acá	暫無內容
 Todavía no hay catálogo: "Buscar de nuevo" lo trae.	尚無軟體目錄，點選“重新搜尋”獲取。
 No hay tarjeta, o no se pudo escribir en ella.	未插入記憶卡，或無法寫入。

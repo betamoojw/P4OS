@@ -1,0 +1,41 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+pines %s, puerto %d de otro hub	引脚 %s，另一台集线器的端口 %d
+pines %s, directo	引脚 %s，直连
+Hub	集线器
+Hub USB	USB 集线器
+pines %s, puerto %d del hub	引脚 %s，集线器端口 %d
+Lo usa: %s	占用方：%s
+Libre	空闲
+No anda acá: puerto %d del hub	此处无法使用：集线器端口 %d
+Un dispositivo %s en un hub de los pines %s, que la placa rechaza.	开发板拒绝接入这台 %s 设备。它通过集线器连接到引脚 %s。
+Detrás de un hub de alta velocidad, un dispositivo lento necesita un traductor (TT) que la placa no tiene. Pasá el hub a los pines 21/23 o enchufalo directo.	低速设备通过高速集线器连接时需要事务转换器（TT），本开发板不支持。请将集线器接到引脚 21/23，或直接连接设备。
+Cargando…	正在加载…
+El archivo no está	文件不存在
+¿Borrar el informe %s?	要删除报告「%s」吗？
+Borrado	已删除
+Guardado el %s	保存于 %s
+Bajar JSON	下载 JSON
+Bajar texto	下载文本
+Borrar	删除
+Descriptores	描述符
+Abrir o cerrar todo	全部展开或折叠
+Textos	字符串
+HID, interfaz %d	HID，接口 %d
+Campos	字段
+Descriptor de reporte	报告描述符
+No se pudo leer el informe: %s	无法读取报告：%s
+Analizador USB	USB 分析仪
+El host USB está apagado: se prende en Ajustes, USB.	USB 主机已关闭，可在「设置」中的「USB」页面开启。
+%d dispositivo.	%d 台设备。
+%d dispositivos.	%d 台设备。
+%d rechazado detrás de un hub.	集线器下有 %d 台设备被拒绝接入。
+%d rechazados detrás de un hub.	集线器下有 %d 台设备被拒绝接入。
+%d hub.	%d 台集线器。
+%d hubs.	%d 台集线器。
+No hay nada enchufado.	未接入任何设备。
+Todavía no hay informes. En la placa, en un dispositivo, tocá el botón de guardar.	暂无报告。请在开发板上打开设备详情，点按保存按钮。
+En el host ahora	当前连接的设备
+Abierta en la placa	已在开发板上打开
+Abrir en la placa	在开发板上打开
+Informes guardados	已保存的报告

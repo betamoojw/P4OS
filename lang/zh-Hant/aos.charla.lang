@@ -1,0 +1,83 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+No encontré el servidor (¿la dirección está bien?).	找不到伺服器，請檢查地址。
+No pude conectarme al servidor.	無法連線到伺服器。
+No pude mandar el pedido.	無法傳送請求。
+El servidor no contestó a tiempo.	伺服器響應超時。
+La respuesta no se entiende.	無法解析伺服器響應。
+No hay memoria para la respuesta.	記憶體不足，無法處理響應。
+La placa todavía no tiene la hora: probá en unos segundos.	開發板尚未完成校時，請稍後重試。
+No pude verificar el certificado del servidor.	無法驗證伺服器證書。
+Falló la conexión.	連線失敗。
+El servidor contestó %d.	伺服器返回狀態碼 %d。
+(se cortó: llegó al largo máximo)	（回覆已達長度上限，後續內容已截斷）
+(el modelo no quiso seguir con esto)	（模型拒絕繼續回答）
+(el servicio cortó la respuesta)	（服務已中斷回覆）
+Elegí un servicio en Ajustes.	請在“設定”中選擇服務。
+Falta el modelo del servicio (Ajustes).	請在“設定”中為該服務指定模型。
+No hay nada para mandar.	沒有可傳送的內容。
+No hay memoria para el pedido.	記憶體不足，無法傳送請求。
+La dirección del servicio no es válida (http:// o https://).	服務地址無效，請使用以 http:// 或 https:// 開頭的地址。
+La red está ocupada: probá en un momento.	網路繁忙，請稍後重試。
+No pude empezar el pedido.	無法發起請求。
+(se cortó la conexión)	（連線已斷開）
+ Revisá la clave en Ajustes.	 請在“設定”中檢查金鑰。
+El modelo no contestó nada.	模型未返回任何內容。
+Copiado	已複製
+Escribí abajo para empezar una conversación.	在下方輸入訊息，開始對話。
+Para empezar, agregá un servicio en Ajustes: OpenAI, Anthropic, OpenRouter, Groq, Gemini o un servidor en tu red como Ollama o LM Studio.	請先在“設定”中新增服務。可選擇 OpenAI、Anthropic、OpenRouter、Groq、Gemini，也可使用區域網中的 Ollama 或 LM Studio 等服務。
+No te escuché	沒聽到聲音
+Elegí un servicio de voz a texto en Ajustes.	請在“設定”中選擇語音轉文字服務。
+No pude abrir el micrófono.	無法開啟麥克風。
+El servicio de voz contestó %d.	語音服務返回狀態碼 %d。
+No se entendió nada.	未能識別語音。
+Otro (compatible con OpenAI)	其他（相容 OpenAI）
+Conversación nueva	新對話
+sin modelo	未設定模型
+Ningún servicio	未選擇服務
+No hay voces en la tarjeta (carpeta tts)	記憶卡的 tts 資料夾中沒有語音包
+(cortado)	（已停止）
+Primero elegí un servicio en Ajustes.	請先在“設定”中選擇服務。
+Escuchando… (tocá para terminar)	正在聽…（點選結束）
+Pasando la voz a texto…	正在將語音轉為文字…
+Escribí un mensaje	編寫訊息
+Clave cargada desde el portal	已從管理網頁載入金鑰
+Esperá a que termine la respuesta.	請等待回覆完成。
+Tocá de nuevo para borrarla	再次點選即可刪除
+Conversaciones	對話列表
+Todavía no hay conversaciones guardadas.	暫無已儲存的對話。
+(sin título)	（無標題）
+Mi servidor	我的伺服器
+Agregar servicio	新增服務
+Cada servicio pide su clave, que se saca en su página para desarrolladores. Ollama y LM Studio corren en una computadora de tu red y no piden clave.	請在各服務的開發者頁面獲取對應金鑰。執行在區域網電腦上的 Ollama 和 LM Studio 無需金鑰。
+Ajustes	設定
+Servicios: tocá uno para usarlo o cambiarlo	點選服務即可使用或修改
+ · sin clave	 · 未設定金鑰
+Leer las respuestas en voz alta	自動朗讀回覆
+Tocar una respuesta también la lee; otro toque la corta.	也可點選回覆開始朗讀，再次點選停止。
+Faltan las voces en la tarjeta (carpeta tts).	記憶卡的 tts 資料夾中缺少語音包。
+Voz a texto (el botón del micrófono)	語音轉文字（麥克風按鈕）
+Ninguno	無
+Modelo de voz a texto	語音轉文字模型
+Sirve un servicio con la API de OpenAI que tenga voz a texto: OpenAI, Groq, o un servidor whisper en tu red.	可使用相容 OpenAI API 且支援語音轉文字的服務，例如 OpenAI、Groq 或區域網中的 Whisper 伺服器。
+Instrucciones para el modelo (opcional)	模型指令（可選）
+Por ejemplo: contestá corto y en castellano rioplatense.	例如：請用簡明易懂的中文回答。
+Las claves se guardan en la placa, no en la tarjeta. También se cargan desde la página Charla del portal.	金鑰僅儲存在開發板上，不會寫入記憶卡。也可透過管理網頁的“AI 聊天”頁面填寫金鑰。
+El servicio contestó %d.	服務返回狀態碼 %d。
+El servicio no devolvió modelos.	服務未返回任何模型。
+La dirección empieza con http:// o https://	地址須以 http:// 或 https:// 開頭
+Servicio	服務
+Pidiendo la lista…	正在獲取模型列表…
+No pude pedir la lista.	無法獲取模型列表。
+Tocá de nuevo para borrar el servicio y su clave	再次點選即可刪除該服務及其金鑰
+Usar este servicio	使用此服務
+Nombre	名稱
+Protocolo	協議
+Dirección	地址
+Clave	金鑰
+cargada (escribí otra para cambiarla)	已設定（輸入新金鑰即可更換）
+sin clave	未設定金鑰
+Modelo	模型
+el nombre exacto del modelo	輸入完整、準確的模型名稱
+Ver los modelos del servicio	檢視此服務的模型
+Borrar el servicio	刪除服務

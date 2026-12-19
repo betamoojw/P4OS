@@ -1,0 +1,113 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Pepto (PAL)	Pepto（PAL）
+Colodore	Colodore
+Colores de la comunidad	社群配色
+Pepto (NTSC)	Pepto（NTSC）
+Monitor verde	綠屏顯示器
+Monitor ámbar	琥珀色顯示器
+Blanco y negro	黑白
+Tocá para volver	點一下返回
+Joystick en el puerto %d	搖桿接入埠 %d
+80 columnas (el VDC)	80 列（VDC）
+40 columnas (el VIC)	40 列（VIC）
+Cargando...	正在載入…
+Discos	軟盤
+Disco	磁碟
+Cinta	磁帶
+Cinta (T64)	磁帶（T64）
+Programa	程式
+Cartucho	卡帶
+La máquina sola, para escribir en BASIC	啟動裸機，編寫 BASIC 程式
+Un C128: BASIC 7.0 en 40 u 80 columnas	C128：使用 40 或 80 列顯示的 BASIC 7.0
+Buscando en la tarjeta...	正在搜尋記憶卡…
+%d programa	%d 個程式
+%d programas	%d 個程式
+Faltan %s. Las ROM del C64 tienen dueño y no vienen con la app: copialas a la carpeta c64/bios de la tarjeta (sirven los archivos de otro emulador, como kernal, basic y chargen; también las Open ROMs libres de MEGA65). Para la carga exacta, además, la de la 1541.	缺少 %s。受版許可權制，應用未附帶 C64 的 ROM。請將 ROM 複製到記憶卡的 c64/bios 資料夾。可使用其他模擬器的 kernal、basic 和 chargen 檔案，也可使用 MEGA65 的免費 Open ROMs。精確載入還需要 1541 的 ROM。
+Faltan las ROM	缺少 ROM
+Poné discos (.d64), cintas (.tap, .t64), cartuchos (.crt) o programas (.prg), sueltos o en .zip, en la carpeta %s de la tarjeta, o una carpeta por juego. Hay mucho software libre de la escena del C64.	請將軟盤（.d64）、磁帶（.tap、.t64）、卡帶（.crt）或程式（.prg）檔案放入記憶卡的 %s 資料夾。可直接存放、打包為 .zip，或為每個遊戲單獨建一個子資料夾。C64 社群提供許多免費軟體。
+No hay programas en la tarjeta	記憶卡上沒有程式
+Para el C128 faltan %s en c64/bios (sirven los de otro emulador: basiclo, basichi, el kernal de 16 KB y el chargen de 8 KB).	c64/bios 中缺少 C128 所需的 %s。可使用其他模擬器的 basiclo、basichi、16 KB 的 kernal 和 8 KB 的 chargen 檔案。
+El C128	C128
+Seguir	繼續
+Reiniciar	重置
+Salir	退出
+Guardar aquí	在此存檔
+Volver a lo guardado	讀取存檔
+Mudo	靜音
+Volumen	音量
+Computadora (cambiarla reinicia)	機型（切換後重啟）
+Para el C128 faltan en c64/bios: %s.	c64/bios 中缺少 C128 所需的 %s。
+40 columnas (VIC)	40 列（VIC）
+80 columnas (VDC)	80 列（VDC）
+La pantalla del C128	C128 顯示模式
+Video (cambiarlo reinicia la máquina)	影片制式（切換後重啟）
+Sonido	聲音
+Rápida	快速
+Exacta (1541)	精確（1541）
+Carga de disco	磁碟載入方式
+La exacta necesita la ROM de la 1541 en c64/bios.	使用精確載入時，請將 1541 的 ROM 放入 c64/bios。
+Con las Open ROMs la carga rápida sólo hace LOAD; para lo demás, la exacta.	使用 Open ROMs 時，快速載入僅支援 LOAD 命令。其他操作請使用精確載入。
+La rápida carga al instante; si un juego se cuelga cargando, probá la exacta.	快速載入可立即載入遊戲。如在載入時卡住，請嘗試精確載入。
+No	關
+Sí	開
+Acelerar mientras carga	載入時加速
+Todos los programas	所有程式
+Sólo este	僅當前軟盤
+Estos ajustes valen para	設定適用範圍
+Joystick: A elige, B vuelve, L y R cambian de pestaña.	手柄操作：按 A 選擇，按 B 返回，按 L 或 R 切換標籤頁。
+Disquetera	軟碟機
+Sacar el disco	彈出軟盤
+No hay un disco puesto.	軟碟機中沒有軟盤。
+Los discos de este juego	此遊戲的軟盤
+Poner otro de la tarjeta	從記憶卡換一張軟盤
+Ver más	檢視更多
+Datasette	Datasette 磁帶機
+Sacar la cinta	彈出磁帶
+No hay una cinta puesta.	未插入磁帶。
+Sacar el cartucho (reinicia)	拔出卡帶並重啟
+Escribir por vos	自動輸入
+Puerto 1	埠 1
+Puerto 2	埠 2
+El joystick está en el	搖桿埠
+Casi todos los juegos usan el puerto 2; si el tuyo no se mueve, probá el 1.	大多數遊戲使用埠 2。如果搖桿無響應，請嘗試埠 1。
+Sin teclado USB	未連線 USB 鍵盤時
+Siempre	始終顯示
+Nunca	從不
+El teclado en la pantalla	螢幕鍵盤
+Botón B (y la primera tecla junto a FIRE)	B 鍵（以及 FIRE 旁的第一個鍵）
+Botón L (la segunda)	L 鍵（第二個）
+Botón R (la tercera)	R 鍵（第三個）
+Chico	小
+Mediano	中
+Grande	大
+Oculto	隱藏
+El joystick en la pantalla	螢幕搖桿
+Paleta	調色盤
+Completo	完整
+Fino	窄
+Sin borde	無邊框
+Borde	邊框
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Máscara de monitor CRT	CRT 蔭罩
+Colores suaves de TV	柔和電視色彩
+Brillo	亮度
+Saturación	飽和度
+Llenar	填充
+Entera (nítida)	全解析度（清晰）
+Escala	縮放
+Guardado	已儲存
+Puesto	已插入
+Máquina	主機
+Medios	介質
+Controles	操控
+Imagen	畫面
+No se pudo leer el archivo	無法讀取檔案
+Este cartucho no se puede usar	無法使用此卡帶
+El archivo está dañado o no es de C64	檔案已損壞或不是 C64 格式
+Faltan las ROM del C128: %s.\nPonelas en la carpeta c64/bios de la tarjeta.	C128 缺少 ROM：%s。\n請將所需檔案放入記憶卡的 c64/bios 資料夾。
+Faltan las ROM del C64: %s.\nPonelas en la carpeta c64/bios de la tarjeta.	C64 缺少 ROM：%s。\n請將所需檔案放入記憶卡的 c64/bios 資料夾。
+Falta memoria	記憶體不足
+Otra app está usando el procesador	其他應用正在使用處理器

@@ -4,7 +4,7 @@
  * Simbolos que el firmware le presta a las apps dinamicas.
  * Librerias: lvgl__lvgl, lvgl_port_lib, aos_hal, aos_ui, aos_apps, aos_board, aos_fonts, aos_usb, aos_io, monocypher, aos_ssh, aos_154
  * Mas 188 funciones de libc/libm agregadas a mano.
- * Total: 3836 simbolos.
+ * Total: 3896 simbolos.
  */
 
 #include <stddef.h>
@@ -112,6 +112,8 @@ extern int aos_audio_list_scan;
 extern int aos_audio_name_cmp;
 extern int aos_audio_open;
 extern int aos_audio_open_src;
+extern int aos_audio_out_close;
+extern int aos_audio_out_open;
 extern int aos_audio_p4_start;
 extern int aos_audio_p4_up;
 extern int aos_audio_p4_worker_core;
@@ -176,8 +178,11 @@ extern int aos_claude_refresh_now;
 extern int aos_claude_start;
 extern int aos_claude_status;
 extern int aos_claude_widget_register;
+extern int aos_clock_faces;
 extern int aos_clock_lock_widget_register;
 extern int aos_clock_service_tick;
+extern int aos_clock_widget_create;
+extern int aos_clock_widget_tick;
 extern int aos_day_name;
 extern int aos_dev_fps;
 extern int aos_dev_init;
@@ -331,6 +336,7 @@ extern int aos_hal_code_sync;
 extern int aos_hal_coredump_boot_check;
 extern int aos_hal_coredump_erase;
 extern int aos_hal_coredump_info;
+extern int aos_hal_coredump_log_path;
 extern int aos_hal_coredump_mark_read;
 extern int aos_hal_coredump_read;
 extern int aos_hal_coredump_test_panic;
@@ -386,8 +392,11 @@ extern int aos_hal_hmac_sha256;
 extern int aos_hal_http_body;
 extern int aos_hal_http_get;
 extern int aos_hal_http_len;
+extern int aos_hal_http_read;
 extern int aos_hal_http_release;
 extern int aos_hal_http_request;
+extern int aos_hal_http_request_bin;
+extern int aos_hal_http_request_stream;
 extern int aos_hal_http_state;
 extern int aos_hal_http_status;
 extern int aos_hal_image_decode;
@@ -465,6 +474,9 @@ extern int aos_hal_media_info;
 extern int aos_hal_media_link;
 extern int aos_hal_media_peer;
 extern int aos_hal_media_player;
+extern int aos_hal_mem_book;
+extern int aos_hal_mem_book_apps;
+extern int aos_hal_mem_mark;
 extern int aos_hal_mic_available;
 extern int aos_hal_mic_close;
 extern int aos_hal_mic_gain_get;
@@ -531,6 +543,11 @@ extern int aos_hal_net_wired;
 extern int aos_hal_net_wired_ip;
 extern int aos_hal_net_wired_set;
 extern int aos_hal_netif_list;
+extern int aos_hal_netout_devices;
+extern int aos_hal_netout_scan;
+extern int aos_hal_netout_scanning;
+extern int aos_hal_netout_select;
+extern int aos_hal_netout_status;
 extern int aos_hal_night_info;
 extern int aos_hal_night_sleep_enable;
 extern int aos_hal_night_sleep_enabled;
@@ -646,6 +663,11 @@ extern int aos_hal_retro_hw_reload;
 extern int aos_hal_retro_scale;
 extern int aos_hal_rtc_alarm_clear;
 extern int aos_hal_rtc_alarm_set;
+extern int aos_hal_say;
+extern int aos_hal_say_busy;
+extern int aos_hal_say_has;
+extern int aos_hal_say_lang;
+extern int aos_hal_say_stop;
 extern int aos_hal_scan_start;
 extern int aos_hal_scan_status;
 extern int aos_hal_scan_stop;
@@ -707,6 +729,8 @@ extern int aos_hal_time_now;
 extern int aos_hal_time_set;
 extern int aos_hal_timezone_get;
 extern int aos_hal_timezone_set;
+extern int aos_hal_touch_cal_get;
+extern int aos_hal_touch_cal_set;
 extern int aos_hal_touch_counters;
 extern int aos_hal_touch_frame;
 extern int aos_hal_touch_frame_n;
@@ -734,8 +758,14 @@ extern int aos_hal_usb_busy;
 extern int aos_hal_usb_card_away;
 extern int aos_hal_usb_click;
 extern int aos_hal_usb_connected;
+extern int aos_hal_usb_descriptors;
+extern int aos_hal_usb_device_detail;
 extern int aos_hal_usb_devices;
 extern int aos_hal_usb_gamepad;
+extern int aos_hal_usb_hid_report_desc;
+extern int aos_hal_usb_hid_watch;
+extern int aos_hal_usb_hid_watch_dropped;
+extern int aos_hal_usb_hid_watch_read;
 extern int aos_hal_usb_host_devices;
 extern int aos_hal_usb_host_info;
 extern int aos_hal_usb_host_on;
@@ -775,6 +805,7 @@ extern int aos_hal_usb_raw_stream_start;
 extern int aos_hal_usb_raw_stream_stats;
 extern int aos_hal_usb_raw_stream_stop;
 extern int aos_hal_usb_raw_transfer;
+extern int aos_hal_usb_refused;
 extern int aos_hal_usb_restore;
 extern int aos_hal_usb_serial_close;
 extern int aos_hal_usb_serial_count;
@@ -1217,6 +1248,12 @@ extern int aos_net_p4_scan_done;
 extern int aos_net_p4_scan_start;
 extern int aos_net_p4_start;
 extern int aos_net_p4_up;
+extern int aos_netout_active;
+extern int aos_netout_feed;
+extern int aos_netout_music_flush;
+extern int aos_netout_music_put;
+extern int aos_netout_music_release;
+extern int aos_netout_music_resync;
 extern int aos_notif_act;
 extern int aos_notif_action_failed;
 extern int aos_notif_open_of;
@@ -1333,6 +1370,9 @@ extern int aos_serial_trigger_remove;
 extern int aos_serial_trigger_rename;
 extern int aos_serial_trigger_set;
 extern int aos_settings_font;
+extern int aos_setup_check;
+extern int aos_setup_open;
+extern int aos_setup_start;
 extern int aos_sshkey_ui_cancel;
 extern int aos_sshkey_ui_layout;
 extern int aos_sshkey_ui_tick;
@@ -1361,6 +1401,7 @@ extern int aos_sym_44;
 extern int aos_sym_72;
 extern int aos_sys_status_start;
 extern int aos_tasks_p4_start;
+extern int aos_text_fold;
 extern int aos_text_font_has;
 extern int aos_text_safe;
 extern int aos_textfield_accent;
@@ -1430,6 +1471,7 @@ extern int aos_ui_home;
 extern int aos_ui_home_layer;
 extern int aos_ui_hwkbd_handler;
 extern int aos_ui_hwmouse_handler;
+extern int aos_ui_in_app;
 extern int aos_ui_init;
 extern int aos_ui_inject_drag;
 extern int aos_ui_inject_drag_rest;
@@ -1441,6 +1483,9 @@ extern int aos_ui_landscape;
 extern int aos_ui_lock_album;
 extern int aos_ui_lock_album_set;
 extern int aos_ui_make_room;
+extern int aos_ui_mem_icons;
+extern int aos_ui_mem_lang;
+extern int aos_ui_mem_wallpaper;
 extern int aos_ui_notif_open;
 extern int aos_ui_notify;
 extern int aos_ui_notify_uid;
@@ -3717,6 +3762,21 @@ extern int music_cover_request;
 extern int music_cover_take;
 extern int music_folder_cover;
 extern int namelist_has;
+extern int netout_cast_session;
+extern int netout_discover;
+extern int netout_dlna_describe;
+extern int netout_dlna_session;
+extern int netout_my_ip;
+extern int netout_playing;
+extern int netout_raop_session;
+extern int netout_read;
+extern int netout_sample_gain;
+extern int netout_set_why;
+extern int netout_should_stop;
+extern int netout_stream_fetched;
+extern int netout_stream_url;
+extern int netout_txt_get;
+extern int netout_volume;
 extern int nt_bench;
 extern int nt_bench_start;
 extern int nt_bench_stop;
@@ -3951,6 +4011,8 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_audio_name_cmp),
     ESP_ELFSYM_EXPORT(aos_audio_open),
     ESP_ELFSYM_EXPORT(aos_audio_open_src),
+    ESP_ELFSYM_EXPORT(aos_audio_out_close),
+    ESP_ELFSYM_EXPORT(aos_audio_out_open),
     ESP_ELFSYM_EXPORT(aos_audio_p4_start),
     ESP_ELFSYM_EXPORT(aos_audio_p4_up),
     ESP_ELFSYM_EXPORT(aos_audio_p4_worker_core),
@@ -4015,8 +4077,11 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_claude_start),
     ESP_ELFSYM_EXPORT(aos_claude_status),
     ESP_ELFSYM_EXPORT(aos_claude_widget_register),
+    ESP_ELFSYM_EXPORT(aos_clock_faces),
     ESP_ELFSYM_EXPORT(aos_clock_lock_widget_register),
     ESP_ELFSYM_EXPORT(aos_clock_service_tick),
+    ESP_ELFSYM_EXPORT(aos_clock_widget_create),
+    ESP_ELFSYM_EXPORT(aos_clock_widget_tick),
     ESP_ELFSYM_EXPORT(aos_day_name),
     ESP_ELFSYM_EXPORT(aos_dev_fps),
     ESP_ELFSYM_EXPORT(aos_dev_init),
@@ -4170,6 +4235,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_coredump_boot_check),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_erase),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_info),
+    ESP_ELFSYM_EXPORT(aos_hal_coredump_log_path),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_mark_read),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_read),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_test_panic),
@@ -4225,8 +4291,11 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_http_body),
     ESP_ELFSYM_EXPORT(aos_hal_http_get),
     ESP_ELFSYM_EXPORT(aos_hal_http_len),
+    ESP_ELFSYM_EXPORT(aos_hal_http_read),
     ESP_ELFSYM_EXPORT(aos_hal_http_release),
     ESP_ELFSYM_EXPORT(aos_hal_http_request),
+    ESP_ELFSYM_EXPORT(aos_hal_http_request_bin),
+    ESP_ELFSYM_EXPORT(aos_hal_http_request_stream),
     ESP_ELFSYM_EXPORT(aos_hal_http_state),
     ESP_ELFSYM_EXPORT(aos_hal_http_status),
     ESP_ELFSYM_EXPORT(aos_hal_image_decode),
@@ -4304,6 +4373,9 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_media_link),
     ESP_ELFSYM_EXPORT(aos_hal_media_peer),
     ESP_ELFSYM_EXPORT(aos_hal_media_player),
+    ESP_ELFSYM_EXPORT(aos_hal_mem_book),
+    ESP_ELFSYM_EXPORT(aos_hal_mem_book_apps),
+    ESP_ELFSYM_EXPORT(aos_hal_mem_mark),
     ESP_ELFSYM_EXPORT(aos_hal_mic_available),
     ESP_ELFSYM_EXPORT(aos_hal_mic_close),
     ESP_ELFSYM_EXPORT(aos_hal_mic_gain_get),
@@ -4370,6 +4442,11 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_net_wired_ip),
     ESP_ELFSYM_EXPORT(aos_hal_net_wired_set),
     ESP_ELFSYM_EXPORT(aos_hal_netif_list),
+    ESP_ELFSYM_EXPORT(aos_hal_netout_devices),
+    ESP_ELFSYM_EXPORT(aos_hal_netout_scan),
+    ESP_ELFSYM_EXPORT(aos_hal_netout_scanning),
+    ESP_ELFSYM_EXPORT(aos_hal_netout_select),
+    ESP_ELFSYM_EXPORT(aos_hal_netout_status),
     ESP_ELFSYM_EXPORT(aos_hal_night_info),
     ESP_ELFSYM_EXPORT(aos_hal_night_sleep_enable),
     ESP_ELFSYM_EXPORT(aos_hal_night_sleep_enabled),
@@ -4485,6 +4562,11 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_retro_scale),
     ESP_ELFSYM_EXPORT(aos_hal_rtc_alarm_clear),
     ESP_ELFSYM_EXPORT(aos_hal_rtc_alarm_set),
+    ESP_ELFSYM_EXPORT(aos_hal_say),
+    ESP_ELFSYM_EXPORT(aos_hal_say_busy),
+    ESP_ELFSYM_EXPORT(aos_hal_say_has),
+    ESP_ELFSYM_EXPORT(aos_hal_say_lang),
+    ESP_ELFSYM_EXPORT(aos_hal_say_stop),
     ESP_ELFSYM_EXPORT(aos_hal_scan_start),
     ESP_ELFSYM_EXPORT(aos_hal_scan_status),
     ESP_ELFSYM_EXPORT(aos_hal_scan_stop),
@@ -4546,6 +4628,8 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_time_set),
     ESP_ELFSYM_EXPORT(aos_hal_timezone_get),
     ESP_ELFSYM_EXPORT(aos_hal_timezone_set),
+    ESP_ELFSYM_EXPORT(aos_hal_touch_cal_get),
+    ESP_ELFSYM_EXPORT(aos_hal_touch_cal_set),
     ESP_ELFSYM_EXPORT(aos_hal_touch_counters),
     ESP_ELFSYM_EXPORT(aos_hal_touch_frame),
     ESP_ELFSYM_EXPORT(aos_hal_touch_frame_n),
@@ -4573,8 +4657,14 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_usb_card_away),
     ESP_ELFSYM_EXPORT(aos_hal_usb_click),
     ESP_ELFSYM_EXPORT(aos_hal_usb_connected),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_descriptors),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_device_detail),
     ESP_ELFSYM_EXPORT(aos_hal_usb_devices),
     ESP_ELFSYM_EXPORT(aos_hal_usb_gamepad),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_hid_report_desc),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_hid_watch),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_hid_watch_dropped),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_hid_watch_read),
     ESP_ELFSYM_EXPORT(aos_hal_usb_host_devices),
     ESP_ELFSYM_EXPORT(aos_hal_usb_host_info),
     ESP_ELFSYM_EXPORT(aos_hal_usb_host_on),
@@ -4614,6 +4704,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_usb_raw_stream_stats),
     ESP_ELFSYM_EXPORT(aos_hal_usb_raw_stream_stop),
     ESP_ELFSYM_EXPORT(aos_hal_usb_raw_transfer),
+    ESP_ELFSYM_EXPORT(aos_hal_usb_refused),
     ESP_ELFSYM_EXPORT(aos_hal_usb_restore),
     ESP_ELFSYM_EXPORT(aos_hal_usb_serial_close),
     ESP_ELFSYM_EXPORT(aos_hal_usb_serial_count),
@@ -5056,6 +5147,12 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_net_p4_scan_start),
     ESP_ELFSYM_EXPORT(aos_net_p4_start),
     ESP_ELFSYM_EXPORT(aos_net_p4_up),
+    ESP_ELFSYM_EXPORT(aos_netout_active),
+    ESP_ELFSYM_EXPORT(aos_netout_feed),
+    ESP_ELFSYM_EXPORT(aos_netout_music_flush),
+    ESP_ELFSYM_EXPORT(aos_netout_music_put),
+    ESP_ELFSYM_EXPORT(aos_netout_music_release),
+    ESP_ELFSYM_EXPORT(aos_netout_music_resync),
     ESP_ELFSYM_EXPORT(aos_notif_act),
     ESP_ELFSYM_EXPORT(aos_notif_action_failed),
     ESP_ELFSYM_EXPORT(aos_notif_open_of),
@@ -5172,6 +5269,9 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_serial_trigger_rename),
     ESP_ELFSYM_EXPORT(aos_serial_trigger_set),
     ESP_ELFSYM_EXPORT(aos_settings_font),
+    ESP_ELFSYM_EXPORT(aos_setup_check),
+    ESP_ELFSYM_EXPORT(aos_setup_open),
+    ESP_ELFSYM_EXPORT(aos_setup_start),
     ESP_ELFSYM_EXPORT(aos_sshkey_ui_cancel),
     ESP_ELFSYM_EXPORT(aos_sshkey_ui_layout),
     ESP_ELFSYM_EXPORT(aos_sshkey_ui_tick),
@@ -5200,6 +5300,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_sym_72),
     ESP_ELFSYM_EXPORT(aos_sys_status_start),
     ESP_ELFSYM_EXPORT(aos_tasks_p4_start),
+    ESP_ELFSYM_EXPORT(aos_text_fold),
     ESP_ELFSYM_EXPORT(aos_text_font_has),
     ESP_ELFSYM_EXPORT(aos_text_safe),
     ESP_ELFSYM_EXPORT(aos_textfield_accent),
@@ -5269,6 +5370,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_ui_home_layer),
     ESP_ELFSYM_EXPORT(aos_ui_hwkbd_handler),
     ESP_ELFSYM_EXPORT(aos_ui_hwmouse_handler),
+    ESP_ELFSYM_EXPORT(aos_ui_in_app),
     ESP_ELFSYM_EXPORT(aos_ui_init),
     ESP_ELFSYM_EXPORT(aos_ui_inject_drag),
     ESP_ELFSYM_EXPORT(aos_ui_inject_drag_rest),
@@ -5280,6 +5382,9 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_ui_lock_album),
     ESP_ELFSYM_EXPORT(aos_ui_lock_album_set),
     ESP_ELFSYM_EXPORT(aos_ui_make_room),
+    ESP_ELFSYM_EXPORT(aos_ui_mem_icons),
+    ESP_ELFSYM_EXPORT(aos_ui_mem_lang),
+    ESP_ELFSYM_EXPORT(aos_ui_mem_wallpaper),
     ESP_ELFSYM_EXPORT(aos_ui_notif_open),
     ESP_ELFSYM_EXPORT(aos_ui_notify),
     ESP_ELFSYM_EXPORT(aos_ui_notify_uid),
@@ -7556,6 +7661,21 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(music_cover_take),
     ESP_ELFSYM_EXPORT(music_folder_cover),
     ESP_ELFSYM_EXPORT(namelist_has),
+    ESP_ELFSYM_EXPORT(netout_cast_session),
+    ESP_ELFSYM_EXPORT(netout_discover),
+    ESP_ELFSYM_EXPORT(netout_dlna_describe),
+    ESP_ELFSYM_EXPORT(netout_dlna_session),
+    ESP_ELFSYM_EXPORT(netout_my_ip),
+    ESP_ELFSYM_EXPORT(netout_playing),
+    ESP_ELFSYM_EXPORT(netout_raop_session),
+    ESP_ELFSYM_EXPORT(netout_read),
+    ESP_ELFSYM_EXPORT(netout_sample_gain),
+    ESP_ELFSYM_EXPORT(netout_set_why),
+    ESP_ELFSYM_EXPORT(netout_should_stop),
+    ESP_ELFSYM_EXPORT(netout_stream_fetched),
+    ESP_ELFSYM_EXPORT(netout_stream_url),
+    ESP_ELFSYM_EXPORT(netout_txt_get),
+    ESP_ELFSYM_EXPORT(netout_volume),
     ESP_ELFSYM_EXPORT(nt_bench),
     ESP_ELFSYM_EXPORT(nt_bench_start),
     ESP_ELFSYM_EXPORT(nt_bench_stop),

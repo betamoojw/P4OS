@@ -41,7 +41,8 @@ with its size and SHA-256 and the place on the card it goes to. A file "from"
 the tree (a language pack) is published with this release under a flat name
 (lang-en-_portal.lang); an "asset" (emoji.pak, c6.bin) is one a release
 already has, by store/packs.json. Only the official source's are read by the
-board, and only into lang/<code>/_*.lang, fonts/*.pak, icons/*.pak and firmware/*.bin.
+board, and only into lang/<code>/_*.lang, fonts/*.pak, icons/*.pak, zigbee/
+tables, firmware/*.bin and tts/ voice files.
 
 A package, <file>.p4app, is a zip WITHOUT compression whose paths are the
 card's: apps/<file>.so, the modules the app loads itself in apps/<app>/, its
@@ -207,7 +208,10 @@ def load_packs():
     return packs
 
 
-SYS_PATH = re.compile(r"lang/(?:[a-z]{2}|zh-Hans|zh-Hant)/_[a-z0-9_]+\.lang|(?:fonts|icons)/[a-z0-9_]+\.pak|zigbee/[a-z0-9_]+\.(?:bin|txt)|firmware/[a-z0-9_]+\.bin")
+SYS_PATH = re.compile(
+    r"lang/(?:[a-z]{2}|zh-Hans|zh-Hant)/_[a-z0-9_]+\.lang|(?:fonts|icons)/[a-z0-9_]+\.pak|"
+    r"zigbee/[a-z0-9_]+\.(?:bin|txt)|firmware/[a-z0-9_]+\.bin|tts/[a-z]{2}-[A-Z]{2}_[a-z0-9_]+\.bin"
+)
 SYS_FW_MIN = "0.30.0"           # the first firmware that knows what a part of the system is
 
 
@@ -610,7 +614,10 @@ def build_app(app_dir, m, a, since, icons, abi):
         name = {"es": d["name"]}
         for code in sorted(os.listdir(os.path.join(ROOT, "lang"))):
             if os.path.isdir(os.path.join(ROOT, "lang", code)) and code != "xx":
-                name[code] = lang_lookup(code, app_id, d["name"]) or d["name"]
+                # the app's own catalogue, else the system's: the names of the
+                # apps the system lists are translated there too (Explorador)
+                name[code] = (lang_lookup(code, app_id, d["name"]) or lang_lookup(code, "_sistema", d["name"])
+                              or d["name"])
     colors = m.get("colors") or d.get("colors") or ["3A3A3C", "1C1C1E"]
 
     files = {"apps/%s.so" % file: so}

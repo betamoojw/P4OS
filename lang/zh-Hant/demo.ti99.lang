@@ -1,0 +1,99 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Cartucho	卡帶
+Disco	磁碟
+Normal	標準
+Viva	鮮豔
+Televisor	老式電視
+Grises	灰度
+Fósforo verde	綠色熒光屏
+Ámbar	琥珀色
+Discos	軟盤
+Menú	選單
+Teclado	鍵盤
+Joystick	搖桿
+Tocá para volver	點一下返回
+Cargando...	正在載入…
+Buscando cartuchos y discos...	正在查詢卡帶和磁碟…
+  ·  con disco	  ·  含磁碟
+Faltan las ROM de la consola	缺少主機 ROM
+Las ROM de la TI-99/4A son de Texas Instruments y no vienen con la app. Poné en la carpeta %s de la tarjeta las de la consola (994arom.bin y 994agrom.bin, sueltas o en ti99_4a.zip) y, para los discos, la del controlador (disk.bin, o ti99_fdc.zip).	TI-99/4A 的 ROM 歸德州儀器所有，應用未隨附。請將主機 ROM 檔案 994arom.bin 和 994agrom.bin 放入記憶卡的 %s 資料夾，也可打包為 ti99_4a.zip。要使用磁碟，還需放入控制器 ROM（disk.bin 或 ti99_fdc.zip）。
+%d cartucho o disco	%d 個卡帶或磁碟
+%d cartuchos y discos	共 %d 個卡帶和磁碟
+No hay cartuchos ni discos en la tarjeta	記憶卡上沒有卡帶或磁碟
+Poné cartuchos (.rpk, o los .bin de cada uno: C, D, G) y discos (.dsk) en la carpeta %s de la tarjeta, sueltos, en un .zip o una carpeta por juego. Mientras tanto, prendé la consola de arriba y escribí en TI BASIC.	請將卡帶（.rpk 或每個卡帶的 C、D、G 三類 .bin 檔案）和磁碟（.dsk）放入記憶卡的 %s 資料夾。可以直接存放、打包為 .zip，或每款遊戲單獨建一個資料夾。也可以先啟動上方的主機，編寫 TI BASIC 程式。
+Faltan la ROM y las GROM de la consola	缺少主機 ROM 和 GROM
+Falta la ROM de la consola	缺少主機 ROM
+Faltan las GROM de la consola	缺少主機 GROM
+El cartucho no tiene layout.xml	卡帶缺少 layout.xml
+El cartucho no tiene ROM ni GROM	卡帶缺少 ROM 和 GROM
+Falta memoria	記憶體不足
+No	否
+Sí	是
+Seguir	繼續
+Reiniciar	重置
+Salir	退出
+Mudo	靜音
+Volumen	音量
+Todos los programas	所有程式
+Sólo este	僅當前程式
+Estos ajustes valen para	設定適用範圍
+Joystick: A elige, B vuelve, START sigue jugando.	手柄操作：按 A 選擇，B 返回，START 繼續遊戲。
+Colores	顏色
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Suave	柔和
+Marcada	強烈
+Máscara de televisor	電視蔭罩
+Brillo	亮度
+Entero	整數縮放
+Fino	窄
+Sin borde	無邊框
+Borde	邊框
+Entera (nítida)	全解析度（清晰）
+Llenar	填充
+Escala	縮放
+Vacía	空
+Ninguno	無
+Cambiar	更改
+El cartucho	卡帶
+El disco de	驅動器中的磁碟
+Volver	返回
+Disco nuevo	新建磁碟
+Cambiar el cartucho arranca la máquina de nuevo.	更換卡帶會重啟主機。
+El disco cambia en el momento, con la máquina andando. Lo que el programa escribe en él queda en una copia aparte.	主機執行時可立即更換磁碟。程式寫入的內容會另存到副本中。
+No hay cartuchos en la carpeta ti99/ de la tarjeta.	記憶卡的 ti99/ 資料夾中沒有卡帶。
+No hay discos en la carpeta ti99/ de la tarjeta: tocá \"Disco nuevo\".	記憶卡的 ti99/ 資料夾中沒有磁碟，請點按「新建磁碟」。
+Sin el controlador de disco: falta su ROM (disk.bin) en la carpeta ti99/bios/.	無法使用磁碟控制器，ti99/bios/ 資料夾中缺少控制器 ROM（disk.bin）。
+El controlador de disco está apagado (abajo).	磁碟控制器已關閉，可在下方開啟。
+Este cartucho para todos los discos	所有磁碟都使用此卡帶
+Expansión de memoria de 32K	擴充套件 32K 記憶體
+Controlador de disco	磁碟控制器
+Elegir el cartucho solo al prender	開機時自動選擇卡帶
+ALPHA LOCK al prender	開機時啟用 ALPHA LOCK
+La memoria y el controlador valen al prender de nuevo:	記憶體和控制器設定將在下次開機時生效。
+Prender de nuevo	重新開機
+Siempre	始終顯示
+Nunca	從不
+Sin teclado físico	未連線實體鍵盤時顯示
+Teclado en pantalla	螢幕鍵盤
+Con \"Sin teclado físico\", se oculta solo cuando hay un teclado enchufado en la placa. La tecla Teclado de la barra lo muestra y lo oculta igual.	選擇「未連線實體鍵盤時」後，接入鍵盤會自動隱藏螢幕鍵盤。仍可用工具欄的「鍵盤」按鈕將其顯示或隱藏。
+Joystick en pantalla	螢幕搖桿
+Cursor (FCTN)	游標（FCTN）
+Joystick 1	搖桿 1
+Flechas del teclado físico	實體鍵盤方向鍵
+Joystick 2	搖桿 2
+El primer joystick USB es	第一個 USB 手柄用作
+Un segundo joystick USB es el otro.	第二個 USB 手柄會自動分配給另一個搖桿。
+Botón B	B 鍵
+Botón L	L 鍵
+Botón R	R 鍵
+Teclas en los botones del joystick	手柄按鍵對映
+A es el disparo del joystick; START abre este menú.	按 A 開火，按 START 開啟此選單。
+No se pudo crear el disco	無法建立磁碟
+Juego	遊戲
+Imagen	畫面
+Máquina	主機
+Controles	操控
+Otra app está usando el procesador	其他應用正在使用處理器

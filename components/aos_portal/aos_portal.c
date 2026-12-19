@@ -54,6 +54,7 @@
  *   GET  /api/log?from=                the log ring since a position
  *   GET  /api/log?prev=1&from=         the previous boot's tail (kept across a restart)
  *   /api/ota, /api/coredump            firmware updates and the last panic (aos_portal_system.c)
+ *   GET/POST /api/say                  speech: the voices on the card; {"text","lang"} or {"stop":true}
  *   POST /api/restart
  *
  * No authentication: this is a bench device on a home network, the same
@@ -342,6 +343,37 @@ static void api_nav(aos_httpd_req_t *r)
  *      paste, also typed into the field being edited ({"pasted": bool})
  * The Pantalla page's box: text from the Mac to the board and back
  * (aos_textsel.c). */
+/* GET: whether it speaks and which voices the card has. POST {"text",
+ * "lang"} says it (aos_hal_say_lang); {"stop": true} cuts it. */
+static void api_say(aos_httpd_req_t *r, bool post)
+{
+    if (post) {
+        char *b = aos_httpd_body_all(r, 32 * 1024);
+        cJSON *j = b ? cJSON_Parse(b) : NULL;
+        free(b);
+        if (cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(j, "stop"))) {
+            aos_hal_say_stop();
+            cJSON_Delete(j);
+            send_cjson(r, 200, cJSON_CreateObject());
+            return;
+        }
+        const char *text = jstr(j, "text"), *lang = jstr(j, "lang");
+        if (!text) { cJSON_Delete(j); send_err(r, 400, "text"); return; }
+        bool ok = aos_hal_say_lang(text, lang);
+        cJSON_Delete(j);
+        if (!ok) { send_err(r, 404, _("no hay una voz para ese idioma en la tarjeta (/tts)")); return; }
+        send_cjson(r, 200, cJSON_CreateObject());
+        return;
+    }
+    cJSON *o = cJSON_CreateObject();
+    cJSON_AddBoolToObject(o, "busy", aos_hal_say_busy());
+    cJSON *v = cJSON_AddArrayToObject(o, "voices");
+    static const char *const CODES[] = { "es-ES", "en-US", "en-GB", "de-DE", "fr-FR", "it-IT" };
+    for (size_t i = 0; i < sizeof CODES / sizeof CODES[0]; i++)
+        if (aos_hal_say_has(CODES[i])) cJSON_AddItemToArray(v, cJSON_CreateString(CODES[i]));
+    send_cjson(r, 200, o);
+}
+
 static void api_clip(aos_httpd_req_t *r, bool post)
 {
     if (!post) {
@@ -598,6 +630,18 @@ static void api_usb(aos_httpd_req_t *r)
             if (dv[i].hub_port) cJSON_AddNumberToObject(d, "hub_port", dv[i].hub_port);
             cJSON_AddStringToObject(d, "uses", dv[i].uses);
             cJSON_AddItemToArray(da, d);
+        }
+        /* what a hub has and the host could not take (aos_hal_usb_refused) */
+        aos_usb_refused_t rf[4];
+        int nr = aos_hal_usb_refused(rf, 4);
+        cJSON *ra = cJSON_AddArrayToObject(o, "refused");
+        for (int i = 0; i < nr; i++) {
+            cJSON *d = cJSON_CreateObject();
+            cJSON_AddStringToObject(d, "pins", rf[i].port == AOS_HAL_USB_HOST_HEADER ? "21/23" : "25/27");
+            cJSON_AddNumberToObject(d, "hub_port", rf[i].hub_port);
+            cJSON_AddStringToObject(d, "speed", rf[i].speed == 1 ? "full" : "low");
+            cJSON_AddStringToObject(d, "why", "tt");
+            cJSON_AddItemToArray(ra, d);
         }
         /* gamepads, live: to see a pad's buttons and axes from the computer */
         cJSON *ga = cJSON_AddArrayToObject(o, "gamepads");
@@ -1767,6 +1811,7 @@ static void handler(aos_httpd_req_t *r)
     else if (post && !strcmp(p, "touch")) api_touch(r);
     else if (post && !strcmp(p, "nav")) api_nav(r);
     else if (!strcmp(p, "clip")) api_clip(r, post);
+    else if (!strcmp(p, "say")) api_say(r, post);
     else if (post && !strcmp(p, "open")) api_open(r);
     else if (get && !strcmp(p, "apps")) api_apps(r);
     else if (get && !strcmp(p, "apps/icon")) api_app_icon(r);

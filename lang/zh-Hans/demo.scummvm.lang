@@ -1,0 +1,50 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Tocá de nuevo para salir del juego (lo que no guardaste se pierde)	再点一次退出游戏，未保存的进度将丢失
+Menú	菜单
+Teclado	键盘
+Derecho	右键
+Saltar	跳过
+Salir	退出
+Panel táctil\n\nMové el puntero y tocá para hacer clic.\nDos dedos o mantener apretado: botón derecho.	触控板\n\n滑动手指移动指针，轻点即可单击。\n双指轻点或长按相当于单击右键。
+Abriendo %s...	正在打开 %s…
+Tocá para volver	点按返回
+No se pudo arrancar ScummVM	无法启动 ScummVM
+ScummVM se detuvo	ScummVM 已停止运行
+ScummVM no reconoce los archivos de esta carpeta	ScummVM 无法识别此文件夹中的文件
+No reconocido	无法识别
+1 juego	1 个游戏
+%d juegos	%d 个游戏
+No hay juegos todavía.\n\nCopiá cada juego en una carpeta propia dentro de scummvm/ en la tarjeta (por ejemplo scummvm/monkey/), con sus archivos tal como vienen: ScummVM lo reconoce solo.\n\nEn la Tienda están los juegos libres que ScummVM puede repartir: Beneath a Steel Sky, Flight of the Amazon Queen, Lure of the Temptress y Drascula.	暂无游戏。\n\n请在存储卡的 scummvm/ 目录下为每款游戏单独建一个文件夹（如 scummvm/monkey/），将游戏文件原样复制进去，ScummVM 会自动识别。\n\n商店中有四款获准由 ScummVM 免费分发的游戏，分别是 Beneath a Steel Sky、Flight of the Amazon Queen、Lure of the Temptress 和 Drascula。
+Desempacando %s... %d%%	正在解压 %s… %d%%
+Reconociendo %s...	正在识别 %s…
+Buscando juegos...	正在查找游戏…
+Ajustes	设置
+Cuando el juego pide texto	游戏要求输入文字时
+Siempre	始终显示
+Sin teclado conectado	未连接键盘时
+Nunca	从不
+Teclado en pantalla	屏幕键盘
+Con un teclado USB o Bluetooth conectado se escribe con él. El botón del teclado en la barra del juego lo muestra y lo oculta en cualquier momento.	连接 USB 或蓝牙键盘后即可直接打字。随时点按游戏工具栏上的键盘按钮，即可显示或隐藏屏幕键盘。
+Tocar es hacer clic	点按即单击
+Como un trackpad	触控板模式
+El dedo	触控方式
+Tocar hace clic donde tocás; arrastrar mueve el puntero sin hacer clic; mantener apretado o tocar con dos dedos es el botón derecho. Como trackpad, el dedo mueve el puntero y un toque hace clic donde está. Un mouse USB o Bluetooth anda siempre.	点按即可在触点处单击。拖动只移动指针，长按或双指轻点相当于单击右键。触控板模式下，滑动手指移动指针，轻点则在指针处单击。两种模式都支持 USB 或蓝牙鼠标。
+Llenar	填充
+Entera	整数缩放
+Imagen	画面
+Llenar usa toda la pantalla; entera escala por un número entero, con los píxeles parejos.	选择「填满」可铺满屏幕。选择「整数缩放」可按整数倍缩放，让像素大小保持一致。
+Apagado	关
+Encendido	开
+Proporción 4:3, como en un monitor de la época	采用老式显示器的 4:3 宽高比
+Suavizado	平滑处理
+Sonido	声音
+Parlante de PC	电脑蜂鸣器
+Sin música	关闭音乐
+Volumen	音量
+Subtítulos	字幕
+Voces	语音
+Velocidad del puntero	指针速度
+Con el panel táctil y el joystick.	适用于触控板和手柄。
+Joystick	摇杆
+La cruz o la palanca mueven el puntero; A es el clic y B el botón derecho; START abre el menú de ScummVM (guardar, cargar, opciones, salir); L saltea una escena (Esc) y R muestra el teclado.	用方向键或摇杆移动指针，按 A 单击，按 B 右键单击。按 START 打开 ScummVM 菜单，可存档、读档、更改设置或退出。按 L 跳过场景（Esc），按 R 显示键盘。

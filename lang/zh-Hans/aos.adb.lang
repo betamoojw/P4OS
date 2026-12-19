@@ -1,0 +1,218 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+No hay memoria	内存不足
+El dispositivo no contestó	设备无响应
+cargando	充电
+descargando	正在放电
+sin cargar	未充电
+llena	已充满
+inalámbrica	无线
+Desinstalada	已卸载
+No se pudo desinstalar	卸载失败
+No se pudo escribir en la tarjeta	无法写入存储卡
+Cancelado	已取消
+Se cortó la conexión	连接已断开
+No se pudo copiar al dispositivo	无法复制到设备
+Instalando %s	正在安装 %s
+Instalada	已安装
+No se pudo instalar	安装失败
+No se pudo leer la carpeta	无法读取文件夹
+No hay tarjeta	未插入存储卡
+Guardado en la tarjeta: %s	已保存到存储卡：%s
+No se pudo bajar	下载失败
+Subido: %s	已上传：%s
+No se pudo subir	上传失败
+No se pudo capturar la pantalla	截图失败
+Guardada en la tarjeta: %s	已保存到存储卡：%s
+No se pudo leer la captura	无法读取截图
+Reiniciando el dispositivo	正在重启设备
+El dispositivo no aceptó el pedido	设备拒绝了请求
+El dispositivo escucha en el puerto 5555: conectate por su dirección	设备正在监听 5555 端口，请连接到设备地址
+Por Wi-Fi: %s	通过 Wi-Fi 连接：%s
+El bootloader no contestó	引导加载程序无响应
+Grabado: %s	已烧录：%s
+La imagen es más grande de lo que el bootloader recibe de una vez	镜像超出引导加载程序单次接收的大小限制
+Cancelado: el bootloader quedó esperando, reconectá	已取消，引导加载程序仍在等待，请重新连接
+No se pudo leer la imagen	无法读取镜像
+No se pudo grabar	烧录失败
+Hecho: %s	完成：%s
+El bootloader no aceptó: %s	引导加载程序拒绝了请求：%s
+Borrado: %s	已删除：%s
+No se pudo borrar: %s	删除失败：%s
+Carpeta creada: %s	已创建文件夹：%s
+No se pudo crear: %s	创建失败：%s
+Clave nueva lista: el dispositivo la va a preguntar otra vez	新密钥已就绪，设备将再次请求授权
+No se pudo crear la clave	无法生成密钥
+Fastboot: %s	Fastboot：%s
+El dispositivo contestó: %s	设备回复：%s
+Leyendo el dispositivo	正在读取设备信息
+Leyendo las apps	正在读取应用列表
+Desinstalando %s	正在卸载 %s
+Copiando %s al dispositivo	正在将 %s 复制到设备
+Leyendo %s	正在读取 %s
+Bajando %s	正在下载 %s
+Subiendo %s	正在上传 %s
+Borrando %s	正在删除 %s
+Capturando la pantalla	正在截图
+Pasando a Wi-Fi	正在切换到 Wi-Fi
+Leyendo las variables	正在读取变量
+Grabando %s	正在烧录 %s
+Mandando %s	正在发送 %s
+Creando la clave de la placa	正在生成本机密钥
+Conectando con %s	正在连接到 %s
+Ficha	信息
+Logcat	Logcat
+Consola	控制台
+Archivos	文件
+Apps	应用
+Pantalla	屏幕
+Cancelar	取消
+Los archivos %s de la carpeta %s de la tarjeta:	%s 文件列表（存储卡的 %s 文件夹）：
+Los archivos de la carpeta %s de la tarjeta:	存储卡 %s 文件夹中的文件：
+No hay archivos %s. Copialos a /%s en la tarjeta, o subilos desde el portal.	没有 %s 文件。请将文件复制到存储卡的 /%s 目录，或通过管理网页上传。
+No hay archivos en /%s de la tarjeta.	存储卡的 /%s 目录中没有文件。
+no se encontró esa dirección	找不到该地址
+nadie contesta en ese puerto	该端口无响应
+no contesta	无响应
+no quedan conexiones libres en la placa	本机连接数已达上限
+la clave de la placa no está lista	本机密钥尚未就绪
+pide emparejar con código (Android 11+): usá adb tcpip 5555	设备要求使用配对码（Android 11 及以上版本），请使用 adb tcpip 5555
+no es un ADB	这不是 ADB 服务
+el dispositivo mandó algo que no se entiende	无法识别设备返回的数据
+otra app tiene el aparato	设备正被其他应用占用
+no se pudo tomar la interfaz USB	无法占用 USB 接口
+se cortó	连接已断开
+Cancelando lo que está haciendo: probá de nuevo en un momento	正在取消当前操作，请稍后重试
+Bootloader (fastboot) · %s	引导加载程序（fastboot）· %s
+Dispositivo	设备
+Conectando · %s	正在连接 · %s
+Esperando permiso en el dispositivo · %s	等待在设备上授权 · %s
+Sin dispositivo · tocá para conectar	未连接设备 · 轻点连接
+Desconectar	断开连接
+Conectar	连接
+Creando la clave RSA de la placa: unos segundos, una sola vez	正在生成本机 RSA 密钥，只需几秒钟，仅生成一次
+En el dispositivo: «¿Permitir la depuración USB?» → Permitir (y «Siempre»)	在设备上看到“允许 USB 调试吗？”时，勾选“始终允许”并轻点“允许”
+No se pudo conectar: %s	无法连接：%s
+Esperá a que termine lo que está haciendo	请等待当前任务完成
+La clave de la placa todavía no está lista	本机密钥尚未就绪
+Dirección del dispositivo	设备地址
+Dirección del bootloader	引导加载程序地址
+Clave nueva	新密钥
+La placa se olvida de su clave y hace otra. Cada dispositivo va a volver a preguntar si la deja depurar; la vieja se puede quitar en el dispositivo con «Revocar autorizaciones de depuración USB».	本机会删除原密钥并生成新密钥。每台设备都将重新请求调试授权。要在设备上移除旧密钥，请选择“撤销 USB 调试授权”。
+Hacer otra	重新生成
+Conexión	连接
+POR USB	通过 USB 连接
+No hay ningún dispositivo Android en el USB. En el dispositivo: Opciones de desarrollador → Depuración USB, y el cable a la placa (el host USB en el conector OTG o en el header).	未检测到通过 USB 连接的 Android 设备。请在设备的“开发者选项”中开启“USB 调试”，再用数据线连接本机的 USB 主机接口（OTG 接口或排针）。
+El host USB de la placa está apagado: prendelo en Ajustes → USB.	本机的 USB 主机功能已关闭，请在“设置 → USB”中开启。
+POR WI-FI	通过 Wi-Fi 连接
+Con el dispositivo por USB, «Pasar a Wi-Fi» en la Ficha lo deja escuchando en el puerto 5555 (lo mismo que adb tcpip 5555). La depuración inalámbrica con código de Android 11 no está todavía.	通过 USB 连接设备后，在“信息”中选择“切换到 Wi-Fi”，设备便会监听 5555 端口（相当于 adb tcpip 5555）。暂不支持 Android 11 的无线调试配对码。
+ADB por Wi-Fi	通过 Wi-Fi 使用 ADB
+Fastboot por red	网络 fastboot
+LA CLAVE DE LA PLACA	本机密钥
+Creándola: unos segundos.	正在生成，请稍候。
+RSA 2048. El dispositivo la muestra con esta huella:\n%s	RSA 2048。设备上显示的密钥指纹为：\n%s
+No hay clave.	暂无密钥。
+Hacer otra clave	生成新密钥
+Mirá el dispositivo	请查看设备屏幕
+Conectando…	正在连接…
+Enchufá un teléfono o una tablet Android	请连接 Android 手机或平板电脑
+Pregunta si deja que esta computadora lo depure. Tocá «Permitir»; con «Permitir siempre desde esta computadora» no vuelve a preguntar. La huella que muestra es la de la clave de la placa, en Conexión.	设备会询问是否允许这台计算机调试。轻点“允许”，勾选“始终允许使用这台计算机进行调试”后便无需再次确认。可在“连接”中核对本机密钥指纹。
+1. En el dispositivo, Ajustes → Acerca del teléfono (o de la tablet): tocá siete veces «Número de compilación».\n2. En Opciones de desarrollador, prendé «Depuración USB».\n3. El cable a la placa: se conecta sola y el dispositivo pregunta una vez.\n\nPor Wi-Fi o al bootloader: tocá la barra de arriba.	1. 在设备上打开“设置 → 关于手机（或关于平板电脑）”，连续点按“版本号”七次。\n2. 在“开发者选项”中开启“USB 调试”。\n3. 用数据线连接本机，设备会自动连接并请求一次授权。\n\n要通过 Wi-Fi 连接或连接到引导加载程序，请轻点顶部栏。
+Subir al dispositivo	上传到设备
+Carpeta nueva	新建文件夹
+nombre	名称
+Se borra la carpeta %s del dispositivo con todo lo que tiene. No se puede deshacer.	将从设备中删除文件夹 %s 及其全部内容。此操作无法撤销。
+Se borra %s del dispositivo. No se puede deshacer.	将从设备中删除 %s。此操作无法撤销。
+Borrar	删除
+carpeta	文件夹
+Abrir	打开
+Bajar a la tarjeta (/%s)	下载到存储卡（/%s）
+No se pudo leer esta carpeta (puede no tener permiso).	无法读取此文件夹，可能没有访问权限。
+Vacía	空
+y %d más	还有 %d 项
+Subir	上传
+Interno	内部存储
+Cámara	相机
+Descargas	下载
+Capturas	屏幕截图
+Leyendo…	正在读取…
+Instalar una app	安装应用
+Buscar una app	查找应用
+Se desinstala %s del dispositivo, con sus datos.	将从设备中卸载 %s 并删除其数据。
+Desinstalar	卸载
+Abierta en el dispositivo	已在设备上打开
+Detenida	已停止
+Viene con el sistema.	这是系统组件。
+Abrir en el dispositivo	在设备上打开
+Forzar la detención	强行停止
+Ninguna app	没有应用
+%d de %d: buscá para ver las otras	已显示 %d 个，共 %d 个。搜索可查看其他应用
+%d apps	%d 个应用
+Instalar .apk	安装 .apk
+Del sistema	系统应用
+Buscar	搜索
+Reiniciar el dispositivo	重启设备
+Reiniciar en recovery	重启进入恢复模式
+Reiniciar en el bootloader	重启进入引导加载程序
+El dispositivo se reinicia y la conexión se corta hasta que vuelva a arrancar.	设备重启时连接将暂时中断，直至启动完成。
+Arranca en el modo de recuperación. Desde ahí se vuelve con «Reboot system now».	设备将进入恢复模式。选择“Reboot system now”可重新启动系统。
+Arranca en el bootloader: por USB la placa lo toma sola y muestra fastboot.	设备将进入引导加载程序。通过 USB 连接时，本机会自动识别设备并显示 fastboot。
+Reiniciar	重启
+Pasar a Wi-Fi	切换到 Wi-Fi
+El dispositivo deja de hablar por el cable y escucha ADB en el puerto 5555 de su Wi-Fi, hasta que se reinicie. La placa se conecta sola a su dirección; después se puede desenchufar.	设备将断开有线连接，通过 Wi-Fi 在 5555 端口监听 ADB 请求，直至重启。本机会自动连接到设备地址，连接成功后即可拔下数据线。
+Pasar	切换
+Android %s (API %s)	Android %s（API %s）
+ · parche %s	 · 补丁 %s
+%s%d,%d °C	%s%d.%d °C
+Batería	电池
+%s de %s	%s / %s
+%u %% ocupado	已用 %u %%
+Almacenamiento	存储空间
+Dirección	地址
+sin Wi-Fi	未连接 Wi-Fi
+conectado por USB	已通过 USB 连接
+conectado por Wi-Fi	已通过 Wi-Fi 连接
+%s ppp	%s dpi
+Encendido hace	运行时长
+Procesador	处理器
+Número de serie	序列号
+Compilación	版本号
+Actualizar	刷新
+Recovery	恢复模式
+Bootloader	引导加载程序
+logcat terminó	logcat 已结束
+%u líneas · %d más nuevas abajo	共 %u 行 · 下方有 %d 行新日志
+%u líneas	%u 行
+Copiada al portapapeles.	已复制到剪贴板。
+%d líneas en /%s/logcat-%s.txt	已保存 %d 行到 /%s/logcat-%s.txt
+Etiqueta	标签
+Filtrar por etiqueta	按标签筛选
+Buscar en los mensajes	搜索消息
+Capturar	截屏
+En vivo	实时
+Capturar trae la pantalla del dispositivo. Tocar la imagen toca el dispositivo; arrastrar desliza. BOOT también captura.	轻点“截图”获取设备画面。在画面上轻点或滑动即可操作设备。按 BOOT 键也可截图。
+Desbloquear el bootloader	解锁引导加载程序
+ATENCIÓN: desbloquear BORRA TODO lo que hay en el dispositivo (fotos, apps, cuentas) y le saca protecciones. Tiene que estar permitido en Opciones de desarrollador (Desbloqueo OEM). El dispositivo pide confirmarlo con sus botones de volumen y encendido.	警告：解锁会清除设备上的全部数据（照片、应用、账号等）并移除安全保护。请先在“开发者选项”中开启“OEM 解锁”，再按设备提示使用音量键和电源键确认。
+Desbloquear	解锁
+Bloquear el bootloader	锁定引导加载程序
+ATENCIÓN: bloquear también BORRA TODO. Con un sistema que no es el de fábrica, el dispositivo bloqueado puede no volver a arrancar. Confirmalo en el dispositivo con sus botones.	警告：锁定同样会清除全部数据。若当前系统并非原厂系统，锁定后设备可能永久无法启动。请使用设备按键确认。
+Bloquear	锁定
+Se graba %s (%s) en la partición «%s» de %s. Lo que había ahí se pierde. Una imagen equivocada puede dejar el dispositivo sin arrancar: tiene que ser para este modelo y esta versión.	将把 %s（%s）烧录到“%s”分区，目标设备为 %s。原有内容将被覆盖。镜像与机型或版本不符可能导致设备无法启动。
+este dispositivo	此设备
+Grabar una imagen	烧录镜像
+Grabar	烧录
+Partición	分区
+¿En qué partición?	选择分区
+Otra…	其他…
+Con dos ranuras (A/B), «boot» graba la que está en uso; «boot_a» o «boot_b» una en particular.	对于双槽位（A/B）设备，“boot”写入当前槽位，“boot_a”或“boot_b”写入指定槽位。
+Bloqueado	锁定
+Desbloqueado	已解锁
+fastboot	fastboot
+ · ranura 	 · 槽位 
+Leyendo las variables…	正在读取变量…
+Grabar imagen…	烧录镜像…
+Variables	变量
+Arrancar el sistema	启动系统
+\n[la sesión terminó]\n	\n[会话已结束]\n
+un comando, y Enter	输入命令后按回车键
+Otra sesión	新建会话

@@ -74,6 +74,8 @@ static bool switch_mode(vi_mode_t m)
         return false;
     }
     set_state(VI_ST_LOADING, "");
+    /* a pack bigger than the room may have come from the Store meanwhile */
+    vi_models_reserve(m);
     if (!s_api && !(s_api = vi_engine(err, sizeof err))) {
         set_state(VI_ST_NO_ENGINE, err);
         return false;
@@ -81,11 +83,26 @@ static bool switch_mode(vi_mode_t m)
     uint32_t lens[2];
     s_nblobs = vi_models_load(m, s_blobs, lens, 2, err, sizeof err);
     if (s_nblobs <= 0) {
+        set_state(s_nblobs == VI_LOAD_NO_MEMORY ? VI_ST_NO_MEMORY : VI_ST_NO_PACK, err);
         s_nblobs = 0;
-        set_state(VI_ST_NO_PACK, err);
         return false;
     }
-    static const ve_kind_t KIND[] = {VE_K_FACE, VE_K_PERSON, VE_K_COCO, VE_K_HAND};
+    static const ve_kind_t KIND[] = {[VI_M_FACE] = VE_K_FACE, [VI_M_PERSON] = VE_K_PERSON, [VI_M_COCO] = VE_K_COCO,
+                                     [VI_M_HAND] = VE_K_HAND, [VI_M_TEXT] = VE_K_TEXT};
+    if (m == VI_M_TEXT && (s_api->abi < 2 || !s_api->text)) {
+        /* an engine.so from before text (ABI 1): the app's package brings the new one */
+        vi_models_free(s_blobs, s_nblobs);
+        s_nblobs = 0;
+        set_state(VI_ST_NO_ENGINE, "the engine has no text (ABI 1)");
+        return false;
+    }
+    {   /* what the model finds: its activations want one block (text's: 4.5 MB) */
+        aos_sys_info_t si;
+        memset(&si, 0, sizeof si);
+        if (aos_hal_sys_info(&si))
+            aos_hal_log("vision", "building %s: PSRAM free %u KB, largest block %u KB", vi_mode_pack(m),
+                        (unsigned)(si.mem[AOS_MEM_SPIRAM].free / 1024), (unsigned)(si.mem[AOS_MEM_SPIRAM].largest / 1024));
+    }
     uint64_t t0 = aos_hal_uptime_ms();
     s_net = s_api->open(KIND[m], s_blobs, lens, s_nblobs, err, sizeof err);
     if (!s_net) {
@@ -149,7 +166,7 @@ static void live_put(const vi_frame_t *f, const uint8_t *jpeg, int len)
         aos_hal_live_put(VI_ID, "frame", "application/octet-stream", small, sizeof small);
     }
     /* what was found, in the frame's pixels; the page names the classes */
-    static char js[4096];
+    static char js[8192];
     int n = snprintf(js, sizeof js,
                      "{\"seq\":%u,\"mode\":%d,\"state\":%d,\"w\":%d,\"h\":%d,\"fps\":%.1f,\"ms\":%.1f,"
                      "\"model_ms\":%.1f,\"thr\":%.2f,\"src\":%d,\"boxes\":[",
@@ -173,6 +190,18 @@ static void live_put(const vi_frame_t *f, const uint8_t *jpeg, int len)
             else js[n++] = (char)ch;
         }
         n += snprintf(js + n, sizeof js - n, "\"}");
+    }
+    /* text: each box's line, in the boxes' order */
+    n += snprintf(js + n, sizeof js - n, "],\"lines\":[");
+    for (int i = 0; f->mode == VI_M_TEXT && i < f->nbox && n < (int)sizeof js - 40; i++) {
+        n += snprintf(js + n, sizeof js - n, "%s\"", i ? "," : "");
+        for (const char *p = f->line[i]; *p && n < (int)sizeof js - 12; p++) {
+            unsigned char ch = (unsigned char)*p;
+            if (ch == '"' || ch == '\\') n += snprintf(js + n, sizeof js - n, "\\%c", ch);
+            else if (ch < 0x20) n += snprintf(js + n, sizeof js - n, "\\u%04x", ch);
+            else js[n++] = (char)ch;
+        }
+        n += snprintf(js + n, sizeof js - n, "\"");
     }
     n += snprintf(js + n, sizeof js - n, "]}");
     aos_hal_live_put(VI_ID, "state", "application/json", js, (size_t)n);
@@ -245,6 +274,24 @@ static void worker(void *arg)
     snprintf(vi.src_name, sizeof vi.src_name, "%s", vi_src_name());
     unlock();
     if (!have_src) set_state(VI_ST_NO_SOURCE, "");
+
+    /* One frame decoded before the first model: the JPEG engine takes its
+     * buffers (600 KB of pixels out) at its first frame, and after text's
+     * detector (4.5 MB of activations) there was no block for them on the
+     * board ("jpeg.decoder: no mem for 614400 bytes", 2026-12-09). The
+     * webcam's first frame came 3 s after the stream opened: up to 5 s, and
+     * only for text, the one mode that needs it. */
+    for (int i = 0; have_src && vi.want == VI_M_TEXT && i < 200 && !vi.stop; i++) {
+        const uint8_t *jpeg;
+        int len, w, h, stride;
+        int got = vi_src_next(&jpeg, &len);
+        if (got < 0) break;
+        if (got > 0) {
+            aos_hal_jpeg_decode(s_jpeg, jpeg, (size_t)len, &w, &h, &stride);
+            break;
+        }
+        aos_hal_sleep_ms(25);
+    }
 
     vi_mode_t mode = (vi_mode_t)-1;
     bool mode_ok = false;
@@ -337,6 +384,9 @@ static void worker(void *arg)
         } else if (mode_ok && s_net) {
             int n = s_api->run(s_net, f->px, w, h, w, f->box, VI_MAX_BOXES, &f->t);
             f->nbox = n < 0 ? 0 : n;
+            if (mode == VI_M_TEXT)
+                for (int i = 0; i < f->nbox; i++)
+                    if (s_api->text(s_net, i, f->line[i], VI_LINE_LEN) < 0) f->line[i][0] = 0;
         }
         f->run_us = (uint32_t)(aos_hal_uptime_us() - t0);
         static uint32_t seq;
@@ -359,9 +409,21 @@ static void worker(void *arg)
             static uint64_t logged;
             if (now - logged >= 5000) {
                 logged = now;
-                aos_hal_log("vision", "%s %dx%d: %.1f fps, mode %.1f ms (pre %.1f, model %.1f, post %.1f)",
-                            vi_mode_pack(mode) ? vi_mode_pack(mode) : "codes", w, h, fps, f->run_us / 1000.f,
-                            f->t.pre_us / 1000.f, f->t.model_us / 1000.f, f->t.post_us / 1000.f);
+                if (mode == VI_M_CODES) {
+                    /* what quirc saw: no grids means it found no finder
+                     * patterns at all; grids not read, a blurred or cut code */
+                    vi_codes_stats_t cs;
+                    vi_codes_stats(&cs, true);
+                    aos_hal_log("vision",
+                                "codes %dx%d: %.1f fps, %.1f ms; in %d frames QR grids %d, read %d (half %d, "
+                                "sharpened %d of %d), bars %d, last error %s",
+                                w, h, fps, f->run_us / 1000.f, cs.frames, cs.grids, cs.decoded, cs.decoded_half,
+                                cs.decoded_sharp, cs.sharpened, cs.bars, cs.last_error ? cs.last_error : "none");
+                } else {
+                    aos_hal_log("vision", "%s %dx%d: %.1f fps, mode %.1f ms (pre %.1f, model %.1f, post %.1f)",
+                                vi_mode_pack(mode), w, h, fps, f->run_us / 1000.f, f->t.pre_us / 1000.f,
+                                f->t.model_us / 1000.f, f->t.post_us / 1000.f);
+                }
             }
             fps_n = 0;
             fps_t0 = now;
@@ -380,6 +442,18 @@ static void worker(void *arg)
 bool vi_run_start(void)
 {
     if (!vi.mx) vi.mx = aos_hal_mutex_create();
+    /* The engine's code before anything else: since text it is 2.5 MB that
+     * must be one block of PSRAM, and loaded at the first mode, after the
+     * models' room, the frames and the camera's USB buffers, it found none
+     * on the board although 7 MB were free in pieces ("no PSRAM block",
+     * 2026-12-08). Here the app's big block is still whole. The codes do
+     * not need it: their first switch to a detector loads it as before. */
+    if (vi.want != VI_M_CODES) {
+        char err[96] = "";
+        if (!vi_engine(err, sizeof err)) aos_hal_log("vision", "engine.so not loaded at the start: %s", err);
+    }
+    /* then the models' room, while PSRAM has its big blocks (vi_pack.c) */
+    vi_models_reserve(vi.want);
     for (int i = 0; i < 3; i++) {
         if (!vi.fr[i].px) vi.fr[i].px = (uint16_t *)vi_alloc((size_t)VI_W * VI_H * 2);
         if (!vi.fr[i].px) return false;
@@ -394,7 +468,20 @@ bool vi_run_start(void)
 }
 
 /* waits for the worker: the module and this code go away after destroy() */
-void vi_run_stop(void)
+static bool run_stop(bool keep_engine);
+void vi_run_stop(void) { run_stop(false); }
+
+/* Into text with the app open: the run starts again as when the app opens
+ * in text (the room at text's size, a frame decoded before the model), so
+ * that the detector finds the block it finds then. The engine is kept: it
+ * stays in its place, and loading it again would want its 2.5 MB twice. */
+bool vi_run_restart(void)
+{
+    if (!run_stop(true)) return false;  /* the worker still runs: not a second one */
+    return vi_run_start();
+}
+
+static bool run_stop(bool keep_engine)
 {
     if (vi.running) {
         vi.stop = true;
@@ -403,14 +490,16 @@ void vi_run_stop(void)
             /* it still holds the frames and the engine: leave them to it */
             aos_hal_log("vision", "the worker did not stop");
             vi.running = false;
-            return;
+            return false;
         }
     }
     vi.running = false;
     s_api = NULL;
-    vi_engine_close();
+    if (!keep_engine) vi_engine_close();
     for (int i = 0; i < 3; i++) {
         vi_free(vi.fr[i].px);
         vi.fr[i].px = NULL;
     }
+    vi_models_release();
+    return true;
 }

@@ -39,6 +39,7 @@ void aos_wall_photo_relayout(void);
 const lv_image_dsc_t *aos_wall_photo_dsc(int which);     /* NULL: the gradient */
 void aos_wall_photo_want(int which, bool want);           /* let it go / decode it again */
 bool aos_wall_photo_release(int which);                   /* let it go, its PSRAM slot too */
+const char *aos_ui_in_app(void);                         /* the app in front, or in its create(); NULL */
 void aos_wall_photo_for_game(bool game);                  /* a game opens: both go; it closed: back */
 uint8_t aos_wall_photo_lock_dim(void);                    /* black over the lock's photo when it is the home's */
 uint32_t aos_wall_photo_tint(int which);                  /* 0xRRGGBB, 0 before the first decode */
@@ -54,6 +55,9 @@ bool aos_home_editing(void);
 bool aos_home_idle(void);                /* no edit mode, folder or widget sheet open */
 /* aos_search.c: the system's search, a swipe down on the home screen */
 void aos_search_open(void);
+/* Text folded for matching, as the search does: lower case, the Spanish
+ * accents to their letter (á -> a, ñ -> n); out's length, at most n - 1. */
+size_t aos_text_fold(const char *in, char *out, size_t n);
 void aos_search_close(void);
 bool aos_search_is_open(void);
 void aos_home_badges_refresh(void);
@@ -156,6 +160,26 @@ void        aos_wedit_config(const char *type, int w, int h, const char *arg, ao
 bool        aos_wedit_close(void);                  /* true if a sheet was open */
 bool        aos_wedit_open(void);
 const char *aos_wedit_glyph(const char *type);      /* the described glyph, or a generic one */
+
+/* aos_apps/aos_setup.c: the setup assistant. check() at boot opens it on a new
+ * board (no "setup" preference and no Wi-Fi saved) and marks an old one as
+ * set up; start() opens it from Settings. */
+void aos_setup_check(void);
+void aos_setup_start(void);
+bool aos_setup_open(void);
+
+/* aos_audio_out.c: the picker of where the sound goes (the board's speaker
+ * or a network one), over the Control Centre; close() is true if it was
+ * open. */
+void aos_audio_out_open(void);
+bool aos_audio_out_close(void);
+
+/* aos_widget_clock.c: the home screen's clock widget in its faces (its arg:
+ * "", "analog", "cards", "seconds", "calendar"), ticked once a second, and
+ * the faces as the edit sheet's choices. */
+void aos_clock_widget_create(lv_obj_t *card, int32_t w, int32_t h, const char *arg);
+void aos_clock_widget_tick(lv_obj_t *card);
+int  aos_clock_faces(aos_widget_choice_t *out, int max);
 
 /* Standby (aos_standby.c; Settings, Display): a clock across the room
  * instead of the screen going off. */

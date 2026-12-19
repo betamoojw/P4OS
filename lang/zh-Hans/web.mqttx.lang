@@ -1,0 +1,127 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+La placa no tomó la orden (%d)	开发板未接受指令 (%d)
+recién	刚刚
+hace %s	%s前
+Número	数值
+Binario	二进制
+Texto	文本
+Vacío	空
+Apagado	关
+Esperando la red	正在等待网络
+Conectando	正在连接
+Conectado	已连接
+Rechazado	已拒绝
+Sin conexión	未连接
+Central MQTT	MQTT 中心
+Árbol	树状图
+Publicar	发布
+Broker	MQTT 服务器
+Ajustes	设置
+Buscar un tópico	搜索主题
+Todo	全部
+Buscando "%s"	正在搜索「%s」
+%s tópico · %s mensajes	%s 个主题 · %s 条消息
+%s tópicos · %s mensajes	%s 个主题 · %s 条消息
+(vacío)	（空）
+Nada acá.	暂无内容。
+Todavía no llegó ningún mensaje.	尚未收到消息。
+Elegí un tópico para ver su valor, su historia y su gráfico.	选择主题即可查看当前值、历史记录和图表。
+Cargando…	正在加载…
+Ese tópico ya no está en la tabla.	表格中已没有此主题。
+Retenido	已保留
+%s mensaje	%s 条消息
+%s mensajes	%s 条消息
+valor	值
+mín %s · máx %s · último %s	最小值 %s · 最大值 %s · 最新值 %s
+Se guarda el principio: el mensaje tiene %s.	仅保留开头部分。消息大小为 %s。
+Últimos valores	最近的值
+Publicar acá	在此发布
+Retenido borrado	已删除保留消息
+Borrar retenido	删除保留消息
+El tópico no puede estar vacío ni llevar + o #	主题不能为空，也不能包含 + 或 #
+Desde el portal, hasta 1 KB por mensaje	通过管理网页发送的每条消息最多为 1 KB
+Tópico	主题
+Mensaje	消息
+Publicado	已发布
+Mandar	发送
+Cargar	加载
+Ninguna guardada todavía.	暂无保存的记录。
+Retener (retain)	保留消息
+Guardada	已保存
+Guardar	保存
+Sin sockets libres	没有可用的套接字
+El puerto está ocupado	端口已被占用
+Escuchando en %s:%s	正在监听 %s:%s
+Broker en la placa	板载 MQTT 服务器
+Apagar	关闭
+Prender	开启
+%s de %s clientes	已连接 %s 个客户端，上限 %s 个
+%s retenidos (%s)	保留消息 %s 条（%s）
+%s msg/s entran	每秒接收 %s 条
+%s msg/s salen	每秒发送 %s 条
+%s sesiones guardadas	已保留 %s 个会话
+%s rechazados	已拒绝 %s 次
+con usuario	使用用户名
+sin usuario	无用户名
+Mensajes por segundo, el último minuto	最近一分钟的每秒消息数
+Espera al broker	等待 MQTT 服务器
+Puente	桥接
+al MQTT de la placa	连接开发板的 MQTT 服务
+a otro broker	连接其他 MQTT 服务器
+%s salieron	发送 %s 条
+%s entraron	接收 %s 条
+%s ecos descartados	已丢弃 %s 条回传消息
+Reglas: %s	规则：%s
+conectado hace %s	已连接 %s
+%s cortes	断开 %s 次
+Cliente	客户端
+Desde	连接时间
+Suscripciones	订阅
+Mensajes	消息
+persistente	持久会话
+Nadie conectado todavía.	暂无客户端连接。
+El broker está apagado.	MQTT 服务器已关闭。
+Clientes conectados	已连接的客户端
+(sin cambiar)	（保持不变）
+Servidor	服务器
+Puerto	端口
+No	否
+Sí	是
+Versión	版本
+Usuario	用户名
+Contraseña	密码
+ID de cliente	客户端 ID
+(uno propio)	（独立）
+Keepalive (s)	保活间隔（秒）
+Certificado propio (PEM en la tarjeta)	自定义证书（卡上的 PEM 文件）
+Tópicos	主题
+Dirección	方向
+Prefijo acá	本地前缀
+Prefijo allá	远端前缀
+Sale	出站
+Entra	入站
+Los dos	两种格式
+Agregar una regla	添加规则
+El MQTT del sistema (la app MQTT)	系统 MQTT 服务（MQTT 应用）
+Otro broker	其他 MQTT 服务器
+El broker de la placa	板载 MQTT 服务器
+El MQTT del sistema	系统 MQTT
+Prendido	开
+Clientes a la vez	并发客户端数
+(cualquiera puede conectarse)	（任何人均可连接）
+Cada aparato conectado usa una de las 10 conexiones TCP que la placa comparte entre todas las apps; el broker usa otra para escuchar.	开发板上的所有应用共用 10 个 TCP 连接。每台已连接的设备占用 1 个，MQTT 服务器还需占用 1 个用于监听。
+Hacia	目标
+Reglas	规则
+Como el puente de mosquitto: sale lo publicado acá en prefijo-acá + tópico, que allá llega como prefijo-allá + tópico; entra al revés. Los tópicos son un filtro MQTT, con + y #.	与 Mosquitto 的桥接方式相同。发出时，本地发布的「本地前缀 + 主题」会在远端变为「远端前缀 + 主题」。接收时则相反。主题可使用 MQTT 过滤器，支持 + 和 # 通配符。
+El explorador	主题浏览器
+Ver los tópicos de	显示主题来源
+Suscribirse a (filtros separados por comas)	订阅主题（多个过滤器用逗号分隔）
+Esa regla no sirve: %s	规则无效：%s
+Los prefijos no llevan comodines ni espacios	前缀不能包含通配符或空格
+Guardado: la placa lo toma en un par de segundos	已保存，开发板将在几秒后应用设置
+Guardadas	已保存
+%s tópicos · %s msg/s	%s 个主题 · 每秒 %s 条消息
+La app Central MQTT no está abierta en la placa. 	开发板尚未打开「MQTT 中心」。 
+Abrirla	立即打开
+No se puede leer el estado: %s	无法读取状态：%s

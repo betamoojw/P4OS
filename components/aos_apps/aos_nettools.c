@@ -30,6 +30,7 @@
 #include "aos_nettools.h"
 #include "aos_eth.h"
 #include "aos_access.h"
+#include "aos_hal.h"
 #include "aos_i18n.h"
 
 #include <stdio.h>

@@ -116,6 +116,10 @@ struct ext_hub_s {
     } dynamic;                                      /**< Dynamic members require a critical section */
 
     struct {
+        // P4OS: interrupt transfers that failed in a row (a glitch on the bus), and whether the
+        // next EP1 clear should put the interrupt transfer back (interrupt_transfer_complete_cb)
+        uint8_t int_errors;
+        bool int_retry;
         ext_hub_stage_t stage;                      /**< Device's stage */
         uint8_t maxchild;                           /**< Amount of allocated ports. Could be 0 for some Hubs. Is increased when new port is added and decreased when port has been freed. */
         ext_hub_state_t state;                      /**< Device's state */
@@ -264,6 +268,7 @@ static void interrupt_transfer_complete_cb(usb_transfer_t *intr_xfer)
 
     switch (intr_xfer->status) {
     case USB_TRANSFER_STATUS_COMPLETED:
+        ext_hub_dev->single_thread.int_errors = 0;
         ESP_LOG_BUFFER_HEXDUMP(EXT_HUB_TAG, intr_xfer->data_buffer, intr_xfer->actual_num_bytes, ESP_LOG_VERBOSE);
         device_status_change_handle(ext_hub_dev, intr_xfer->data_buffer, intr_xfer->actual_num_bytes);
         break;
@@ -276,6 +281,24 @@ static void interrupt_transfer_complete_cb(usb_transfer_t *intr_xfer)
     default:
         // Any other error
         ESP_LOGE(EXT_HUB_TAG, "[%d] Interrupt transfer failed, status %d", ext_hub_dev->constant.dev_addr, intr_xfer->status);
+        // P4OS: one failed transfer gave the hub up until it was unplugged, and what hung from
+        // it with it (2026-12-07: both chips of a 7-port hub at once, a glitch). Up to three in
+        // a row are tried again: the pipe is cleared after this callback (DEV_ACTION_EP1_CLEAR,
+        // interrupt_pipe_cb), and handle_ep1_clear() then puts the transfer back.
+        if (++ext_hub_dev->single_thread.int_errors <= 3) {
+            ESP_LOGW(EXT_HUB_TAG, "[%d] Interrupt transfer tried again (%d)", ext_hub_dev->constant.dev_addr,
+                     ext_hub_dev->single_thread.int_errors);
+            ext_hub_dev->single_thread.int_retry = true;
+            // the pipe's error event asks for the clear; asked here too, for an error that came
+            // without one (a second clear of a running pipe is refused and changes nothing)
+            EXT_HUB_ENTER_CRITICAL();
+            bool call_proc_req_cb = _device_set_actions(ext_hub_dev, DEV_ACTION_EP1_CLEAR);
+            EXT_HUB_EXIT_CRITICAL();
+            if (call_proc_req_cb) {
+                p_ext_hub_driver->constant.proc_req_cb(false, p_ext_hub_driver->constant.proc_req_cb_arg);
+            }
+            break;
+        }
         device_error(ext_hub_dev);
         break;
     }
@@ -403,6 +426,15 @@ static void device_error(ext_hub_dev_t *ext_hub_dev)
     bool call_proc_req_cb = false;
 
     EXT_HUB_ENTER_CRITICAL();
+    // P4OS: a hub already on its way out (gone, its release asked or done)
+    // is not queued again: ext_hub_process() may be handling it with RELEASE
+    // and FREE in the same pass, and requeueing it would put a hub about to
+    // be freed back on the pending list (see device_release).
+    if (ext_hub_dev->dynamic.flags.waiting_release || ext_hub_dev->dynamic.flags.waiting_free) {
+        EXT_HUB_EXIT_CRITICAL();
+        ext_hub_dev->single_thread.stage = EXT_HUB_STAGE_ERROR;
+        return;
+    }
     ext_hub_dev->dynamic.flags.waiting_release = 1;
     call_proc_req_cb = _device_set_actions(ext_hub_dev, DEV_ACTION_ERROR |
                                            DEV_ACTION_RELEASE);
@@ -507,7 +539,17 @@ static void device_release(ext_hub_dev_t *ext_hub_dev)
     ESP_LOGD(EXT_HUB_TAG, "[%d] Device release", ext_hub_dev->constant.dev_addr);
 
     EXT_HUB_ENTER_CRITICAL();
-    assert(ext_hub_dev->dynamic.flags.waiting_release); // Sanity check
+    // P4OS: a release can be asked twice: ext_hub_process() takes a hub's
+    // actions (say EP0_COMPLETE and RELEASE, after ext_hub_dev_gone()), and
+    // while it handles the first the failed stage calls device_error(),
+    // which asks for RELEASE again; the first release clears waiting_release
+    // and the second came to the assert below, a panic on plugging a hub
+    // (2026-12-06). The second has nothing left to do.
+    if (!ext_hub_dev->dynamic.flags.waiting_release) {
+        EXT_HUB_EXIT_CRITICAL();
+        ESP_LOGW(EXT_HUB_TAG, "[%d] Release asked again: released already", ext_hub_dev->constant.dev_addr);
+        return;
+    }
     ext_hub_dev->dynamic.flags.waiting_release = 0;
     ext_hub_dev->dynamic.flags.waiting_free = 1;
     EXT_HUB_EXIT_CRITICAL();
@@ -1140,7 +1182,16 @@ static void handle_ep1_dequeue(ext_hub_dev_t *ext_hub_dev)
 static void handle_ep1_clear(ext_hub_dev_t *ext_hub_dev)
 {
     // We allow the pipe command to fail just in case the pipe becomes invalid mid command
-    usbh_ep_command(ext_hub_dev->constant.ep_in_hdl, USBH_EP_CMD_CLEAR);
+    esp_err_t ret = usbh_ep_command(ext_hub_dev->constant.ep_in_hdl, USBH_EP_CMD_CLEAR);
+    // P4OS: a failed interrupt transfer to try again (interrupt_transfer_complete_cb)
+    if (ext_hub_dev->single_thread.int_retry) {
+        ext_hub_dev->single_thread.int_retry = false;
+        if (ret == ESP_OK) {
+            device_enable_int_ep(ext_hub_dev);
+        } else {
+            device_error(ext_hub_dev);
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------

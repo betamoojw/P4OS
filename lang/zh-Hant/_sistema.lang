@@ -6,6 +6,29 @@ Centro de control	控制中心
 Notificaciones	通知
 Captura	截圖
 Bloquear	鎖定
+Pide cifrado (sólo AirPlay 2)	需要加密連線（僅支援 AirPlay 2）
+No acepta este formato	不支援此格式
+No acepta que le pasen audio	無法傳送音訊
+Sin red	沒有網路
+No vino a buscar el audio	音箱未接收音訊
+Lo detuvieron desde el parlante	音箱已停止播放
+Se cortó la conexión	連線已斷開
+No abrió su reproductor	音箱未能啟動播放器
+No pudo reproducir el audio	無法播放音訊
+Ya no está en la red	音箱已離線
+Sin memoria	沒有記憶
+Sin puertos libres	沒有可用埠
+No contesta	無響應
+Lo rechazó (%s)	請求被拒絕（%s）
+Esta placa	本機
+Su parlante	內建揚聲器
+Conectando con %s…	正在連線 %s…
+Sonando en %s (llega uno o dos segundos tarde)	正在透過 %s 播放（延遲一到兩秒）
+%s: %s. Vuelve a sonar en la placa.	%s：%s。已切回本機揚聲器。
+Buscando parlantes en la red…	正在搜尋區域網中的音箱…
+Tocá uno para que el sonido salga por ahí.	輕點音箱即可切換音訊輸出。
+No encontré parlantes en la red.	區域網中未找到音箱。
+Salida de audio	音訊輸出
 Hay un respaldo en la tarjeta	記憶卡上有一份備份
 Del %s, de «%.30s» con P4OS %.20s: %d ajustes y %d apps.	%s 的備份，來自「%.30s」（P4OS %.20s），含 %d 項設定及 %d 個應用程式。
 sin fecha	無日期
@@ -345,11 +368,23 @@ Captura guardada en	截圖已儲存到
 No se pudo guardar la captura (¿hay tarjeta?)	無法儲存截圖，請檢查儲存卡是否可用。
 Ethernet en pausa: %s lo usa %s	乙太網已暫停：%s 正由 %s 使用
 Ethernet volvió	乙太網已恢復
-Reloj	時鐘
-La hora y la fecha, grandes.	以大字顯示時間和日期。
+Analógico	指標時鐘
+Con agujas	用指標顯示時間
+Tarjetas	翻頁時鐘
+Cada número en su tarjeta	每個數字單獨翻頁
+Con segundos	顯示秒數
+La hora y sus segundos	時、分、秒
+Calendario	日曆
+La hoja del día y la hora	當日日曆和時間
+Fino	簡約
 Chico	小
 Mediano	中
 Grande	大
+Reloj	時鐘
+La hora y la fecha, grandes.	以大字顯示時間和日期。
+Digital	數字化
+La hora grande y la fecha	大號時間和日期
+Estilo	樣式
 Agregar widget	新增小工具
 Después de agregarlo, tocalo para elegir el tamaño y qué muestra; mantenelo apretado un momento y arrastralo para moverlo.	新增後，點按它可選擇大小和顯示內容；長按片刻並拖曳可移動。
 Hasta %d	最多 %d 個
@@ -1369,7 +1404,6 @@ Tu dibujo	你的繪畫
 Dibujá con el dedo y tocá Seguir	用手指繪圖,然後點選簡歷
 Paso	步驟
 Patrón	模式
-Sin memoria	沒有記憶
 Edad de las celdas	細胞年齡
 recién nacida	新生兒
 vieja	年老
@@ -1605,7 +1639,6 @@ hace %u s	%u 在此之前
 hace %u min	%u 幾分鐘前
 hace %u h	%u 在此之前
 hace %u días	%u 幾天前
-Sin red	沒有網路
 Rechazado	拒絕
 binario · %u bytes	二進位制 %u 位元組
 %u tópico	%u 主題
@@ -2058,6 +2091,7 @@ micrófono	麥克風
 Apagado.	已關閉。
 Esperando dispositivos en el conector de 40 pines.	正在等待連線到 40 針介面的裝置。
 sin uso todavía	未使用
+Puerto %d del hub (25/27): un dispositivo lento (teclado, mouse, joystick) que acá no anda. Detrás de un hub de alta velocidad necesita un traductor (TT) que la placa no tiene: pasá el hub a 21/23 o enchufalo directo.	集線器（25/27）的 %d 號埠接入了低速裝置（鍵盤、滑鼠或搖桿）。本機不支援高速集線器所需的事務轉換器（TT）。請將集線器接到 21/23，或將裝置直接接到本機。
 sin FAT32 que montar: exFAT y NTFS no se leen	沒有 FAT32 將安裝:exFAT和NTFS不讀取
 El USB está cambiando de modo	USB 是切換模式
 Primero expulsá la tarjeta en la computadora	請先在電腦上安全退出記憶卡
@@ -2464,6 +2498,7 @@ sin hora (esperando la red)	時間未同步（正在等待網路）
 ZONA HORARIA	時間區
 La hora llega por la red (SNTP). La placa no tiene reloj con pila todavía.	時間來自網路 (SNTP).板上還沒有電池支援的鐘.
 Placa	開發板
+Asistente de inicio	設定嚮導
 MEMORIA	記憶
 microSD libre	免於微SD
 QUÉ HAY	在內面有什麼?
@@ -2595,6 +2630,7 @@ Quedó apartada: hizo caer la placa	已隔離：曾導致開發板當機
 %d actualizaciones, hasta %s	%d 項更新，最多 %s
 %d necesitan un P4OS más nuevo: actualizá el sistema primero.	有 %d 項需要更高版本的 P4OS，請先更新系統。
 Actualizar todas	全部更新
+Buscar apps y actualizaciones	搜尋應用和更新
 Actualizaciones	更新
 Nuevas	新上架
 Instaladas	已安裝
@@ -2722,11 +2758,30 @@ PRIO	首批
 PILA LIBRE	免費的股票
 NÚC.	核心
 Pila libre: lo mínimo que tuvo libre cada tarea desde que arrancó (la marca de agua); en rojo, menos de 512 bytes. CPU: el porcentaje de un núcleo desde el refresco anterior. Una flecha junto a la prioridad es una heredada de un mutex. Tocá una tarea para ver el resto.	免費堆疊: 每一個任務自開始( 高水標記) 以來最少是空的 ; 紅色的, 低於 512 位元組 。 CPU: 上次重新整理後一個核心的百分比 。 優先順序旁邊的箭頭意味著從一個啞巴繼承下來的。 掛起一個任務來檢視其餘的 。
+Búferes de pantalla (%d)	幀緩衝區（%d）
+Las pilas más grandes:	佔用空間最大的任務棧：
 libres de %s\nbloque mayor %s	免除 %s\n最大的區塊 %s
 Interna %s	內部 %s
 2 × %s	2 × %s
 %s de %s, bloque %s	%s 的 %s區塊 %s
 el malloc del sistema	系統商場
+Búferes de pantalla	幀緩衝區
+Código del sistema	系統程式碼
+Fuentes y datos fijos	字型和只讀資料
+Variables del sistema	系統變數
+Dibujo de LVGL	LVGL 繪圖
+Fotos de fondo	桌布圖片
+Íconos HD	高畫質圖示
+Apps de la tarjeta (su código)	記憶卡上的應用程式碼
+Apps abiertas, servicios y el resto	執行中的應用、服務及其他
+Código en IRAM	IRAM 中的程式碼
+Pilas de tareas	任務棧
+Reserva para DMA	DMA 預留空間
+Bloques chicos (drivers, colas, NVS)	小記憶體塊（驅動、佇列、NVS）
+Otros bloques (WiFi, USB, audio)	其他記憶體塊（Wi-Fi、USB、音訊）
+EN QUÉ SE USA LA PSRAM	PSRAM 佔用詳情
+EN QUÉ SE USA LA RAM INTERNA	內部 RAM 佔用詳情
+El código, las fuentes y las variables del sistema son fijos: los pone el firmware al arrancar. Lo de las apps abiertas y los servicios (red, audio, Bluetooth) no se puede separar: es lo que queda de lo usado.	韌體在啟動時為系統程式碼、字型和變數分配固定空間。其餘已用記憶體由執行中的應用和服務（網路、音訊、藍芽等）共同佔用，無法分別統計。
 POR CAPACIDAD (HEAP_CAPS)	透過能力 (HEAP_CAPS)
 Interna	內部
 Ejecutable	可執行
@@ -2955,7 +3010,6 @@ Sin osciloscopio	沒有示波器
 media	平均值
 No hay memoria	記憶體不足
 No pude conectar con %.60s	無法連線到 %.60s
-Se cortó la conexión	連線已斷開
 Telegram no contestó	Telegram 未響應
 La respuesta llegó cortada	響應不完整
 Telegram contestó algo que no entiendo	無法解析 Telegram 的響應
@@ -3228,6 +3282,67 @@ no se encuentra «%s»	«%s找不到“ ”
 no quedan conexiones libres	沒有自由連線
 %s:%d no contesta	%s:%d 沒有回答.
 %s:%d no respondió a *IDN?	%s:%d 沒有回答身份證?
+asistente\x04Seguir	下一步
+Íconos dibujados	手繪圖示
+Los íconos de las apps en 3D, de juguete	玩具風格的立體應用圖示
+Una docena para empezar: Explorador, Corsario, Golfito, Lumbre, Puentes, billar, ajedrez…	先裝十來款遊戲，包含探險家、海盜、迷你高爾夫、火焰、連橋、檯球、國際象棋等
+Sensores, el banco, el Programador de chips, CAN, RS485, la lógica, el terminal…	感測器、工作臺、晶片燒錄器、CAN、RS485、邏輯分析儀、終端等
+Casa y red	智慧家居與網路
+Home Assistant, cámaras, MQTT, la red, impresoras 3D…	Home Assistant、攝影機、MQTT、網路、3D 印表機等
+Del día a día	日常生活
+Notas, mapas, radio, video, fotos, el clima, la bolsa…	筆記、地圖、電臺、影片、照片、天氣、股票等
+Programar y crear	程式設計與創作
+Python, Lua, la tortuga, dibujo, el estudio de música…	Python、Lua、海龜繪圖、繪畫、音樂工作室等
+Elegí el idioma de la placa.	選擇本機的顯示語言。
+Este idioma lo baja la Tienda cuando haya red: hasta entonces, en inglés.	聯網後，應用商店會下載該語言包。下載完成前暫時使用英語。
+La pantalla responde bien: el peor toque cayó a %d píxeles del punto.	觸控準確，最大偏差為 %d 畫素。
+Los toques no siguen una regla: probá de nuevo, apuntando al centro de cada punto.	觸控偏差沒有規律，請重新點按各圓點的中心。
+Los toques caían hasta %d píxeles corridos: quedó corregido (ahora, %d).	觸控偏差最大為 %d 畫素，校準後為 %d 畫素。
+Tocá el centro del punto (%d de %d)	請點按圓點中心（第 %d 個，共 %d 個）
+La pantalla	螢幕
+Tocá cinco puntos para ver si los toques caen donde deben, y poné dos dedos a la vez.	依次點按五個圓點以檢查觸控位置，然後用兩根手指同時觸控螢幕。
+Probar de nuevo	再試一次
+Probar los toques	測試觸控
+Cinco puntos: las cuatro esquinas y el centro	五個圓點分別位於四角和中央
+Dos dedos a la vez	雙指觸控
+Los dos dedos se ven: anda.	已檢測到兩個觸點，雙指觸控正常。
+Poné dos dedos en cualquier parte de la pantalla	請用兩根手指同時觸控螢幕任意位置
+Contraseña de \"%s\"	“%s”的密碼
+Buscando redes…	正在搜尋網路…
+No se pudo buscar: la radio no responde todavía.	無線模組尚未響應，暫時無法搜尋。
+No encontré redes.	未找到網路。
+Para la hora, la Tienda y las actualizaciones. Sólo redes de 2,4 GHz.	聯網後即可校時、使用應用商店和獲取更新。僅支援 2.4 GHz 網路。
+Conectada a %s (%s)	已連線到 %s（%s）
+Conectando a %s…	連線到 %s…
+La hora y el nombre	時間和名稱
+La hora llega por la red; elegí dónde estás. El nombre es como la encontrás en la red.	時間會透過網路自動同步。請選擇所在地區，並設定本機在網路中的名稱。
+Cómo se usa	使用指南
+Lo mismo que un teléfono, con alguna cosa más.	操作方式與手機相似，還有幾個實用手勢。
+Volver al inicio	返回主螢幕
+Deslizá hacia arriba desde el borde de abajo. Lento y sosteniendo: las apps abiertas.	從底部邊緣向上滑動。緩慢上滑並停留可檢視已開啟的應用。
+Avisos y centro de control	通知和控制中心
+Desde arriba hacia abajo: a la izquierda los avisos, a la derecha el centro de control (Wi-Fi, brillo, volumen, la música y por dónde suena).	從螢幕左上方向下滑動檢視通知，從右上方向下滑動開啟控制中心，調整 Wi-Fi、亮度、音量、音樂和播放裝置。
+En el inicio, deslizá hacia abajo desde el medio de la pantalla.	在主螢幕中間向下滑動。
+Ordenar el inicio	整理主螢幕
+Mantené apretado un ícono: se mueven, se arman carpetas y se agregan widgets con \"+ Widget\".	長按圖示即可移動圖示或建立資料夾。輕點“+ 小元件”新增小元件。
+Desde la computadora	從電腦訪問
+El portal: abrí el nombre de la placa con .local en el navegador (por ejemplo p4os.local). Archivos, registro, actualizaciones y una página por app.	在瀏覽器中輸入本機名稱並加上 .local（如 p4os.local），即可開啟管理網頁，管理檔案、檢視日誌、安裝更新和訪問各應用頁面。
+Reposo	待機
+Si la dejás quieta, en vez de apagarse muestra un reloj grande (Ajustes, Pantalla).	閒置時螢幕會顯示大時鐘。可在“設定 → 顯示”中調整。
+%d para instalar: siguen en segundo plano	待安裝 %d 項，將在後臺繼續安裝
+La placa trae lo básico; el resto se instala desde la Tienda, en la tarjeta.	本機已預裝基本應用，其他應用可從應用商店安裝到記憶卡。
+Sin red no hay Tienda: cuando la tengas, abrí la Tienda desde el inicio.	聯網後即可從主螢幕開啟應用商店。
+Leyendo el catálogo…	正在讀取應用目錄…
+Y el idioma que elegiste, que se pone solo cuando llega.	所選語言包也會一併下載，完成後自動切換。
+Se bajan de a una mientras usás la placa; la Tienda muestra cómo van.	應用會在後臺逐個下載，可在應用商店檢視進度。
+Instalar	安裝
+La placa es tuya. Todo esto se cambia después en Ajustes.	設定完成，隨時可以在“設定”中修改。
+Idioma, Wi-Fi, pantalla, sonido, el portal y más	語言、Wi-Fi、顯示、聲音、管理網頁等
+La Tienda	應用商店
+Juegos y herramientas para la tarjeta, y las actualizaciones	將遊戲和工具裝到記憶卡，並獲取更新
+Falta una app por bajar: sigue sola.	還有 1 個應用待下載，將在後臺繼續。
+Faltan %d apps por bajar: siguen solas.	還有 %d 個應用待下載，將在後臺繼續。
+No se pudo conectar: revisá la contraseña	無法連線，請檢查密碼
 Zigbee: emulando	Zigbee：正在模擬裝置
 Zigbee: buscando una red	Zigbee：正在搜尋網路
 Zigbee: abierta para unir	Zigbee：允許加入
@@ -3728,6 +3843,7 @@ se cortó al mandar la imagen	在傳送影象時,連結斷裂
 el C6 rechazó la imagen	C6 拒絕了影象
 el C6 no activó la imagen	C6 沒有啟用影象
 la imagen no entra en la ranura	映象超出分割槽容量
+no hay una voz para ese idioma en la tarjeta (/tts)	記憶卡的 /tts 目錄中沒有該語言的語音包
 la placa está ocupada	開發板正忙
 no se pudo guardar	不能儲存
 falta id	沒有ID
@@ -4063,7 +4179,6 @@ energía entregada	發電量
 salida %d	輸出 %d
 Bot	機器人
 Calculadora	計算器
-Calendario	日曆
 Claude	Claude
 Conversor	轉換器
 Electrónica	電子工具
@@ -4074,7 +4189,11 @@ Zigbee	Zigbee
 Control PC	電腦控制
 Cronometro	秒錶
 Reloj mundial	世界時鐘
+ADB	ADB
 Afinador	通納
+Amiga	Amiga
+Analizador USB	USB 分析儀
+Arduboy	Arduboy
 ARKANOS	阿卡諾斯
 Deriva	星際漂流
 Atasco	交通堵塞
@@ -4087,12 +4206,14 @@ Bolsa	股票
 Botonera	音效板
 Burbujas	泡沫
 Buscaminas	礦山掃描機
+Commodore 64	Commodore 64
 Cámaras	攝像頭
 CAN	CAN
 Caños	管道拼圖
 Cartero	郵差
 CAS	標準化法
 Cauce	水渠
+Charla	AI 聊天
 Chatarra	查塔拉
 Cielo	天空
 Claude Jump	克勞德跳躍
@@ -4105,6 +4226,7 @@ Dibujo	繪畫
 DJ	DJ
 DMX	DMX
 Doom	毀滅
+DOS	DOS
 Duke Nukem 3D	杜克核3D
 EEPROM	EEPROM
 Emulador	模擬器
@@ -4119,6 +4241,7 @@ Golfito	迷你高爾夫
 Grabador	監控
 Hockey de mesa	氣墊球
 Impresoras 3D	3D 印表機
+Linux	Linux
 Lógica	邏輯
 tap	打點
 Luces	燈光
@@ -4130,6 +4253,7 @@ Juegos de mesa	桌遊
 Metegol	桌上足球
 Mila	邁拉
 Monster Hop	怪物跳
+Central MQTT	MQTT 中心
 Neon Snakes	尼奧蛇
 Oficina	辦公室套件
 Pato goma	帕託古馬
@@ -4143,13 +4267,17 @@ Python	字串
 Radio	無線電
 Grabadora	記錄器
 RF	頻率
+Explorador	探險家
 Ruedas	車輪
+ScummVM	ScummVM
 Simon	西蒙
 Solitario	接龍
+ZX Spectrum	ZX Spectrum
 SSH	SSH
 Sudoku	數獨
 Fusión	數字融合
 Tanques	戰車
+TI-99/4A	TI-99/4A
 Topos	閃閃發光
 Tortuga	小海龜
 Traductor	翻譯工具

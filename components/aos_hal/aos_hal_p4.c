@@ -37,6 +37,7 @@
 #include "esp_timer.h"
 #include "esp_attr.h"
 #include "esp_heap_caps.h"
+#include "multi_heap.h"
 #include "esp_memory_utils.h"
 #include "esp_cache.h"
 #include "esp_app_desc.h"
@@ -599,12 +600,68 @@ static bool sd_host_config(sdmmc_host_t *out_host, sdmmc_slot_config_t *out_slot
  * controller fine, transfer by transfer. */
 static volatile int s_c6_link;          /* 0 coming up, 1 up, -1 failed */
 
+/* The C6 says it has something for the P4 (an answer, a packet, credits) by
+ * pulling DAT1 of its SDIO low, and esp_hosted's reader waits for that with
+ * no end (sdmmc_io_wait_int, EH_HOST_PORT_WAIT_FOREVER). ESP-IDF's wait
+ * (sdmmc_host_io_int_wait) looks at DAT1 once and then waits for the
+ * controller's interrupt on its falling edge, and the controller is the one
+ * the card uses too. On the first boot after an update the edge was lost now
+ * and then: the C6 held DAT1 low with the answer to WifiStart, the P4 never
+ * read it, the C6's buffers stayed full, it gave no more credits ("SDIO aggr:
+ * no slave credits") and the link's watchdog restarted the board at 38 s
+ * (docs/C6.md, "The first boot after an update"). So the wait goes in slices
+ * of 100 ms: each one looks at DAT1 again and arms the interrupt again, and a
+ * lost edge costs 100 ms instead of the link. Linked with --wrap
+ * (CMakeLists.txt); nothing else on the board waits on an SDIO interrupt. */
+esp_err_t __real_sdmmc_io_wait_int(sdmmc_card_t *card, TickType_t timeout_ticks);
+static uint32_t s_sdio_found;           /* answers found by looking again, not by their edge */
+/* EXPERIMENT (2026-12-08): /data/sdio_slice with "0" turns the slices off,
+ * to compare how often the link fails with and without them; read once by
+ * c6_link_task() before the link comes up */
+static bool s_sdio_slices = true;
+
+esp_err_t __wrap_sdmmc_io_wait_int(sdmmc_card_t *card, TickType_t timeout_ticks)
+{
+    if (!s_sdio_slices) return __real_sdmmc_io_wait_int(card, timeout_ticks);
+    const TickType_t slice = pdMS_TO_TICKS(100);
+    bool forever = timeout_ticks >= (TickType_t)0xFFFFFFFFu;
+    bool timed_out = false;
+    for (;;) {
+        TickType_t t = forever || timeout_ticks > slice ? slice : timeout_ticks;
+        TickType_t t0 = xTaskGetTickCount();
+        esp_err_t e = __real_sdmmc_io_wait_int(card, t);
+        if (e != ESP_ERR_TIMEOUT) {
+            /* DAT1 already low as the slice began, right after one that saw
+             * no edge: the edge was missed (or came within the same tick) */
+            if (e == ESP_OK && timed_out && xTaskGetTickCount() == t0) {
+                uint32_t n = ++s_sdio_found;
+                if (n <= 5 || n % 100 == 0)
+                    ESP_LOGW(TAG, "the C6's SDIO: something waiting with no interrupt for it (%lu so far)",
+                             (unsigned long)n);
+            }
+            return e;
+        }
+        timed_out = true;
+        if (!forever) {
+            if (timeout_ticks <= t) return ESP_ERR_TIMEOUT;
+            timeout_ticks -= t;
+        }
+    }
+}
+
 static void c6_link_task(void *arg)
 {
     (void)arg;
     extern int eh_host_init(const void *cfg);
     extern int eh_host_connect_to_slave(void);
     int64_t t0 = esp_timer_get_time();
+    FILE *sf = fopen(SD_ROOT "/data/sdio_slice", "r");
+    if (sf) {
+        int ch = fgetc(sf);
+        fclose(sf);
+        s_sdio_slices = ch != '0';
+    }
+    ESP_LOGI(TAG, "the C6's SDIO: the wait %s", s_sdio_slices ? "in slices of 100 ms" : "as ESP-IDF's (no slices)");
     int a = eh_host_init(NULL), b = a == 0 ? eh_host_connect_to_slave() : a;
     s_c6_link = (a == 0 && b == 0) ? 1 : -1;
     ESP_LOGI(TAG, "the C6's link, after the card: %s (%d/%d), %lld ms", s_c6_link > 0 ? "up" : "FAILED", a, b,
@@ -969,7 +1026,9 @@ static esp_err_t panel_init(void)
 #endif /* HX8394 tuning is not valid for ILI9881C/JD9365. */
     int32_t nfbs = 3;
     aos_hal_pref_get_i32("fbs", &nfbs);
-    s_nfbs = nfbs == 1 ? 1 : 3;
+    /* 2 (since 2026-12-08): 1.8 MB back for everyone; back() then waits for
+     * the refresh to take the last flipped one (see there) */
+    s_nfbs = nfbs == 1 ? 1 : nfbs == 2 ? 2 : 3;
     dpi.num_fbs = s_nfbs;
     dpi.flags.use_dma2d = true;
     ESP_ERROR_CHECK(aos_board_panel_new(io, bus, &dpi, &s_panel));
@@ -977,6 +1036,7 @@ static esp_err_t panel_init(void)
     ESP_ERROR_CHECK(esp_lcd_panel_init(s_panel));
     void *a = NULL, *b = NULL, *c = NULL;
     if (s_nfbs == 3) ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(s_panel, 3, &a, &b, &c));
+    else if (s_nfbs == 2) ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(s_panel, 2, &a, &b));
     else ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(s_panel, 1, &a));
     s_fbs[0] = a;
     s_fbs[1] = b;
@@ -1106,6 +1166,8 @@ static size_t s_draw_bytes = DRAW_BYTES;
 void aos_draw_accel_init(void);  /* aos_draw_accel_p4.c */
 static int s_draw_mode;                 /* pref "lvbuf", as it was at boot */
 static int s_draw_bufs;                 /* 1 or 2 */
+static bool s_draw_psram;               /* where they are (aos_hal_mem_book) */
+static void *s_draw_buf[2];
 
 int aos_hal_screen_w(void) { return (s_rot == 90 || s_rot == 270) ? AOS_PANEL_H : AOS_PANEL_W; }
 int aos_hal_screen_h(void) { return (s_rot == 90 || s_rot == 270) ? AOS_PANEL_W : AOS_PANEL_H; }
@@ -1263,7 +1325,7 @@ bool aos_hal_display_bench(int frames, aos_display_bench_t *out)
 
 static void flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px)
 {
-    if (s_nfbs == 3) s_buf_lvgl[s_req] = true;     /* it writes into the buffer last flipped to */
+    if (s_nfbs >= 2) s_buf_lvgl[s_req] = true;     /* it writes into the buffer last flipped to */
     const uint16_t *src = (const uint16_t *)px;
     s_flush_px += (uint64_t)lv_area_get_size(area);
     if (lv_display_flush_is_last(disp)) s_flush_frames++;
@@ -1538,7 +1600,18 @@ bool aos_hal_display_blit_into(uint16_t *fb, int x, int y, int w, int h, const v
 
 uint16_t *aos_hal_display_back(void)
 {
-    if (s_nfbs < 3 || !s_fb) return NULL;
+    if (s_nfbs < 2 || !s_fb) return NULL;
+    if (s_nfbs == 2) {
+        /* Two buffers: the other one is free once the refresh has taken the
+         * last flipped one; until then the DMA still scans it. Waited for
+         * here, a refresh at most (16.7 ms at 60 Hz): the app draws after
+         * its flip shows, as plain double buffering does. */
+        for (int64_t t0 = esp_timer_get_time(); s_scan != s_req; ) {
+            if (esp_timer_get_time() - t0 > 50000) return NULL;
+            vTaskDelay(1);
+        }
+        return s_fbs[1 - s_req];
+    }
     int req = s_req, scan = s_scan;
     for (int i = 0; i < 3; i++)
         if (i != req && i != scan) return s_fbs[i];
@@ -1549,7 +1622,7 @@ bool aos_hal_display_flip(uint16_t *buf)
 {
     int i = 0;
     while (i < s_nfbs && s_fbs[i] != buf) i++;
-    if (s_nfbs < 3 || i >= s_nfbs || i == s_req) return false;
+    if (s_nfbs < 2 || i >= s_nfbs || i == s_req) return false;
     /* after LVGL's copy in flight, so its "done" is not taken for ours */
     for (int64_t t0 = esp_timer_get_time(); s_copy_pending; ) {
         if (esp_timer_get_time() - t0 > 100000) return false;
@@ -1581,7 +1654,7 @@ bool aos_hal_display_back_age(const uint16_t *fb, uint32_t *flips_since, bool *l
 {
     int i = 0;
     while (i < s_nfbs && s_fbs[i] != fb) i++;
-    if (s_nfbs < 3 || i >= s_nfbs) return false;
+    if (s_nfbs < 2 || i >= s_nfbs) return false;
     if (flips_since) *flips_since = s_buf_flip[i] ? s_flip_seq - s_buf_flip[i] : UINT32_MAX;
     if (lvgl_touched) *lvgl_touched = s_buf_lvgl[i];
     return true;
@@ -1838,6 +1911,44 @@ void aos_hal_touch_stats(uint32_t *reads, uint32_t *samples)
     if (samples) *samples = s_touch_samples;
 }
 
+/* The touch's correction (aos_hal.h): read from the preferences once, set
+ * by the setup assistant. Identity until then. */
+static aos_touch_cal_t s_tcal = { 1024, 1024, 0, 0 };
+static bool s_tcal_loaded;
+
+static void tcal_load(void)
+{
+    s_tcal_loaded = true;
+    int32_t v;
+    if (aos_hal_pref_get_i32("tc_sx", &v) && v >= 820 && v <= 1230) s_tcal.sx = (int16_t)v;
+    if (aos_hal_pref_get_i32("tc_sy", &v) && v >= 820 && v <= 1230) s_tcal.sy = (int16_t)v;
+    if (aos_hal_pref_get_i32("tc_dx", &v) && v >= -120 && v <= 120) s_tcal.dx = (int16_t)v;
+    if (aos_hal_pref_get_i32("tc_dy", &v) && v >= -120 && v <= 120) s_tcal.dy = (int16_t)v;
+}
+
+void aos_hal_touch_cal_get(aos_touch_cal_t *out)
+{
+    if (!s_tcal_loaded) tcal_load();
+    *out = s_tcal;
+}
+
+void aos_hal_touch_cal_set(const aos_touch_cal_t *cal)
+{
+    static const aos_touch_cal_t id = { 1024, 1024, 0, 0 };
+    s_tcal = cal ? *cal : id;
+    s_tcal_loaded = true;
+    aos_hal_pref_set_i32("tc_sx", s_tcal.sx);
+    aos_hal_pref_set_i32("tc_sy", s_tcal.sy);
+    aos_hal_pref_set_i32("tc_dx", s_tcal.dx);
+    aos_hal_pref_set_i32("tc_dy", s_tcal.dy);
+}
+
+static inline int tcal_apply(int v, int s, int d, int max)
+{
+    v = v * s / 1024 + d;
+    return v < 0 ? 0 : v >= max ? max - 1 : v;
+}
+
 static void touch_cb(lv_indev_t *indev, lv_indev_data_t *data)
 {
     data->state = LV_INDEV_STATE_RELEASED;
@@ -1849,7 +1960,16 @@ static void touch_cb(lv_indev_t *indev, lv_indev_data_t *data)
     esp_lcd_touch_get_data(s_touch, pt, &n, AOS_TOUCH_MAX);
     if (n > AOS_TOUCH_MAX) n = AOS_TOUCH_MAX;
     int16_t x[AOS_TOUCH_MAX], y[AOS_TOUCH_MAX];
-    for (int i = 0; i < n; i++) touch_rotate(pt[i].x, pt[i].y, &x[i], &y[i]);
+    if (!s_tcal_loaded) tcal_load();
+    bool cal = s_tcal.sx != 1024 || s_tcal.sy != 1024 || s_tcal.dx || s_tcal.dy;
+    for (int i = 0; i < n; i++) {
+        int px = pt[i].x, py = pt[i].y;
+        if (cal) {
+            px = tcal_apply(px, s_tcal.sx, s_tcal.dx, AOS_PANEL_W);
+            py = tcal_apply(py, s_tcal.sy, s_tcal.dy, AOS_PANEL_H);
+        }
+        touch_rotate(px, py, &x[i], &y[i]);
+    }
     touch_publish(n, x, y);
     if (!n) return;
     data->point.x = x[0];
@@ -1914,6 +2034,109 @@ static void *json_malloc(size_t n) { return heap_caps_malloc(n, MALLOC_CAP_SPIRA
 
 static EXT_RAM_NOINIT_ATTR struct { uint32_t magic, count; } s_hang;
 static char s_boot_stage[32] = "start";
+
+/* Monitor's breakdown (aos_hal.h). The walk callback runs with the heap's
+ * lock held: it only counts, into memory that exists already. */
+typedef struct {
+    aos_mem_book_t *b;
+    const TaskStatus_t *ts;
+    int nt;
+    const void *draw[2];
+} book_walk_t;
+
+static bool book_walk_cb(walker_heap_into_t h, walker_block_info_t blk, void *user)
+{
+    (void)h;
+    book_walk_t *w = user;
+    aos_mem_book_t *b = w->b;
+    if (!blk.used) return true;
+    uint32_t n = (uint32_t)blk.size;
+    if (n < 1024) {
+        b->in_small += n;
+        return true;
+    }
+    uintptr_t p = (uintptr_t)blk.ptr;
+    for (int i = 0; i < 2; i++)
+        if (w->draw[i] && (uintptr_t)w->draw[i] >= p && (uintptr_t)w->draw[i] < p + n) return true;  /* in_draw */
+#if CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL
+    if (!b->in_reserve && n >= CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL && n <= CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL + 64) {
+        b->in_reserve = n;
+        return true;
+    }
+#endif
+    for (int t = 0; t < w->nt; t++) {
+        uintptr_t base = (uintptr_t)w->ts[t].pxStackBase;
+        if (base < p || base >= p + n) continue;
+        b->in_stacks += n;
+        /* the biggest few, sorted */
+        int k = b->nstack < AOS_MEM_BOOK_STACKS ? b->nstack++ : AOS_MEM_BOOK_STACKS;
+        if (k == AOS_MEM_BOOK_STACKS && n <= b->stack[k - 1].bytes) return true;
+        if (k == AOS_MEM_BOOK_STACKS) k--;
+        while (k > 0 && b->stack[k - 1].bytes < n) { b->stack[k] = b->stack[k - 1]; k--; }
+        snprintf(b->stack[k].name, sizeof b->stack[k].name, "%s", w->ts[t].pcTaskName);
+        b->stack[k].bytes = n;
+        return true;
+    }
+    b->in_other += n;
+    return true;
+}
+
+static int64_t s_book_apps;
+void aos_hal_mem_book_apps(int32_t delta) { s_book_apps += delta; }
+
+bool aos_hal_mem_book(aos_mem_book_t *b)
+{
+    extern char _instruction_reserved_start, _instruction_reserved_end, _rodata_reserved_start, _rodata_reserved_end;
+    extern char _ext_ram_bss_start, _ext_ram_bss_end, _ext_ram_noinit_start, _ext_ram_noinit_end;
+    extern char _iram_start, _iram_end, _data_start, _data_end, _bss_start, _bss_end, _noinit_start, _noinit_end;
+    if (!b) return false;
+    memset(b, 0, sizeof *b);
+#if CONFIG_SPIRAM_XIP_FROM_PSRAM
+    b->ps_code = (uint32_t)(&_instruction_reserved_end - &_instruction_reserved_start);
+    b->ps_rodata = (uint32_t)(&_rodata_reserved_end - &_rodata_reserved_start);
+#endif
+    b->ps_static = (uint32_t)(&_ext_ram_bss_end - &_ext_ram_bss_start) + (uint32_t)(&_ext_ram_noinit_end - &_ext_ram_noinit_start);
+    b->ps_heap = (uint32_t)heap_caps_get_total_size(MALLOC_CAP_SPIRAM);
+    b->ps_free = (uint32_t)heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    /* the chip, near enough: what is mapped of it (the MMU's pages round a little) */
+    b->ps_total = b->ps_code + b->ps_rodata + b->ps_static + b->ps_heap;
+    b->frames = (uint8_t)s_nfbs;
+    b->ps_frames = s_nfbs * (uint32_t)AOS_PANEL_W * AOS_PANEL_H * 2;
+    b->ps_apps = s_book_apps > 0 ? (uint32_t)s_book_apps : 0;
+    if (s_draw_psram) b->ps_draw = s_draw_bufs * (uint32_t)s_draw_bytes;
+    else b->in_draw = s_draw_bufs * (uint32_t)s_draw_bytes;
+    b->in_code = (uint32_t)(&_iram_end - &_iram_start);
+    b->in_static = (uint32_t)(&_data_end - &_data_start) + (uint32_t)(&_bss_end - &_bss_start) +
+                   (uint32_t)(&_noinit_end - &_noinit_start);
+    b->in_heap = (uint32_t)heap_caps_get_total_size(MALLOC_CAP_INTERNAL);
+    b->in_free = (uint32_t)heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    book_walk_t w = { .b = b, .draw = { s_draw_buf[0], s_draw_buf[1] } };
+    UBaseType_t nt = uxTaskGetNumberOfTasks() + 4;
+    TaskStatus_t *ts = heap_caps_calloc(nt, sizeof *ts, MALLOC_CAP_SPIRAM);
+    if (ts) {
+        w.ts = ts;
+        w.nt = (int)uxTaskGetSystemState(ts, nt, NULL);
+    }
+    heap_caps_walk(MALLOC_CAP_INTERNAL, book_walk_cb, &w);
+    heap_caps_free(ts);
+    return true;
+}
+
+void aos_hal_mem_mark(const char *what)
+{
+    static int64_t last = -1;
+    int64_t now = (int64_t)heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    if (last >= 0)
+        ESP_LOGI(TAG, "mem: %s: %lld KB, free %lld KB, largest %u KB", what ? what : "?", (last - now) / 1024,
+                 now / 1024, (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) / 1024));
+    last = now;
+}
+
+/* the boot got to "up" (aos_net_p4.c waits for it) */
+bool aos_p4_boot_up(void)
+{
+    return !strcmp(s_boot_stage, "up");
+}
 static volatile uint32_t s_beat_ms;
 static volatile bool s_boot_up;
 static int s_hang_at_boot;              /* the count as this boot found it: a healthy run clears s_hang */
@@ -1924,7 +2147,11 @@ static esp_timer_handle_t s_hang_timer;
 void aos_hal_boot_stage(const char *stage)
 {
     snprintf(s_boot_stage, sizeof s_boot_stage, "%s", stage ? stage : "?");
-    ESP_LOGI(TAG, "boot stage: %s", s_boot_stage);
+    /* with the PSRAM each stage leaves, for docs/MEMORY.md's breakdown */
+    ESP_LOGI(TAG, "boot stage: %s (PSRAM free %u KB, largest %u KB; internal %u KB)", s_boot_stage,
+             (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024),
+             (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) / 1024),
+             (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024));
 }
 
 void aos_hal_alive(void)
@@ -2157,6 +2384,9 @@ bool aos_hal_init(void)
     s_draw_bytes = bytes;
     s_draw_mode = (int)lvbuf;
     s_draw_bufs = b2 ? 2 : 1;
+    s_draw_psram = esp_ptr_external_ram(b1);
+    s_draw_buf[0] = b1;
+    s_draw_buf[1] = b2;
     ESP_LOGI(TAG, "draw buffers: %d x %u bytes (%u rows upright) in %s; internal free %u, largest %u", b2 ? 2 : 1,
              (unsigned)bytes, (unsigned)(bytes / (AOS_PANEL_W * 2)),
              esp_ptr_external_ram(b1) ? "PSRAM" : "internal RAM", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),

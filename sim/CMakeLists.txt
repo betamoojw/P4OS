@@ -69,7 +69,12 @@ if(NOT DEFINED P4OS_SIM_APPS)
         arkanos topos cjump g2043 claudito camaras pixel neon blackjack truco lua video doom chatarra
         visor3d mapas monsterhop turbo mila golf notas eeprom dibujo pwm infrarrojo can vnc rf datalog
         impresoras cartero ssh sudoku solitario bolsa vuelos mesa metegol hockey traductor oficina estudio
-        tanques tortuga plotter estado asteroides sumar vitral dj vuelo grabador vision marcador botonera)
+        tanques tortuga plotter estado asteroides sumar vitral dj vuelo grabador vision marcador botonera
+        correo malla mensajes memotest billar piratas lumbre ruedas gecko cauce puentes golfito
+        analizador_usb adb mqttx rover)
+    # cielo is left out: its cl_* names clash with claudito's when both are
+    # linked into one program (each .so on the board has its own);
+    # -DP4OS_SIM_APPS="hello_app;cielo" builds it
 endif()
 set(AOS_DYNAPP_SRC "")
 foreach(a ${P4OS_SIM_APPS})
@@ -236,6 +241,11 @@ add_executable(p4os_sim
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_ws.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_tls.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_fetch.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_netout.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_netout_disc.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_netout_dlna.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_netout_cast.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_netout_raop.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_store/aos_store.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_backup/aos_backup.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_hal/aos_crypto.c
@@ -352,9 +362,13 @@ endif()
 # bring a driver of their own: the RF app's RTL-SDR plugged into the Mac.
 # Used only with P4_SIM_USB=1 at run time; without libusb (brew install
 # libusb) the weak stubs answer "no device".
+# Made-up devices for the same functions (usb_fake_sim.c) with P4_SIM_USB=fake:
+# a keyboard, a serial port, a webcam... behind two hubs, for the USB analyser.
+target_sources(p4os_sim PRIVATE usb_fake_sim.c)
 pkg_check_modules(LIBUSB libusb-1.0)
 if(LIBUSB_FOUND)
     target_sources(p4os_sim PRIVATE usb_raw_sim.c)
+    target_compile_definitions(p4os_sim PRIVATE SIM_HAVE_LIBUSB)
     target_include_directories(p4os_sim PRIVATE ${LIBUSB_INCLUDE_DIRS})
     target_link_directories(p4os_sim PRIVATE ${LIBUSB_LIBRARY_DIRS})
     target_link_libraries(p4os_sim PRIVATE ${LIBUSB_LIBRARIES})

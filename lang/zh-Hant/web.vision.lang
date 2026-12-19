@@ -5,6 +5,7 @@ Personas	人們
 Objetos	物體
 Manos	雙手
 Códigos	條碼
+Texto	文字
 cara	人臉
 caras	人臉
 persona	人
@@ -15,6 +16,8 @@ mano	手掌
 manos	手部
 código	條碼
 códigos	條碼
+renglón	行
+renglones	行
 bicicleta	腳踏車
 auto	汽車
 moto	摩托車
@@ -109,6 +112,7 @@ Cargando el modelo…	正在載入模型…
 Falta el paquete de modelos de este modo: bajalo desde la Tienda.	缺少此模式的模型包，請從商店下載。
 Falta el motor de visión: instalá la app de nuevo.	缺少視覺引擎，請重新安裝應用。
 El modelo no cargó.	模型載入失敗。
+No hay memoria para este modelo en la placa: cerrá otras apps abiertas y volvé a elegir el modo.	開發板記憶體不足，無法執行此模型。請關閉其他應用後重新選擇模式。
 Visión	視覺識別
 Conectando…	正在連線…
 Fotos de prueba	測試照片
@@ -118,8 +122,10 @@ Abrir Visión en la placa	在開發板上開啟視覺識別
 Sacar una foto	拍照
 La placa manda la imagen y lo que encuentra mientras esta página está abierta. Las fotos quedan en la carpeta de Fotos de la tarjeta, con los recuadros.	開啟此頁面時，開發板會傳送畫面和識別結果。拍攝的照片會連同識別框一起儲存到記憶卡的照片資料夾中。
 Leídos hace poco	最近讀取
+El texto en la imagen	圖片中的文字
 Copiado	已複製
 No se pudo copiar	複製失敗
 Copiar	複製
+Copiar todo	全部複製
 Nada por ahora.	暫無內容。
 Visión no está abierta en la placa.	開發板尚未開啟視覺識別應用。

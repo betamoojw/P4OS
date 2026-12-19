@@ -96,6 +96,7 @@ Personas	人們
 Objetos	物體
 Manos	雙手
 Códigos	條碼
+Texto	文字
 cara	人臉
 caras	人臉
 personas	人員
@@ -104,6 +105,8 @@ objetos	物體
 manos	手部
 código	條碼
 códigos	條碼
+renglón	行
+renglones	行
 Copiado	已複製
 Enchufá una cámara USB	請插入 USB 攝影機
 O poné fotos .jpg o un video .mjpeg en la carpeta vision de la tarjeta.	也可將 .jpg 照片或 .mjpeg 影片放入記憶卡的 vision 目錄。
@@ -114,12 +117,20 @@ Instalá la app de nuevo desde la Tienda.	請從商店重新安裝此應用。
 Es un extra: bajalo desde la página de Visión en la Tienda.	此資源為可選下載項，可在商店的視覺識別應用頁面獲取。
 Falta el motor de visión	缺少視覺識別引擎
 El modelo no cargó	模型載入失敗
+No hay memoria para este modelo	記憶體不足，無法執行此模型
+Cerrá otras apps abiertas y volvé a elegir el modo.	請關閉其他應用後重新選擇模式。
 Fotos de prueba	測試照片
 Apareció	已出現
+Sin memoria para la cámara	沒有儲存器.
 Foto guardada en Fotos	已儲存到照片
 No se pudo guardar la foto	無法儲存照片
+Todavía no hay texto leído	尚未識別到文字
+No hay voces en la tarjeta (carpeta tts)	記憶卡的 tts 資料夾中沒有語音包
+Falta el Traductor: está en la Tienda	尚未安裝「翻譯」，可從商店下載
 Umbral	閾值
+Leer	朗讀
+Traducir	翻譯
+Copiar	複製
 Foto	照片
 Avisar	機靈
 Prueba	測試
-Sin memoria para la cámara	沒有儲存器.

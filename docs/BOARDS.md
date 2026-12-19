@@ -19,7 +19,10 @@ select the actual panel even though their resolutions match.
 
 Display model and P4 silicon revision are independent. Use the revision
 reported by the chip; screen size does not identify the silicon revision.
-In an ESP-IDF 5.5 environment:
+All four boards use the [pinned ESP-IDF v5.5.7 environment](BUILDING.md#requirements),
+including the specified Mbed TLS revision and SPI patch. Prepare a dedicated
+SDK checkout before running the commands below. The pin script updates that
+checkout and may overwrite local SDK changes.
 
 ```sh
 # Existing commands keep building LCD-5.
@@ -47,7 +50,7 @@ root in an activated ESP-IDF terminal (quote the semicolon-separated defaults):
 idf.py -B build/lcd8/rev3_x -D AOS_BOARD=lcd8 -D SDKCONFIG=build/lcd8/rev3_x/sdkconfig -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.rev3_x" build
 ```
 
-Use a fresh build directory when changing board or silicon revision. CMake
+Use a fresh build directory when changing SDK, board or silicon revision. CMake
 rejects unknown board names. C6 firmware and partitions do not change with
 screen size; follow [C6.md](C6.md) for the radio firmware.
 

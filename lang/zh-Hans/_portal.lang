@@ -749,9 +749,15 @@ Mover a…	移动到...
 Ocultar	隐藏
 Sacar de la carpeta	从文件夹中删除
 Oculta sigue instalada: se abre desde el portal o desde otra app, y no aparece en el inicio.	隐藏的应用程序仍然安装:它从门户或其他应用程序中打开,
+Digital	数字化
+Analógico	指针时钟
+Tarjetas	翻页时钟
+Con segundos	显示秒数
+Calendario	日历
 Tipo	类型
 Tamaño	大小
 %s celdas	%s 细胞
+Estilo	样式
 Dato (opcional)	数据 (可选)
 lo que el widget lea	不管该小工具是什么
 Vacío: el widget elige solo (CO2, temperatura, humedad...). Si no, sensor:valor separados por comas, con el nombre del sensor como lo muestra Módulos. También se eligen en la placa: en el modo edición, tocá el widget.	留空时，小组件会自动选择（CO2、温度、湿度等）。否则请用逗号分隔“传感器:数值”，传感器名称应与“模块”中显示的一致。也可在设备的编辑模式中点按小组件来选择。
@@ -908,7 +914,7 @@ Copiadas a mano	手动复制
 Todo	全部
 Instaladas	已安装
 Nuevas	新上架
-Buscar	搜索
+Buscar apps y actualizaciones	搜索应用和更新
 Nada por acá	暂无内容
 Todavía no hay catálogo: "Buscar de nuevo" lo trae.	尚无软件目录，点击“重新搜索”获取。
 No hay tarjeta, o no se pudo escribir en ella.	未插入存储卡，或无法写入。

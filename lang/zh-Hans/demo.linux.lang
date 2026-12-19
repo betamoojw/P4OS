@@ -1,0 +1,54 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+No se pudo abrir el disco	无法打开磁盘
+No está el kernel (Image)	缺少内核文件（Image）
+Falta memoria	内存不足
+El kernel no entra en la memoria	内存不足，无法加载内核
+No se pudo leer el kernel	无法读取内核
+No se pudo armar el árbol de dispositivos	无法创建设备树
+Otra app está usando el procesador	其他应用正在使用处理器
+Automática	自动
+Automático	自动
+Siempre	始终显示
+Nunca	从不
+Normal	正常
+Grande	大
+No	否
+Sí	开
+No se pudo cambiar el disco	无法更换磁盘
+El paquete trae un disco nuevo para %s. Si lo usás, el tuyo queda guardado como rootfs.ext4.old en la tarjeta.	安装包为 %s 提供了新磁盘。若选用新磁盘，原磁盘会以 rootfs.ext4.old 的文件名保存在存储卡上。
+Usar el nuevo	使用新磁盘
+Seguir con el mío	继续使用原磁盘
+Memoria	内存
+Teclado en pantalla	屏幕键盘
+Letra	字号
+Seguir donde quedó	从上次中断处继续
+Una computadora RISC-V emulada que arranca un Linux de verdad, con su consola.	模拟一台 RISC-V 电脑，可启动真正的 Linux 系统并使用其控制台。
+Poniendo el disco nuevo en la tarjeta…	正在将新磁盘写入存储卡…
+Poniendo Linux en la tarjeta: el kernel y su disco, una sola vez.	正在将 Linux 内核和磁盘写入存储卡，仅需执行一次。
+No hay ningún sistema en la carpeta linux de la tarjeta.	存储卡的 linux 文件夹中没有系统。
+Bajá el paquete de Linux desde la Tienda, o copiá una carpeta con el kernel (Image) y su disco (rootfs.ext4) en linux/ de la tarjeta.	请从商店下载 Linux 安装包，或将包含内核（Image）和磁盘（rootfs.ext4）的文件夹复制到存储卡的 linux/ 目录。
+Kernel de %u KB, disco de %u MB	内核 %u KB，磁盘 %u MB
+Kernel de %u KB, sin disco	内核 %u KB，无磁盘
+Sigue donde quedó	将从上次中断处继续
+%u MB de memoria; siguió donde había quedado.	内存 %u MB，已恢复上次运行状态。
+%u MB de memoria; arrancó en %s s.	内存 %u MB，启动耗时 %s 秒。
+%u MB de memoria; arrancando.	内存 %u MB，正在启动。
+Guardar y salir	保存并退出
+Reiniciar	重启
+Apagar sin guardar	关机且不保存状态
+Seguir	继续
+Volver	返回
+No hay memoria para la terminal	内存不足，无法打开终端
+Volviendo donde quedó… %u %%	正在恢复上次运行状态… %u %%
+Cargando el kernel… %u %%	正在加载内核… %u %%
+Arrancando los programas… %s s	正在启动程序… %s 秒
+Arrancando el kernel… %s s	正在启动内核… %s 秒
+Siguió donde había quedado	已恢复上次运行状态
+%s M instrucciones/s, %u MB	%s 百万条指令/秒，%u MB
+Guardando dónde quedó… %u %%	正在保存运行状态… %u %%
+No arrancó	启动失败
+Linux se apagó.	Linux 已关机。
+Apagado	关
+Guardando dónde quedó…	正在保存运行状态…
+No se pudo poner Linux en la tarjeta	无法将 Linux 写入存储卡

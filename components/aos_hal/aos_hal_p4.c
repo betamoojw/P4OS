@@ -57,6 +57,12 @@
 #include "driver/sdmmc_host.h"
 #include "driver/ppa.h"
 #include "driver/gpio.h"
+#include "hal/uart_ll.h"
+#include "eh_host_port_err.h"
+#include "eh_host_port_task.h"
+#include "aos_p4_hid_ext.h"
+#include "soc/sdmmc_reg.h"
+#include "soc/sdmmc_struct.h"
 #include "sd_pwr_ctrl_by_on_chip_ldo.h"
 #include "nvs_flash.h"
 #include "esp_ota_ops.h"
@@ -90,9 +96,56 @@ void aos_hal_log(const char *tag, const char *fmt, ...)
     ESP_LOGI(tag ? tag : "aos", "%s", buf);     /* reaches the ring through the hook below */
 }
 
-/* Every ESP_LOG line also goes to the ring, for the portal's log page. The
- * colour codes are dropped there; the console keeps them. */
+/* Every ESP_LOG line goes to the ring, for the portal's log page, without
+ * its colour codes; and from the ring to the serial port, by a thread of its
+ * own.
+ *
+ * Until 2026-12-22 the line was printed on the spot, and at 115200 baud the
+ * console takes 87 us per character: whoever logged waited some 5 ms per
+ * line for a port that is hardly ever read. The boot writes 240 lines, 1.4 s
+ * of its 6.7, and in use it was the LVGL task that waited.
+ *
+ * The thread puts in the UART's FIFO only what fits and sleeps the rest, so
+ * it costs next to nothing. What it has not sent yet when the board restarts
+ * goes out in console_flush(), from esp_restart() and from the panic handler
+ * (aos_panic_p4.c): a board that dies at boot is read by the cable. */
 static vprintf_like_t s_log_prev;
+static TaskHandle_t s_console;
+static size_t s_console_at;                 /* sent so far, as the ring counts */
+#define CONSOLE_FIFO    100                 /* of its 128 bytes; at 115200, 8.7 ms */
+#define CONSOLE_FLUSH   4096                /* the most a restart waits for: 0.35 s */
+
+static void console_thread(void *arg)
+{
+    (void)arg;
+    char out[CONSOLE_FIFO + 1];
+    for (;;) {
+        size_t next = s_console_at, n = 0;
+        uint32_t room = uart_ll_get_txfifo_len(UART_LL_GET_HW(CONFIG_ESP_CONSOLE_UART_NUM));
+        if (room > CONSOLE_FIFO) room = CONSOLE_FIFO;
+        if (room > 16) n = aos_hal_log_read(s_console_at, out, room + 1, &next);
+        if (n) uart_ll_write_txfifo(UART_LL_GET_HW(CONFIG_ESP_CONSOLE_UART_NUM), (const uint8_t *)out, n);
+        s_console_at = next;
+        if (aos_hal_log_total() != s_console_at) vTaskDelay(pdMS_TO_TICKS(8));
+        else ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1000));
+    }
+}
+
+/* What is left, waiting for the port. In IRAM and without the ring's mutex:
+ * the panic handler calls it too. */
+void IRAM_ATTR aos_p4_console_flush(void)
+{
+    extern size_t aos_p4_logring_raw(size_t at, char *c);
+    uart_dev_t *u = UART_LL_GET_HW(CONFIG_ESP_CONSOLE_UART_NUM);
+    size_t total = aos_p4_logring_raw(0, NULL);
+    if (total - s_console_at > CONSOLE_FLUSH) s_console_at = total - CONSOLE_FLUSH;
+    for (uint32_t spins = 0; s_console_at < total && spins < 40000000;) {
+        if (uart_ll_get_txfifo_len(u) < 8) { spins++; continue; }
+        char c;
+        aos_p4_logring_raw(s_console_at++, &c);
+        uart_ll_write_txfifo(u, (const uint8_t *)&c, 1);
+    }
+}
 
 static int log_hook(const char *fmt, va_list ap)
 {
@@ -109,7 +162,12 @@ static int log_hook(const char *fmt, va_list ap)
             if (buf[i] == 0x1B) { while (i < l && buf[i] != 'm') i++; continue; }
             clean[k++] = buf[i];
         }
+        if (n >= (int)sizeof buf && k) clean[k - 1] = '\n';      /* cut: still a line */
         aos_logring_add(clean, k);
+    }
+    if (s_console) {
+        xTaskNotifyGive(s_console);
+        return n;
     }
     return s_log_prev ? s_log_prev(fmt, ap) : vprintf(fmt, ap);
 }
@@ -614,39 +672,80 @@ static volatile int s_c6_link;          /* 0 coming up, 1 up, -1 failed */
  * lost edge costs 100 ms instead of the link. Linked with --wrap
  * (CMakeLists.txt); nothing else on the board waits on an SDIO interrupt. */
 esp_err_t __real_sdmmc_io_wait_int(sdmmc_card_t *card, TickType_t timeout_ticks);
-static uint32_t s_sdio_found;           /* answers found by looking again, not by their edge */
-/* EXPERIMENT (2026-12-08): /data/sdio_slice with "0" turns the slices off,
- * to compare how often the link fails with and without them; read once by
- * c6_link_task() before the link comes up */
-static bool s_sdio_slices = true;
+/* What the log counts is DAT1 low as a slice ends with no interrupt seen:
+ * an edge the controller missed. Until 2026-12-21 it also counted an edge
+ * that came, with its interrupt, in the same millisecond the slice after a
+ * quiet one began: with everyday traffic that alone is several a minute. */
+static uint32_t s_sdio_lost;
+/* /data/sdio_slice: the slice in ms, or "0" for ESP-IDF's wait as it is, to
+ * compare; read once by c6_link_task() before the link comes up */
+static uint32_t s_sdio_slice_ms = 100;
+#define C6_DAT1 ((gpio_num_t)CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D1)
 
 esp_err_t __wrap_sdmmc_io_wait_int(sdmmc_card_t *card, TickType_t timeout_ticks)
 {
-    if (!s_sdio_slices) return __real_sdmmc_io_wait_int(card, timeout_ticks);
-    const TickType_t slice = pdMS_TO_TICKS(100);
+    if (!s_sdio_slice_ms) return __real_sdmmc_io_wait_int(card, timeout_ticks);
+    const TickType_t slice = pdMS_TO_TICKS(s_sdio_slice_ms);
     bool forever = timeout_ticks >= (TickType_t)0xFFFFFFFFu;
-    bool timed_out = false;
     for (;;) {
         TickType_t t = forever || timeout_ticks > slice ? slice : timeout_ticks;
-        TickType_t t0 = xTaskGetTickCount();
         esp_err_t e = __real_sdmmc_io_wait_int(card, t);
-        if (e != ESP_ERR_TIMEOUT) {
-            /* DAT1 already low as the slice began, right after one that saw
-             * no edge: the edge was missed (or came within the same tick) */
-            if (e == ESP_OK && timed_out && xTaskGetTickCount() == t0) {
-                uint32_t n = ++s_sdio_found;
-                if (n <= 5 || n % 100 == 0)
-                    ESP_LOGW(TAG, "the C6's SDIO: something waiting with no interrupt for it (%lu so far)",
-                             (unsigned long)n);
-            }
-            return e;
+        if (e != ESP_ERR_TIMEOUT) return e;
+        if (gpio_get_level(C6_DAT1) == 0) {
+            /* the raw status says which it was: 1, the controller saw the
+             * edge and its interrupt did not come; 0, it did not see it */
+            unsigned seen = !!(SDMMC.rintsts.val & SDMMC_INTMASK_IO_SLOT1);
+            uint32_t n = ++s_sdio_lost;
+            if (n <= 5 || n % 100 == 0)
+                ESP_LOGW(TAG, "the C6's SDIO: something waiting with no interrupt for it (%lu so far, edge seen %u)",
+                         (unsigned long)n, seen);
+            return ESP_OK;
         }
-        timed_out = true;
         if (!forever) {
             if (timeout_ticks <= t) return ESP_ERR_TIMEOUT;
             timeout_ticks -= t;
         }
     }
+}
+
+/* esp_hosted's tasks that nobody waits for (EH_HOST_PORT_TASK_DETACHED: the
+ * one that starts its features as the C6 answers) free their own record as
+ * they end, and esp_hosted 3.0.10 has their handle written in that record
+ * once they are created: by xTaskCreateWithCaps(), which writes it after the
+ * task has started. One that ends first leaves the write landing on freed
+ * internal RAM, over the "next" of the heap's free list, and the next one to
+ * ask for memory falls ("block must be free", in whatever task it is).
+ *
+ * It was always there, and next to impossible while each line that task logs
+ * waited 5 ms for the serial port. With the console on a thread of its own
+ * (console_thread) the task takes 0.3 ms: with aos_heapwatch_p4.c on, 11
+ * boots of 16 fell, all of them at the same point (2026-12-23). So those
+ * tasks are created here, with nobody writing anywhere; the rest go through.
+ * Linked with --wrap (CMakeLists.txt). */
+typedef struct { eh_host_port_task_fn_t fn; void *arg; } eh_once_t;
+
+static void eh_once(void *p)
+{
+    eh_once_t o = *(eh_once_t *)p;
+    free(p);
+    o.fn(o.arg);
+    vTaskDeleteWithCaps(NULL);
+}
+
+eh_host_port_err_t __real_eh_host_port_task_create(const eh_host_port_task_create_cfg_t *cfg, eh_host_port_task_t **out);
+eh_host_port_err_t __wrap_eh_host_port_task_create(const eh_host_port_task_create_cfg_t *cfg, eh_host_port_task_t **out)
+{
+    if (!cfg || !cfg->fn || out || cfg->flags != EH_HOST_PORT_TASK_DETACHED) return __real_eh_host_port_task_create(cfg, out);
+    eh_once_t *o = malloc(sizeof *o);
+    if (!o) return EH_HOST_PORT_ERR_NOMEM;
+    o->fn = cfg->fn;
+    o->arg = cfg->arg;
+    if (xTaskCreateWithCaps(eh_once, cfg->name ? cfg->name : "eh_once", cfg->stack_bytes ? cfg->stack_bytes : 4096, o,
+                            cfg->priority > 0 ? (UBaseType_t)cfg->priority : tskIDLE_PRIORITY + 5, NULL, MALLOC_CAP_SPIRAM) != pdPASS) {
+        free(o);
+        return EH_HOST_PORT_ERR_NOMEM;
+    }
+    return EH_HOST_PORT_OK;
 }
 
 static void c6_link_task(void *arg)
@@ -657,11 +756,11 @@ static void c6_link_task(void *arg)
     int64_t t0 = esp_timer_get_time();
     FILE *sf = fopen(SD_ROOT "/data/sdio_slice", "r");
     if (sf) {
-        int ch = fgetc(sf);
+        unsigned ms;
+        if (fscanf(sf, "%u", &ms) == 1 && ms <= 1000) s_sdio_slice_ms = ms;
         fclose(sf);
-        s_sdio_slices = ch != '0';
     }
-    ESP_LOGI(TAG, "the C6's SDIO: the wait %s", s_sdio_slices ? "in slices of 100 ms" : "as ESP-IDF's (no slices)");
+    ESP_LOGI(TAG, "the C6's SDIO: the wait in slices of %lu ms (0: as ESP-IDF's)", (unsigned long)s_sdio_slice_ms);
     int a = eh_host_init(NULL), b = a == 0 ? eh_host_connect_to_slave() : a;
     s_c6_link = (a == 0 && b == 0) ? 1 : -1;
     ESP_LOGI(TAG, "the C6's link, after the card: %s (%d/%d), %lld ms", s_c6_link > 0 ? "up" : "FAILED", a, b,
@@ -1987,6 +2086,10 @@ int aos_hal_lvgl_core(void) { return 1; }
 
 static uint32_t tick_cb(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 
+/* when LVGL last got through its handler: the hang watchdog asks whether the
+ * screen is alive before it calls a silent main loop a hang */
+static volatile uint32_t s_ui_beat_ms;
+
 static void lvgl_task(void *arg)
 {
     for (;;) {
@@ -1994,6 +2097,7 @@ static void lvgl_task(void *arg)
         if (aos_hal_lock(0)) {
             wait = lv_timer_handler();
             aos_hal_unlock();
+            s_ui_beat_ms = tick_cb();
         }
         if (wait < 1) wait = 1;
         if (wait > 20) wait = 20;
@@ -2026,11 +2130,21 @@ static void *json_malloc(size_t n) { return heap_caps_malloc(n, MALLOC_CAP_SPIRA
  * board when the boot has not finished 60 s in or the beat has stopped for
  * 30 s, after writing where it was and what each task was doing. At most
  * twice in a row (a counter in noinit PSRAM), so a fault that is always
- * there leaves the board as it is rather than in a loop. */
+ * there leaves the board as it is rather than in a loop.
+ *
+ * The beat comes from a task of priority 1 on core 0, so an app that fills
+ * that core silences it with nothing wrong (PC 386 at 100 %, 2026-12-23:
+ * restarted at 171 s). A loop that waits for its turn is told apart from a
+ * hung one by its own time: it can run, and has hardly run since its last
+ * beat. That alone is not enough, since a runaway task that also takes the
+ * screen with it looks the same: LVGL must have been through its handler
+ * lately too, or the board restarts as before. */
 #define HANG_MAGIC     0x48414E47u          /* "HANG" */
 #define HANG_BOOT_MS   60000
 #define HANG_BEAT_MS   30000
 #define HANG_TRIES     2
+#define HANG_UI_MS     10000                /* LVGL's silence that counts as a dead screen */
+#define HANG_RAN_US    1000000              /* a loop that ran this much without a beat is stuck in itself */
 
 static EXT_RAM_NOINIT_ATTR struct { uint32_t magic, count; } s_hang;
 static char s_boot_stage[32] = "start";
@@ -2139,6 +2253,8 @@ bool aos_p4_boot_up(void)
 }
 static volatile uint32_t s_beat_ms;
 static volatile bool s_boot_up;
+static TaskHandle_t volatile s_beat_task;   /* the main loop, and what it had run at its last beat */
+static volatile uint32_t s_beat_run_us;
 static int s_hang_at_boot;              /* the count as this boot found it: a healthy run clears s_hang */
 int aos_hal_hang_restarts(void) { return s_hang_at_boot; }
 
@@ -2156,8 +2272,26 @@ void aos_hal_boot_stage(const char *stage)
 
 void aos_hal_alive(void)
 {
+    TaskHandle_t me = xTaskGetCurrentTaskHandle();
+    TaskStatus_t ts;
+    vTaskGetInfo(me, &ts, pdFALSE, eRunning);
+    s_beat_run_us = ts.ulRunTimeCounter;
+    s_beat_task = me;
     s_beat_ms = (uint32_t)(esp_timer_get_time() / 1000);
     s_boot_up = true;
+}
+
+/* The main loop is silent: is it only waiting for its turn, with the screen
+ * alive? (see the watchdog's comment above) */
+static bool beat_starved(uint32_t now)
+{
+    TaskHandle_t t = s_beat_task;
+    /* signed: LVGL beats from the other core, and may have since `now` was read */
+    if (!t || (int32_t)(now - s_ui_beat_ms) > HANG_UI_MS) return false;
+    TaskStatus_t ts;
+    vTaskGetInfo(t, &ts, pdFALSE, eInvalid);
+    if (ts.eCurrentState != eReady && ts.eCurrentState != eRunning) return false;
+    return (uint32_t)ts.ulRunTimeCounter - s_beat_run_us < HANG_RAN_US;
 }
 
 /* Every task and its state, to the log: what the watchdogs write before
@@ -2182,8 +2316,18 @@ static void hang_check(void *arg)
     if (s_hang.magic != HANG_MAGIC) { s_hang.magic = HANG_MAGIC; s_hang.count = 0; }
     const char *why = !s_boot_up && now > HANG_BOOT_MS ? "the boot did not finish"
                     : s_boot_up && now - s_beat_ms > HANG_BEAT_MS ? "the main loop stopped beating" : NULL;
+    static bool starved;                    /* said once each time, not every 5 s */
     if (!why) {
+        if (starved) ESP_LOGW(TAG, "hang watchdog: the main loop is back");
+        starved = false;
         if (s_boot_up && now > 3 * HANG_BOOT_MS) s_hang.count = 0;     /* a healthy run clears the tries */
+        return;
+    }
+    if (s_boot_up && beat_starved(now)) {
+        if (!starved)
+            ESP_LOGW(TAG, "hang watchdog: the main loop has had no turn for %u s: core 0 is full, not hung",
+                     (unsigned)((now - s_beat_ms) / 1000));
+        starved = true;
         return;
     }
     ESP_LOGE(TAG, "hang watchdog: %s, %u s after boot, at stage '%s'", why, (unsigned)(now / 1000), s_boot_stage);
@@ -2279,9 +2423,20 @@ static void button_start(void)
     aos_hal_thread_start("button", button_thread, NULL, 6144, 4);
 }
 
+static void console_start(void)
+{
+    s_console_at = aos_hal_log_total();     /* the lines before this were printed as they came */
+    /* above the boot's own priority, so that its output keeps up with it */
+    TaskHandle_t t = NULL;
+    if (xTaskCreatePinnedToCoreWithCaps(console_thread, "console", 3072, NULL, 5, &t, 0, MALLOC_CAP_SPIRAM) != pdPASS) return;
+    s_console = t;
+    esp_register_shutdown_handler(aos_p4_console_flush);
+}
+
 bool aos_hal_init(void)
 {
     s_log_prev = esp_log_set_vprintf(log_hook);
+    ESP_LOGI(TAG, "app_main");      /* its time is what the ROM, the bootloader and ESP-IDF took */
     cJSON_Hooks hooks = { .malloc_fn = json_malloc, .free_fn = heap_caps_free };
     cJSON_InitHooks(&hooks);
     esp_err_t e = nvs_flash_init();
@@ -2291,6 +2446,12 @@ bool aos_hal_init(void)
     }
     void aos_flashop_init(void);
     aos_flashop_init();             /* before the first thread with its stack in PSRAM */
+    console_start();
+#ifdef CONFIG_HEAP_USE_HOOKS
+    extern void aos_p4_heapwatch_start(void);
+    aos_p4_heapwatch_start();       /* a diagnosis build (sdkconfig.defaults.heapwatch) */
+#endif
+    aos_p4_hid_init();              /* keyboards and mice, by USB or Bluetooth */
     hang_start();
     /* Safe boot. The tuning preferences (GET/POST /api/tune: lvbuf, lvrows,
      * fbs, blit_hw) are read at boot, and a wrong one can keep the board
@@ -2458,6 +2619,24 @@ bool aos_hal_thread_start(const char *name, void (*fn)(void *arg), void *arg, ui
 }
 
 void aos_hal_sleep_ms(uint32_t ms) { vTaskDelay(pdMS_TO_TICKS(ms ? ms : 1)); }
+/* As the loader places the apps' .text (aos_dynapp.c, __wrap_esp_elf_malloc)
+ * and makes it visible (esp_elf_adapter.c, esp_elf_arch_flush_code): whole L2
+ * lines of its own, so the invalidation touches nobody else's data. */
+#define EXEC_LINE 128u
+void *aos_hal_exec_alloc(size_t n)
+{
+    if (!n || n > 16u * 1024 * 1024) return NULL;
+    return heap_caps_aligned_alloc(EXEC_LINE, (n + EXEC_LINE - 1) & ~(EXEC_LINE - 1), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+}
+void aos_hal_exec_free(void *p) { heap_caps_free(p); }
+void aos_hal_exec_sync(const void *p, size_t n)
+{
+    if (!p || !n) return;
+    uintptr_t a = (uintptr_t)p & ~(uintptr_t)(EXEC_LINE - 1), e = ((uintptr_t)p + n + EXEC_LINE - 1) & ~(uintptr_t)(EXEC_LINE - 1);
+    esp_cache_msync((void *)a, e - a, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_TYPE_DATA);
+    esp_cache_msync((void *)a, e - a, ESP_CACHE_MSYNC_FLAG_DIR_M2C | ESP_CACHE_MSYNC_FLAG_TYPE_INST);
+}
+
 void *aos_hal_mutex_create(void) { return xSemaphoreCreateRecursiveMutex(); }
 void aos_hal_mutex_lock(void *m) { xSemaphoreTakeRecursive((SemaphoreHandle_t)m, portMAX_DELAY); }
 void aos_hal_mutex_unlock(void *m) { xSemaphoreGiveRecursive((SemaphoreHandle_t)m); }

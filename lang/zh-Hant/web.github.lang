@@ -1,0 +1,67 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+recién	剛剛
+hace %d min	%d 分鐘前
+hace %d h	%d 小時前
+hace %d d	%d 天前
+La aplicación no está abierta en la placa, y es ella la que contesta.	此頁面由開發板上的應用提供服務，請先在開發板上開啟應用。
+Abrirla	開啟應用
+Repositorios de GitHub en la placa. No es una aplicación de GitHub.	在本機瀏覽 GitHub 儲存庫。本應用由第三方獨立開發。
+dueño/nombre, o su dirección	所有者/儲存庫名，或儲存庫位址
+Falta el dueño y el nombre, como en su dirección	請按儲存庫位址中的格式輸入所有者和儲存庫名
+Favoritos	收藏
+Agregar	新增
+Falta el token	請輸入權杖
+Eso no es un token de GitHub	GitHub 權杖無效
+Guardado en la placa	已儲存到本機
+La placa no contestó	本機無回應
+Token	權杖
+Esta página no va cifrada: el token pasaría a la vista por tu red. Conviene cargarlo entrando al portal por https.	當前頁面未加密，權杖會在網路上以明文傳輸。建議透過管理網頁的 HTTPS 位址輸入。
+Guardar	儲存
+Se guarda en la placa y no vuelve a salir de ella más que hacia api.github.com. Esta página no puede leerlo.	權杖儲存在本機，只會傳送到 api.github.com。本頁無法讀取已儲存的權杖。
+Qué permisos darle	如何設定權限
+Uno de grano fino, sólo con los repositorios que quieras ver en la placa. Con todo en «Read-only» alcanza para leer; para escribir, «Read and write» en lo que dice al lado.	建議使用細粒度權杖，只選擇要在本機檢視的儲存庫。瀏覽時各項權限設為「Read-only」即可，需要修改時再為相應專案授予「Read and write」權限。
+lo pone GitHub solo	GitHub 自動授予
+código, commits, ramas y releases; sólo lectura	程式碼、提交、分支和釋出版本，只需讀取權限
+leer; escribir para comentar, abrir y cerrar	讀取議題，評論、建立和關閉議題需要寫入權限
+leer; escribir para comentar y cerrar	讀取拉取請求，評論和關閉需要寫入權限
+corridas y registros; escribir para relanzar	讀取執行記錄和記錄檔，重新執行需要寫入權限
+Las notificaciones de la cuenta no se pueden leer con uno de grano fino: piden uno clásico, con «notifications» solamente.	細粒度權杖無法讀取帳號通知。請使用僅授予「notifications」權限的經典權杖。
+Crear uno en GitHub	在 GitHub 上建立權杖
+Preguntar cómo están	查詢狀態
+Resumen	概覽
+La última corrida y la última release de cada favorito. Cada pregunta gasta consultas de la hora.	檢視每個收藏儲存庫最近一次執行和最新發布版本。每次查詢都會消耗本小時的請求額度。
+%d abiertos	%d 項進行中
+En curso	執行中
+Bien	已透過
+Falló	失敗
+Sin resultado	無結果
+Release %s	版本 %s
+Preguntando...	正在查詢…
+Sin token se preguntan sólo los primeros %d, para no gastar la hora entera.	為節省每小時的請求額度，未使用權杖時僅查詢前 %d 項。
+Con token: 5000 consultas por hora	使用權杖時每小時可請求 5000 次
+Sin cuenta: 60 consultas por hora	未登入時每小時可請求 60 次
+Quedan %d de %d consultas hasta las %s	剩餘 %d 次請求，共 %d 次，%s 重置
+Avisar de este	開啟此儲存庫的提醒
+Subir	上移
+Abrir en la placa	在本機上開啟
+Quitar	移除
+Todavía no hay ninguno.	暫無記錄。
+de grano fino	細粒度權杖
+clásico	經典權杖
+de otro tipo	其他型別
+No hay ninguno: se ve todo lo público. Hace falta para lo privado, los registros de Actions y para escribir.	尚未設定權杖，可瀏覽公開內容。存取私有儲存庫、檢視 Actions 記錄檔或寫入內容時需要權杖。
+Hay uno cargado, %s, de %s.	已儲存%s，所屬帳號為 %s。
+Hay uno cargado, %s.	已儲存%s。
+¿Quitar el token de la placa?	要從本機移除權杖嗎？
+GitHub no lo acepta: puede estar vencido.	GitHub 拒絕了權杖，權杖可能已過期。
+cada %d min	每 %d 分鐘
+Avisos	提醒
+De los favoritos con la campana encendida, aunque la aplicación esté cerrada.	即使應用已關閉，也會收到已開啟鈴鐺提醒的收藏儲存庫的通知。
+Una corrida falló	工作流執行失敗
+Una corrida terminó bien	工作流執行成功
+Salió una release	釋出了新版本
+Una notificación de tu cuenta	帳號收到新通知
+Mirar	檢查
+Está mirando cada %d min.	每 %d 分鐘檢查一次。
+Última vez: %s.	上次檢查時間為 %s。

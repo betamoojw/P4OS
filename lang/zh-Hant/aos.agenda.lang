@@ -1,0 +1,341 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+No se pudo leer lo que mandó la página	無法讀取網頁傳送的資料
+Ese evento ya no está	此行程已不存在
+Es de sólo lectura	只讀，無法修改
+Esa fecha no se entiende	日期無效
+Termina antes de empezar	結束時間早於開始時間
+Falta el nombre	請輸入名稱
+Esa repetición no se entiende	重複規則無效
+No hay memoria para guardarlo	記憶體不足，無法儲存
+Ese calendario ya no está	此行事曆已不存在
+Agenda está abriendo los archivos	行事曆正在開啟檔案
+Esa tarea ya no está	此待辦事項已不存在
+No entran más calendarios.	行事曆數量已達上限。
+Nuevos: %d. Actualizados: %d. Ya estaban: %d.	新增 %d 項，更新 %d 項，已存在 %d 項。
+No se pudo exportar	無法匯出
+Tarea	待辦事項
+Sin título	無標題
+Pasaron mientras la Agenda no estaba abierta: %d	行事曆未執行時錯過了 %d 個提醒
+Recordatorios perdidos	錯過的提醒
+No va a avisar hasta que la abras o reinicies la placa. Lo próximo: %s, %s	重新開啟行事曆或重新啟動本機後才會恢復提醒。下次提醒時間為 %s，%s
+La Agenda se cerró	行事曆已關閉
+Personal	個人
+Tareas	待辦事項
+Cumpleaños	生日
+Esa dirección es demasiado larga.	位址過長。
+La dirección tiene que empezar con https:// o webcal://	位址須以 https:// 或 webcal:// 開頭
+Una dirección con usuario y contraseña no se puede usar.	不支援包含使用者名稱和密碼的位址。
+A esa dirección le falta el servidor.	位址缺少伺服器名稱。
+No se pudo guardar la dirección.	無法儲存位址。
+letra\x04L	一
+letra\x04Ma	二
+letra\x04Mi	三
+letra\x04J	四
+letra\x04V	五
+letra\x04S	六
+letra\x04D	日
+mes\x04ene	1月
+mes\x04feb	2月
+mes\x04mar	3月
+mes\x04abr	4月
+mes\x04may	5月
+mes\x04jun	6月
+mes\x04jul	7月
+mes\x04ago	8月
+mes\x04sep	9月
+mes\x04oct	10月
+mes\x04nov	11月
+mes\x04dic	12月
+Cancelar	取消
+{m} de {y}	{y}年{m}
+Listo	完成
+lunes	星期一
+martes	星期二
+miércoles	星期三
+jueves	星期四
+viernes	星期五
+sábado	星期六
+domingo	星期日
+lun	週一
+mar	週二
+mié	週三
+jue	週四
+vie	週五
+sáb	週六
+dom	週日
+enero	1月
+febrero	2月
+marzo	3月
+abril	4月
+mayo	5月
+junio	6月
+julio	7月
+agosto	8月
+septiembre	9月
+octubre	10月
+noviembre	11月
+diciembre	12月
+hoy	今天
+mañana	明天
+ayer	昨天
+{D} {d} de {m}	{m}{d}日 {D}
+{D} {d} de {m} de {y}	{y}年{m}{d}日 {D}
+el último %s	最後一個%s
+el primer %s	第一個%s
+el segundo %s	第二個%s
+el tercer %s	第三個%s
+el cuarto %s	第四個%s
+el quinto %s	第五個%s
+repetición especial	特殊重複規則
+cada %d días	每 %d 天
+todos los días	每天
+cada %d semanas	每 %d 週
+todas las semanas	每週
+cada %d meses	每 %d 個月
+todos los meses	每月
+cada %d años	每 %d 年
+todos los años	每年
+de lunes a viernes	週一至週五
+el último día	最後一天
+el día %d	每月 %d 日
+hasta el {d}/{n}/{y}	至{y}年{s}{d}日
+%d veces	%d 次
+{S} {d} de {s}	{s}{d}日 {S}
+El mismo día, %s	當天 %s
+El día anterior, %s	前一天 %s
+Una semana antes, %s	提前一週 %s
+%d días antes, %s	提前 %d 天 %s
+Al terminar	結束時
+Según el final	從結束時間算起
+A la hora	準時
+%d minutos después	%d 分鐘後
+1 día antes	提前 1 天
+%d días antes	提前 %d 天
+1 hora antes	提前 1 小時
+%d horas antes	提前 %d 小時
+%d minutos antes	提前 %d 分鐘
+Actualizando...	正在更新…
+Esperando la red	等待網路連線
+No se pudo llegar al servidor	無法連線伺服器
+El servidor ya no da esa dirección (%d). Puede que la hayan cambiado.	伺服器上已找不到該位址（%d），位址可能已更改。
+El servidor contestó con un error (%d)	伺服器返回錯誤（%d）
+Lo que hay en esa dirección no es un calendario	該位址沒有提供行事曆
+El calendario llegó cortado: quedó el anterior	收到的行事曆不完整，已保留原行事曆
+Es demasiado grande (más de 8 MB)	行事曆太大（超過 8 MB）
+Falta la dirección: volvé a agregarlo	位址缺失，請重新新增
+No se pudo guardar en la tarjeta	無法儲存到記憶卡
+Todavía no se actualizó	尚未更新
+Actualizado %s, %s	上次更新於 %s，%s
+Hoy	今天
+Semana	周
+Mes	月
+Cumples	生日
+Abriendo...	正在開啟…
+Pospuesto	已推遲提醒
+Posponer 5 minutos	5 分鐘後提醒
+Posponer 15 minutos	15 分鐘後提醒
+Posponer 1 hora	1 小時後提醒
+Posponer hasta mañana	明天再提醒
+Ver	檢視
+Vuelve a avisar %s, %s	將於 %s，%s 再次提醒
+No avisar más	不再提醒
+Avisar de nuevo en	稍後提醒
+5 min	5 分鐘
+15 min	15 分鐘
+30 min	30 分鐘
+1 hora	1 小時
+Mañana	明天
+Atrás	返回
+Evento	行程
+Este evento ya no está.	此行程已不存在。
+%s, todo el día	%s，全天
+del %s al %s	從 %s 到 %s
+%s, %s hasta %s, %s	%s %s 至 %s %s
+Cambiado sólo este día de una serie	此重複行程僅修改了當天的安排
+sólo lectura	只讀
+Los avisos de este calendario están apagados	此行事曆的提醒已關閉
+%s (el de su calendario)	%s（跟隨行事曆）
+Sin recordatorio	無提醒
+!Sólo este	!僅本次
+!Este y los siguientes	!本次及以後
+!Todos	!全部
+Se repite. ¿Cuáles borrar?	此行程會重複，想要刪除哪些？
+¿Borrar \"%.80s\"?	刪除「%.80s」嗎？
+Borrar	刪除
+Sólo este	僅本次
+Este y los siguientes	本次及以後
+Todos	全部
+Se repite. ¿Cuáles cambiar?	此行程會重複，想要修改哪些？
+¿Salir sin guardar los cambios?	不儲存更改就離開嗎？
+Salir sin guardar	放棄更改並離開
+Vence	截止時間
+Empieza	開始時間
+Termina	結束時間
+{S} {d} de {s} {y}	{y}年{s}{d}日 {S}
+Recordatorio	提醒
+Recordatorios	提醒
+Agregar	新增
+Se repite	重複
+Cambiado sólo este día	僅當天已修改
+No	否
+Nuevo evento	新建行程
+Editar	編輯
+Guardar	儲存
+Título	標題
+Lugar	地點
+Todo el día	全天
+Calendario	行事曆
+Notas	備註
+Color	顏色
+Hasta	截止
+Repetición	重複規則
+Vino de otro calendario y acá no se puede editar: se conserva, salvo que elijas otra.	此規則來自其他行事曆，無法在這裡編輯。選擇其他規則前將沿用原有設定。
+Día	日
+Año	年
+Cada día	每天
+Cada semana	每週
+Cada mes	每月
+Cada año	每年
+Cada %d días	每 %d 天
+Cada %d semanas	每 %d 週
+Cada %d meses	每 %d 個月
+Cada %d años	每 %d 年
+El día %d	每月 %d 日
+El último %s	最後一個%s
+El primer %s	第一個%s
+El segundo %s	第二個%s
+El tercer %s	第三個%s
+El cuarto %s	第四個%s
+El último día	最後一天
+Los meses que no tienen ese día se saltean.	沒有這一天的月份將自動跳過。
+Nunca	永不
+Un día	指定日期
+Después de unas veces	重複指定次數後
+{d} de {m} de {y}	{y}年{m}{d}日
+Nueva tarea	新建待辦事項
+Es de un calendario suscripto: sólo se puede ver.	此待辦事項來自訂閱的行事曆，僅供檢視。
+Qué hay que hacer	待辦事項內容
+Marcar como pendiente	標為未完成
+Marcar como hecha	標為已完成
+Con fecha	指定日期
+Con hora	指定時間
+Prioridad	優先順序
+Ninguna	無
+Baja	低
+Media	中
+Alta	高
+Lista	列表
+Nuevo cumpleaños	新增生日
+Nombre	姓名
+Sin año	不填年份
+Los años sin 29 de febrero se festeja el 1 de marzo.	沒有 2 月 29 日的年份改在 3 月 1 日慶祝。
+Los años sin 29 de febrero se festeja el 28.	沒有 2 月 29 日的年份改在 2 月 28 日慶祝。
+Ideas de regalo, el teléfono...	禮物清單、電話號碼等
+La placa no sabe la hora: ningún recordatorio puede sonar hasta que se conecte a Internet o la pongas en Ajustes.	本機時間尚未設定，提醒暫時不會響鈴。請連線網際網路或在「設定」中校時。
+Los avisos de Calendario están apagados en Ajustes, Notificaciones: los recordatorios no salen.	「設定 → 通知」中的行事曆通知已關閉，提醒將不會顯示。
+Con la app cerrada los recordatorios no suenan.	應用關閉時提醒不會響鈴。
+No molestar está activado: los recordatorios quedan en el centro de avisos, sin sonar.	勿擾模式已開啟，提醒會靜默顯示在通知中心。
+Los avisos están en silencio en Ajustes: se ven, pero no suenan.	已在設定中將通知靜音，提醒會顯示但不會響鈴。
+El volumen está en 0: se ven, pero no se escuchan.	音量為 0，提醒會顯示但聽不到聲音。
+Que suenen siempre	始終響鈴
+Los de todo el día	全天行程
+Ninguno	無
+No hay tarjeta	未插入記憶卡
+Exportado en la tarjeta: %s	已匯出到記憶卡：%s
+Ajustes	設定
+Calendarios y listas	行事曆和列表
+Suscribirse a un calendario	訂閱行事曆
+Traer un archivo (.ics, .vcf)	匯入檔案（.ics、.vcf）
+Exportar todo (.ics)	全部匯出（.ics）
+Avisar con la app cerrada	應用關閉時仍提醒
+Agenda arranca con la placa y queda esperando sin mostrarse. Si la cerrás desde las apps abiertas, no avisa hasta que la vuelvas a abrir.	行事曆會隨本機啟動並在後臺執行。如果從最近使用的應用中關閉行事曆，重新開啟後才會恢復提醒。
+Insistir hasta que lo vea	反覆提醒直到檢視
+En los eventos nuevos	新建行程時
+Próximos avisos	即將到來的提醒
+La semana empieza el	每週起始日
+Cumpleaños del 29 de febrero, los demás años	平年如何慶祝 2 月 29 日的生日
+El 28 de febrero	2 月 28 日
+El 1 de marzo	3 月 1 日
+Calendarios	行事曆
+De afuera, sólo lectura	外部行事曆，只讀
+Lista de tareas	待辦事項列表
+Suscribirse	訂閱
+Cada %d minutos	每 %d 分鐘
+Cada hora	每小時
+Cada %d horas	每 %d 小時
+Una vez por día	每天一次
+Actualizar	更新
+¿Dejar de seguir \"%s\"? No cambia nada en el calendario de afuera.	取消訂閱「%s」嗎？原行事曆不會改變。
+¿Borrar \"%s\" con todo lo que tiene (%d)?	刪除「%s」及其中的全部內容（%d 項）嗎？
+Dejar de seguir	取消訂閱
+Lista nueva	新建列表
+Calendario nuevo	新建行事曆
+Crear	建立
+Servidor	伺服器
+%d eventos y tareas	共 %d 項行程和待辦事項
+Actualizar ahora	立即更新
+Sus recordatorios suenan	提醒時響鈴
+Si el evento no trae recordatorio	行程未設定提醒時
+Exportar (.ics)	匯出（.ics）
+No hay nada copiado	剪貼簿為空
+Google, iCloud y Outlook dan una dirección que termina en .ics para ver un calendario desde otro lado. Acá se ve y se actualiza solo; no se puede cambiar.	Google、iCloud 和 Outlook 可提供以 .ics 結尾的行事曆訂閱位址。在此訂閱後可檢視行事曆並自動更新，但無法編輯。
+Dirección	位址
+Pegar	貼上
+El del calendario	沿用行事曆設定
+Quien tenga la dirección puede leer tu calendario: se guarda en la placa, no en la tarjeta, y no se vuelve a mostrar. Más cómodo desde la computadora: el portal, en la página Agenda.	任何擁有此位址的人都能檢視你的行事曆。位址只儲存在本機，不會寫入記憶卡，也不會再次顯示。用電腦開啟管理網頁的「行事曆」頁面可更方便地輸入位址。
+pospuesto	已推遲
+Avisos	提醒
+Pasaron con la placa apagada o la app cerrada	本機關機或應用關閉期間錯過的提醒
+En las próximas 24 horas	未來 24 小時內
+Ningún recordatorio.	沒有提醒。
+Con la placa apagada no puede sonar nada: al prenderla, Agenda cuenta qué pasó mientras.	關機期間無法響鈴，開機後行事曆會告知你錯過了哪些提醒。
+Traer un archivo	匯入檔案
+Traer otro	繼續匯入
+Leyendo...	正在讀取…
+No se pudo leer: no es un calendario (.ics) ni contactos (.vcf), o está dañado.	無法讀取。檔案可能已損壞，或不是行事曆（.ics）或聯絡人（.vcf）檔案。
+Elegir otro	選擇其他檔案
+%d cumpleaños en %d contactos	找到 %d 個生日，共 %d 位聯絡人
+%d eventos y %d tareas	%d 項行程和 %d 項待辦事項
+El archivo está cortado: se trae lo que se pudo leer.	檔案不完整，僅匯入可讀取的內容。
+Agregar a Cumpleaños	新增到生日
+Agregar a las tareas	新增到待辦事項
+¿A qué calendario?	新增到哪個行事曆？
+A uno nuevo	新建行事曆
+La tarjeta	記憶卡
+No hay archivos .ics ni .vcf en esta carpeta.	此資料夾中沒有 .ics 或 .vcf 檔案。
+Hecha. La próxima ya está anotada.	已完成。下次待辦事項已記入行事曆。
+¿Borrar las tareas hechas? No se pueden recuperar.	刪除所有已完成的待辦事項嗎？刪除後無法恢復。
+Todas	全部
+Agregar una tarea	新增待辦事項
+Atrasadas	已逾期
+Esta semana	本週
+Más adelante	稍後
+Sin fecha	未設日期
+Está todo hecho.	所有待辦事項均已完成。
+No hay tareas.	暫無待辦事項。
+Hechas (%d)	已完成（%d）
+Borrar hechas	刪除已完成項
+%s: cumple %d	%s：滿 %d 歲
+¡Hoy!	就是今天！
+en %d días	%d 天后
+Agregá los cumpleaños de a uno, o traelos de un archivo de contactos (.vcf) exportado del teléfono.	可以逐一新增生日，也可以從手機匯出的聯絡人檔案（.vcf）中匯入。
+Traer de un archivo	從檔案匯入
+{d} de {s}	{s}{d}日
+{S} {d} de {m}	{m}{d}日 {S}
+todo el	全
+sigue	持續中
+día	天
+%.120s (%d años)	%.120s（滿 %d 歲）
+{D} {d}	{d}日 {D}
+Tareas para hoy	今日待辦事項
+No hay tarjeta: lo que agregues se pierde al cerrar.	未插入記憶卡，關閉行事曆後新增內容將丟失。
+No se pudo escribir en la tarjeta. Se vuelve a probar en unos segundos.	無法寫入記憶卡，幾秒鐘後將自動重試。
+No hay eventos para hoy.	今天沒有行程。
+No hay nada para hoy.	今天沒有安排。
+Nada más en los próximos días.	未來幾天沒有其他安排。
+y %d más	另有 %d 項
+Nada. Tocá el día otra vez para agregar algo.	暫無安排。再次輕點此日期即可新增。
+Nada con ese texto.	未找到匹配的內容。
+Buscar	搜尋
+Título, lugar o notas	標題、地點或備註

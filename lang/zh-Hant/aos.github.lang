@@ -1,0 +1,269 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Falta escribir el token	請輸入權杖
+Eso no es un token de GitHub: empiezan con github_pat_ o ghp_	GitHub 權杖應以 github_pat_ 或 ghp_ 開頭
+Quitar el token	移除權杖
+Se borra de la placa. En GitHub sigue existiendo: si no lo vas a usar más, conviene revocarlo allá.	權杖將從本機刪除，在 GitHub 上仍然有效。如不再使用，請在 GitHub 上撤銷。
+Quitar	移除
+Se borró lo guardado	已清除快取
+Ajustes	設定
+Token de tu cuenta	你的帳號權杖
+Sin token se ve todo lo público. Hace falta uno para lo privado, los registros de Actions, las notificaciones y para escribir.	無需權杖即可檢視公開內容。存取私有儲存庫、檢視 Actions 記錄檔和通知或寫入內容時需要權杖。
+de grano fino	細粒度權杖
+clásico	經典權杖
+de otro tipo	其他型別
+Hay uno cargado, %s, de %s.	已儲存%s，所屬帳號為 %s。
+Hay uno cargado, %s.	已儲存%s。
+Los clásicos valen para todos tus repositorios. Uno de grano fino se puede limitar a unos pocos.	經典權杖可用於你的所有儲存庫。細粒度權杖可以限制為僅存取指定儲存庫。
+Otro token, en lugar de ese	替換現有權杖
+github_pat_...	github_pat_...
+Guardar	儲存
+Crear uno	建立權杖
+Es largo para escribirlo acá: en la página del portal se puede pegar. Queda en la placa, no se vuelve a mostrar, y sólo viaja a api.github.com.	權杖較長，可在管理網頁中貼上。權杖儲存在本機，儲存後不再顯示，只會傳送到 api.github.com。
+Qué permisos darle	如何設定權限
+Uno de grano fino, sólo con los repositorios que quieras ver acá. Con todo en «Read-only» alcanza para leer, y la aplicación no puede cambiar nada aunque quiera.	建議使用細粒度權杖，僅選擇要在此處檢視的儲存庫。只需檢視時，各項權限設為「Read-only」即可，應用將無法更改內容。
+Lo pone GitHub solo: ver que el repositorio existe.	GitHub 自動授予此權限，用於確認儲存庫是否存在。
+El código, los commits, las ramas y las releases.	檢視程式碼、提交、分支和釋出版本。
+Leerlos. Con «Read and write» se puede comentar, abrir, cerrar y reabrir.	允許檢視。設為「Read and write」後還可評論、建立、關閉和重新開啟。
+Leerlos. Con «Read and write» se puede comentar y cerrar.	允許檢視。設為「Read and write」後還可評論和關閉。
+Las corridas y sus registros. Con «Read and write» se puede relanzar.	檢視執行記錄和記錄檔。設為「Read and write」後還可重新執行。
+Notificaciones	通知
+GitHub no las da con los de grano fino: piden uno clásico, con «notifications» solamente.	GitHub 不允許細粒度權杖讀取通知。請使用僅授予「notifications」權限的經典權杖。
+Avisos con la aplicación cerrada	關閉應用後仍接收提醒
+Sólo de los favoritos que elijas, desde sus tres puntos en la pantalla de inicio.	僅提醒你在首頁收藏儲存庫的三點選單中選中的專案。
+Una corrida falló	工作流執行失敗
+Una corrida terminó bien	工作流執行成功
+Salió una release	釋出了新版本
+Una notificación de tu cuenta	帳號收到新通知
+Cada %d min	每 %d 分鐘
+Mira %d favoritos cada %d min: más seguido se comería las consultas de la hora. Última vez: %s.	正在關注 %d 個收藏儲存庫，每 %d 分鐘檢查一次。檢查過於頻繁會用完每小時的請求額度。上次檢查時間為 %s。
+Mira %d favoritos cada %d min. Última vez: %s.	正在關注 %d 個收藏儲存庫，每 %d 分鐘檢查一次。上次檢查時間為 %s。
+Empezar a mirar al prender la placa	開機後自動檢查
+Lo demás	其他
+Mostrar las imágenes de los textos	顯示正文中的圖片
+Se piden al servidor donde estén, que puede no ser GitHub y ve tu dirección de internet.	圖片將從原伺服器載入，該伺服器可能由 GitHub 以外的第三方運營，並會獲取你的 IP 位址。
+Borrar lo guardado	清除快取
+Las páginas públicas ya vistas, para no pedirlas de nuevo. Lo que se lee con el token no se guarda en la tarjeta.	已瀏覽的公開頁面會快取到本機，避免重複請求。使用權杖讀取的內容不會儲存到記憶卡。
+Esta aplicación no es de GitHub ni tiene relación con esa empresa: usa su API pública. GitHub es una marca de GitHub, Inc.	本應用由第三方獨立開發，與 GitHub 無關聯，使用 GitHub 的公開 API。GitHub 是 GitHub, Inc. 的商標。
+Falta elegir de qué avisar, en Ajustes	請在設定中選擇提醒內容
+No avisar más de este	關閉此儲存庫的提醒
+Avisar de este	開啟此儲存庫的提醒
+Subir	上移
+Bajar	下移
+!Quitar de favoritos	!取消收藏
+Con token: 5000 consultas por hora	使用權杖時每小時可請求 5000 次
+Sin cuenta: 60 consultas por hora	未登入時每小時可請求 60 次
+Quedan %d de %d consultas hasta las %s	剩餘 %d 次請求，共 %d 次，%s 重置
+Quedan %d de %d consultas	剩餘 %d 次請求，共 %d 次
+dueño/nombre, o qué buscar	輸入所有者/儲存庫名，或搜尋
+GitHub no acepta el token cargado: puede estar vencido. Se cambia en Ajustes.	GitHub 拒絕了權杖，權杖可能已過期。請在設定中更換。
+Mis repositorios (%s)	我的儲存庫（%s）
+Mis repositorios	我的儲存庫
+Favoritos	收藏
+Abiertos hace poco	最近開啟
+Repositorios de GitHub, en la placa	在本機瀏覽 GitHub 儲存庫
+Escribí arriba el dueño y el nombre de un repositorio público, como están en su dirección, o palabras para buscarlo. No hace falta una cuenta. Los que marques con la estrella quedan en esta pantalla.	在上方輸入公開儲存庫位址中的所有者和儲存庫名，或輸入關鍵詞搜尋，無需帳號。點亮星標即可將儲存庫保留在本頁。
+Esta aplicación no es de GitHub ni tiene relación con esa empresa.	本應用由第三方獨立開發，與 GitHub 無關聯。
+Hecho	完成
+cerrarlo	關閉
+reabrirlo	重新開啟
+Cerrar el pull request #%d sin incorporarlo	關閉拉取請求 #%d，不合並
+Cerrar el issue #%d	關閉議題 #%d
+Reabrir #%d	重新開啟 #%d
+comentar	評論
+dueño	所有者
+del proyecto	專案成員
+Sin descripción.	暫無描述。
+Traer más	載入更多
+La conversación está cerrada con llave: sólo comentan los del proyecto.	討論已鎖定，僅專案成員可以評論。
+Mandando...	正在傳送…
+Comentar	發表評論
+Cerrar	關閉
+Reabrir	重新開啟
+Lo aprobó	已批准
+Pidió cambios	已要求修改
+Revisión descartada	評審已撤銷
+Sin mandar	未傳送
+Comentó	已評論
+Nadie lo revisó todavía.	暫無評審。
+Sobre el código	程式碼評論
+%.390s, línea %d	%.390s，第 %d 行
+incorporado	已合併
+cerrado	已關閉
+borrador	草稿
+abierto	進行中
+A cargo de %.200s	已指派給 %.200s
+Hito: %.200s	里程碑：%.200s
+De %.120s a %.120s	從 %.120s 到 %.120s
+choca con la rama de destino	與目標分支有衝突
+Conversación	討論
+Cambios (%s)	更改（%s）
+Cambios	更改
+Revisiones	評審
+Son los primeros 100: el resto se ve en la página de GitHub.	這裡只顯示前 100 項，其餘內容請在 GitHub 網頁上檢視。
+Falta escribir el comentario	請輸入評論內容
+Falta el título	請輸入標題
+Comentar en %s #%d	評論 %s #%d
+Abrir un issue en %s	在 %s 中建立議題
+Comentario mandado	評論已傳送
+Issue abierto	已建立議題
+Se está mandando. Si salís ahora no vas a ver si llegó.	正在傳送。現在離開將無法確認是否傳送成功。
+Lo que escribiste no se mandó y se pierde.	內容尚未傳送，離開後將丟失。
+Salir igual	仍要離開
+Issue nuevo	新建議題
+Título	標題
+El comentario, en Markdown	用 Markdown 編寫評論
+Qué pasa, en Markdown	用 Markdown 描述問題
+Mandar	傳送
+Antes de mandarlo se muestra qué sale y a dónde.	傳送前可預覽內容並確認傳送目標。
+previa	預釋出版
+%.60s  \xC2\xB7  %s  \xC2\xB7  %d archivo	%.60s  \xC2\xB7  %s  \xC2\xB7  %d 個檔案
+%.60s  \xC2\xB7  %s  \xC2\xB7  %d archivos	%.60s  \xC2\xB7  %s  \xC2\xB7  %d 個檔案
+piden tu revisión	已請求你評審
+te mencionaron	有人提到了你
+te lo asignaron	已指派給你
+Actions	Actions
+es tuyo	由你建立
+comentaste	你發表過評論
+Marcar como leída	標為已讀
+Abrir	開啟
+Todas las etiquetas	所有標籤
+Sólo con la etiqueta	僅顯示帶此標籤的專案
+abrir un issue	建立議題
+Marcar todas como leídas	全部標為已讀
+Etiqueta	標籤
+Repositorios	儲存庫
+Archivos	檔案
+Commits	提交
+Issues	議題
+Pull requests	拉取請求
+Releases	釋出版本
+Elegir rama	選擇分支
+Abiertos	開啟
+Cerrados	已關閉
+Todos	全部
+Todas	全部
+Fallidas	失敗
+En curso	執行中
+Buenas	已透過
+Sin leer	未讀
+Rama: %.100s	分支：%.100s
+la principal	預設分支
+GitHub no deja leer las notificaciones con un token de grano fino. Hace falta uno clásico con el permiso «notifications».	GitHub 不允許細粒度權杖讀取通知。請使用具有「notifications」權限的經典權杖。
+No hay nada sin leer.	沒有未讀通知。
+Ningún repositorio con esas palabras.	未找到包含這些關鍵詞的儲存庫。
+No hay corridas así.	沒有符合條件的執行記錄。
+No publicó ninguna.	尚未釋出任何版本。
+No hay nada.	暫無內容。
+Hay más, pero la lista ya es muy larga: conviene filtrarla.	列表較長，還有更多結果，請使用篩選條件縮小範圍。
+No entran más favoritos	收藏數量已達上限
+En favoritos, sólo en esta placa	已收藏，僅儲存在本機
+Fuera de favoritos	已取消收藏
+privado	私有
+%s copias	%s 個派生儲存庫
+Archivado por su dueño: ya no recibe cambios.	所有者已歸檔此儲存庫，無法再進行更改。
+No tiene README.	此儲存庫沒有 README。
+%s  \xC2\xB7  %s  \xC2\xB7  %d líneas	%s  \xC2\xB7  %s  \xC2\xB7  %d 行
+No es texto	非文字檔案
+Es un archivo binario de %s: acá no hay cómo mostrarlo.	這是一個大小為 %s 的二進位制檔案，無法在此處顯示。
+antes %.390s	原名為 %.390s
+nuevo	新增
+borrado	已刪除
+sin texto que comparar	沒有可比較的文字
+%d archivo	%d 個檔案
+%d archivos	%d 個檔案
+El anterior	上一個
+GitHub manda hasta 300 archivos por vez: puede haber más.	GitHub 一次最多返回 300 個檔案，實際可能更多。
+GitHub no manda el detalle de este archivo: es binario, sólo cambió de nombre, o el cambio es demasiado grande.	GitHub 未提供此檔案的差異詳情。它可能是二進位制檔案、僅改了檔名，或更改量過大。
+Relanzada	正在重新執行
+relanzar una corrida	重新執行
+Relanzar los trabajos que fallaron	重新執行失敗的作業
+Relanzar la corrida entera	重新執行整個工作流
+GitHub da el registro cuando el trabajo termina	作業結束後即可檢視 GitHub 記錄檔
+Corrida	執行記錄
+Intento %d	第 %d 次嘗試
+En curso. Quedan pocas consultas: se actualiza sólo a pedido.	正在執行。剩餘請求次數較少，請手動重新整理。
+En curso. Sin token se mira cada dos minutos, para no gastar las consultas de la hora.	正在執行。為節省每小時的請求額度，未使用權杖時每兩分鐘檢查一次。
+En curso: se actualiza sola.	正在執行，頁面會自動重新整理。
+Ver el commit	檢視提交
+Relanzar	重新執行
+Relanzar lo que falló	重試失敗的作業
+El registro entero	完整記錄檔
+Todavía no tiene trabajos.	暫無作業。
+1 línea	1 行
+El registro entero: el paso no dejó nada  \xC2\xB7  %d líneas	完整記錄檔：此步驟無輸出  \xC2\xB7  %d 行
+%d líneas, las últimas	最後 %d 行
+%d líneas	%d 行
+El paso	步驟
+Todo	全部
+El registro viene entero, con lo de todos los pasos: puede tardar.	將下載包含所有步驟的完整記錄檔，可能需要一些時間。
+GitHub no da los registros sin una cuenta, ni siquiera los de un repositorio público. Alcanza un token de sólo lectura.	即使是公開儲存庫，也需要登入才能讀取 GitHub 記錄檔。只讀權杖即可。
+GitHub borra los registros con el tiempo: a los 90 días, si el dueño no puso otro plazo.	GitHub 預設在 90 天后刪除記錄檔，儲存庫所有者可另行設定保留期限。
+Cancelada. Lo que llegó queda en la tarjeta: si la pedís de nuevo, sigue desde ahí.	已取消。已下載的部分保留在記憶卡上，再次下載時可繼續。
+La dirección no sirve.	位址無效。
+No se pudo empezar: puede haber otras descargas en marcha.	無法啟動，可能有其他下載正在進行。
+%s ya está en la tarjeta	%s 已儲存到記憶卡
+No se pudo escribir en la tarjeta: puede estar llena.	無法寫入記憶卡，空間可能已滿。
+Lo que llegó no es lo que GitHub publicó: se borró.	下載內容與 GitHub 釋出的檔案不符，已刪除。
+La descarga manda a una dirección que no se sigue: no se bajó nada.	下載請求被重定向到不支援的位址，未下載任何內容。
+El archivo ya no está donde GitHub dice (404).	GitHub 提供的位址已找不到該檔案（404）。
+La dirección de la descarga venció: pedila de nuevo y sigue desde donde quedó.	下載位址已過期。再次下載即可從斷點繼續。
+Se cortó (%d). Pedila de nuevo y sigue desde donde quedó.	下載中斷（%d）。再次下載即可從斷點繼續。
+Hay otra descarga en marcha	已有其他下載正在進行
+Archivo: %s\nTamaño: %s\nDe: GitHub, %s\nA la tarjeta: descargas/%s\n%s%s	檔案：%s\n大小：%s\n來源：GitHub，%s\n記憶卡路徑：descargas/%s\n%s%s
+Al terminar se compara con la huella que publicó GitHub.	下載完成後會與 GitHub 釋出的摘要值進行比對。
+GitHub no publicó su huella: sólo se compara el tamaño.	GitHub 未提供摘要值，僅核對檔案大小。
+\nYa hay uno con ese nombre: se reemplaza.	\n已存在同名檔案，將被覆蓋。
+Bajar a la tarjeta	下載到記憶卡
+Preguntando dónde está...	正在獲取下載位址…
+Comprobando que llegó bien...	正在校驗檔案…
+%s de %s  \xC2\xB7  %d KB/s	%s / %s  \xC2\xB7  %d KB/s
+En la tarjeta: descargas/%s	記憶卡路徑：descargas/%s
+Cancelar	取消
+%s  \xC2\xB7  bajado %s veces	%s  \xC2\xB7  已下載 %s 次
+Pidiendo...	正在載入…
+Se renuevan a las %s.	請求額度將於 %s 重置。
+GitHub deja hacer 5000 consultas por hora con un token.	使用權杖時，GitHub 每小時允許請求 5000 次。
+Sin cuenta, GitHub deja hacer 60 consultas por hora desde cada conexión a internet, compartidas entre todos los que la usan. Lo que ya abriste se puede seguir leyendo. Con un token son 5000.	未登入時，同一網路出口的所有使用者每小時共用 60 次 GitHub 請求額度。已開啟的內容仍可閱讀。使用權杖後每小時可請求 5000 次。
+GitHub pide esperar %d s.	GitHub 要求等待 %d 秒。
+Si es privado, GitHub contesta lo mismo: para verlo hace falta un token con permiso.	私有儲存庫也會收到相同回覆。請使用有權存取該儲存庫的權杖。
+Reintentar	重試
+Token	權杖
+Esto es de %s. %s	內容來自 %s。%s
+Se manda a	傳送至
+con esto	傳送以下內容
+sin nada más que eso.	不附加其他內容。
+Va a tu nombre: %s.	以你的身份傳送：%s。
+Va a nombre del dueño del token.	以權杖所有者的身份傳送。
+Esta dirección no se abre en la placa: escaneala con el teléfono.	此位址無法在本機開啟，請用手機掃碼。
+No se pudo llegar a GitHub.	無法連線 GitHub。
+No hay red.	網路未連線。
+El certificado del servidor no se pudo verificar: no se mandó nada.	無法驗證伺服器證書，未傳送任何內容。
+La placa todavía no tiene la hora, y sin ella no se puede verificar el certificado.	本機尚未校時，無法驗證證書。
+GitHub contestó algo que no se entiende.	無法解析 GitHub 的回應。
+No alcanzó la memoria.	記憶體不足。
+No quedan consultas en esta hora.	本小時的請求額度已用完。
+Demasiadas consultas seguidas.	連續請求過於頻繁。
+GitHub no aceptó el token: puede estar vencido o mal copiado.	GitHub 拒絕了權杖，權杖可能已過期或複製有誤。
+Esto pide un token.	此操作需要權杖。
+El token no tiene permiso para esto.	權杖沒有執行此操作的權限。
+Esto pide un token, aunque el repositorio sea público.	即使是公開儲存庫，此操作也需要權杖。
+No existe, o no se puede ver.	內容不存在或你無權檢視。
+Ya no está disponible.	此內容已不可用。
+GitHub no aceptó el pedido.	GitHub 拒絕了請求。
+GitHub tiene un problema en este momento.	GitHub 服務暫時出現問題。
+Es demasiado grande para mostrarlo acá.	內容過大，無法在此處顯示。
+La respuesta manda a otra dirección que no se sigue.	回應指向了不支援的重定向位址。
+Cancelado.	已取消。
+recién	剛剛
+hace %d min	%d 分鐘前
+hace %d h	%d 小時前
+hace %d d	%d 天前
+Para %s hace falta un token de tu cuenta. Se carga en Ajustes, acá o en la página del portal.	要%s，需要使用你的帳號權杖。可在本機設定或管理網頁中輸入。
+Falló en %s	%s 的工作流執行失敗
+Terminó bien en %s	%s 的工作流執行成功
+Release en %s	%s 釋出了新版本
+imagen	圖片
+y %d filas más	還有 %d 行
+Ver más	檢視更多
+El texto sigue, pero es demasiado largo para mostrarlo entero.	後續還有內容，因文字過長無法完整顯示。

@@ -47,6 +47,7 @@ typedef struct {
     float hor;                  /* the horizon's row */
     float cxo;                  /* the frame's centre column */
     int   W, H;
+    int   step;                 /* columns drawn alike by the ground and the clouds: 2 over 512 wide */
 } rv_proj_t;
 
 typedef struct {
@@ -57,6 +58,29 @@ typedef struct {
 
 /* Something drawn over the world, a band of rows at a time */
 typedef void (*rv_over_fn)(void *arg, uint16_t *out, int W, int H, int y0, int y1);
+
+/* What the frame needs made before 'over' and the ground does not: one core
+ * makes it while the other begins with the ground */
+typedef void (*rv_prep_fn)(void *arg);
+
+/* How a frame is drawn; the picture is the same in every one of them. For
+ * the bench: 0 is the engine as it was in the 0.41.0 */
+enum {
+    RVR_FAST   = 1,             /* the columns' state in internal RAM */
+    RVR_BESIDE = 2,             /* 'prep' beside the ground, not before it */
+    RVR_RUNS   = 4,             /* a texel worked out once for all the columns in a row that see it */
+    RVR_EVERY  = 16,            /* every column of the ground, in the frames that take them in pairs (another picture) */
+    RVR_PROBE  = 8,             /* before the frame, its ground timed on this core alone (rvr_probe) */
+};
+extern int rvr_mode;
+
+/* RVR_PROBE's times, microseconds, the best of three: the ground of the
+ * whole frame on one core as it is drawn; again at once, so that what the
+ * second level of cache can hold is there; with its pixels written to a
+ * line of internal RAM instead of the frame; and with every column covered,
+ * the loop with nothing to draw */
+enum { RVR_P_PLAIN = 0, RVR_P_AGAIN, RVR_P_NOWRITE, RVR_P_COVERED, RVR_P_N };
+extern uint32_t rvr_probe[RVR_P_N];
 
 #define RV_SLICES 12
 
@@ -69,8 +93,8 @@ void rvr_setup(const rv_cam_t *cam, int W, int H, rv_proj_t *p);
  * metres along the view */
 bool rvr_project(const rv_proj_t *p, float x, float y, float z, float *sx, float *sy, float *depth);
 
-void rvr_frame(const rw_world_t *w, const rv_cam_t *cam, const rv_proj_t *p, uint16_t *out,
-               rv_over_fn over, void *over_arg, rv_prof_t *prof);
+void rvr_frame(const rw_world_t *w, const rv_cam_t *cam, const rv_proj_t *p, uint16_t *out, rv_prep_fn prep,
+               void *prep_arg, rv_over_fn over, void *over_arg, rv_prof_t *prof);
 
 /* After rvr_frame's ground pass: the rows from which down a column was
  * covered by what is nearer than slice k (rvr_occ_slice of a depth: the

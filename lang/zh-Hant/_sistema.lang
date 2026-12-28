@@ -2051,7 +2051,7 @@ No	否
 Sí	是
 Con el Bluetooth prendido, la placa recibe las notificaciones y la música del iPhone, y puede ser el teclado de una computadora.	透過藍芽,板接收到iPhone的通知和音樂,
 TELÉFONO	電話
-conectado	插入
+conectado	已連線
 emparejando	配對
 esperando que vuelva	等它回來
 visible, sin emparejar	可見,不配對
@@ -3439,7 +3439,7 @@ Telefono olvidado	電話被遺忘了
 Llamadas	電話
 Llamadas perdidas	錯過的電話
 Buzon de voz	語音郵件
-Agenda	日曆
+Agenda	行事曆
 Correo	郵件
 Noticias	新聞
 Salud	衛生
@@ -4289,3 +4289,27 @@ Vitral	彩色玻璃
 VNC	其他
 Planeo	滑翔
 Vuelos	航班
+No se pudo abrir Agenda	無法開啟行事曆
+Abrir en Agenda	用行事曆開啟
+Teclados y mouse	鍵盤和滑鼠
+PARA USAR EN LA PLACA	在本機使用
+Prender el Bluetooth	開啟藍芽
+Los teclados y mouse Bluetooth necesitan el Bluetooth de la placa prendido.	請先開啟本機藍芽，才能使用藍芽鍵盤和滑鼠。
+AGREGADOS	已新增
+dormido	休眠中
+esperando el código	等待輸入配對碼
+Escribí en el teclado	請在鍵盤上輸入
+y después Enter	然後按Enter 鍵
+No se pudo conectar: ponelo otra vez en modo de emparejar y buscalo de nuevo.	連線失敗。請重新進入配對模式並再次搜尋。
+Ya no tiene la clave de esta placa, porque se emparejó con otro equipo. Hay que agregarlo de nuevo.	裝置已與其他主機配對，不再保留本機金鑰。請重新新增。
+Uno dormido vuelve solo al moverlo o tocar una tecla. Tocá su nombre para olvidarlo.	移動滑鼠或按任意鍵即可喚醒裝置。輕點裝置名稱可取消配對。
+Buscar otro	查詢其他裝置
+Ponelo en modo de emparejar: casi siempre es un botón que se deja apretado hasta que la luz parpadea rápido. Sirven los que son Bluetooth LE (4.0 o más nuevo); los más viejos no aparecen.	請讓裝置進入配對模式，通常只需按住配對鍵直到指示燈快速閃爍。僅支援低功耗藍芽（4.0 或更高版本），舊裝置不會出現在列表中。
+BUSCANDO	正在搜尋
+Sin nombre	未命名
+Todavía ninguno	暫無裝置
+Tocá el tuyo para agregarlo.	輕點要新增的裝置。
+Atari ST	Atari ST
+Ramas	GitHub 用戶端
+Mila Kart	米拉卡丁車
+PC 386	PC 386

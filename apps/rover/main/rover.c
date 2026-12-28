@@ -38,7 +38,7 @@
 
 /* The frame's sizes, Planeo's: each scales by a whole number of sixteenths
  * into the 1280 x 720 screen */
-static const int RES[RA_QUALITIES][2] = { { 320, 180 }, { 426, 240 }, { 512, 288 } };
+static const int RES[RA_QUALITIES][2] = { { 320, 180 }, { 426, 240 }, { 640, 360 } };
 
 uint32_t rvr_now_us(void)
 {
@@ -79,6 +79,7 @@ static void make_world(app_t *a, int req)
                 (unsigned)a->world.gen_ms[2], (unsigned)a->world.gen_ms[3], a->world.nprop, (int)a->world.hmax,
                 (unsigned)(rv_mem_used() / 1024), (unsigned)fk, (unsigned)a->world.gen_free_kb);
     a->wkind = req;
+    a->near_ok = false;
     if (!a->driving) {
         /* the menus' picture: the rover and the creatures in a row */
         int up[RU_UPS];
@@ -90,6 +91,9 @@ static void make_world(app_t *a, int req)
     int expect = req;
     if (__atomic_compare_exchange_n(&a->gen_req, &expect, -1, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) a->world_ok = ok;
 }
+
+static void perf_reset(app_t *a, uint32_t now);
+static void ms10(char *b, uint64_t us, unsigned n);
 
 static int free_slot(app_t *a)
 {
@@ -199,26 +203,54 @@ static bool near_cam(const rv_cam_t *cam, float x, float y, float range)
     return dx * dx + dy * dy < range * range;
 }
 
-/* A frame. still: for the menus and the pause (no instruments; in the menus
- * the rover and the creatures in a row) */
-static void render(app_t *a, int slot, float dt, bool still)
+/* The props in sight's reach, in the planet's order: three thousand of them
+ * were gone through every frame (84 KB of PSRAM). The list is made again
+ * when the camera has gone NEAR_MORE metres from where it was made. */
+#define NEAR_MORE 40.0f
+
+static void near_props(app_t *a, const rv_cam_t *cam)
 {
+    const rw_world_t *w = &a->world;
+    if (a->near_ok && near_cam(cam, a->near_x, a->near_y, NEAR_MORE)) return;
+    a->nnear = 0;
+    for (int i = 0; i < w->nprop; i++)
+        if (near_cam(cam, w->prop[i].x, w->prop[i].y, PROP_RANGE + NEAR_MORE + 1.0f)) a->near[a->nnear++] = (uint16_t)i;
+    a->near_x = cam->x;
+    a->near_y = cam->y;
+    a->near_ok = true;
+}
+
+typedef struct {
+    app_t    *a;
+    rv_cam_t  cam;
+    rv_proj_t pr;
+    bool      still;
+    uint32_t  us_things, us_fx, us_hud;
+} things_t;
+
+/* What goes over the ground, made ready: the triangles, the effects and the
+ * instruments' state. The ground needs none of it, so rvr_frame() runs it
+ * on one core while the other begins with the ground. */
+static void frame_things(void *arg)
+{
+    things_t *ft = (things_t *)arg;
+    app_t *a = ft->a;
     uint32_t t0 = rvr_now_us();
     int W = a->W, H = a->H;
+    bool still = ft->still;
     rg_game_t *g = &a->game;
     rw_world_t *w = &a->world;
-    rv_cam_t cam;
-    camera(a, dt, still, &cam);
-    rv_proj_t pr;
-    rvr_setup(&cam, W, H, &pr);
+    rv_cam_t cam = ft->cam;
+    rv_proj_t pr = ft->pr;
     uint32_t amb = w->sky_hor;
     bool garage = still && !a->driving && a->garage_view;
     /* the things of triangles: the props near, the mission's things, the
      * creatures, the rover */
     rvm_begin(&a->tris);
     rm_pose_t ps;
-    for (int i = 0; i < w->nprop; i++) {
-        const rw_prop_t *q = &w->prop[i];
+    near_props(a, &cam);
+    for (int i = 0; i < a->nnear; i++) {
+        const rw_prop_t *q = &w->prop[a->near[i]];
         if (!near_cam(&cam, q->x, q->y, PROP_RANGE)) continue;
         pose_at(&ps, RM_MUSHROOM + q->kind, q->x, q->y, q->z, q->yaw, g->t);
         ps.size = q->size;
@@ -385,13 +417,26 @@ static void render(app_t *a, int slot, float dt, bool still)
         s->ret_x = sx;
         s->ret_y = sy;
     }
-    uint32_t th1 = rvr_now_us();
+    ft->us_hud = rvr_now_us() - th0;
+    ft->us_things = tp - t0;
+    ft->us_fx = tf - tp;
+}
+
+/* A frame. still: for the menus and the pause (no instruments; in the menus
+ * the rover and the creatures in a row) */
+static void render(app_t *a, int slot, float dt, bool still)
+{
+    uint32_t t0 = rvr_now_us();
+    int W = a->W, H = a->H;
+    things_t ft = { .a = a, .still = still };
+    camera(a, dt, still, &ft.cam);
+    rvr_setup(&ft.cam, W, H, &ft.pr);
     rv_prof_t prof;
     uint16_t *out = a->fr[slot];
     memset(a->ovt, 0, sizeof a->ovt);
     __atomic_store_n(&rvm_tri_px, 0, __ATOMIC_RELAXED);
     __atomic_store_n(&rvf_disc_px, 0, __ATOMIC_RELAXED);
-    rvr_frame(w, &cam, &pr, out, over_fn, a, &prof);
+    rvr_frame(&a->world, &ft.cam, &ft.pr, out, frame_things, &ft, over_fn, a, &prof);
     uint32_t t2 = rvr_now_us();
     a->fw[slot] = W;
     a->fh[slot] = H;
@@ -401,12 +446,14 @@ static void render(app_t *a, int slot, float dt, bool still)
     if (!still) {
         a->perf_frames++;
         a->perf_frame_us += t2 - t0;
-        a->perf_obj_us += tp - t0;
-        a->perf_fx_us += tf - tp;
+        a->perf_obj_us += ft.us_things;
+        a->perf_fx_us += ft.us_fx;
         a->perf_pre_us += prof.us_pre;
         a->perf_ground_us += prof.us_ground;
+        a->perf_gnd_cpu += prof.us_gnd_cpu;
+        a->perf_sky_cpu += prof.us_sky_cpu;
         a->perf_over_us += prof.us_over;
-        a->perf_hud_us += th1 - th0;
+        a->perf_hud_us += ft.us_hud;
         a->perf_samples += prof.samples;
         a->perf_lines += prof.lines;
         a->perf_tris += (uint64_t)a->tris.n;
@@ -461,6 +508,121 @@ static void step(app_t *a, float dt)
     }
 }
 
+/* The engine measured on drives that are always the same: on each planet the
+ * rover drives itself with a fixed step, and every 0.4 s of the drive the
+ * frame is drawn and timed in each of the engine's modes (rvr_mode), from
+ * the same instant. The log gives each mode's times and a sum of its
+ * pixels, which must not change from one mode to another, nor from one
+ * build to the next unless the picture was meant to. Asked for with "bench"
+ * in rover_dev.txt (dev_read). Nothing is kept: the drives never end. */
+#define BENCH_FRAMES 24
+/* as it was; each change alone; all of them */
+static const uint8_t BENCH_MODE[] = { 0, RVR_FAST, RVR_BESIDE, RVR_RUNS, RVR_BESIDE | RVR_RUNS,
+                                      RVR_FAST | RVR_BESIDE | RVR_RUNS,
+                                      /* only in the frames that take the ground's columns in pairs */
+                                      RVR_FAST | RVR_BESIDE | RVR_RUNS | RVR_EVERY };
+#define BENCH_MODES ((int)(sizeof BENCH_MODE))
+
+typedef struct {
+    uint64_t frame, things, world, over, gnd, sky, hud;
+    uint32_t sum;
+} bench_t;
+
+static void bench(app_t *a)
+{
+    int up[RU_UPS] = { 0 };
+    int normal = rvr_mode, modes = a->W > 512 ? BENCH_MODES : BENCH_MODES - 1;
+    for (int k = 0; k < RW_WORLDS && !aos_hal_worker_should_stop(); k++) {
+        if (!a->world_ok || a->wkind != k) {
+            __atomic_store_n(&a->gen_req, k, __ATOMIC_RELEASE);
+            make_world(a, k);
+        }
+        a->mission = k * RG_MISSIONS / RW_WORLDS;
+        a->game.autopilot = true;
+        rvg_start(&a->game, &a->world, a->mission, up);
+        a->cam_ok = false;
+        a->cam_back = 0;
+        a->intro_t = 0;
+        bench_t b[BENCH_MODES];
+        memset(b, 0, sizeof b);
+        uint64_t tris = 0, samples = 0, worked = 0;
+        for (int n = 0; n < BENCH_FRAMES && !aos_hal_worker_should_stop(); n++) {
+            for (int s = 0; s < 12; s++) step(a, 1.0f / 30.0f);
+            for (int m = 0; m < modes; m++) {
+                int i;
+                while ((i = free_slot(a)) < 0 && !aos_hal_worker_should_stop()) aos_hal_worker_sleep(1);
+                if (i < 0) break;
+                rvr_mode = BENCH_MODE[m];
+                __atomic_store_n(&a->fst[i], F_BUSY, __ATOMIC_RELEASE);
+                perf_reset(a, 1);
+                /* the camera glides once, with the first mode */
+                render(a, i, m ? 0 : 0.4f, false);
+                b[m].frame += a->perf_frame_us;
+                b[m].things += a->perf_obj_us;
+                b[m].gnd += a->perf_gnd_cpu;
+                b[m].sky += a->perf_sky_cpu;
+                b[m].hud += a->perf_ov[2];
+                b[m].world += a->perf_ground_us;
+                b[m].over += a->perf_over_us;
+                tris += a->perf_tris;
+                if (!m) samples += a->perf_samples;
+                if (BENCH_MODE[m] == normal) worked += a->perf_samples;
+                uint32_t h = b[m].sum;
+                const uint16_t *px = a->fr[i];
+                for (int q = 0; q < a->W * a->H; q++) h = (h ^ px[q]) * 16777619u;
+                b[m].sum = h;
+#ifdef AOS_SIM_BUILTIN
+                /* RV_DUMP=folder: a few of the frames, to look at */
+                if (getenv("RV_DUMP") && n % 8 == 6 && (BENCH_MODE[m] | RVR_EVERY) == (normal | RVR_EVERY)) {
+                    char path[256];
+                    snprintf(path, sizeof path, "%s/%s-%02d-%dx%d%s.raw", getenv("RV_DUMP"), WORLD_LOG[k], n, a->W, a->H,
+                             BENCH_MODE[m] & RVR_EVERY ? "-every" : "");
+                    FILE *f = fopen(path, "wb");
+                    if (f) {
+                        fwrite(px, 2, (size_t)a->W * a->H, f);
+                        fclose(f);
+                    }
+                }
+#endif
+            }
+        }
+        /* closed halfway: some modes have a frame more than others */
+        if (aos_hal_worker_should_stop()) break;
+        for (int m = 0; m < modes; m++) {
+            char t[7][8];
+            ms10(t[0], b[m].frame, BENCH_FRAMES);
+            ms10(t[1], b[m].things, BENCH_FRAMES);
+            ms10(t[2], b[m].world, BENCH_FRAMES);
+            ms10(t[3], b[m].over, BENCH_FRAMES);
+            ms10(t[4], b[m].gnd, BENCH_FRAMES);
+            ms10(t[5], b[m].sky, BENCH_FRAMES);
+            ms10(t[6], b[m].hud, BENCH_FRAMES);
+            aos_hal_log("rover", "bench %s mode %d: frame %s ms (ground+sky %s, over+hud %s) cpu: ground %s, sky %s, things %s, "
+                        "hud %s, sum %08x%s",
+                        WORLD_LOG[k], BENCH_MODE[m], t[0], t[2], t[3], t[4], t[5], t[1], t[6], (unsigned)b[m].sum,
+                        b[m].sum == b[0].sum || (BENCH_MODE[m] & RVR_EVERY) ? "" : " DIFFERENT");
+        }
+        /* where the ground's time goes, with nothing else on (the panel has
+         * its frame by now) */
+        aos_hal_worker_sleep(60);
+        int f = free_slot(a);
+        if (f >= 0) {
+            __atomic_store_n(&a->fst[f], F_BUSY, __ATOMIC_RELEASE);
+            rvr_mode = normal | RVR_PROBE;
+            render(a, f, 0, false);
+            aos_hal_log("rover", "bench %s, the ground on one core alone: %u us, again %u, written nowhere %u, all covered %u",
+                        WORLD_LOG[k], (unsigned)rvr_probe[RVR_P_PLAIN], (unsigned)rvr_probe[RVR_P_AGAIN],
+                        (unsigned)rvr_probe[RVR_P_NOWRITE], (unsigned)rvr_probe[RVR_P_COVERED]);
+        }
+        aos_hal_log("rover", "bench %s: %u triangles, %u k samples a frame, %u k worked out", WORLD_LOG[k],
+                    (unsigned)(tris / (BENCH_FRAMES * modes)), (unsigned)(samples / BENCH_FRAMES / 1000),
+                    (unsigned)(worked / BENCH_FRAMES / 1000));
+    }
+    rvr_mode = normal;
+    a->dev_bench = false;
+    __atomic_store_n(&a->bench_done, true, __ATOMIC_RELEASE);
+}
+
 static void worker_fn(void *arg)
 {
     app_t *a = (app_t *)arg;
@@ -490,6 +652,7 @@ static void worker_fn(void *arg)
             a->driving = true;
             last = 0;
             __atomic_store_n(&a->start_req, 0, __ATOMIC_RELEASE);
+            if (a->dev_bench) bench(a);
         }
         if (a->repair_req) {
             rvg_repair(&a->game);
@@ -617,6 +780,7 @@ static void perf_reset(app_t *a, uint32_t now)
     a->perf_t0 = now;
     a->perf_frames = a->perf_presents = 0;
     a->perf_frame_us = a->perf_ground_us = a->perf_over_us = a->perf_hud_us = a->perf_present_us = 0;
+    a->perf_gnd_cpu = a->perf_sky_cpu = 0;
     a->perf_obj_us = a->perf_fx_us = a->perf_pre_us = a->perf_step_us = a->perf_wait_us = 0;
     a->perf_samples = a->perf_lines = a->perf_tris = a->perf_objs = 0;
     a->perf_ov[0] = a->perf_ov[1] = a->perf_ov[2] = 0;
@@ -642,7 +806,7 @@ static void perf_log(app_t *a)
     unsigned n = a->perf_frames ? a->perf_frames : 1, np = a->perf_presents ? a->perf_presents : 1;
     unsigned fps10 = a->perf_presents * 10000u / el;
     a->fps10 = (int)fps10;
-    char fr[8], ob[8], fx[8], pr[8], gr[8], ov[8], hu[8], st[8], ps[8], wt[8];
+    char fr[8], ob[8], fx[8], pr[8], gr[8], ov[8], hu[8], st[8], ps[8], wt[8], gc[8], sc[8];
     ms10(wt, a->perf_wait_us, n);
     ms10(fr, a->perf_frame_us, n);
     ms10(ob, a->perf_obj_us, n);
@@ -654,12 +818,16 @@ static void perf_log(app_t *a)
     ms10(st, a->perf_step_us, n);
     ms10(ps, a->perf_present_us, np);
     /* two lines: the log cuts one at 255 characters */
-    aos_hal_log("rover", "%u.%u fps %dx%d (drawn %u), frame %s ms: things %s, effects %s, pre %s, ground+sky %s, "
-                "over+hud %s, hud state %s, step %s",
-                fps10 / 10, fps10 % 10, a->W, a->H, a->perf_frames, fr, ob, fx, pr, gr, ov, hu, st);
-    aos_hal_log("rover", "  present %s ms beside it, waited %s, share %d/%d %%, %u k samples, %u lines, %u things, "
+    ms10(gc, a->perf_gnd_cpu, n);
+    ms10(sc, a->perf_sky_cpu, n);
+    /* the things, the effects and the instruments' state are made beside
+     * the ground: its time has theirs within */
+    aos_hal_log("rover", "%u.%u fps %dx%d (drawn %u), frame %s ms: pre %s, ground+sky %s (cpu: ground %s, sky %s, "
+                "things %s, effects %s, hud state %s), over+hud %s, step %s",
+                fps10 / 10, fps10 % 10, a->W, a->H, a->perf_frames, fr, pr, gr, gc, sc, ob, fx, hu, ov, st);
+    aos_hal_log("rover", "  present %s ms beside it, waited %s, share of over %d %%, %u k samples, %u lines, %u things, "
                 "%u triangles, %s, mission %d",
-                ps, wt, (int)(rvr_share(0) * 100.0f + 0.5f), (int)(rvr_share(1) * 100.0f + 0.5f),
+                ps, wt, (int)(rvr_share(1) * 100.0f + 0.5f),
                 (unsigned)(a->perf_samples / n / 1000), (unsigned)(a->perf_lines / n), (unsigned)(a->perf_objs / n),
                 (unsigned)(a->perf_tris / n), WORLD_LOG[a->wkind % RW_WORLDS], a->mission);
     {
@@ -746,7 +914,9 @@ static void ask_world(app_t *a, int k)
  * The drives, for the screens
  * -------------------------------------------------------------------------- */
 
-/* rover_dev.txt in the data folder: "auto" drives by itself (to measure) */
+/* rover_dev.txt in the data folder: "auto" drives by itself (to measure),
+ * "bench" measures the engine, "640" draws at 640 x 360 whatever
+ * the settings say */
 static void dev_read(app_t *a)
 {
     char path[160];
@@ -759,8 +929,12 @@ static void dev_read(app_t *a)
         fclose(f);
     }
     a->dev_auto = strstr(b, "auto") != NULL;
+    a->dev_bench = strstr(b, "bench") != NULL;
+    a->dev_640 = strstr(b, "640") != NULL;
 #ifdef AOS_SIM_BUILTIN
     if (getenv("RV_AUTO")) a->dev_auto = true;
+    if (getenv("RV_BENCH")) a->dev_bench = true;
+    if (getenv("RV_640")) a->dev_640 = true;
     if (getenv("RV_STAGE")) a->dev_stage = atoi(getenv("RV_STAGE"));
     if (getenv("RV_SHOWCASE")) a->showcase = true;
     if (getenv("RV_CAM")) a->cam_mode = atoi(getenv("RV_CAM"));
@@ -938,6 +1112,7 @@ void rva_quality(app_t *a, int q)
 {
     q = q < 0 ? 0 : q >= RA_QUALITIES ? RA_QUALITIES - 1 : q;
     a->cfg.quality = q;
+    if (a->dev_640) q = RA_QUALITIES - 1;
     a->W = RES[q][0];
     a->H = RES[q][1];
     rvt_build(&a->text, a->H);
@@ -1282,9 +1457,15 @@ static void frame_cb(lv_timer_t *t)
         a->perf_t0 = 0;
     }
     if (a->state == RA_DRIVE) {
-        hands(a);
-        results(a, dt);
-        base_check(a);
+        if (!a->dev_bench) {
+            hands(a);
+            results(a, dt);
+            base_check(a);
+        }
+        if (__atomic_exchange_n(&a->bench_done, false, __ATOMIC_ACQ_REL)) {
+            aos_hal_log("rover", "bench done");
+            rva_to_menu(a);
+        }
     } else {
         rvn_pad(a);
     }
@@ -1294,7 +1475,7 @@ static void frame_cb(lv_timer_t *t)
     }
     sounds(a);
     if (!loading) present(a);
-    if (a->state == RA_DRIVE && a->driving && !loading) perf_log(a);
+    if (a->state == RA_DRIVE && a->driving && !loading && !a->dev_bench) perf_log(a);
 }
 
 /* --------------------------------------------------------------------------
@@ -1440,6 +1621,7 @@ static void *rover_create(aos_app_t *self, lv_obj_t *root)
     aos_hal_log("rover", "ready %dx%d, frames %dx%d | psram free before %u KB, held %u KB, %d stars, %d credits", a->SW,
                 a->SH, a->W, a->H, (unsigned)(hp / 1024), (unsigned)(rv_mem_used() / 1024),
                 rvg_total_stars(&a->save), (int)a->save.credits);
+    if (a->dev_bench) rva_start_mission(a, 0);
 #ifdef AOS_SIM_BUILTIN
     /* development: RV_MISSION=0..24 straight into it, RV_FREE=planet,
      * RV_SCREEN=n a menu screen (RN_*), RV_SHOWCASE=1 the lineup alone */

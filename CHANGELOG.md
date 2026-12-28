@@ -1,7 +1,82 @@
 # Changelog
 
-## Unreleased
+## 0.42.1 — 2026-12-25
 
+- **Windows 95 on the board: PC 386** (`apps/pc386`), now in the Store: a PC
+  with a 386 or a 486, with paging, VGA, hard disks, floppies and CDs from
+  images, a Sound Blaster 16 and an AdLib. Windows 95 was installed on the
+  board itself, from the user's own CD, in 1 h 50 min, with its sound; it is
+  at its desktop in a little over a minute and is used with a finger, or a
+  USB or Bluetooth mouse. **No part of Windows comes with P4OS**: a guide
+  (`apps/pc386/WINDOWS95.md`, `WINDOWS95.es.md`) goes from your CD and your
+  key to the desktop. Its pack brings what is free: FreeDOS, its editor, the
+  tests of the picture and the sound, a CD with sounds, and a floppy for the
+  CDs that do not boot.
+- **An icon for PC 386** in the two icon packs, Juguete and Línea.
+- **`<name>.local` opens at once** from a computer that also asks for an
+  IPv6 address (`curl` on a Mac waited 5 seconds): the board now says that
+  it has only an IPv4 one.
+- **Linux: the keyboard works again on a disk from 0.41.** Whoever updated
+  the app and kept their own disk had a console that took no keys: the new
+  kernel has a console those disks do not use, and the keys went there.
+- **Closing Linux no longer restarts the board.** It saves where it was on
+  the way out, and past 3 seconds of that (about 7 MB on the card) the app
+  freed the memory it was still writing.
+- **Linux, SSH and VNC: Ctrl, Alt and Shift stay lit** on the screen's
+  keyboard until the next key. They worked, but went dark at once, and
+  touching them again to be sure turned them off.
+- **DOS and Linux leave the rest of the system its turn** 20 times a second
+  instead of once. With Linux busy, `p4os.local` took 3 seconds to answer,
+  or did not; now it takes 0.2, for 2 % of the emulator's speed.
+- **Files opens `.ics` and `.vcf` files in Agenda**, to add their events,
+  tasks and birthdays (with Agenda installed; Oficina is in the file's menu).
+- **A notification of the app in front opens what it is about**, as it does
+  from any other app.
+- **Notices no longer leave a black patch** in the top left corner of the
+  apps that draw their own screen (the computers and the games).
+
+## 0.42.0 — 2026-12-24
+
+- **Agenda** (`apps/agenda`), a new app of the Store: events that repeat,
+  tasks, birthdays and reminders that go off with the app closed and after
+  a restart; `.ics` and `.vcf` files, the calendars of Google, iCloud and
+  Outlook by their address (read only), and a page in the portal.
+- **Ramas** (`apps/github`), a new app of the Store: GitHub's repositories
+  on the board, without an account for what is public: READMEs with their
+  pictures, code, commits and their diff, issues, pull requests, Actions
+  and releases; with a token, the private ones, the logs of Actions and
+  writing. It is not an official GitHub app.
+- **Mila Kart** (`apps/karts`), a new game of the Store: kart races in 3D
+  with P4OS's characters on four circuits; a cup, single races, a time
+  trial and two players on a split screen. About 20 frames a second on the
+  board.
+- **Atari ST** (`apps/atarist`), a new app of the Store: a 520 or 1040 ST
+  or an STE that boots EmuTOS (its pack brings it) to GEM, with floppies,
+  a folder of the card as C:, a mouse and joysticks.
+- **PC 386** (`apps/pc386`), a new app, not in the Store yet: a PC with a
+  386 or a 486, with paging, VGA, hard disks, floppies and CDs from images,
+  Sound Blaster 16 and AdLib. On the board **Windows 95** (your own copy)
+  is at its desktop in a little over a minute, with a Bluetooth mouse.
+- **Commodore 128: the 1571 drive.** With the fast drive the C128 reads and
+  writes `.d71` disks on both sides, its own disk commands work, and it
+  boots a disk's boot sector by itself.
+- **Linux's console follows the screen**: the terminal's size reaches Linux
+  when the board turns or the keyboard comes up, so `top` and `vi` redraw
+  at once. It comes with a new `linux_p4.pak`; the app asks before it
+  replaces your disk.
+- **DOS**: Windows 3.x starts sooner, the card is read 32 KB at a time (by
+  the folder disk and by hard disk images), **ELKS** (Linux for the 8086,
+  your own image) boots, and closing the app gives all its memory back.
+- **Amiga**: UAE's older extended ADF files (`UAE--ADF`) are read, and raw
+  tracks kept over several turns no longer come out blank. The mouse
+  buttons' names fit in French, Italian and Portuguese.
+- **An app that fills a core no longer restarts the board**: the C6's
+  link and the main loop were taken for dead when their tasks were only
+  waiting for a turn.
+- **A real mouse or keyboard reaches an app that asks for it as it opens**:
+  the request was dropped, since the app was not in front yet. And while
+  an app keeps the whole mouse, P4OS's arrow is not drawn over it, where
+  it left black boxes.
 - **ESP-IDF v5.5.7**, pinned, the same for the CI and for builds at home
   (`tools/idf-patches/pin.sh`, docs/BUILDING.md): the releases had been
   built with the CI's rolling v5.5 image, and the board's own builds with
@@ -26,6 +101,58 @@
   port reads clean and a pendrive reads at full speed, and about 12 KB more
   internal RAM stay free. P4OS's copy of the host library stays as it was:
   v5.5.7's changes to it brought that garbage back.
+- **A board left alone rests**: standby and the lock screen went on
+  redrawing what they covered 65 times a second, 38 % of a core for as long
+  as the board was idle; now 1.2 %. The lock screen's hint breathes for 30
+  seconds after it shows or is touched, and then stays still.
+- **833 KB less firmware**, with nothing taken out: the fonts and the
+  Programmer's flasher stubs are deflated in the flash, and each font is
+  opened into PSRAM the first time it is used (1 to 15 ms). 24 % of the
+  app's partition is free, up from 14.
+- **2.2 MB more PSRAM free**, for every app: 12.9 MB with the board idle,
+  up from 10.6, in one block of 12.3. The language keeps only its
+  translations (163 KB, it held 932), the home screen's HD icons take three
+  bytes a pixel, the tables of Photos, Zigbee, the portal's Programmer and
+  others exist only while they are used, and the fonts close when a game or
+  a big app opens.
+- **Programmer**: a USB port with a long name ("usb0 Silicon Labs...") no
+  longer pushes the Detect button off the screen.
+- **Explorador, faster and sharper**: on the board a frame at the normal
+  quality takes 9 to 13 % less, with the same picture, and the fine quality
+  draws 640 x 360 (it was 512 x 288), 26 to 33 frames a second by the
+  planet: the rover, the creatures, the instruments and the words have every
+  pixel, the ground a column of every two.
+- **Corsario and Planeo, with Explorador's engine work**: on the board a
+  frame at the normal quality takes 34 ms in Corsario (it was 40) and 22 to
+  28 in Planeo (29 to 37), with the same picture; Planeo draws only what a
+  banked frame shows, and the smoke of Corsario's broadsides costs less.
+  The fine quality of both is 640 x 360 (it was 512 x 288): 21-24 fps in
+  Corsario, 22-27 in Planeo.
+- **Bluetooth keyboards, mice and gamepads** for the board (Settings,
+  Bluetooth, "Keyboards and mice"): up to three, Bluetooth LE, used
+  everywhere a USB one is. They come back by themselves after sleeping and
+  after a restart. docs/BLUETOOTH.md.
+- **A crash at boot, gone**: esp_hosted wrote a task's handle in memory the
+  task had already freed, and now and then the board restarted 3 s into the
+  boot. Those tasks are created by P4OS now (docs/C6.md).
+- **A quicker start.** The log's serial console held up whoever wrote to
+  it, 87 us a character, at boot and in use: a thread of its own writes it
+  now, and a crash or a restart still gets its last lines out. The apps
+  scan opens Lua's and Python's modules once instead of twice, a crash dump
+  is checked once instead of three times, and the bootloader's test of the
+  PSRAM is gone.
+- **PWM and CAN in the background**: a servo on a PCA9685 stopped when the
+  PWM app was left; now every output and pattern goes on, evenly, with a
+  glyph in the status bar, and can come back by itself when the board
+  starts (off until asked for). A CAN recording goes on after a power cut
+  or an update too, listening only, in a new file.
+- **cJSON comes from Espressif's registry** (1.7.19, the same source), one
+  step toward ESP-IDF 6; docs/IDF6.md has what that move would bring and cost.
+- **Icons** for Mila Kart, Atari ST, Ramas and Agenda in both styles; the
+  packs have 138 apps.
+- **Python makes machine code**: `@micropython.native` and
+  `@micropython.viper`, and native `.mpy` modules (rv32imc). A native loop
+  still gives the core back and can be stopped. Needs this firmware.
 
 ## 0.41.0 — 2026-12-13
 

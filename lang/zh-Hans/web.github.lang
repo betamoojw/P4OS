@@ -1,0 +1,67 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+recién	刚刚
+hace %d min	%d 分钟前
+hace %d h	%d 小时前
+hace %d d	%d 天前
+La aplicación no está abierta en la placa, y es ella la que contesta.	此页面由开发板上的应用提供服务，请先在开发板上打开应用。
+Abrirla	打开应用
+Repositorios de GitHub en la placa. No es una aplicación de GitHub.	在本机浏览 GitHub 仓库。本应用由第三方独立开发。
+dueño/nombre, o su dirección	所有者/仓库名，或仓库地址
+Falta el dueño y el nombre, como en su dirección	请按仓库地址中的格式输入所有者和仓库名
+Favoritos	收藏
+Agregar	添加
+Falta el token	请输入令牌
+Eso no es un token de GitHub	GitHub 令牌无效
+Guardado en la placa	已保存到本机
+La placa no contestó	本机无响应
+Token	令牌
+Esta página no va cifrada: el token pasaría a la vista por tu red. Conviene cargarlo entrando al portal por https.	当前页面未加密，令牌会在网络上以明文传输。建议通过管理网页的 HTTPS 地址输入。
+Guardar	保存
+Se guarda en la placa y no vuelve a salir de ella más que hacia api.github.com. Esta página no puede leerlo.	令牌保存在本机，只会发送到 api.github.com。本页无法读取已保存的令牌。
+Qué permisos darle	如何设置权限
+Uno de grano fino, sólo con los repositorios que quieras ver en la placa. Con todo en «Read-only» alcanza para leer; para escribir, «Read and write» en lo que dice al lado.	建议使用细粒度令牌，只选择要在本机查看的仓库。浏览时各项权限设为“Read-only”即可，需要修改时再为相应项目授予“Read and write”权限。
+lo pone GitHub solo	GitHub 自动授予
+código, commits, ramas y releases; sólo lectura	代码、提交、分支和发布版本，只需读取权限
+leer; escribir para comentar, abrir y cerrar	读取议题，评论、创建和关闭议题需要写入权限
+leer; escribir para comentar y cerrar	读取拉取请求，评论和关闭需要写入权限
+corridas y registros; escribir para relanzar	读取运行记录和日志，重新运行需要写入权限
+Las notificaciones de la cuenta no se pueden leer con uno de grano fino: piden uno clásico, con «notifications» solamente.	细粒度令牌无法读取账号通知。请使用仅授予“notifications”权限的经典令牌。
+Crear uno en GitHub	在 GitHub 上创建令牌
+Preguntar cómo están	查询状态
+Resumen	概览
+La última corrida y la última release de cada favorito. Cada pregunta gasta consultas de la hora.	查看每个收藏仓库最近一次运行和最新发布版本。每次查询都会消耗本小时的请求额度。
+%d abiertos	%d 项进行中
+En curso	运行中
+Bien	已通过
+Falló	失败
+Sin resultado	无结果
+Release %s	版本 %s
+Preguntando...	正在查询…
+Sin token se preguntan sólo los primeros %d, para no gastar la hora entera.	为节省每小时的请求额度，未使用令牌时仅查询前 %d 项。
+Con token: 5000 consultas por hora	使用令牌时每小时可请求 5000 次
+Sin cuenta: 60 consultas por hora	未登录时每小时可请求 60 次
+Quedan %d de %d consultas hasta las %s	剩余 %d 次请求，共 %d 次，%s 重置
+Avisar de este	开启此仓库的提醒
+Subir	上移
+Abrir en la placa	在本机上打开
+Quitar	移除
+Todavía no hay ninguno.	暂无记录。
+de grano fino	细粒度令牌
+clásico	经典令牌
+de otro tipo	其他类型
+No hay ninguno: se ve todo lo público. Hace falta para lo privado, los registros de Actions y para escribir.	尚未设置令牌，可浏览公开内容。访问私有仓库、查看 Actions 日志或写入内容时需要令牌。
+Hay uno cargado, %s, de %s.	已保存%s，所属账号为 %s。
+Hay uno cargado, %s.	已保存%s。
+¿Quitar el token de la placa?	要从本机移除令牌吗？
+GitHub no lo acepta: puede estar vencido.	GitHub 拒绝了令牌，令牌可能已过期。
+cada %d min	每 %d 分钟
+Avisos	提醒
+De los favoritos con la campana encendida, aunque la aplicación esté cerrada.	即使应用已关闭，也会收到已开启铃铛提醒的收藏仓库的通知。
+Una corrida falló	工作流运行失败
+Una corrida terminó bien	工作流运行成功
+Salió una release	发布了新版本
+Una notificación de tu cuenta	账号收到新通知
+Mirar	检查
+Está mirando cada %d min.	每 %d 分钟检查一次。
+Última vez: %s.	上次检查时间为 %s。

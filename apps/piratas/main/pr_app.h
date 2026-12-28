@@ -125,6 +125,10 @@ typedef struct app_s {
     float       result_time;
     int         port_seen;          /* the port whose panel was shown */
     bool        dev_auto;
+    volatile bool dev_bench;        /* the same drives measured, then the menu (bench()) */
+    volatile bool bench_done;
+    bool        dev_640;            /* force 640-wide frames on either panel */
+    pr_prof_t   prof;               /* the last frame's */
     /* the menus' state */
     int         menu_world;
     int         free_world;

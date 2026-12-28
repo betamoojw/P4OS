@@ -245,6 +245,7 @@ static bool     s_net_bssid_ok;
 #define LINK_MAGIC      0x43364C4Bu         /* "C6LK" */
 static EXT_RAM_NOINIT_ATTR struct { uint32_t magic, count; } s_link_boots;
 static volatile int64_t s_link_call_us;     /* when the call out started; 0: none out */
+static TaskHandle_t s_link_task;            /* whose call it is */
 static esp_timer_handle_t s_link_timer;
 
 static void link_dead(const char *why)
@@ -276,6 +277,16 @@ static void link_timer_cb(void *arg)
     (void)arg;
     int64_t at = s_link_call_us;
     bool aos_net_p4_c6_updating(void);
+    /* A call that waits for the C6 is a blocked task. One that is ready has
+     * its answer and no turn to read it: this task is of priority 1 and, as
+     * it uses the FPU, tied to the core it started on, so an app's worker
+     * that fills core 0 leaves it out for as long as it likes. PC 386 at a
+     * DOS prompt did, and the board restarted with its link in good health
+     * (2026-12-23). */
+    if (at && s_link_task) {
+        eTaskState st = eTaskGetState(s_link_task);
+        if (st == eReady || st == eRunning) return;
+    }
     if (at && esp_timer_get_time() - at > LINK_STUCK_US && !aos_net_p4_c6_updating()) link_dead("an RPC out for over 20 s");
 }
 
@@ -285,6 +296,7 @@ static void link_call_start(void)
         const esp_timer_create_args_t a = { .callback = link_timer_cb, .name = "c6-link" };
         if (esp_timer_create(&a, &s_link_timer) == ESP_OK) esp_timer_start_periodic(s_link_timer, 5 * 1000000LL);
     }
+    s_link_task = xTaskGetCurrentTaskHandle();
     s_link_call_us = esp_timer_get_time();
 }
 
@@ -436,7 +448,11 @@ bool aos_hal_sys_info(aos_sys_info_t *out)
     mem_region(&out->mem[AOS_MEM_INTERNAL], MALLOC_CAP_INTERNAL);
     mem_region(&out->mem[AOS_MEM_DMA], MALLOC_CAP_DMA);
     mem_region(&out->mem[AOS_MEM_SPIRAM], MALLOC_CAP_SPIRAM);
+#ifdef MALLOC_CAP_EXEC     /* undefined on ESP-IDF 6 with memory protection on */
     mem_region(&out->mem[AOS_MEM_EXEC], MALLOC_CAP_EXEC);
+#else
+    memset(&out->mem[AOS_MEM_EXEC], 0, sizeof out->mem[AOS_MEM_EXEC]);
+#endif
 
     int64_t since = s_net_since_us;
     out->net_up_s = since ? (uint32_t)((esp_timer_get_time() - since) / 1000000) : 0;

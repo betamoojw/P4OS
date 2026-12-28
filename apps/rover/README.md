@@ -139,6 +139,116 @@ presentation 11.3 beside it. A planet made in 3.7-4.4 s. **The least
 PSRAM free was 576 KB**: the 3.4 MB a planet takes while it is made came
 on top of the menus' canvas (1.8 MB) and the words of the frame (1.4 MB).
 
+**The same board on 2026-12-21** (the user, Óxido, firmware 0.41.0-39, 9
+samples), with what is listed below in: **32.9-38.1 fps, 34.9 the
+median**; a frame 28.2 ms: things 4.5 (504 triangles), ground+sky 17.3,
+over+hud 4.3, the presentation 12.0 beside it.
+
+**What a texel costs (2026-12-22).** Two thirds of that frame were the
+ground and the sky, some 120-140 cycles a sample. The suspect was PSRAM,
+where every buffer is, and writing the frame there; the bench below, on
+the board, said that the writing was not it:
+
+| the frame, ms (as it was in the first row) | Óxido | Escarcha | Espora | Brasa | Prisma |
+|---|---|---|---|---|---|
+| as it was | 29.1 | 33.1 | 36.0 | 27.8 | 31.3 |
+| the columns' state (3 KB) in internal RAM | 28.1 | 32.7 | 35.8 | 27.7 | 30.2 |
+| the ground in strips of 32 columns through internal RAM | 32.4 | 35.6 | 37.6 | 30.7 | 34.0 |
+| the triangles on one core beside the ground on the other | 28.3 | 32.1 | 34.9 | 27.2 | 30.3 |
+
+The strips lost 1.6 to 3.8 ms against the row above them: they are gone.
+What was done instead, less arithmetic:
+
+- **a texel is worked out once** for all the columns in a row that see it
+  (ten of them at 50 m): some 28 000 a frame, where 92 000 were. The
+  clouds' the same;
+- the triangles, the effects and the instruments' state are made on one
+  core while the other is already at the ground, whose cut allows for it;
+- the columns' state is in internal RAM (why: the innermost loops read and
+  write it for every sample; without room it is in PSRAM as before);
+- the props about the camera are a list, made again every 40 m, instead of
+  going through all three thousand a frame; the instruments' discs and
+  rings work out a distance only at their edges.
+
+The picture is the same, pixel for pixel. On the board, the second build:
+
+| the frame, ms | Óxido | Escarcha | Espora | Brasa | Prisma |
+|---|---|---|---|---|---|
+| the old way, in this build | 31.0 | 35.2 | 38.9 | 30.2 | 33.8 |
+| a texel worked out once, alone | 26.4 | 30.3 | 32.6 | 24.6 | 27.9 |
+| all of it (what the app does) | 27.3 | 29.0 | 31.5 | 24.1 | 27.5 |
+
+The old way is 2 to 3 ms slower in this build than in the first one (the
+table above), so the honest gain is against that one: 1.8 ms in Óxido and
+3.7 to 4.5 in the others, 6 to 13%. A third of the samples worked out took
+only 15-26% off the ground's time: it still costs 90-115 cycles for each
+column and line, worked out or not.
+
+**Where the ground's time goes.** `RVR_PROBE`, the bench's last line on each
+planet, draws the ground of one frame alone on one core in several ways
+(the board, 2026-12-22, ms, the best of three):
+
+| | Óxido | Escarcha | Espora | Brasa | Prisma |
+|---|---|---|---|---|---|
+| the ground | 19.7 | 20.2 | 17.1 | 17.9 | 20.5 |
+| its pixels written to a line of internal RAM | 18.9 | 19.5 | 15.8 | 17.3 | 19.7 |
+| every column covered (the loop, nothing drawn) | 2.5 | 2.3 | 2.2 | 2.2 | 2.3 |
+
+Drawing it a second time at once took the same. So writing the frame is 3-7%
+and going through the columns 11-13%. The map's reads do not look like the
+rest either, by a model of the chip's data caches (64 KB and 256 KB, LRU,
+run over the same reads in the simulator, not measured): of some 30 000
+reads a frame 9-13% would reach PSRAM, 2 or 3 ms. What is left is the work
+on each column that is still open, some 90 000 a frame.
+
+A try at that, a texel's whole run of columns found at once and drawn, gave
+the same picture and nothing else: over the five planets it went from 0.4 ms
+less a frame to 0.9 more, and the ground's own time was up in every one. It
+is gone (commit 294c4d04 has it).
+
+Three runs of the bench on the board, the mean of the five planets: 33.7 ms
+the old way in the same build, 28.0 with the texels worked out once, 27.8
+with the triangles beside the ground and the columns' state in internal RAM
+as well. Those two are worth 0.8 to 2.1 ms in Escarcha and lose as much as 1
+in Óxido and Prisma; the bench now also times it without the internal RAM, to give the
+3 KB back if they are worth nothing.
+
+**640 x 360 (2026-12-22).** The fine quality, which was 512 x 288, draws
+frames of 640 x 360, half the screen each way ("640" in
+`/data/rover_dev.txt`, or `RV_640=1` in the simulator, does it whatever the
+settings say). The ground and the clouds take their columns
+in pairs (`rv_proj_t.step`): as many across as a frame of 320 and every row
+down, so the ground has some 75 000 samples a frame, where 426 x 240 has
+92 000. The triangles, the effects, the bodies of the sky, the instruments
+and the words have every pixel, 2.25 times as many as at 426 x 240. A star
+smaller than a pair is in one column only. The three frames are allocated at the largest
+size whatever is chosen: 0.5 MB more of PSRAM than before.
+
+The board, the bench's frame in ms:
+
+| | Óxido | Escarcha | Espora | Brasa | Prisma |
+|---|---|---|---|---|---|
+| 426 x 240 (the mean of three runs) | 26.4 | 28.7 | 32.2 | 24.1 | 27.6 |
+| 640 x 360 | 31.8 | 38.0 | 38.4 | 30.1 | 34.2 |
+| 640 x 360, the ground in every column | 35.2 | 42.8 | 42.6 | 33.6 | 37.9 |
+
+26 to 33 frames a second. The columns' state in internal RAM is worth 0.7 ms
+a frame here (34.5 against 35.2, the mean of the planets), so it stays. In
+Escarcha the sky took 17.8 ms of both cores, two or three times the others'
+in all but Espora: the ringed giant looked at every pixel of its box. Since
+then each row looks only at the columns the disc and the ring can have, and
+the bands take their sine from the table (the picture differs in 3 pixels of
+10 000, by one shade or two): not measured on the board yet.
+
+**The bench.** "bench" in `/data/rover_dev.txt` makes the app, when it
+opens, drive itself over the five planets with a fixed step and time the
+same frames in each way of drawing (`rvr_mode`: 0 is the engine as it
+was), with a sum of their pixels: the same in all of them, at the three
+qualities. In the simulator, `RV_BENCH=1`. With "640" as well it runs at that size, and
+its last mode is the ground in every column (`RVR_EVERY`), another picture.
+`RV_DUMP=folder`, also only there, writes some of its frames (RGB565, raw):
+the same instants at any size.
+
 What followed (2026-12-05):
 
 - **The discs** (dust, smoke, fire, glows): drawn a row at a time from one

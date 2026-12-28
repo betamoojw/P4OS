@@ -15,6 +15,7 @@ import gen_lang
 FORMAT = re.compile(r'%(?:\d+\$)?[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|ll|[hlzjtL])?[diuoxXfFeEgGaAcsp%](?=$|[^a-z]|x%|[dhm](?:\s|\\n|$))')
 
 INTENTIONALLY_IDENTICAL = {
+    '2 MB', '4 MB', 'Atari ST', 'github_pat_...', 'PC 386', 'Actions',
     'ADB', 'Amiga', 'Arduboy', 'Commodore 64', 'DOS', 'Linux', 'ScummVM',
     'ZX Spectrum', 'TI-99/4A', 'Logcat', 'fastboot', '%.2f MB/s', '%.0f KB/s',
     'Game Boy', 'Colodore', 'BASIC',
@@ -103,6 +104,20 @@ class Chinese(unittest.TestCase):
             for file in (ROOT / 'lang' / code).glob('*.lang'):
                 for value in gen_lang.read_pack(str(file)).values():
                     self.assertFalse({ord(c) for c in value if (0x2e80 <= ord(c) < 0xe000 or 0xff00 <= ord(c) <= 0xffef)} - points, file)
+
+    def test_compressed_fonts_keep_chinese_fallback(self):
+        folder = ROOT / 'components/aos_fonts'
+        fonts = [*folder.glob('aos_inter_*.c'), *folder.glob('aos_mono_*.c')]
+        self.assertTrue(fonts)
+        for path in fonts:
+            with self.subTest(font=path.stem):
+                source = path.read_text(encoding='utf-8')
+                size = path.stem.rsplit('_', 1)[1]
+                self.assertIn(f'.fallback = &aos_cjk_{size},', source)
+                data = source.split('glyph_bitmap_z[] = {', 1)[1].split('};', 1)[0]
+                packed = bytes(int(x, 16) for x in re.findall(r'0x[0-9a-fA-F]+', data))
+                length = re.search(r'sizeof glyph_bitmap_z,\s*(\d+),', source)
+                self.assertEqual(len(zlib.decompress(packed)), int(length[1]))
 
     def test_embedded_native_catalogues_round_trip(self):
         source = (ROOT / 'components/aos_ui/aos_lang_embedded.c').read_text(encoding='utf-8')

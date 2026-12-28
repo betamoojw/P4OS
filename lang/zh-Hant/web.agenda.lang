@@ -1,0 +1,175 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+lun	週一
+mar	週二
+mié	週三
+jue	週四
+vie	週五
+sáb	週六
+dom	週日
+lunes	星期一
+martes	星期二
+miércoles	星期三
+jueves	星期四
+viernes	星期五
+sábado	星期六
+domingo	星期日
+enero	1月
+febrero	2月
+marzo	3月
+abril	4月
+mayo	5月
+junio	6月
+julio	7月
+agosto	8月
+septiembre	9月
+octubre	10月
+noviembre	11月
+diciembre	12月
+No se pudo	操作失敗
+La placa no contestó	本機無回應
+Agenda	行事曆
+Semana	周
+Mes	月
+Tareas	待辦事項
+Cumpleaños	生日
+{a} - {d} de {m} de {y}	{y}年{m}{a}日至{d}日
+{d} de {m}	{m}{d}日
+{d} de {m} de {y}	{y}年{m}{d}日
+{m} de {y}	{y}年{m}
+Buscar	搜尋
+Hoy	今天
+Nuevo	新建
+No hay tarjeta: lo que agregues se pierde al cerrar.	未插入記憶卡，關閉行事曆後新增內容將丟失。
+Cambiar	修改
+Calendarios	行事曆
+De afuera, sólo lectura	外部行事曆，只讀
+Calendario o lista	行事曆或列表
+Suscribirse	訂閱
+Importar (.ics, .vcf)	匯入（.ics、.vcf）
+Exportar todo (.ics)	全部匯出（.ics）
+Sin título	無標題
+%d más	另有 %d 項
+Hay demasiados eventos: no entran todos.	行程太多，無法全部顯示。
+Mañana	明天
+Ayer	昨天
+{D} {d} de {m}	{m}{d}日 {D}
+{D} {d} de {m} de {y}	{y}年{m}{d}日 {D}
+Agregar una tarea	新增待辦事項
+Atrasadas	已逾期
+Esta semana	本週
+Más adelante	稍後
+Sin fecha	未設日期
+Está todo hecho.	所有待辦事項均已完成。
+No hay tareas.	暫無待辦事項。
+Hechas (%d)	已完成（%d）
+%s: cumple %d	%s：滿 %d 歲
+¡Hoy!	就是今天！
+en %d días	%d 天后
+Agregá los cumpleaños de a uno, o importá un archivo de contactos (.vcf) exportado del teléfono.	可以逐一新增生日，也可以匯入從手機匯出的聯絡人檔案（.vcf）。
+Ya pasaron	已過去
+Nada con ese texto.	未找到匹配的內容。
+Cancelar	取消
+%s, sólo lectura	%s，只讀
+El del calendario	沿用行事曆設定
+Qué hay que hacer	待辦事項內容
+Nombre	姓名
+Título	標題
+Lugar	地點
+Ninguna	無
+Baja	低
+Media	中
+Alta	高
+El mismo día, %s	當天 %s
+El día anterior, %s	前一天 %s
+%d días antes, %s	提前 %d 天 %s
+A la hora	準時
+%d minutos antes	提前 %d 分鐘
+1 hora antes	提前 1 小時
+%d horas antes	提前 %d 小時
+1 día antes	提前 1 天
+%d días antes	提前 %d 天
+Agregar...	新增…
+Cambiado sólo este día de una serie	此重複行程僅修改了當天的安排
+Vino de otro calendario y acá no se puede editar: se conserva, salvo que elijas otra.	此規則來自其他行事曆，無法在這裡編輯。選擇其他規則前將沿用原有設定。
+No se repite	不重複
+Por día	按天
+Por semana	按周
+Por mes	按月
+Por año	按年
+días	天
+semanas	周
+meses	個月
+años	年
+cada	每
+El primer %s	第一個%s
+El segundo %s	第二個%s
+El tercer %s	第三個%s
+El cuarto %s	第四個%s
+El último %s	最後一個%s
+El día %d	每月 %d 日
+El último día	最後一天
+Sin fin	永不結束
+Hasta el	截止
+Esta cantidad de veces:	重複次數：
+sin año	不填年份
+Fecha	日期
+Con fecha	指定日期
+Con hora	指定時間
+Vence	截止時間
+Repetición	重複規則
+Recordatorios	提醒
+Todo el día	全天
+Empieza	開始時間
+Termina	結束時間
+Falta la fecha	請選擇日期
+Ese mes no tiene ese día	此月份沒有這一天
+Guardado	已儲存
+Sólo este	僅本次
+Este y los siguientes	本次及以後
+Todos	全部
+Borrado	已刪除
+Nueva tarea	新建待辦事項
+Nuevo cumpleaños	新增生日
+Nuevo evento	新建行程
+Tarea	待辦事項
+Evento	行程
+Prioridad	優先順序
+Lista	列表
+Calendario	行事曆
+Notas	備註
+Color	顏色
+Se repite. ¿Cuáles cambiar?	此行程會重複，想要修改哪些？
+Guardar	儲存
+Se repite. ¿Cuáles borrar?	此行程會重複，想要刪除哪些？
+¿Borrar "%s"?	刪除「%s」嗎？
+Borrar	刪除
+Lista de tareas	待辦事項列表
+Tipo	型別
+Sus recordatorios suenan	提醒時響鈴
+Cada %d minutos	每 %d 分鐘
+Cada hora	每小時
+Cada %d horas	每 %d 小時
+Una vez por día	每天一次
+Actualizar	更新
+Falta el nombre	請輸入名稱
+Actualizando...	正在更新…
+Actualizar ahora	立即更新
+Exportar	匯出
+¿Dejar de seguir "%s"? No cambia nada en el calendario de afuera.	取消訂閱「%s」嗎？原行事曆不會改變。
+¿Borrar "%s" con todo lo que tiene (%d)?	刪除「%s」及其中的全部內容（%d 項）嗎？
+Dejar de seguir	取消訂閱
+Suscribirse a un calendario	訂閱行事曆
+Google, iCloud y Outlook dan una dirección que termina en .ics para ver un calendario desde otro lado. La placa lo muestra y lo actualiza sola; no se puede cambiar desde acá.	Google、iCloud 和 Outlook 可提供以 .ics 結尾的行事曆訂閱位址。訂閱後本機會自動更新行事曆，在此只能檢視，無法編輯。
+Dirección	位址
+Quien tenga la dirección puede leer tu calendario: queda guardada en la placa, no en la tarjeta, y esta página no la vuelve a mostrar.	任何擁有此位址的人都能檢視你的行事曆。位址僅儲存在本機，不會寫入記憶卡，也不會在此頁面再次顯示。
+No es un calendario (.ics) ni contactos (.vcf), o no tiene nada.	檔案為空，或不是行事曆（.ics）或聯絡人（.vcf）檔案。
+Uno nuevo: %s	新建：%s
+Importar	匯入
+Contactos: %d. Con cumpleaños: %d.	共 %d 位聯絡人，其中 %d 位有生日資訊。
+Eventos: %d. Tareas: %d.	行程 %d 項，待辦事項 %d 項。
+El archivo está cortado: se trae lo que se pudo leer.	檔案不完整，僅匯入可讀取的內容。
+¿A qué calendario?	新增到哪個行事曆？
+No se pudo exportar	無法匯出
+Agenda no está abierta en la placa.	本機上尚未開啟行事曆。
+Abrirla	開啟行事曆

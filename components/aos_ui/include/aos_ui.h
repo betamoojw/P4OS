@@ -101,8 +101,9 @@ uint32_t    aos_ui_app_held_kb(const aos_app_t *app);
  * "microphone", "recording"), or NULL. */
 const char *aos_ui_app_busy(const aos_app_t *app);
 /* Apps that start with the board, hidden, as if opened and left (a logger
- * that must go on after a power cut or an update). Only an app with
- * AOS_APP_FLAG_BACKGROUND, the one that ticks while hidden. The app
+ * that must go on after a power cut or an update). An app with
+ * AOS_APP_FLAG_BACKGROUND, the one that ticks while hidden, or since 0.42.0
+ * one with KEEP, whose work is in threads or timers of its own. The app
  * asks for it itself - the logger while it logs - and the list is kept in
  * the preferences; Settings, Developer shows it and takes one off. Not in
  * safe mode. At boot each one gets create() and then hide(), never show(),
@@ -112,7 +113,7 @@ bool        aos_ui_boot_start_get(const char *id);
 /* The ids, comma-separated, in the order they start; "" none. */
 void        aos_ui_boot_start_ids(char *out, size_t n);
 /* Creates an app hidden now: create() and hide(). false: no such app, or one
- * without AOS_APP_FLAG_BACKGROUND. */
+ * without AOS_APP_FLAG_BACKGROUND or KEEP. */
 bool        aos_ui_start_hidden(const char *id);
 /* main.c, once the card's apps are in: starts the list. */
 void        aos_ui_boot_start_run(void);
@@ -182,7 +183,8 @@ void aos_ui_hwkbd_handler(aos_hwkbd_cb_t cb);
  * goes on as before. x/y is where the arrow is, in the screen's
  * coordinates; dx/dy what the mouse moved (0 on an absolute pointer);
  * buttons bit 0 left, 1 right, 2 middle, with pressed/released the edges
- * of this report. Called from LVGL's task, once a report. */
+ * of this report. Called from LVGL's task, once a report. While it answers
+ * AOS_HWMOUSE_ALL the arrow is hidden: the app shows a pointer of its own. */
 typedef struct {
     int32_t x, y;
     int16_t dx, dy;
@@ -205,6 +207,8 @@ void aos_ui_hwmouse_handler(aos_hwmouse_cb_t cb);
  * usually; the app takes it with aos_ui_take_open_arg(its own id) from its
  * show() - show() runs on every open, right after create() when the app was
  * not alive and on its own when it was kept, so that one place covers both.
+ * An app already in front gets hide() and show() again, only when there is an
+ * argument for it (since firmware 0.42.1; before, it was lost).
  * aos_ui_open() is synchronous: an argument the app does not take during the
  * open is dropped when aos_ui_open_app_with() returns, so it can never reach
  * a later, ordinary open. The pointer returned by take() is valid until the

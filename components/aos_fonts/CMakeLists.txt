@@ -14,5 +14,5 @@ idf_component_register(
     SRCS ${FONT_SRCS}
     INCLUDE_DIRS "include"
     REQUIRES lvgl
-    PRIV_REQUIRES esp_partition
+    PRIV_REQUIRES esp_partition esp_timer
 )

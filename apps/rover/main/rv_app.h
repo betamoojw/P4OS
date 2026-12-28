@@ -38,8 +38,8 @@
 #include "rv_world.h"
 
 #define RA_NF        3
-#define RA_MAXW      512
-#define RA_MAXH      288
+#define RA_MAXW      640
+#define RA_MAXH      360
 #define RA_QUALITIES 3
 
 enum { RA_MENU = 0, RA_DRIVE, RA_PAUSE, RA_RESULT, RA_BASE };
@@ -90,6 +90,10 @@ typedef struct app_s {
     /* the drive: the worker's */
     rg_game_t   game;
     rm_list_t   tris;
+    uint16_t    near[RW_PROPS];     /* the props about the camera (near_props) */
+    int         nnear;
+    float       near_x, near_y;
+    bool        near_ok;
     rf_list_t   fx;
     rvh_layout_t lay;
     rvh_state_t  hs;
@@ -119,6 +123,9 @@ typedef struct app_s {
     int            nkeys_prev;
     bool           boot_press;
     bool           dev_auto;
+    volatile bool  dev_bench;       /* development: the same drives measured, then the menu (bench()) */
+    bool dev_640;               /* rover_dev.txt: frames of 640 x 360 whatever the settings say */
+    volatile bool  bench_done;
     int            dev_stage;
     /* keeping */
     rg_save_t   save;
@@ -136,7 +143,7 @@ typedef struct app_s {
     uint32_t perf_t0, perf_frames, perf_presents;
     uint64_t perf_obj_us, perf_fx_us, perf_pre_us, perf_step_us, perf_wait_us;
     uint64_t perf_frame_us, perf_ground_us, perf_over_us, perf_hud_us, perf_present_us, perf_samples, perf_lines;
-    uint64_t perf_tris, perf_objs;
+    uint64_t perf_tris, perf_objs, perf_gnd_cpu, perf_sky_cpu;
     uint32_t ovt[2][3];             /* this frame's over pass, each core: triangles, effects, instruments (us) */
     uint64_t perf_ov[3];
     uint32_t perf_over_max, perf_tpx, perf_dpx, perf_tpx_max, perf_dpx_max;

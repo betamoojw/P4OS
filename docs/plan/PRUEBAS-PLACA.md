@@ -5,6 +5,236 @@ simulador, contra servidores falsos en la Mac. Este archivo junta, en un solo
 lugar, lo que **sólo la placa puede confirmar**, para ir tachando a medida que
 se prueba.
 
+## `p4os.local` sin la espera por IPv6 (2026-12-24, para la 0.42.1)
+
+- [x] Desde la Mac por Wi-Fi, `curl` por el nombre: antes 5,1 a 5,2 s, de
+      los que 5,0 eran la búsqueda del nombre; ahora 0,03 a 0,19 s, y la
+      búsqueda 6 a 7 ms. `dns-sd -G v4v6` recibe enseguida "No Such Record"
+      para la IPv6. La prueba del registro: `tests/mdns_host/run.sh`.
+- [ ] Lo mismo por el cable USB, por Ethernet y desde un iPhone.
+
+## Arranque, mouse Bluetooth, PWM y CAN atrás, Python nativo (2026-12-22)
+
+Instalado `v0.41.0-60-g3fa1c668` con pwm, can, python y karts:
+
+- [x] **Arranque**: "up" a los **4,27 s**, antes 6,75. `app_main` termina a
+      los 4,26 (6,68); la búsqueda de apps, 1,33 s (2,13), y con el juego
+      nuevo 1,59. Las 125 apps con su ícono, Lua y Python incluidas. La
+      caída de abajo dejó su volcado.
+- [ ] La consola serie entera, y las últimas líneas de un reinicio.
+- [x] **Mouse Bluetooth** (el usuario, un Logitech MX Master: "funciona
+      bien"): conectado a los 1,7 s de elegirlo, cifrado en 0,36 y listo en
+      1 s más; 4 informes, mapa de 140 B, un paquete cada 11,25 ms con
+      latencia 44, batería leída. La computadora del modo teclado siguió
+      conectada a la vez. El primer intento no contestó en 15 s; olvidado y
+      agregado de nuevo, entró. Pilas: `bt_input` 1 792 B libres de 4 096
+      (PSRAM), `nimble_host` 1 588 de 5 120. Queda en el registro un `NVS
+      update operation failed for RPA_REC` de NimBLE: es su tabla de
+      direcciones que cambian, y este mouse tiene una fija.
+- [x] **Vuelve solo después de reiniciar la placa**: con la clave guardada,
+      sin emparejar de nuevo, y listo en 1,1 s desde que apareció. Apareció a
+      los 98,7 s de prendida (la placa lo esperaba desde los 4,8): dormido,
+      parece, hasta que lo movieron.
+- [x] **Ir y volver entre la Mac y la placa** con el botón de canal del mouse
+      (el usuario: "funcionó de una"): media hora en la Mac, y al volver
+      cifrado en 0,1 s y listo en 0,22 desde que conectó, porque la placa ya
+      tenía guardada su tabla (la vez anterior, 1,1 s).
+- [ ] Ese mouse, que vuelva después de dormirse con la placa prendida; y con
+      el iPhone conectado además (son los tres enlaces del C6).
+- [ ] Un teclado o mouse USB, igual que antes (el lector es el mismo).
+- [x] **Una caída en el arranque, encontrada y corregida** (2026-12-23):
+      `assert failed: block_trim_free ... "block must be free"` en
+      `eh_rpc_tx` a los 3,35 s, vista el 2026-12-22 al instalar PC 386.
+      esp_hosted 3.0.10 crea la tarea `eh_auto_init`, que libera su propia
+      ficha al terminar, y `xTaskCreateWithCaps()` anota después el
+      identificador en esa ficha: memoria ya libre. Con la consola serie en
+      su propio hilo (6701be45) la tarea termina antes de esa escritura.
+      Encontrado con `aos_heapwatch_p4.c`: 11 de 16 arranques se cayeron con
+      el vigilante puesto (que cambia los tiempos; con el firmware normal fue
+      uno de unos cinco). Con el arreglo (`__wrap_eh_host_port_task_create`,
+      docs/C6.md), cinco de cinco bien, cuatro de ellos revisados enteros.
+- [x] **Un reinicio por falsa alarma del C6** (2026-12-23), con la PC 386
+      en `A:\>`: `C6 link: dead (an RPC out for over 20 s)`. El enlace estaba
+      bien: la tarea `stats` (prioridad 1, atada al núcleo 0 por usar la FPU)
+      tenía la respuesta y no le tocaba turno, porque la app ocupaba el
+      núcleo entero. Ahora el control sólo cuenta si la tarea está bloqueada
+      de verdad (`link_timer_cb`). Comprobado con la misma PC 386 que la
+      hizo caer: más de un minuto con `stats` lista y sin un turno (29 ms de
+      CPU, sin moverse), y esa alarma no saltó.
+- [x] **La otra alarma, por la misma causa** (2026-12-23, 9:06, en esa misma
+      prueba; visto después en el core dump): `hang watchdog: the main loop
+      stopped beating` a los 171 s. El pulso lo da la tarea `tick` (`main.c`,
+      prioridad 1), que estaba lista y sin turno; `lvgl` seguía sana. Con la
+      PC 386 que cede cada 50 ms no debería pasar. Arreglado en
+      `hang_check` (docs/BUILDING.md): si `tick` sólo espera su turno y la
+      pantalla responde, avisa en el registro y sigue; bloqueada, girando
+      sobre sí misma o con `lvgl` también muda, reinicia como antes. Los
+      casos, probados en la Mac. En la placa (`v0.41.0-86`), con la PC 386
+      vieja al 100 % en `A:\>`: a los 981 s, `the main loop has had no turn
+      for 30 s`, sin reiniciar, y a los 5 s `the main loop is back`. No pasa
+      siempre: la app suelta a lo sumo 1 ms por segundo, y en otras dos
+      corridas de 3 y 6 minutos a `tick` siempre le tocó algo.
+- [x] **DOS y Linux ceden el núcleo 0 cada 50 ms** (2026-12-24, eran 1 ms por
+      segundo). Linux en la placa con `while :;do :;done`, 40 consultas a
+      cada uno: mDNS contesta en 228 ms de mediana (máximo 371) donde
+      tardaba 2775 (y más de 5 s en más de una de cada diez); el portal,
+      igual (60 ms). Cuesta un 2,5 %: 8,65 M instr/s donde daba 8,89. DOS con
+      Windows 3.1 anda como siempre: apunta al 85 % del núcleo, así que casi
+      siempre dejaba lugar.
+- [x] **Linux sin teclado con un disco de la 0.41** (2026-12-24; el error
+      estaba en la 0.42.0): el kernel nuevo tiene la consola virtio lista
+      aunque el shell del disco esté en `ttyS0`, y las teclas iban ahí. Ahora
+      van a `hvc0` recién cuando Linux escribió algo en ella (`con.used`, en
+      lo que era relleno: los estados guardados sirven). Probado con el disco
+      de la tarjeta y con el del paquete en la Mac, y en la placa retomando un
+      estado guardado con la 0.42.0.
+- [x] **Archivos abre `.ics` con Agenda** (2026-12-24), en la placa; el
+      `.vcf`, en el simulador.
+- [ ] **El parche negro de los avisos** (2026-12-24): el aviso nacía en (0,0)
+      y LVGL repintaba esa esquina (608x70) al aparecer. Ahora nace oculto y se
+      muestra ya ubicado: en el simulador (`areas 1` en el guión lista lo que
+      se repinta) la esquina no aparece más. Falta verlo en la placa: con
+      la PC 386 o DOS abiertos, mantener BOOT (la captura avisa).
+- [ ] **Tocar un aviso de la app que ya está adelante** (2026-12-24): recibe
+      su argumento (`hide()` y `show()` de nuevo). Probado en el simulador con
+      Agenda y Ajustes; falta con un aviso real en la placa.
+- [x] **Windows 95 instalado en la placa** (2026-12-25, `pc386-850ffabb`,
+      firmware `cd362f784a87bf82`): el usuario siguió la guía con su CD (OSR
+      2.5) y la placa en un powerbank de 10.000 mAh. 18 min hasta la copia
+      con las respuestas, 72 de copia, 14 y medio de primer arranque, 1 h 50
+      en total; escritorio con sonido y apagado limpio. Falta probar un corte
+      durante el primer arranque.
+- [x] **Cerrar Linux sin que se reinicie la placa** (2026-12-25): guardar
+      7 MB tardó 3 s y la app liberaba la memoria que se estaba escribiendo
+      (volcado `cd362f784a87bf82-59620`, 2026-12-24). Ahora espera hasta 25 s.
+      En la placa, cinco cierres seguidos sin reinicio, con Linux ocupado:
+      2,5 a 3,3 s, y uno de 7,2 s que antes la reiniciaba; dos de ellos
+      tocando inicio cuando ya estaba guardando.
+- [ ] **El primer toque en la consola de Linux se pierde** (2026-12-25, visto
+      con toques del portal): después de elegir el sistema en la lista, el
+      toque siguiente no llega, ni sosteniéndolo 1,5 s; el segundo sí. En el
+      simulador no pasa. Falta saber si pasa con un dedo.
+- [ ] **Ctrl, Alt y Shift encendidos** en el teclado de Linux, SSH y VNC
+      (2026-12-25): visto en el simulador; falta en la placa.
+- [ ] **PC 386** (rama `claude/app-pc386-84bd81`, en `main` desde el 2026-12-23;
+      medida el 2026-12-23, las velocidades con `f5c2103b`): todas las comprobaciones del emulador bien;
+      6,18 / 8,90 / 6,94 / 3,46 / 6,13 / 1,61 / 2,03 / 0,51 M instr/s (sort,
+      crc, calls, blit, walk, syscalls, seg16, switches); FreeDOS llega a
+      `A:\>` en menos de 7 s, EDIT, cuatro modos gráficos y la Sound Blaster
+      detectada. Los restos de color del borde derecho ya no están; acostada
+      se ve bien en texto. Cediendo el núcleo cada 50 ms, 3,40 M instr/s donde
+      daba 3,50. A veces, al salir de los modos gráficos de `video.img`, unos
+      renglones de `A:\>` quedan llenos de un carácter repetido (pasaba
+      también antes de ese cambio). Falta: el sonido de oído.
+- [x] **Windows 95 en la PC 386** (2026-12-23, `ec5c7bd9`; 486,
+      8 MB, 640x480 de 16 colores, disco de 300 MB en la tarjeta): arranca,
+      se usa y se apaga solo. Dos arranques, con fotos cada 8 s y casi sin
+      fotos: pasa a gráficos a los 56 y 41 s, escritorio completo a los 76 y
+      68 s, y queda tranquilo a los 111 y 101 s (180 y 172 M de
+      instrucciones, 13,4 MB leídos, 15 a 17 s de tarjeta). Da de 1 a 3,3 M
+      instr/s, 1,7 de promedio (la estimación era de 45 a 75 s con 2 a 3).
+      Quieto: 17 a 20 % del núcleo (1 % en el simulador). El mouse con el
+      dedo, el menú Inicio, Ejecutar, el Bloc de notas y el teclado en
+      pantalla andan; se apaga en unos 7 s y la app devuelve su memoria.
+      Falta: sonido, CD y programas más pesados.
+- [x] **El mouse Bluetooth en la PC 386** (visto por el usuario con Windows
+      95, 2026-12-23): se movía la flecha de P4OS, dejando cuadros negros, y
+      no el puntero de Windows. La app pide el mouse en su `create()` y
+      `aos_ui_hwmouse_handler` lo descartaba (todavía no era la app de
+      adelante; con el teclado, igual); y la flecha se dibujaba aunque una
+      app se quedara con todo el mouse. Arreglado en `aos_hwmouse.c`,
+      `aos_hwkbd.c` y `aos_ui.c`; en el simulador (orden nueva `mouse` de los
+      guiones) Windows 95 recibe el movimiento, el clic y el botón derecho.
+      En la placa (`v0.41.0-88`) el usuario confirma que anda con Windows 95.
+- [ ] **El mouse real en DOS, Amiga y ScummVM**: ya lo recibían, pero con
+      la flecha de P4OS encima; con `v0.41.0-88` no debería verse. En Atari
+      ST el usuario confirma que anda (2026-12-23).
+- [x] **Atari ST: restos de cuadros anteriores** (visto por el usuario,
+      2026-12-23): pedazos de punteros y de menús viejos en el escritorio.
+      La pantalla dibuja en dos imágenes por turno y `ats_view.c` llevaba una
+      sola lista de lo dibujado; ahora una por imagen. En la Mac, 20.000
+      cuadros: con restos 19.930 antes y 0 después. El Amiga usa las dos
+      imágenes pero redibuja todo. En la placa el usuario confirma que se ve
+      bien. Y estaba en castellano con el sistema en inglés porque al
+      instalarla no se copió `lang/<idioma>/demo.atarist.lang` a la tarjeta:
+      copiados en y de (fr, it y pt no están escritos).
+- [ ] **Ramas** (rama `claude/app-github-b8be50`, `331cd51f`, en `main`;
+      2026-12-23): lee P4OS y AmoledOS de GitHub de verdad, sin token:
+      README con imágenes, archivos, commits, un diff, Actions, releases (7 s;
+      antes 38 y un error) y acostada en dos columnas. El centrado se cierra,
+      ningún `jpeg.decoder: no mem` (antes 71) y 13,4 MB de PSRAM libres con
+      el README de P4OS (antes 2,9). Falta: con token (lo carga el usuario),
+      bajar un archivo de una release.
+- [ ] **Agenda** (rama `claude/app-agenda-b2ae96`, `e3149749`, en `main`;
+      2026-12-23): importa un `.ics`; avisa puntual y con sonido con la app
+      cerrada, y también después de reiniciar sin abrirla, con la placa
+      bloqueada, y el que vence durante un reinicio. Saliendo al instante de guardar,
+      queda en segundo plano y para arrancar con la placa; con la PC 386 al
+      100 % avisa a horario. Falta: una suscripción grande y una por HTTPS, la semana y
+      el mes con muchos eventos.
+- [ ] **PWM**: un patrón parejo mientras se abre otra app; un servo en el
+      PCA9685 con la app atrás; «Prender con la placa» después de
+      reiniciar. Abre bien; no se prendió ninguna salida sin saber qué tiene
+      conectado.
+- [ ] **CAN**: grabar, reiniciar la placa y ver que siga en otro archivo.
+      Abre bien; no se conectó.
+- [x] **Python nativo**: la primera vez **reinició la placa** (`pc
+      0x20000000`): una función nativa con `try` no guardaba sus registros,
+      y la primera excepción saltaba a la nada. Arreglado (`0a904f5b`). Once
+      casos dan lo mismo que el bytecode (recursión, bucles, punto flotante,
+      excepciones anidadas, `with`, generadores). `native` va de 1,3 a 2,4
+      veces más rápido (`fib(22)` 115 ms contra 199); `viper`, 34 veces en un
+      bucle de enteros (13,7 ms contra 464). Un `while True` nativo o viper
+      de 8 s se corta con Parar y la placa sigue.
+- [ ] **Mila Kart** (rama `claude/app-karts-b14aca`, `f85e047a`, en
+      `main` desde el 2026-12-24; medida el 2026-12-23): en el banco (Bahía), 44,2 ms a 640x360
+      (antes 63,4), 27,4 a 426x240, 61,3 y 40,2 en pantalla dividida, con la
+      misma imagen (0 píxeles de diferencia contra sus propios modos). En una
+      carrera sola, 16,9-21,9 cuadros por segundo, media 20 (antes 14,6). La
+      pista se arma en 2,4-2,6 s (antes 13-18). El usuario la jugó en Bahía
+      (2026-12-24) y le gustó mucho: 110 s de carrera a 640x360, 20,1 cuadros
+      por segundo de media, de 13,9 a 26,3, y por debajo de 18 en 6 de 22
+      lecturas; el peor cuadro, 113,7 ms; 10 MB de PSRAM libres y ningún
+      error. Faltan las otras tres pistas.
+
+## Optimización del firmware (2026-12-21)
+
+- [x] **El reposo no dibuja lo tapado** (`ac7a55f0`): `swdraw` y `lvgl`
+      juntos usaban 38,4 % de un núcleo con la placa quieta; ahora 1,2 %.
+      Redibujar entera la pantalla de reposo: 206 ms antes, 98 después.
+- [x] **Las fuentes comprimidas** (`743ca489`, `e8f4c994`): el firmware pesa
+      833 KB menos y arranca bien; 12 fuentes abiertas al arrancar, la peor
+      en 14 ms; las pilas de `swdraw` con 2 788 bytes libres.
+- [x] **Los avisos perdidos del C6** (`a7d49b06`): con el contador
+      corregido, 1 en 36 minutos (Wi-Fi, Zigbee y MQTT
+      andando); el de antes marcaba uno cada 11 s, casi todos falsos. La
+      espera queda en tandas de 100 ms.
+- [x] **PSRAM, segunda tanda**: 12 565 KB libres en reposo contra 10 330, el
+      bloque mayor 12 032 contra 9 728; los íconos HD 1 570 KB (2 091), el
+      idioma 163 (932); el arranque y el dibujo, igual que antes.
+- [x] **Rover** (el usuario, 2026-12-21): abre con 17,1 MB libres, 8,6 MB
+      libres manejando y 1,9 en el peor momento, al armar el planeta (576 KB
+      el 2026-12-05, con otra versión del juego); 33-36 fps; al cerrar volvió
+      toda. Usa ~900 KB de fuentes. **Zigbee** abrir y cerrar: volvió toda.
+- [x] **El bloque mayor después de un juego**: quedaba en 8,7 MB (12,0 antes
+      de Rover); con las fuentes cerradas también al volver, 10,2. El resto
+      es, parece, el código del juego, que se suelta 2 s después de cerrarlo,
+      con el inicio ya armado. Al abrir la próxima app grande todo eso se va.
+- [x] **La pila de `swdraw` después de un juego** (`7983836c`): quedaban
+      1 116 bytes, por la línea del registro que escribía al abrir una
+      fuente; la escribe el hilo que la descomprime y quedan 2 520, como
+      antes de comprimir las fuentes.
+- [ ] Fotos y el Programador del portal, abrir y cerrar.
+- [ ] A ojo: entrar y salir del reposo y del bloqueo; el texto de Ajustes,
+      Archivos y las apps de la tarjeta, sin letras faltantes ni tirones.
+- [x] **El Programador grabando un ESP32 con su auxiliar comprimido** (el
+      usuario, 2026-12-21): un ESP32 v3.1 por un CP2102 en el USB, detectado
+      y grabado con el auxiliar, 3 archivos (233 KB) en 24,2 s a 115200, el
+      MD5 bien en los tres. Los otros 14 auxiliares, comparados en la Mac
+      con los de la librería: iguales.
+- [ ] Casi 1 s del arranque se va entre "boot stage: usb" y "P4OS up", sin
+      explicar todavía.
+
 ## ESP-IDF fijado (2026-12-16)
 
 - [x] **IDF v5.5.7**: el firmware cae en la placa y vuelve solo al
@@ -23,6 +253,33 @@ se prueba.
       equipos (6283 tramas al C6, 8851 del C6 en minuto y medio), sin
       volcados. La caída de la 5.5.7 sola era mbedtls 3.6.8 con
       esp-zigbee-lib 2.1.x. Queda así fijado (`tools/idf-patches`).
+- [x] **DOS, la PSRAM al cerrar** (2026-12-19, con el arreglo de la lista
+      de discos): abrir y cerrar DOS dos veces deja la PSRAM igual entre
+      una y otra; el registro de la app dice `-3248 against the opening` y
+      la interfaz "its PSRAM is back". La primera vez quedan ~104 KB
+      guardados a propósito (el anillo del parlante, 88 KB, y el ayudante
+      del segundo núcleo, 16 KB). Falta repetirlo después de correr
+      Windows, y medir el arranque de Windows con la lectura de 32 KB.
+- [ ] **Atari ST** (2026-12-19, instalada con EmuTOS y `atarist/demo.st`):
+      que arranque hasta GEM en la placa y los cuadros por segundo "Sin
+      disco" (la línea `[atarist] ... frames/s` cada 5 s). Con `demo.st`
+      en el escritorio de GEM (2026-12-23): 50 cuadros por segundo, 4,4 a
+      5,8 ms cada uno, 22 a 29 % del núcleo. Falta "Sin disco" y juegos.
+- [x] **cJSON del registro** (`espressif/cjson` 1.7.19, 2026-12-19): el
+      mismo código que el `json` de IDF; el firmware mide lo mismo
+      (0x6d5fa0). En la placa: el portal responde y acepta JSON, el
+      cargador registra los 110 módulos. Los tests backup_host,
+      store_fw_host y netout_host (dlna) pasan, y el simulador compila con
+      él. Al agregarlo, el gestor de componentes subió solo usb_host_cdc_acm,
+      esp_lcd_hx8394 y esp_lcd_touch_gt911: se dejaron como estaban en
+      `dependencies.lock`.
+- [x] **Tres cambios chicos para IDF 6, hechos en la 5.5** (2026-12-19,
+      docs/IDF6.md): la libc escrita (newlib), `-std=gnu17` en las apps y
+      los usos de `MALLOC_CAP_EXEC` protegidos. El `sdkconfig` y el tamaño
+      del firmware quedan iguales; c64, linux y amiga salen idénticas byte
+      por byte. En la placa: arranca y se confirma, 149 KB de RAM interna
+      libre, "exec" en 0 como siempre, y el cargador registra los 110
+      módulos (123 apps) al arrancar.
 - [x] **El rodeo que dio Espressif en #957** (2026-12-17: un cambio de ABI
       en el GCM de mbedtls; apagar `MBEDTLS_GCM_C`, que usamos, o
       `MBEDTLS_HARDWARE_AES`): la 5.5.7 con su mbedtls 3.6.8 y el AES por
@@ -594,6 +851,10 @@ en resumen": no se revisaron en esta pasada.
 - [x] **Planeo** jugado a mano por el usuario un rato (2026-11-24): sin
       problemas.
 - [ ] **Planeo** con joystick, y las misiones enteras.
+- [x] **Corsario** y **Planeo** con el motor de Explorador (2026-12-22, con
+      el piloto automático): en Normal, 26-28 y 29-38 fps; en Fina
+      (640 x 360), 21-24 y 22-27. Los bancos y las tablas, en sus README.
+- [ ] **Corsario** y **Planeo** en Fina, jugados a mano.
 - [ ] **DJ** a mano: escucharla, los dos platos con las dos manos, MIDI.
 - [x] **Vitral** probado a mano por el usuario (2026-11-24): "funciona todo
       bien".
@@ -1681,7 +1942,7 @@ Hecho entre el 2026-10-04 y el 2026-10-05 (0.9.0):
       (280 mosaicos, 184 cosas en la lista); 9,1 MB de PSRAM con las cuatro
       torres del comienzo, 8,2 MB libres durante la batalla y 208 KB de RAM
       interna. La interfaz en inglés, el guardado y el paso de sector, bien.
-- [ ] Sin Wi-Fi después de un reinicio por software (visto otra vez el
+- [x] Sin Wi-Fi después de un reinicio por software (visto otra vez el
       2026-10-06, 1 vez en ~140 reinicios seguidos): la interfaz anda, el
       C6 no levanta la red, y no lo arreglan ni apagar y prender el Wi-Fi
       ni los dos reinicios del vigilante de red; el botón de reset (que
@@ -1689,6 +1950,13 @@ Hecho entre el 2026-10-04 y el 2026-10-05 (0.9.0):
       guarda en `/sdcard/logs/sin-red-N.txt` antes de reintentar: la
       próxima vez, leerlo de la tarjeta. **Hay tres, del 2026-10-09**
       (`sin-red-1.txt` a `-3.txt`, ~21 KB cada uno), sin leer todavía.
+      **Cerrado el 2026-12-22**: arreglado en cuatro pasos, y desde el
+      último no volvió a pasar (el usuario; tampoco hay más `sin-red` en la
+      tarjeta): la microSD se desmonta antes de reiniciar (`b5a57479`,
+      2026-11-24), la tarjeta a 20 MHz (`e701299d`), la interrupción del
+      SDIO del C6 esperada en tandas de 100 ms (`eda10a78`, 2026-12-08) y
+      el arranque del Wi-Fi que espera a que el sistema termine de levantar
+      (`6cadb019`, 2026-12-08).
 
 Hecho el 2026-10-04 (0.7.0):
 - [x] Bluetooth con el iPhone 15 Pro Max: aparece en Ajustes del iPhone

@@ -11,13 +11,14 @@
 #
 #   tests/store_fw_host/run.sh         needs the apps built (tools/build_apps.sh)
 #   BUILT=<a tree with apps/*/build> tests/store_fw_host/run.sh
-#                                      (brew: mbedtls; cJSON from ESP-IDF)
+#                                      (brew: mbedtls; cJSON as the firmware takes it)
 set -e
 cd "$(dirname "$0")"
 P4=$(cd ../.. && pwd)
 BUILT=${BUILT:-$P4}
 MB=${MBEDTLS:-/opt/homebrew/opt/mbedtls}
-CJ=${IDF_PATH:-$HOME/esp/esp-idf}/components/json/cJSON
+CJ=$P4/managed_components/espressif__cjson/cJSON       # the firmware's (a firmware build fetches it)
+[ -f "$CJ/cJSON.c" ] || CJ=${IDF_PATH:-$HOME/esp/esp-idf}/components/json/cJSON
 APPS="hello_app dados emulador golf pinball mila"
 for a in $APPS; do
     ls "$BUILT"/apps/$a/build/rev1_3/*.so >/dev/null 2>&1 || { echo "apps/$a is not built in $BUILT: tools/build_apps.sh $a (or BUILT=...)"; exit 1; }
@@ -193,10 +194,12 @@ check("...again: none left to replace", jobs[0][0] and "0 replaced" in jobs[0][1
 
 # 6. remove
 before = tree("c")
+langs = [x for x in before if x.endswith("/demo.mila.lang")]     # one per language it is translated to
 jobs, apps, o = fw("c", "remove=mila", "remove=nothing", "list")
 t = tree("c", True)
 check("remove: files, packs and receipt; the rest stays", jobs[0][0] and not jobs[1][0] and apps["mila"][0] == "absent"
-      and not [x for x in t if "mila" in x] and "apps/golf_p4.pak" in t and len(before) - len(tree("c")) == 6, o)
+      and not [x for x in t if "mila" in x] and "apps/golf_p4.pak" in t and langs
+      and len(before) - len(tree("c")) == 4 + len(langs), (len(before), len(tree("c")), langs, o))    # its .so and the three parts of its pack; tree() leaves receipts out
 
 # 6b. set aside by the loader (it fell twice while loading): seen, and installing again is the way back
 os.rename("c/apps/dados.so", "c/apps/dados.so.off")

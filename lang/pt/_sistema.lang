@@ -3281,6 +3281,7 @@ Oficina lo abre: está en la Tienda	Escritório abre: está na Loja
 
 #: components/aos_apps/aos_app_files.c:3290
 #: components/aos_apps/aos_app_files.c:3343
+No se pudo abrir Agenda	Falha ao abrir a Agenda
 No se pudo abrir Oficina	Falha ao abrir o Escritório
 
 #: components/aos_apps/aos_app_files.c:3321
@@ -3428,6 +3429,7 @@ Ver	Ver
 
 #: components/aos_apps/aos_app_files.c:3660
 #: components/aos_apps/aos_app_files.c:3666
+Abrir en Agenda	Abrir na Agenda
 Abrir en Oficina	Abrir no Escritório
 
 #: components/aos_apps/aos_app_files.c:3661
@@ -10806,6 +10808,7 @@ Llamadas perdidas	Chamadas perdidas
 #: components/aos_apps/_pending/aos_app_settings.c:1648
 Buzon de voz	Correio de voz
 
+#: apps/agenda  (nombre de app)
 #: components/aos_apps/_pending/aos_app_settings.c:1650
 Agenda	Agenda
 
@@ -13793,3 +13796,69 @@ TI-99/4A	TI-99/4A
 
 #: apps/linux  (nombre de app)
 Linux	Linux
+
+#: apps/github  (nombre de app)
+Ramas	Ramas
+
+#: components/aos_apps/aos_app_settings.c
+Teclados y mouse	Teclados e mouses
+
+#: components/aos_apps/aos_app_settings.c
+PARA USAR EN LA PLACA	PARA USAR NA PLACA
+
+#: components/aos_apps/aos_app_settings.c
+Prender el Bluetooth	Ligar o Bluetooth
+
+#: components/aos_apps/aos_app_settings.c
+Los teclados y mouse Bluetooth necesitan el Bluetooth de la placa prendido.	Teclados e mouses Bluetooth precisam do Bluetooth da placa ligado.
+
+#: components/aos_apps/aos_app_settings.c
+AGREGADOS	ADICIONADOS
+
+#: components/aos_apps/aos_app_settings.c
+dormido	dormindo
+
+#: components/aos_apps/aos_app_settings.c
+esperando el código	esperando o código
+
+#: components/aos_apps/aos_app_settings.c
+Escribí en el teclado	Digite no teclado
+
+#: components/aos_apps/aos_app_settings.c
+y después Enter	e depois Enter
+
+#: components/aos_apps/aos_app_settings.c
+No se pudo conectar: ponelo otra vez en modo de emparejar y buscalo de nuevo.	Não foi possível conectar: coloque-o de novo em modo de pareamento e busque outra vez.
+
+#: components/aos_apps/aos_app_settings.c
+Ya no tiene la clave de esta placa, porque se emparejó con otro equipo. Hay que agregarlo de nuevo.	Ele não tem mais a chave desta placa, porque foi pareado com outro aparelho. É preciso adicioná-lo de novo.
+
+#: components/aos_apps/aos_app_settings.c
+Uno dormido vuelve solo al moverlo o tocar una tecla. Tocá su nombre para olvidarlo.	Um que está dormindo volta sozinho ao ser movido ou ao tocar uma tecla. Toque no nome para esquecê-lo.
+
+#: components/aos_apps/aos_app_settings.c
+Buscar otro	Buscar outro
+
+#: components/aos_apps/aos_app_settings.c
+Ponelo en modo de emparejar: casi siempre es un botón que se deja apretado hasta que la luz parpadea rápido. Sirven los que son Bluetooth LE (4.0 o más nuevo); los más viejos no aparecen.	Coloque-o em modo de pareamento: quase sempre é um botão que se mantém apertado até a luz piscar rápido. Servem os Bluetooth LE (4.0 ou mais novo); os mais antigos não aparecem.
+
+#: components/aos_apps/aos_app_settings.c
+BUSCANDO	BUSCANDO
+
+#: components/aos_apps/aos_app_settings.c
+Sin nombre	Sem nome
+
+#: components/aos_apps/aos_app_settings.c
+Todavía ninguno	Nenhum ainda
+
+#: components/aos_apps/aos_app_settings.c
+Tocá el tuyo para agregarlo.	Toque no seu para adicioná-lo.
+
+#: apps/atarist  (nombre de app)
+Atari ST	Atari ST
+
+#: apps/pc386  (nombre de app)
+PC 386	PC 386
+
+#: apps/karts  (nombre de app)
+Mila Kart	Mila Kart

@@ -126,3 +126,6 @@ Entre %s y %s	兩者之間 %s 和 %s
 Un patrón mueve el valor solo, y sigue con la app en segundo plano. Al cerrar la app, todo se apaga.	一個模式本身就會移動值,並且在背景下繼續使用應用程式.關閉應用程式將一切關閉.
 Con fades del LEDC: el hardware va de un punto al siguiente.	隨著LEDC的消耗:硬體從一個點到另一個.
 La app escribe el valor cada 20 ms.	應用程式每20秒就會寫出值.
+No entran más apps que arranquen con la placa	開機啟動應用數量已達上限
+Prender con la placa	開機自動開啟
+Después de un corte o de una actualización, las salidas que estaban encendidas vuelven solas, sin abrir la app. Ojo con lo que tengan conectado.	斷電恢復或更新後，原先開啟的輸出會自動恢復，無需開啟應用。請注意所連線裝置的安全。

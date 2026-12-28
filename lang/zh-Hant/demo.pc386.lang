@@ -1,0 +1,83 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Menú	選單
+Teclado	鍵盤
+Mouse	滑鼠
+Discos	磁碟
+Deslizá para mover el mouse	滑動以移動滑鼠
+Izquierdo	左鍵
+Derecho	右鍵
+Guardando	正在儲存
+Tocá para abrir el menú	輕點開啟選單
+La PC se apagó sola. En el menú se la vuelve a prender.	電腦已自動關機。可透過選單重新開機。
+Encendiendo la PC...	正在啟動電腦…
+No	關
+Sí	開
+%.1f millones de instrucciones por segundo, %.0f%% del procesador	%.1f MIPS，處理器佔用率 %.0f%%
+La placa no tenía más memoria seguida: la PC prendió con %.1f MB.	本機沒有更大的連續記憶體塊，電腦已使用 %.1f MB 記憶體啟動。
+Seguir	繼續
+Reiniciar	重新啟動
+Apagar y prender	關機再開機
+Salir	退出
+Antes de apagarla o de salir, cerrá Windows desde su menú, como en una PC.	關機或退出前，請像使用普通電腦一樣，先從 Windows 選單關機。
+Mudo	靜音
+Volumen	音量
+Los cambios de abajo valen al apagar y prender la PC.	以下更改將在電腦關機再開機後生效。
+Procesador	處理器
+Memoria	記憶體
+Es memoria de la placa y va en un solo bloque: si no hay tanta, la PC prende con la que hay. Windows 95 pide 4 MB y anda mejor con 8.	電腦使用本機的連續記憶體塊。若空間不足，會按實際可用容量啟動。Windows 95 需要 4 MB 記憶體，使用 8 MB 執行更流暢。
+Coprocesador matemático	數學協處理器
+La Sound Blaster 16 está siempre (220h, IRQ 5, DMA 1 y 5). El sintetizador de la AdLib le saca tiempo a la PC mientras suena.	始終配備 Sound Blaster 16（220h，IRQ 5，DMA 1 和 5）。AdLib 合成器播放時會佔用部分處理器時間。
+Probar la PC	測試電腦
+Apaga la PC y corre un programa propio de 32 bits que revisa el procesador y mide cuánto rinde. No usa los discos.	關閉電腦並執行應用內建的 32 位程式，檢查處理器並測量速度。此操作不會讀寫磁碟。
+Disquete	軟碟
+Disco 1	磁碟 1
+Disco 2	磁碟 2
+Unidad	磁碟機
+(vacía)	（空）
+Ninguno	無
+No hay disquetes en la carpeta pc386 de la tarjeta: imágenes .img de 1,44 MB y las demás medidas.	記憶卡的 pc386 資料夾中沒有軟碟映像檔。支援 1.44 MB 等容量的 .img 映像檔。
+No hay CD en la carpeta pc386 de la tarjeta: imágenes .iso.	記憶卡的 pc386 資料夾中沒有光碟映像檔（.iso）。
+No hay discos rígidos en la carpeta pc386 de la tarjeta: imágenes .img, de hasta 2 GB.	記憶卡的 pc386 資料夾中沒有硬碟映像檔。支援不超過 2 GB 的 .img 映像檔。
+El disco rígido cambia al apagar y prender la PC.	更換硬碟後需關機再開機才能生效。
+El CD cambia en el momento, si la PC prendió con uno puesto.	如果開機時已放入光碟，更換後會立即生效。
+El disquete cambia en el momento.	更換軟碟後立即生效。
+Disco	磁碟
+Arrancar primero de	首選啟動裝置
+Crear un disco vacío	建立空白磁碟
+Creando el disco...	正在建立磁碟…
+Queda puesto en su unidad y con formato: listo para guardar archivos o instalar un sistema.	磁碟已格式化並裝入磁碟機，可直接存放檔案或安裝系統。
+Siempre	始終顯示
+Nunca	永不
+Sin teclado físico	未連線實體鍵盤時
+Teclado en pantalla	螢幕鍵盤
+Con \"Sin teclado físico\", se oculta solo cuando hay un teclado conectado. La tecla Teclado de la barra lo muestra y lo oculta igual. Shift, Ctrl y Alt tocados solos esperan la tecla siguiente.	選擇「未連線實體鍵盤時」後，接入鍵盤會自動隱藏螢幕鍵盤。也可以隨時用工具欄的鍵盤按鈕顯示或隱藏它。單獨輕點 Shift、Ctrl 或 Alt 後，會等到按下下一個鍵再組合輸入。
+Lento	慢速
+Normal	正常
+Rápido	快速
+Muy rápido	極快
+Mouse con el dedo	單指控制滑鼠
+El dedo sobre la imagen mueve el mouse como un touchpad: tocar es hacer clic, tocar con dos dedos es el botón derecho, y dejar el dedo quieto un momento aprieta el izquierdo para arrastrar. Un mouse USB o Bluetooth anda solo. La PC lo ve como PS/2.	畫面可當作觸控板使用。單指滑動可移動滑鼠，輕點即單擊，雙指輕點相當於單擊右鍵。長按片刻可按住左鍵拖動。也可直接使用 USB 或藍芽滑鼠，電腦會將其識別為 PS/2 滑鼠。
+Teclas	按鍵
+El joystick de la placa	本機遊戲手把
+La cruz y la palanca mueven el mouse; A es el botón izquierdo y B el derecho. L y R, las teclas de abajo.	方向鍵和搖桿可移動滑鼠，A 為左鍵，B 為右鍵。L 和 R 對應下方設定的按鍵。
+La cruz son las flechas; A, B, L y R, las teclas de abajo.	十字鍵對應鍵盤方向鍵，A、B、L、R 對應下方設定的按鍵。
+Botón A	A 鍵
+Botón B	B 鍵
+Botón L	L 鍵
+Botón R	R 鍵
+Teclas en los botones	遊戲手把按鍵對映
+START abre este menú.	按 START 開啟此選單。
+4:3, como el monitor	4:3，與顯示器相同
+Llenar	填滿
+Forma de la imagen	畫面比例
+Controles	操控
+No se pudo crear el disco:	無法建立磁碟：
+No hay ningún disco puesto: elegí uno en el menú. Los tuyos (.img o .iso) van en la carpeta pc386 de la tarjeta.	沒有插入磁碟。請在選單中選擇，或將自己的 .img 或 .iso 映像檔放入記憶卡的 pc386 資料夾。
+Falta memoria: cerrá otras apps y probá de nuevo.	記憶體不足，請關閉其他應用後重試。
+La PC no arrancó.	電腦啟動失敗。
+La PC se colgó:	電腦停止回應：
+Otra app está usando el procesador	另一個應用正在佔用處理器
+Instalar Windows 95	安裝 Windows 95
+Con tu propio CD y su clave: creá un disco de 500 MB, poné la imagen del CD (.iso) en la unidad CD y elegí Apagar y prender. La guía, paso a paso:	使用自己的安裝光碟和產品金鑰。請先建立一塊 500 MB 的硬碟，將光碟映像檔（.iso）裝入光碟機，再選擇「關機再開機」。詳細步驟見
+apps/pc386/WINDOWS95.es.md	apps/pc386/WINDOWS95.md

@@ -6872,7 +6872,7 @@ TELÉFONO	PHONE
 #: components\aos_apps\aos_app_sysmon.c:1184
 #: components\aos_apps\_pending\aos_app_settings.c:2960
 #: components\aos_apps\_pending\aos_app_settings.c:2972
-conectado	plugged in
+conectado	connected
 
 #: components\aos_apps\aos_app_settings.c:334
 #: components\aos_apps\_pending\aos_app_settings.c:2174
@@ -11288,7 +11288,7 @@ Llamadas perdidas	Missed calls
 Buzon de voz	Voicemail
 
 #: components\aos_apps\_pending\aos_app_settings.c:1650
-Agenda	Calendar
+Agenda	Agenda
 
 #: components\aos_apps\_pending\aos_app_settings.c:1651
 #: apps/correo  (nombre de app)
@@ -13949,3 +13949,76 @@ Planeo	Glide
 
 #: apps/vuelos  (nombre de app)
 Vuelos	Flights
+
+#: components/aos_apps/aos_app_files.c:3296
+No se pudo abrir Agenda	Could not open Agenda
+
+#: components/aos_apps/aos_app_files.c:3673
+Abrir en Agenda	Open in Agenda
+
+#: components/aos_apps/aos_app_settings.c:73
+#: components/aos_apps/aos_app_settings.c:355
+Teclados y mouse	Keyboards and mice
+
+#: components/aos_apps/aos_app_settings.c:348
+PARA USAR EN LA PLACA	TO USE ON THE BOARD
+
+#: components/aos_apps/aos_app_settings.c:417
+Prender el Bluetooth	Turn Bluetooth on
+
+#: components/aos_apps/aos_app_settings.c:418
+Los teclados y mouse Bluetooth necesitan el Bluetooth de la placa prendido.	Bluetooth keyboards and mice need the board's Bluetooth on.
+
+#: components/aos_apps/aos_app_settings.c:424
+AGREGADOS	ADDED
+
+#: components/aos_apps/aos_app_settings.c:429
+dormido	asleep
+
+#: components/aos_apps/aos_app_settings.c:430
+esperando el código	waiting for the code
+
+#: components/aos_apps/aos_app_settings.c:440
+Escribí en el teclado	Type on the keyboard
+
+#: components/aos_apps/aos_app_settings.c:443
+y después Enter	and then Enter
+
+#: components/aos_apps/aos_app_settings.c:445
+No se pudo conectar: ponelo otra vez en modo de emparejar y buscalo de nuevo.	It could not connect: put it in pairing mode again and search once more.
+
+#: components/aos_apps/aos_app_settings.c:446
+Ya no tiene la clave de esta placa, porque se emparejó con otro equipo. Hay que agregarlo de nuevo.	It no longer has this board's key, because it was paired with another device. It has to be added again.
+
+#: components/aos_apps/aos_app_settings.c:447
+Uno dormido vuelve solo al moverlo o tocar una tecla. Tocá su nombre para olvidarlo.	One that is asleep comes back by itself when it is moved or a key is pressed. Tap its name to forget it.
+
+#: components/aos_apps/aos_app_settings.c:450
+Buscar otro	Search for another
+
+#: components/aos_apps/aos_app_settings.c:451
+Ponelo en modo de emparejar: casi siempre es un botón que se deja apretado hasta que la luz parpadea rápido. Sirven los que son Bluetooth LE (4.0 o más nuevo); los más viejos no aparecen.	Put it in pairing mode: nearly always a button held down until the light blinks fast. Bluetooth LE ones work (4.0 or newer); older ones do not show up.
+
+#: components/aos_apps/aos_app_settings.c:455
+BUSCANDO	SEARCHING
+
+#: components/aos_apps/aos_app_settings.c:458
+Sin nombre	No name
+
+#: components/aos_apps/aos_app_settings.c:461
+Todavía ninguno	None yet
+
+#: components/aos_apps/aos_app_settings.c:462
+Tocá el tuyo para agregarlo.	Tap yours to add it.
+
+#: apps/atarist  (nombre de app)
+Atari ST	Atari ST
+
+#: apps/github  (nombre de app)
+Ramas	Ramas
+
+#: apps/karts  (nombre de app)
+Mila Kart	Mila Kart
+
+#: apps/pc386  (nombre de app)
+PC 386	PC 386

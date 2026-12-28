@@ -96,6 +96,7 @@ typedef struct app_s {
     vm_draw_t   marks;
     vh_layout_t lay;
     vh_state_t  hs;
+    bool        hud_on;             /* the instruments go over this frame */
     vt_set_t    text;
     volatile uint32_t events;       /* VG_EV_* for the UI: the worker ORs, the UI takes */
     /* the hands: LVGL's thread writes, the worker reads */
@@ -124,12 +125,18 @@ typedef struct app_s {
     float       result_time;
     bool        was_stall;
     bool        dev_auto;           /* planeo_dev.txt: the plane flies by itself */
+    volatile bool dev_bench;        /* the same drives measured, then the menu (bench()) */
+    volatile bool bench_done;
+    bool        dev_640;            /* force 640-wide frames on either panel */
+    int         dev_turn;           /* the bench: degrees more the camera is turned at each frame */
+    float       dev_roll;           /* and what that comes to at this one */
+    vr_prof_t   prof;               /* the last frame's */
     /* the menus' state */
     int         menu_world;
     int         free_world, free_hour;
     /* the measurement */
     uint32_t perf_t0, perf_frames, perf_presents;
-    uint64_t perf_frame_us, perf_ground_us, perf_turn_us, perf_hud_us, perf_present_us, perf_samples, perf_lines;
+    uint64_t perf_frame_us, perf_ground_us, perf_make_us, perf_turn_us, perf_present_us, perf_samples, perf_lines;
     uint64_t perf_upx;
     volatile int fps10;
     lv_area_t inv[6];

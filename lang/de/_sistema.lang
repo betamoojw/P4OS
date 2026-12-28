@@ -6872,7 +6872,7 @@ TELÉFONO	TELEFON
 #: components\aos_apps\aos_app_sysmon.c:1184
 #: components\aos_apps\_pending\aos_app_settings.c:2960
 #: components\aos_apps\_pending\aos_app_settings.c:2972
-conectado	angeschlossen
+conectado	verbunden
 
 #: components\aos_apps\aos_app_settings.c:334
 #: components\aos_apps\_pending\aos_app_settings.c:2174
@@ -11288,7 +11288,7 @@ Llamadas perdidas	Verpasste Anrufe
 Buzon de voz	Mailbox
 
 #: components\aos_apps\_pending\aos_app_settings.c:1650
-Agenda	Kalender
+Agenda	Agenda
 
 #: components\aos_apps\_pending\aos_app_settings.c:1651
 #: apps/correo  (nombre de app)
@@ -13949,3 +13949,76 @@ Planeo	Gleitflug
 
 #: apps/vuelos  (nombre de app)
 Vuelos	Flüge
+
+#: components/aos_apps/aos_app_files.c:3296
+No se pudo abrir Agenda	Agenda ließ sich nicht öffnen
+
+#: components/aos_apps/aos_app_files.c:3673
+Abrir en Agenda	In Agenda öffnen
+
+#: components/aos_apps/aos_app_settings.c:73
+#: components/aos_apps/aos_app_settings.c:355
+Teclados y mouse	Tastaturen und Mäuse
+
+#: components/aos_apps/aos_app_settings.c:348
+PARA USAR EN LA PLACA	FÜR DAS BOARD
+
+#: components/aos_apps/aos_app_settings.c:417
+Prender el Bluetooth	Bluetooth einschalten
+
+#: components/aos_apps/aos_app_settings.c:418
+Los teclados y mouse Bluetooth necesitan el Bluetooth de la placa prendido.	Bluetooth-Tastaturen und -Mäuse brauchen das eingeschaltete Bluetooth des Boards.
+
+#: components/aos_apps/aos_app_settings.c:424
+AGREGADOS	HINZUGEFÜGT
+
+#: components/aos_apps/aos_app_settings.c:429
+dormido	schläft
+
+#: components/aos_apps/aos_app_settings.c:430
+esperando el código	wartet auf den Code
+
+#: components/aos_apps/aos_app_settings.c:440
+Escribí en el teclado	Auf der Tastatur eingeben
+
+#: components/aos_apps/aos_app_settings.c:443
+y después Enter	und dann Enter
+
+#: components/aos_apps/aos_app_settings.c:445
+No se pudo conectar: ponelo otra vez en modo de emparejar y buscalo de nuevo.	Verbindung nicht möglich: wieder in den Kopplungsmodus versetzen und neu suchen.
+
+#: components/aos_apps/aos_app_settings.c:446
+Ya no tiene la clave de esta placa, porque se emparejó con otro equipo. Hay que agregarlo de nuevo.	Es hat den Schlüssel dieses Boards nicht mehr, weil es mit einem anderen Gerät gekoppelt wurde. Es muss neu hinzugefügt werden.
+
+#: components/aos_apps/aos_app_settings.c:447
+Uno dormido vuelve solo al moverlo o tocar una tecla. Tocá su nombre para olvidarlo.	Ein schlafendes Gerät kommt von selbst zurück, wenn man es bewegt oder eine Taste drückt. Tippe auf den Namen, um es zu entfernen.
+
+#: components/aos_apps/aos_app_settings.c:450
+Buscar otro	Weiteres suchen
+
+#: components/aos_apps/aos_app_settings.c:451
+Ponelo en modo de emparejar: casi siempre es un botón que se deja apretado hasta que la luz parpadea rápido. Sirven los que son Bluetooth LE (4.0 o más nuevo); los más viejos no aparecen.	In den Kopplungsmodus versetzen: meist eine Taste, die man hält, bis das Licht schnell blinkt. Es gehen Geräte mit Bluetooth LE (4.0 oder neuer); ältere erscheinen nicht.
+
+#: components/aos_apps/aos_app_settings.c:455
+BUSCANDO	SUCHE
+
+#: components/aos_apps/aos_app_settings.c:458
+Sin nombre	Ohne Namen
+
+#: components/aos_apps/aos_app_settings.c:461
+Todavía ninguno	Noch keine
+
+#: components/aos_apps/aos_app_settings.c:462
+Tocá el tuyo para agregarlo.	Tippe auf deins, um es hinzuzufügen.
+
+#: apps/atarist  (nombre de app)
+Atari ST	Atari ST
+
+#: apps/github  (nombre de app)
+Ramas	Ramas
+
+#: apps/karts  (nombre de app)
+Mila Kart	Mila Kart
+
+#: apps/pc386  (nombre de app)
+PC 386	PC 386

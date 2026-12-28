@@ -1,0 +1,111 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Sin disco	未插入軟碟
+No es un disquete de Atari ST (.st, .msa o .stx)	不是 Atari ST 軟碟映像檔（.st、.msa 或 .stx）
+No se pudo leer el disco	無法讀取軟碟
+512 KB (520 ST)	512 KB（520 ST）
+1 MB (1040 ST)	1 MB（1040 ST）
+2 MB	2 MB
+4 MB	4 MB
+Deslizá para mover el mouse. Un toque es un clic; tocá y volvé a apoyar para arrastrar; el dedo quieto (o dos dedos) es el botón derecho	滑動可移動滑鼠，輕點即單擊。輕點後再次按住可拖動。單指長按或雙指輕點相當於單擊右鍵
+Botón izquierdo	左鍵
+Botón derecho	右鍵
+Tocá para volver	輕點返回
+Cargando...	正在載入…
+Clic	單擊
+Clic der.	單擊右鍵
+Nada	無
+Disquetes	軟碟
+Disquete	軟碟
+Disquetes (Pasti)	軟碟（Pasti）
+Disquete (Pasti)	軟碟（Pasti）
+La disquetera vacía: arranca el escritorio GEM	軟碟機為空時會啟動 GEM 桌面
+Buscando en la tarjeta...	正在搜尋記憶卡…
+%d disco	%d 張軟碟
+%d discos	%d 張軟碟
+Falta el TOS	缺少 TOS
+El ST arranca con EmuTOS, un TOS libre (GPL) que se baja desde la Tienda junto con la app. Si tenés el TOS de tu Atari (1.02, 1.04, 1.62 o 2.06), copialo a la carpeta atarist/tos de la tarjeta, con cualquier nombre: la app lo prefiere.	ST 可使用 EmuTOS 啟動。這款免費的 TOS（GPL 許可）可隨應用一起從應用商店下載。如果你有自己 Atari 的 TOS（1.02、1.04、1.62 或 2.06），請將它複製到記憶卡的 atarist/tos 資料夾，檔名不限。應用會優先使用它。
+Poné disquetes de Atari ST (.st, .msa o .stx), sueltos o en .zip, en la carpeta %s de la tarjeta, o una carpeta por juego con sus discos. Los programas sueltos (.prg) van en %s: el ST la ve como la unidad C:.	請將 Atari ST 軟碟映像檔（.st、.msa 或 .stx）或其 ZIP 壓縮檔放入記憶卡的 %s 資料夾，也可以為每個遊戲單獨建一個資料夾。獨立程式（.prg）請放入 %s，ST 會將它識別為 C 槽。
+No hay discos en la tarjeta	記憶卡上沒有軟碟映像檔
+Seguir	繼續
+Reiniciar	重置
+Salir	退出
+Mudo	靜音
+Volumen	音量
+Automático	自動
+ninguno	無
+ (de un STE)	 （STE 版）
+TOS (cambiarlo reinicia la máquina)	TOS（更改後重新啟動模擬器）
+No hay ningún TOS: bajá EmuTOS (libre) desde la Tienda, o copiá el TOS de tu Atari a la carpeta atarist/tos de la tarjeta.	缺少 TOS。請從應用商店下載免費的 EmuTOS，或將自己 Atari 的 TOS 複製到記憶卡的 atarist/tos 資料夾。
+Modelo (cambiarlo reinicia la máquina)	機型（更改後重新啟動模擬器）
+Memoria (cambiarla reinicia la máquina)	記憶體（更改後重新啟動模擬器）
+Color (SC1224)	彩色（SC1224）
+Monocromo (SM124)	黑白（SM124）
+Monitor (cambiarlo reinicia la máquina)	顯示器（更改後重新啟動模擬器）
+Con cualquiera de los dos, Preferencias del escritorio ofrece las tres resoluciones: el monitor sigue a la que elija el ST.	兩種顯示器都可以在桌面的「Set Preferences」中選擇三種解析度。顯示器會自動適應 ST 選擇的解析度。
+Video (cambiarlo reinicia la máquina)	影片（更改後重新啟動模擬器）
+Rápida	快速
+Automática	自動
+Como la real	原機速度
+Disquetera	軟碟機
+La rápida lee cada sector al toque; la real gira como un disco de verdad. En automático, lo que carga el TOS va rápido y los juegos con cargador propio leen como en la real.	快速模式會立即讀取各磁區，原機速度則模擬真實軟碟的轉速。自動模式下，TOS 載入的內容採用快速模式，使用自帶載入程式的遊戲則按原機速度讀取。
+No	否
+Sí	是
+La carpeta atarist/c como unidad C: (reinicia)	將 atarist/c 資料夾用作 C 槽（將重新啟動）
+Todos los discos	所有軟碟
+Sólo este	僅當前軟碟
+Estos ajustes valen para	設定適用範圍
+Joystick: A elige, B vuelve, L y R cambian de pestaña. Control, Alternate y Delete juntas reinician el ST, como el de verdad.	遊戲手把操作：A 選擇，B 返回，L 和 R 切換分頁。與原機一樣，同時按下 Ctrl、Alt 和 Delete 即可重置 ST。
+Un disco	軟碟
+Sacarlo	退出
+Vacía.	空。
+Los discos de este juego	此遊戲的軟碟
+Poner otro de la tarjeta	從記憶卡換一張軟碟
+No hay otros discos en la carpeta atarist de la tarjeta.	記憶卡的 atarist 資料夾中沒有其他軟碟映像檔。
+Ver más	檢視更多
+El disco como vino	還原原始軟碟
+El ST escribe en una copia del disco (los puntajes, lo que se guarda): el de la tarjeta queda como estaba. Esto tira la copia y lo guardado y arranca de cero.	ST 會將最高分和遊戲進度等寫入軟碟副本，記憶卡上的原始映像檔保持不變。此操作會丟棄副本和存檔，從頭開始。
+Empezar de cero con el disco original	使用原始軟碟重新開始
+Touchpad	觸控板
+Joystick	搖桿
+Debajo de la imagen, sin teclado	畫面下方，鍵盤隱藏時顯示
+La imagen misma es un touchpad siempre: deslizá para mover el mouse y tocá para hacer clic (dos toques, doble clic). Para arrastrar, tocá y volvé a apoyar el dedo. El dedo quieto medio segundo, o dos dedos, aprietan el botón derecho. Los menús del escritorio GEM se abren solos al pasar por encima. Un mouse USB también anda. El joystick va en el puerto 1.	遊戲畫面可直接當作觸控板使用。滑動可移動滑鼠，輕點即單擊，連點兩次即雙擊。輕點後再次按住可拖動。單指按住半秒或雙指輕點相當於按下右鍵。指向 GEM 桌面選單即可自動展開。也可使用 USB 滑鼠。搖桿連線在 1 號埠。
+Sin teclado USB	未連線 USB 鍵盤時
+Siempre	始終顯示
+Nunca	永不
+El teclado en la pantalla	螢幕鍵盤
+Lento	慢速
+Normal	正常
+Rápido	快速
+Muy rápido	極快
+Velocidad del touchpad	觸控板速度
+Botón B (y la primera tecla junto a FIRE)	B 鍵（以及 FIRE 旁的第一個鍵）
+Botón L (la segunda)	L 鍵（第二個）
+Botón R (la tercera)	R 鍵（第三個）
+Chico	小
+Mediano	中
+Grande	大
+Tamaño del joystick en la pantalla	螢幕搖桿大小
+Si el programa los abre	程式啟用邊框時
+Los bordes de la pantalla	螢幕邊框
+Suaves	柔和
+Marcadas	強烈
+Líneas de barrido	掃描線
+Máscara de monitor CRT	CRT 顯示器蔭罩
+Llenar	填滿
+Entera (nítida)	全解析度（清晰）
+Escala	縮放
+Todos	全部
+La mitad	一半
+Cuadros que se dibujan	畫面繪製幀數
+Dibujar la imagen le quita tiempo al ST. En automático, cuando un juego no llega a su velocidad se dibuja uno de cada dos cuadros y el juego corre a su velocidad.	繪製畫面會佔用模擬器的執行時間。自動模式下，若遊戲無法保持原速，模擬器會隔幀繪製，讓遊戲恢復正常速度。
+Máquina	主機
+Discos	軟碟
+Controles	操控
+Imagen	畫面
+La disquetera no pudo leer el disco	軟碟機無法讀取軟碟
+Falta el TOS. Bajá EmuTOS (libre) desde la Tienda, o copiá el TOS de tu Atari a la carpeta atarist/tos de la tarjeta.	缺少 TOS。請從應用商店下載免費的 EmuTOS，或將自己 Atari 的 TOS 複製到記憶卡的 atarist/tos 資料夾。
+Falta memoria	記憶體不足
+No se pudo leer el TOS	無法讀取 TOS
+%s no arranca en este Atari.	%s 無法在此 Atari 上啟動。
+Otra app está usando el procesador	另一個應用正在佔用處理器

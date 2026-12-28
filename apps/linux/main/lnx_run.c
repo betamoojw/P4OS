@@ -44,6 +44,12 @@
 #define OUTQ         (64 * 1024)
 #define SLICE        20000              /* instructions between looks around */
 #define STATS_MS     5000
+#define YIELD_MS     50                 /* a guest that never halts still leaves core 0 a tick this often:
+                                     * mDNS, MQTT and other apps' notices run there at a lower priority */
+/* How long leaving waits for the machine to be saved: 7 MB took 3 s on the
+ * board, and the wait of aos_hal_worker_stop() with it (a crash, 2026-12-24).
+ * Under the 30 s of a hung screen (aos_hal's watchdog). */
+#define QUIT_WAIT_MS 25000
 #define LOG_LINES    400                /* the kernel's lines to the log */
 #define RAM_MIN_MB   8
 #define RAM_MAX_MB   48
@@ -79,6 +85,8 @@ static struct {
     uint32_t disk_pos;                  /* the file's position, in sectors (UINT32_MAX unknown) */
     uint32_t st_disk_us, st_rd_kb, st_wr_kb, st_reqs, st_seeks;     /* for the 5 s line */
 
+    volatile uint32_t want_size;        /* the terminal's cols << 16 | rows, from the screen */
+    uint32_t have_size;                 /* what the machine was told */
     uint8_t  inq[INQ];
     volatile uint32_t in_h, in_t;
     uint8_t *outq;
@@ -175,7 +183,7 @@ static void h_uart_out(void *u, const uint8_t *d, size_t n)
         /* the screen is behind: wait for it (a few ms; the guest's clock
          * goes on, as a real serial line's would) */
         for (int tries = 0; R.out_h - R.out_t >= OUTQ && tries < 200; tries++) {
-            if (aos_hal_worker_should_stop()) return;
+            if (aos_hal_worker_should_stop() || R.finish_req) return;   /* leaving: nobody reads it */
             aos_hal_worker_sleep(1);
         }
         if (R.out_h - R.out_t >= OUTQ) return;
@@ -379,6 +387,8 @@ static bool cold_boot(void)
     }
     rv32_blk_set(R.m, R.disk_sectors, R.disk_ro);
     R.m->net.up = s_host.net_tx != NULL;
+    R.m->con.up = 1;
+    R.have_size = 0;                            /* the size again, to the new machine */
     aos_hal_log(LX_TAG, "on: %s, kernel %u KB, %u MB of RAM, \"%s\"", R.sys.dir, (unsigned)(klen / 1024),
                 (unsigned)(R.ram_size >> 20), args);
     return true;
@@ -512,6 +522,7 @@ static bool snap_load(void)
         return false;
     }
     rv32_resume(R.m, R.chunk, &s_host);
+    R.have_size = 0;                            /* the screen may be another size now */
     remove(fin);
     aos_hal_log(LX_TAG, "back where it was: %u MB of RAM, %u pages", (unsigned)(R.ram_size >> 20),
                 (unsigned)h.pages);
@@ -549,8 +560,27 @@ static inline uint32_t cycles(void)
 #endif
 }
 
+/* The keys: to the virtio console once Linux has it open (the shell is
+ * there, hvc0), to the UART before (the kernel's own console). And the
+ * terminal's size, when the screen changed it. */
 static void feed_input(rv32_t *m)
 {
+    uint32_t sz = R.want_size;
+    if (sz != R.have_size) {
+        R.have_size = sz;
+        rv32_con_size(m, (int)(sz >> 16), (int)(sz & 0xFFFF));
+    }
+    if (rv32_con_ready(m)) {
+        uint8_t buf[64];
+        size_t n = 0;
+        while (R.in_t + n != R.in_h && n < sizeof buf) {
+            buf[n] = R.inq[(R.in_t + n) % INQ];
+            n++;
+        }
+        size_t k = n ? rv32_con_in(m, buf, n) : 0;
+        __atomic_store_n(&R.in_t, R.in_t + (uint32_t)k, __ATOMIC_RELEASE);
+        return;
+    }
     while (R.in_t != R.in_h) {
         if (!rv32_uart_in_space(m)) break;
         uint8_t c = R.inq[R.in_t % INQ];
@@ -671,9 +701,9 @@ static void worker(void *arg)
                 last_yield = now_ms;
             }
         }
-        if (now_ms - last_yield > 1000) {
+        if (now_ms - last_yield >= YIELD_MS) {
             last_yield = now_ms;
-            aos_hal_worker_sleep(1);            /* core 0's idle task is watched */
+            aos_hal_worker_sleep(1);            /* the others' turn */
         }
         if (now_ms - stats_ms >= STATS_MS) {
             stats(now_ms - stats_ms, m->instret - ins0, busy_us, loop_cyc);
@@ -737,6 +767,11 @@ void lnx_run_finish(bool save)
     R.paused = false;
 }
 
+static bool at_work(void)
+{
+    return R.state == LX_RUN_LOADING || R.state == LX_RUN_RUNNING || R.state == LX_RUN_SAVING;
+}
+
 void lnx_run_stop(bool save)
 {
     if (R.state == LX_RUN_RUNNING || R.state == LX_RUN_LOADING) {
@@ -744,6 +779,10 @@ void lnx_run_stop(bool save)
         R.finish_req = true;
         R.paused = false;
     }
+    /* It ends by itself, also when it was already saving. The worker's own
+     * stop gives up on it after 3 s, and what follows frees the machine it is
+     * still writing. */
+    for (int ms = 0; ms < QUIT_WAIT_MS && at_work(); ms += 10) aos_hal_sleep_ms(10);
     aos_hal_worker_stop();
     if (R.m) free_machine();
     if (R.state != LX_RUN_ERROR) R.state = LX_RUN_IDLE;
@@ -757,6 +796,7 @@ lnx_run_state_t lnx_run_state(void) { return R.state; }
 const char *lnx_run_error(void) { return R.err; }
 const char *lnx_run_system(void) { return R.sys.dir; }
 void lnx_run_pause(bool paused) { R.paused = paused; }
+void lnx_run_size(int cols, int rows) { R.want_size = (uint32_t)cols << 16 | (uint32_t)(rows & 0xFFFF); }
 void lnx_run_reset(void) { R.reset_req = true; }
 
 void lnx_run_status(lnx_status_t *st)

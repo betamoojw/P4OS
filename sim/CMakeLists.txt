@@ -71,7 +71,7 @@ if(NOT DEFINED P4OS_SIM_APPS)
         impresoras cartero ssh sudoku solitario bolsa vuelos mesa metegol hockey traductor oficina estudio
         tanques tortuga plotter estado asteroides sumar vitral dj vuelo grabador vision marcador botonera
         correo malla mensajes memotest billar piratas lumbre ruedas gecko cauce puentes golfito
-        analizador_usb adb mqttx rover)
+        analizador_usb adb mqttx rover linux github agenda karts)
     # cielo is left out: its cl_* names clash with claudito's when both are
     # linked into one program (each .so on the board has its own);
     # -DP4OS_SIM_APPS="hello_app;cielo" builds it
@@ -118,7 +118,9 @@ if("python" IN_LIST P4OS_SIM_APPS)
     add_library(aos_upy STATIC ${AOS_UPY_SRC})
     target_include_directories(aos_upy PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../apps/python/main
         ${CMAKE_CURRENT_SOURCE_DIR}/../apps/python/main/upy)
-    target_compile_definitions(aos_upy PRIVATE NDEBUG)
+    # AOS_SIM: no native emitter, the Mac is not a RISC-V (mpconfigport.h);
+    # it has to be the same here and in the app's own files
+    target_compile_definitions(aos_upy PRIVATE NDEBUG AOS_SIM)
     target_compile_options(aos_upy PRIVATE -w)
 endif()
 
@@ -160,9 +162,13 @@ else()
     set(AOS_RTLSDR_SRC "")
 endif()
 
-# cJSON for the Home Assistant service: the board takes it from ESP-IDF's
-# json component, so the simulator compiles the same file from the same place.
-if(DEFINED ENV{IDF_PATH})
+# cJSON for the Home Assistant service and the portal: the board takes it from
+# the registry's espressif/cjson (ESP-IDF 6 drops its json component), so the
+# simulator compiles the same file from the same place, once a firmware build
+# has fetched it; until then, ESP-IDF 5.5's own copy, the same 1.7.19.
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../managed_components/espressif__cjson/cJSON/cJSON.c)
+    set(AOS_CJSON_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../managed_components/espressif__cjson/cJSON)
+elseif(DEFINED ENV{IDF_PATH})
     set(AOS_CJSON_DIR $ENV{IDF_PATH}/components/json/cJSON)
 else()
     set(AOS_CJSON_DIR $ENV{HOME}/esp/esp-idf/components/json/cJSON)
@@ -347,6 +353,7 @@ target_sources(p4os_sim PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_bridge.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_dap.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_esp.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_stubs.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_src.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/aos_flasher_img.c)
 target_include_directories(p4os_sim PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../components/aos_flasher/include)

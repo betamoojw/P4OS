@@ -1,0 +1,92 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+%d pts	%d 分
+%d vueltas, sin rivales ni cápsulas. Tu mejor carrera corre al lado.	共 %d 圈，無對手和道具艙。你將與自己最佳成績的影子賽車同場競速。
+%s: carrera %d de %d	%s：第 %d 場，共 %d 場
+Ajustes	設定
+Al podio	前往領獎臺
+Armando la pista	正在生成賽道
+Arranque	加速
+Bahía	海灣
+Carrera	競速
+Carreras de karts con los personajes de P4OS	與 P4OS 的原創角色一起參加卡丁車比賽
+Casi…	就差一點…
+Contra el reloj: ¿en qué pista?	計時賽：選擇賽道
+Contrarreloj	計時賽
+Copa	盃賽
+Copa de bronce	銅杯
+Copa de oro	金盃
+Copa de plata	銀盃
+Correr	開始比賽
+Cuadros por segundo: %s	每秒幀數：%s
+Cuarto puesto	第四名
+Cuatro carreras, una en cada mundo	共四場比賽，每個世界一場
+DERRAPAR	漂移
+DOBLAR	轉向
+Dejar	離開
+Desguace	廢料場
+Difícil	困難
+Doblar	操控
+Dos jugadores	雙人
+El desierto rojo de Explorador: poca gravedad	探險車的紅色沙漠：低重力
+El jardín de Mila de noche: estanque, tronco y hongos	米拉的夜間花園：池塘、原木和蘑菇
+El kart acelera solo. Con joystick: A o R derrapa, B usa lo que tenés, L frena. Frenando, el ovillo sale para atrás. Un derrape largo calienta las gomas: al soltar, empuja.	卡丁車會自動前進。用遊戲手把操作時，按 A 或 R 漂移，按 B 使用道具，按 L 剎車。剎車時毛線球會向後發射。持續漂移會讓輪胎升溫，鬆開後即可加速。
+El récord sigue en %s	紀錄仍為 %s
+Elegir	選擇
+Empezar de nuevo	重新開始
+FRENAR	剎車
+Fuera de pista	越野
+Fácil	簡單
+Geco	壁虎
+Imagen: %s	畫質：%s
+Jardín	花園
+Jugador 1: arriba	玩家 1：上方
+Jugador 2: abajo	玩家 2：下方
+La copa	盃賽
+La isla de los piratas: puente, túnel y salto	海盜島：橋樑、隧道和跳臺
+Largar	開始
+MANEJA LA PLACA	本機自動駕駛
+MEJOR	最佳成績
+Mejor vuelta %s	最快單圈 %s
+Menú	選單
+Mirar	觀看
+Montañas de chatarra al atardecer, con un caño gigante	夕陽下的廢料山和巨型管道
+No alcanza la memoria para armar la pista. Cerrá otras apps y probá de nuevo.	記憶體不足，無法生成賽道。請關閉其他應用後重試。
+Normal	正常
+Otra pista	更換賽道
+Otra vez	再來一次
+Pausa	暫停
+Peso	重量
+Récord %s	紀錄 %s
+Salir al menú	返回選單
+Seguir	繼續
+Siguiente: %s	下一場：%s
+Sin copa todavía	尚未獲得獎盃
+Sonido: %s	聲音：%s
+Tu mejor vuelta: %s	你的最快單圈：%s
+Tu mejor vuelta: %s, también récord	你的最快單圈：%s，重新整理了紀錄
+USAR	使用
+VUELTA	圈數
+Velocidad	速度
+Volver	返回
+en carrera	仍在比賽
+fina	精細
+no	關
+rápida	快速
+sí	開
+¡AL AGUA!	撲通！
+¡AL POZO!	掉下去了！
+¡Al podio!	登上領獎臺！
+¡ENREDADO!	被纏住了！
+¡Ganaste la copa!	你贏得了獎盃！
+¡LLEGASTE!	到達終點！
+¡Mejor vuelta de esta pista!	重新整理了本賽道的單圈紀錄！
+¡PUAJ!	真噁心！
+¡RÉCORD!	新紀錄！
+¡Récord! La próxima corrés contra esta carrera.	新紀錄！下次你將與這次的影子賽車競速。
+¡YA!	出發！
+¡ZAFASTE!	已儲存！
+¡ÚLTIMA VUELTA!	最後一圈！
+¿En qué pista?	選擇賽道
+¿Quién maneja?	選擇車手
+Óxido	鐵鏽

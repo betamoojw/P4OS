@@ -134,7 +134,12 @@
   "demo.visor3d": "a",
   "demo.vitral": "a",
   "demo.vuelo": "a",
-  "dev.blittest": "a"
+  "dev.blittest": "a",
+  "demo.atarist": "a",
+  "aos.github": "a",
+  "aos.agenda": "a",
+  "demo.karts": "a",
+  "demo.pc386": "a"
  },
  "rehacer": []
 }

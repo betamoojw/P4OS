@@ -1,0 +1,269 @@
+# Offline Chinese catalogue; reviewed terms: ../zh-overrides.json
+# Spanish keys and printf/escape tokens are preserved.
+Falta escribir el token	请输入令牌
+Eso no es un token de GitHub: empiezan con github_pat_ o ghp_	GitHub 令牌应以 github_pat_ 或 ghp_ 开头
+Quitar el token	移除令牌
+Se borra de la placa. En GitHub sigue existiendo: si no lo vas a usar más, conviene revocarlo allá.	令牌将从本机删除，在 GitHub 上仍然有效。如不再使用，请在 GitHub 上撤销。
+Quitar	移除
+Se borró lo guardado	已清除缓存
+Ajustes	设置
+Token de tu cuenta	你的账号令牌
+Sin token se ve todo lo público. Hace falta uno para lo privado, los registros de Actions, las notificaciones y para escribir.	无需令牌即可查看公开内容。访问私有仓库、查看 Actions 日志和通知或写入内容时需要令牌。
+de grano fino	细粒度令牌
+clásico	经典令牌
+de otro tipo	其他类型
+Hay uno cargado, %s, de %s.	已保存%s，所属账号为 %s。
+Hay uno cargado, %s.	已保存%s。
+Los clásicos valen para todos tus repositorios. Uno de grano fino se puede limitar a unos pocos.	经典令牌可用于你的所有仓库。细粒度令牌可以限制为仅访问指定仓库。
+Otro token, en lugar de ese	替换现有令牌
+github_pat_...	github_pat_...
+Guardar	保存
+Crear uno	创建令牌
+Es largo para escribirlo acá: en la página del portal se puede pegar. Queda en la placa, no se vuelve a mostrar, y sólo viaja a api.github.com.	令牌较长，可在管理网页中粘贴。令牌保存在本机，保存后不再显示，只会发送到 api.github.com。
+Qué permisos darle	如何设置权限
+Uno de grano fino, sólo con los repositorios que quieras ver acá. Con todo en «Read-only» alcanza para leer, y la aplicación no puede cambiar nada aunque quiera.	建议使用细粒度令牌，仅选择要在此处查看的仓库。只需查看时，各项权限设为“Read-only”即可，应用将无法更改内容。
+Lo pone GitHub solo: ver que el repositorio existe.	GitHub 自动授予此权限，用于确认仓库是否存在。
+El código, los commits, las ramas y las releases.	查看代码、提交、分支和发布版本。
+Leerlos. Con «Read and write» se puede comentar, abrir, cerrar y reabrir.	允许查看。设为“Read and write”后还可评论、创建、关闭和重新打开。
+Leerlos. Con «Read and write» se puede comentar y cerrar.	允许查看。设为“Read and write”后还可评论和关闭。
+Las corridas y sus registros. Con «Read and write» se puede relanzar.	查看运行记录和日志。设为“Read and write”后还可重新运行。
+Notificaciones	通知
+GitHub no las da con los de grano fino: piden uno clásico, con «notifications» solamente.	GitHub 不允许细粒度令牌读取通知。请使用仅授予“notifications”权限的经典令牌。
+Avisos con la aplicación cerrada	关闭应用后仍接收提醒
+Sólo de los favoritos que elijas, desde sus tres puntos en la pantalla de inicio.	仅提醒你在首页收藏仓库的三点菜单中选中的项目。
+Una corrida falló	工作流运行失败
+Una corrida terminó bien	工作流运行成功
+Salió una release	发布了新版本
+Una notificación de tu cuenta	账号收到新通知
+Cada %d min	每 %d 分钟
+Mira %d favoritos cada %d min: más seguido se comería las consultas de la hora. Última vez: %s.	正在关注 %d 个收藏仓库，每 %d 分钟检查一次。检查过于频繁会用完每小时的请求额度。上次检查时间为 %s。
+Mira %d favoritos cada %d min. Última vez: %s.	正在关注 %d 个收藏仓库，每 %d 分钟检查一次。上次检查时间为 %s。
+Empezar a mirar al prender la placa	开机后自动检查
+Lo demás	其他
+Mostrar las imágenes de los textos	显示正文中的图片
+Se piden al servidor donde estén, que puede no ser GitHub y ve tu dirección de internet.	图片将从原服务器加载，该服务器可能由 GitHub 以外的第三方运营，并会获取你的 IP 地址。
+Borrar lo guardado	清除缓存
+Las páginas públicas ya vistas, para no pedirlas de nuevo. Lo que se lee con el token no se guarda en la tarjeta.	已浏览的公开页面会缓存到本机，避免重复请求。使用令牌读取的内容不会保存到存储卡。
+Esta aplicación no es de GitHub ni tiene relación con esa empresa: usa su API pública. GitHub es una marca de GitHub, Inc.	本应用由第三方独立开发，与 GitHub 无关联，使用 GitHub 的公开 API。GitHub 是 GitHub, Inc. 的商标。
+Falta elegir de qué avisar, en Ajustes	请在设置中选择提醒内容
+No avisar más de este	关闭此仓库的提醒
+Avisar de este	开启此仓库的提醒
+Subir	上移
+Bajar	下移
+!Quitar de favoritos	!取消收藏
+Con token: 5000 consultas por hora	使用令牌时每小时可请求 5000 次
+Sin cuenta: 60 consultas por hora	未登录时每小时可请求 60 次
+Quedan %d de %d consultas hasta las %s	剩余 %d 次请求，共 %d 次，%s 重置
+Quedan %d de %d consultas	剩余 %d 次请求，共 %d 次
+dueño/nombre, o qué buscar	输入所有者/仓库名，或搜索
+GitHub no acepta el token cargado: puede estar vencido. Se cambia en Ajustes.	GitHub 拒绝了令牌，令牌可能已过期。请在设置中更换。
+Mis repositorios (%s)	我的仓库（%s）
+Mis repositorios	我的仓库
+Favoritos	收藏
+Abiertos hace poco	最近打开
+Repositorios de GitHub, en la placa	在本机浏览 GitHub 仓库
+Escribí arriba el dueño y el nombre de un repositorio público, como están en su dirección, o palabras para buscarlo. No hace falta una cuenta. Los que marques con la estrella quedan en esta pantalla.	在上方输入公开仓库地址中的所有者和仓库名，或输入关键词搜索，无需账号。点亮星标即可将仓库保留在本页。
+Esta aplicación no es de GitHub ni tiene relación con esa empresa.	本应用由第三方独立开发，与 GitHub 无关联。
+Hecho	完成
+cerrarlo	关闭
+reabrirlo	重新打开
+Cerrar el pull request #%d sin incorporarlo	关闭拉取请求 #%d，不合并
+Cerrar el issue #%d	关闭议题 #%d
+Reabrir #%d	重新打开 #%d
+comentar	评论
+dueño	所有者
+del proyecto	项目成员
+Sin descripción.	暂无描述。
+Traer más	加载更多
+La conversación está cerrada con llave: sólo comentan los del proyecto.	讨论已锁定，仅项目成员可以评论。
+Mandando...	正在发送…
+Comentar	发表评论
+Cerrar	关闭
+Reabrir	重新打开
+Lo aprobó	已批准
+Pidió cambios	已要求修改
+Revisión descartada	评审已撤销
+Sin mandar	未发送
+Comentó	已评论
+Nadie lo revisó todavía.	暂无评审。
+Sobre el código	代码评论
+%.390s, línea %d	%.390s，第 %d 行
+incorporado	已合并
+cerrado	已关闭
+borrador	草稿
+abierto	进行中
+A cargo de %.200s	已指派给 %.200s
+Hito: %.200s	里程碑：%.200s
+De %.120s a %.120s	从 %.120s 到 %.120s
+choca con la rama de destino	与目标分支有冲突
+Conversación	讨论
+Cambios (%s)	更改（%s）
+Cambios	更改
+Revisiones	评审
+Son los primeros 100: el resto se ve en la página de GitHub.	这里只显示前 100 项，其余内容请在 GitHub 网页上查看。
+Falta escribir el comentario	请输入评论内容
+Falta el título	请输入标题
+Comentar en %s #%d	评论 %s #%d
+Abrir un issue en %s	在 %s 中创建议题
+Comentario mandado	评论已发送
+Issue abierto	已创建议题
+Se está mandando. Si salís ahora no vas a ver si llegó.	正在发送。现在离开将无法确认是否发送成功。
+Lo que escribiste no se mandó y se pierde.	内容尚未发送，离开后将丢失。
+Salir igual	仍要离开
+Issue nuevo	新建议题
+Título	标题
+El comentario, en Markdown	用 Markdown 编写评论
+Qué pasa, en Markdown	用 Markdown 描述问题
+Mandar	发送
+Antes de mandarlo se muestra qué sale y a dónde.	发送前可预览内容并确认发送目标。
+previa	预发布版
+%.60s  \xC2\xB7  %s  \xC2\xB7  %d archivo	%.60s  \xC2\xB7  %s  \xC2\xB7  %d 个文件
+%.60s  \xC2\xB7  %s  \xC2\xB7  %d archivos	%.60s  \xC2\xB7  %s  \xC2\xB7  %d 个文件
+piden tu revisión	已请求你评审
+te mencionaron	有人提到了你
+te lo asignaron	已指派给你
+Actions	Actions
+es tuyo	由你创建
+comentaste	你发表过评论
+Marcar como leída	标为已读
+Abrir	打开
+Todas las etiquetas	所有标签
+Sólo con la etiqueta	仅显示带此标签的项目
+abrir un issue	创建议题
+Marcar todas como leídas	全部标为已读
+Etiqueta	标签
+Repositorios	仓库
+Archivos	文件
+Commits	提交
+Issues	议题
+Pull requests	拉取请求
+Releases	发布版本
+Elegir rama	选择分支
+Abiertos	打开
+Cerrados	已关闭
+Todos	全部
+Todas	全部
+Fallidas	失败
+En curso	运行中
+Buenas	已通过
+Sin leer	未读
+Rama: %.100s	分支：%.100s
+la principal	默认分支
+GitHub no deja leer las notificaciones con un token de grano fino. Hace falta uno clásico con el permiso «notifications».	GitHub 不允许细粒度令牌读取通知。请使用具有“notifications”权限的经典令牌。
+No hay nada sin leer.	没有未读通知。
+Ningún repositorio con esas palabras.	未找到包含这些关键词的仓库。
+No hay corridas así.	没有符合条件的运行记录。
+No publicó ninguna.	尚未发布任何版本。
+No hay nada.	暂无内容。
+Hay más, pero la lista ya es muy larga: conviene filtrarla.	列表较长，还有更多结果，请使用筛选条件缩小范围。
+No entran más favoritos	收藏数量已达上限
+En favoritos, sólo en esta placa	已收藏，仅保存在本机
+Fuera de favoritos	已取消收藏
+privado	私有
+%s copias	%s 个派生仓库
+Archivado por su dueño: ya no recibe cambios.	所有者已归档此仓库，无法再进行更改。
+No tiene README.	此仓库没有 README。
+%s  \xC2\xB7  %s  \xC2\xB7  %d líneas	%s  \xC2\xB7  %s  \xC2\xB7  %d 行
+No es texto	非文本文件
+Es un archivo binario de %s: acá no hay cómo mostrarlo.	这是一个大小为 %s 的二进制文件，无法在此处显示。
+antes %.390s	原名为 %.390s
+nuevo	新增
+borrado	已删除
+sin texto que comparar	没有可比较的文本
+%d archivo	%d 个文件
+%d archivos	%d 个文件
+El anterior	上一个
+GitHub manda hasta 300 archivos por vez: puede haber más.	GitHub 一次最多返回 300 个文件，实际可能更多。
+GitHub no manda el detalle de este archivo: es binario, sólo cambió de nombre, o el cambio es demasiado grande.	GitHub 未提供此文件的差异详情。它可能是二进制文件、仅改了文件名，或更改量过大。
+Relanzada	正在重新运行
+relanzar una corrida	重新运行
+Relanzar los trabajos que fallaron	重新运行失败的作业
+Relanzar la corrida entera	重新运行整个工作流
+GitHub da el registro cuando el trabajo termina	作业结束后即可查看 GitHub 日志
+Corrida	运行记录
+Intento %d	第 %d 次尝试
+En curso. Quedan pocas consultas: se actualiza sólo a pedido.	正在运行。剩余请求次数较少，请手动刷新。
+En curso. Sin token se mira cada dos minutos, para no gastar las consultas de la hora.	正在运行。为节省每小时的请求额度，未使用令牌时每两分钟检查一次。
+En curso: se actualiza sola.	正在运行，页面会自动刷新。
+Ver el commit	查看提交
+Relanzar	重新运行
+Relanzar lo que falló	重试失败的作业
+El registro entero	完整日志
+Todavía no tiene trabajos.	暂无作业。
+1 línea	1 行
+El registro entero: el paso no dejó nada  \xC2\xB7  %d líneas	完整日志：此步骤无输出  \xC2\xB7  %d 行
+%d líneas, las últimas	最后 %d 行
+%d líneas	%d 行
+El paso	步骤
+Todo	全部
+El registro viene entero, con lo de todos los pasos: puede tardar.	将下载包含所有步骤的完整日志，可能需要一些时间。
+GitHub no da los registros sin una cuenta, ni siquiera los de un repositorio público. Alcanza un token de sólo lectura.	即使是公开仓库，也需要登录才能读取 GitHub 日志。只读令牌即可。
+GitHub borra los registros con el tiempo: a los 90 días, si el dueño no puso otro plazo.	GitHub 默认在 90 天后删除日志，仓库所有者可另行设置保留期限。
+Cancelada. Lo que llegó queda en la tarjeta: si la pedís de nuevo, sigue desde ahí.	已取消。已下载的部分保留在存储卡上，再次下载时可继续。
+La dirección no sirve.	地址无效。
+No se pudo empezar: puede haber otras descargas en marcha.	无法启动，可能有其他下载正在进行。
+%s ya está en la tarjeta	%s 已保存到存储卡
+No se pudo escribir en la tarjeta: puede estar llena.	无法写入存储卡，空间可能已满。
+Lo que llegó no es lo que GitHub publicó: se borró.	下载内容与 GitHub 发布的文件不符，已删除。
+La descarga manda a una dirección que no se sigue: no se bajó nada.	下载请求被重定向到不支持的地址，未下载任何内容。
+El archivo ya no está donde GitHub dice (404).	GitHub 提供的地址已找不到该文件（404）。
+La dirección de la descarga venció: pedila de nuevo y sigue desde donde quedó.	下载地址已过期。再次下载即可从断点继续。
+Se cortó (%d). Pedila de nuevo y sigue desde donde quedó.	下载中断（%d）。再次下载即可从断点继续。
+Hay otra descarga en marcha	已有其他下载正在进行
+Archivo: %s\nTamaño: %s\nDe: GitHub, %s\nA la tarjeta: descargas/%s\n%s%s	文件：%s\n大小：%s\n来源：GitHub，%s\n存储卡路径：descargas/%s\n%s%s
+Al terminar se compara con la huella que publicó GitHub.	下载完成后会与 GitHub 发布的摘要值进行比对。
+GitHub no publicó su huella: sólo se compara el tamaño.	GitHub 未提供摘要值，仅核对文件大小。
+\nYa hay uno con ese nombre: se reemplaza.	\n已存在同名文件，将被覆盖。
+Bajar a la tarjeta	下载到存储卡
+Preguntando dónde está...	正在获取下载地址…
+Comprobando que llegó bien...	正在校验文件…
+%s de %s  \xC2\xB7  %d KB/s	%s / %s  \xC2\xB7  %d KB/s
+En la tarjeta: descargas/%s	存储卡路径：descargas/%s
+Cancelar	取消
+%s  \xC2\xB7  bajado %s veces	%s  \xC2\xB7  已下载 %s 次
+Pidiendo...	正在加载…
+Se renuevan a las %s.	请求额度将于 %s 重置。
+GitHub deja hacer 5000 consultas por hora con un token.	使用令牌时，GitHub 每小时允许请求 5000 次。
+Sin cuenta, GitHub deja hacer 60 consultas por hora desde cada conexión a internet, compartidas entre todos los que la usan. Lo que ya abriste se puede seguir leyendo. Con un token son 5000.	未登录时，同一网络出口的所有用户每小时共用 60 次 GitHub 请求额度。已打开的内容仍可阅读。使用令牌后每小时可请求 5000 次。
+GitHub pide esperar %d s.	GitHub 要求等待 %d 秒。
+Si es privado, GitHub contesta lo mismo: para verlo hace falta un token con permiso.	私有仓库也会收到相同回复。请使用有权访问该仓库的令牌。
+Reintentar	重试
+Token	令牌
+Esto es de %s. %s	内容来自 %s。%s
+Se manda a	发送至
+con esto	发送以下内容
+sin nada más que eso.	不附加其他内容。
+Va a tu nombre: %s.	以你的身份发送：%s。
+Va a nombre del dueño del token.	以令牌所有者的身份发送。
+Esta dirección no se abre en la placa: escaneala con el teléfono.	此地址无法在本机打开，请用手机扫码。
+No se pudo llegar a GitHub.	无法连接 GitHub。
+No hay red.	网络未连接。
+El certificado del servidor no se pudo verificar: no se mandó nada.	无法验证服务器证书，未发送任何内容。
+La placa todavía no tiene la hora, y sin ella no se puede verificar el certificado.	本机尚未校时，无法验证证书。
+GitHub contestó algo que no se entiende.	无法解析 GitHub 的响应。
+No alcanzó la memoria.	内存不足。
+No quedan consultas en esta hora.	本小时的请求额度已用完。
+Demasiadas consultas seguidas.	连续请求过于频繁。
+GitHub no aceptó el token: puede estar vencido o mal copiado.	GitHub 拒绝了令牌，令牌可能已过期或复制有误。
+Esto pide un token.	此操作需要令牌。
+El token no tiene permiso para esto.	令牌没有执行此操作的权限。
+Esto pide un token, aunque el repositorio sea público.	即使是公开仓库，此操作也需要令牌。
+No existe, o no se puede ver.	内容不存在或你无权查看。
+Ya no está disponible.	此内容已不可用。
+GitHub no aceptó el pedido.	GitHub 拒绝了请求。
+GitHub tiene un problema en este momento.	GitHub 服务暂时出现问题。
+Es demasiado grande para mostrarlo acá.	内容过大，无法在此处显示。
+La respuesta manda a otra dirección que no se sigue.	响应指向了不支持的重定向地址。
+Cancelado.	已取消。
+recién	刚刚
+hace %d min	%d 分钟前
+hace %d h	%d 小时前
+hace %d d	%d 天前
+Para %s hace falta un token de tu cuenta. Se carga en Ajustes, acá o en la página del portal.	要%s，需要使用你的账号令牌。可在本机设置或管理网页中输入。
+Falló en %s	%s 的工作流运行失败
+Terminó bien en %s	%s 的工作流运行成功
+Release en %s	%s 发布了新版本
+imagen	图片
+y %d filas más	还有 %d 行
+Ver más	查看更多
+El texto sigue, pero es demasiado largo para mostrarlo entero.	后续还有内容，因文本过长无法完整显示。

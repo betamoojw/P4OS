@@ -3,8 +3,8 @@
  *
  * Simbolos que el firmware le presta a las apps dinamicas.
  * Librerias: lvgl__lvgl, lvgl_port_lib, aos_hal, aos_ui, aos_apps, aos_board, aos_fonts, aos_usb, aos_io, monocypher, aos_ssh, aos_154
- * Mas 188 funciones de libc/libm agregadas a mano.
- * Total: 3896 simbolos.
+ * Mas 191 funciones de libc/libm agregadas a mano.
+ * Total: 3912 simbolos.
  */
 
 #include <stddef.h>
@@ -20,6 +20,8 @@ extern int NT_MDNS_TYPES;
 extern int SSH_SIG_ALGS;
 extern int __adddf3;
 extern int __ashldi3;
+extern int __clzsi2;
+extern int __ctzsi2;
 extern int __divdf3;
 extern int __divdi3;
 extern int __divsf3;
@@ -47,6 +49,7 @@ extern int __moddi3;
 extern int __muldf3;
 extern int __nedf2;
 extern int __negdf2;
+extern int __popcountsi2;
 extern int __subdf3;
 extern int __truncdfsf2;
 extern int __udivdi3;
@@ -318,6 +321,12 @@ extern int aos_hal_bt_bonded;
 extern int aos_hal_bt_enable;
 extern int aos_hal_bt_enabled;
 extern int aos_hal_bt_forget;
+extern int aos_hal_bt_input_add;
+extern int aos_hal_bt_input_forget;
+extern int aos_hal_bt_input_found;
+extern int aos_hal_bt_input_list;
+extern int aos_hal_bt_input_scan;
+extern int aos_hal_bt_input_scanning;
 extern int aos_hal_bt_keyboard_enable;
 extern int aos_hal_bt_keyboard_enabled;
 extern int aos_hal_bt_keyboard_host;
@@ -334,6 +343,7 @@ extern int aos_hal_c6_link_wait;
 extern int aos_hal_caps;
 extern int aos_hal_code_sync;
 extern int aos_hal_coredump_boot_check;
+extern int aos_hal_coredump_boot_check_ex;
 extern int aos_hal_coredump_erase;
 extern int aos_hal_coredump_info;
 extern int aos_hal_coredump_log_path;
@@ -368,6 +378,9 @@ extern int aos_hal_display_set_state;
 extern int aos_hal_display_state;
 extern int aos_hal_draw_hw;
 extern int aos_hal_draw_hw_stats;
+extern int aos_hal_exec_alloc;
+extern int aos_hal_exec_free;
+extern int aos_hal_exec_sync;
 extern int aos_hal_firmware_version;
 extern int aos_hal_ftm_measure;
 extern int aos_hal_ftm_responder;
@@ -892,6 +905,7 @@ extern int aos_icon_pack_refresh;
 extern int aos_icon_pack_reload;
 extern int aos_icon_scan_files;
 extern int aos_icon_set_ops;
+extern int aos_icon_set_ops_quiet;
 extern int aos_icon_source;
 extern int aos_icon_tables;
 extern int aos_inter_14;
@@ -1141,6 +1155,7 @@ extern int aos_lock_pin_len;
 extern int aos_lock_pin_set;
 extern int aos_lock_set_cfg;
 extern int aos_lock_tick;
+extern int aos_lock_under_standby;
 extern int aos_lock_wall_refresh;
 extern int aos_lock_widget_at;
 extern int aos_lock_widget_count;
@@ -1492,6 +1507,7 @@ extern int aos_ui_notify_uid;
 extern int aos_ui_notify_withdraw;
 extern int aos_ui_open;
 extern int aos_ui_open_app_with;
+extern int aos_ui_open_arg_waiting;
 extern int aos_ui_overlay;
 extern int aos_ui_register_app;
 extern int aos_ui_register_lock_widget;
@@ -3919,6 +3935,8 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(SSH_SIG_ALGS),
     ESP_ELFSYM_EXPORT(__adddf3),
     ESP_ELFSYM_EXPORT(__ashldi3),
+    ESP_ELFSYM_EXPORT(__clzsi2),
+    ESP_ELFSYM_EXPORT(__ctzsi2),
     ESP_ELFSYM_EXPORT(__divdf3),
     ESP_ELFSYM_EXPORT(__divdi3),
     ESP_ELFSYM_EXPORT(__divsf3),
@@ -3946,6 +3964,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(__muldf3),
     ESP_ELFSYM_EXPORT(__nedf2),
     ESP_ELFSYM_EXPORT(__negdf2),
+    ESP_ELFSYM_EXPORT(__popcountsi2),
     ESP_ELFSYM_EXPORT(__subdf3),
     ESP_ELFSYM_EXPORT(__truncdfsf2),
     ESP_ELFSYM_EXPORT(__udivdi3),
@@ -4217,6 +4236,12 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_bt_enable),
     ESP_ELFSYM_EXPORT(aos_hal_bt_enabled),
     ESP_ELFSYM_EXPORT(aos_hal_bt_forget),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_add),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_forget),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_found),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_list),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_scan),
+    ESP_ELFSYM_EXPORT(aos_hal_bt_input_scanning),
     ESP_ELFSYM_EXPORT(aos_hal_bt_keyboard_enable),
     ESP_ELFSYM_EXPORT(aos_hal_bt_keyboard_enabled),
     ESP_ELFSYM_EXPORT(aos_hal_bt_keyboard_host),
@@ -4233,6 +4258,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_caps),
     ESP_ELFSYM_EXPORT(aos_hal_code_sync),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_boot_check),
+    ESP_ELFSYM_EXPORT(aos_hal_coredump_boot_check_ex),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_erase),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_info),
     ESP_ELFSYM_EXPORT(aos_hal_coredump_log_path),
@@ -4267,6 +4293,9 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_hal_display_state),
     ESP_ELFSYM_EXPORT(aos_hal_draw_hw),
     ESP_ELFSYM_EXPORT(aos_hal_draw_hw_stats),
+    ESP_ELFSYM_EXPORT(aos_hal_exec_alloc),
+    ESP_ELFSYM_EXPORT(aos_hal_exec_free),
+    ESP_ELFSYM_EXPORT(aos_hal_exec_sync),
     ESP_ELFSYM_EXPORT(aos_hal_firmware_version),
     ESP_ELFSYM_EXPORT(aos_hal_ftm_measure),
     ESP_ELFSYM_EXPORT(aos_hal_ftm_responder),
@@ -4791,6 +4820,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_icon_pack_reload),
     ESP_ELFSYM_EXPORT(aos_icon_scan_files),
     ESP_ELFSYM_EXPORT(aos_icon_set_ops),
+    ESP_ELFSYM_EXPORT(aos_icon_set_ops_quiet),
     ESP_ELFSYM_EXPORT(aos_icon_source),
     ESP_ELFSYM_EXPORT(aos_icon_tables),
     ESP_ELFSYM_EXPORT(aos_inter_14),
@@ -5040,6 +5070,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_lock_pin_set),
     ESP_ELFSYM_EXPORT(aos_lock_set_cfg),
     ESP_ELFSYM_EXPORT(aos_lock_tick),
+    ESP_ELFSYM_EXPORT(aos_lock_under_standby),
     ESP_ELFSYM_EXPORT(aos_lock_wall_refresh),
     ESP_ELFSYM_EXPORT(aos_lock_widget_at),
     ESP_ELFSYM_EXPORT(aos_lock_widget_count),
@@ -5391,6 +5422,7 @@ const struct esp_elfsym aos_symbol_table[] = {
     ESP_ELFSYM_EXPORT(aos_ui_notify_withdraw),
     ESP_ELFSYM_EXPORT(aos_ui_open),
     ESP_ELFSYM_EXPORT(aos_ui_open_app_with),
+    ESP_ELFSYM_EXPORT(aos_ui_open_arg_waiting),
     ESP_ELFSYM_EXPORT(aos_ui_overlay),
     ESP_ELFSYM_EXPORT(aos_ui_register_app),
     ESP_ELFSYM_EXPORT(aos_ui_register_lock_widget),

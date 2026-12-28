@@ -31,7 +31,7 @@
  * drag <x1> <y1> <x2> <y2> [ms] [rest_ms] | pinch <cx> <cy> <from> <to> [ms] |
  * key <k> | type <text> | enter | open <app id> | rotate | shot <file.png> |
  * notify <app id> <arg or -> <title> | standby |
- * pad <buttons> <x> <y> [ms] [hat] | fingers <ms> <x1> <y1> [<x2> <y2> ...] | quit
+ * pad <buttons> <x> <y> [ms] [hat] | mouse <dx> <dy> [buttons] [wheel] | fingers <ms> <x1> <y1> [<x2> <y2> ...] | quit
  * (fingers: up to five fingers resting still for ms, published once, as the
  *  chip does with fingers that do not move; it returns at once, so a later
  *  'fingers' can add one while the first still rests)
@@ -39,6 +39,8 @@
  * and the left stick at <x> <y> in -32767..32767 for ms, 150 by default,
  * and the hat (the d-pad: 0 up, 2 right, 4 down, 6 left; -1 none); then
  * it lets go and stays plugged in. "pad off" unplugs it)
+ * (mouse: a USB mouse plugged in, one report: what it moved, the buttons it
+ * holds - bit 0 left, 1 right, 2 middle - and the wheel. "mouse off" unplugs it)
  * (type and enter go to the text field of the on-screen keyboard showing)
  * Coordinates are logical (the ones the UI sees in the current orientation).
  */
@@ -63,6 +65,7 @@ void aos_hal_sim_idle_tick(void);
 void aos_hal_sim_notificacion(void);
 void aos_hal_sim_link_tick(void);
 void aos_hal_sim_pad(bool connected, uint32_t buttons, int16_t ax, int16_t ay, int8_t hat);
+void aos_hal_sim_mouse(bool connected, int dx, int dy, uint8_t buttons, int wheel);
 
 /* --------------------------------------------------------------------------
  * Apps from apps/ compiled in (AOS_SIM_BUILTIN), as on the watch's simulator
@@ -310,6 +313,12 @@ static char *s_script;
 static char *s_script_pos;
 static uint32_t s_script_wait_until;
 
+static void area_cb(lv_event_t *e)
+{
+    const lv_area_t *a = lv_event_get_param(e);
+    printf("[area] %d,%d %dx%d\n", (int)a->x1, (int)a->y1, (int)lv_area_get_width(a), (int)lv_area_get_height(a));
+}
+
 static void script_step(void)
 {
     if (!s_script_pos || !*s_script_pos) return;
@@ -367,9 +376,21 @@ static void script_step(void)
         char id[64] = "", arg[160] = "";
         if (sscanf(c + 9, "%63s %159s", id, arg) == 2) aos_ui_open_app_with(id, arg);
     } else if (sscanf(c, "open %199s", a) == 1) aos_ui_open(a);
+    else if (sscanf(c, "close %199s", a) == 1) aos_ui_close(a);    /* as the switcher's swipe up */
+    else if (!strcmp(c, "heap")) {              /* PSRAM free, as /api/info's heap_psram counts it */
+        uint32_t fi = 0, fp = 0;
+        aos_hal_heap_info(&fi, &fp);
+        printf("[script] heap_psram %u\n", (unsigned)fp);
+    }
     else if (!strncmp(c, "rotate", 6)) { aos_ui_request_landscape(-1); s_script_wait_until = lv_tick_get() + 300; }
     else if (sscanf(c, "shot %199s", a) == 1) shot_request(a);
     else if (sscanf(c, "badge %199s %d", a, &x) == 2) aos_ui_set_badge(a, x);
+    else if (!strncmp(c, "toast ", 6)) aos_ui_toast(c + 6, 1500);
+    /* areas 1|0: say each part of the screen LVGL is asked to paint again */
+    else if (sscanf(c, "areas %d", &x) == 1) {
+        lv_display_remove_event_cb_with_user_data(lv_display_get_default(), area_cb, NULL);
+        if (x) lv_display_add_event_cb(lv_display_get_default(), area_cb, LV_EVENT_INVALIDATE_AREA, NULL);
+    }
     else if (!strncmp(c, "notify ", 7)) {
         /* notify <app id> <arg, or -> <title>: an app's own notification
          * (aos_ui_notify), as Mensajes or Correo make them */
@@ -382,6 +403,12 @@ static void script_step(void)
     else if (!strcmp(c, "setup")) aos_setup_start();         /* the setup assistant, as Settings' row */
     else if (!strcmp(c, "boot")) aos_ui_boot_show();
     else if (!strcmp(c, "bootdone")) aos_ui_boot_done();
+    else if (!strcmp(c, "mouse off")) aos_hal_sim_mouse(false, 0, 0, 0, 0);
+    else if (!strncmp(c, "mouse ", 6)) {
+        int b = 0, wh = 0;
+        if (sscanf(c + 6, "%d %d %d %d", &x, &y, &b, &wh) >= 2) aos_hal_sim_mouse(true, x, y, (uint8_t)b, wh);
+        s_script_wait_until = lv_tick_get() + 40;       /* read before the next report */
+    }
     else if (!strcmp(c, "pad off")) { s_pad_scripted = false; aos_hal_sim_pad(false, 0, 0, 0, -1); }
     else if (sscanf(c, "pad %x %d %d %d", (unsigned *)&x, &y, &x2, &ms) >= 3) {
         int hat = -1;
